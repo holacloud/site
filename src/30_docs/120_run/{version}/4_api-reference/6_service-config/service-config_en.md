@@ -6,6 +6,7 @@ Saving the configuration changes the **desired** configuration of the service: t
 
 ```http
 PUT /api/service/config
+Host: run.hola.cloud
 ```
 
 The body has the `repository` and the whole `config`. Fields you omit take their default values, not the current ones: read the service first (`GET /api/service`), change `desired_config` and send it back.

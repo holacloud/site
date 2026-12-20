@@ -10,6 +10,7 @@
 
 ```http
 GET /v0/virtualhosts
+Host: glue2.hola.cloud
 ```
 
 ```bash

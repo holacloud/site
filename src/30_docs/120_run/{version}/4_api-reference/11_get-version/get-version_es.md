@@ -6,6 +6,7 @@ Devuelve la versión de Run como texto plano. No necesita credenciales.
 
 ```http
 GET /version
+Host: run.hola.cloud
 ```
 
 ```bash

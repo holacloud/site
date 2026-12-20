@@ -6,6 +6,7 @@
 
 ```http
 GET /openapi.json
+Host: run.hola.cloud
 ```
 
 ```bash

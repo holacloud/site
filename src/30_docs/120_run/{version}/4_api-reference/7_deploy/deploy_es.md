@@ -6,6 +6,7 @@ Crea un despliegue nuevo con la imagen del despliegue activo (o la última subid
 
 ```http
 POST /api/service/deploy
+Host: run.hola.cloud
 ```
 
 ```bash

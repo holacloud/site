@@ -6,6 +6,7 @@ Devuelve la versión de Glue2 como texto plano. No necesita credenciales.
 
 ```http
 GET /version
+Host: glue2.hola.cloud
 ```
 
 ```bash

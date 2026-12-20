@@ -6,6 +6,7 @@ Devuelve el documento OpenAPI 3.1 generado a partir de las rutas de la API de Gl
 
 ```http
 GET /openapi.json
+Host: glue2.hola.cloud
 ```
 
 ```bash

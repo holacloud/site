@@ -6,6 +6,7 @@
 
 ```http
 GET /version
+Host: glue2.hola.cloud
 ```
 
 ```bash

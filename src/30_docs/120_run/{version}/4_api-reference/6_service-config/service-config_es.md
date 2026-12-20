@@ -6,6 +6,7 @@ Guardar la configuración cambia la configuración **deseada** del servicio: el 
 
 ```http
 PUT /api/service/config
+Host: run.hola.cloud
 ```
 
 El cuerpo lleva el `repository` y la `config` completa. Los campos que omitas toman su valor por defecto, no el actual: lee antes el servicio (`GET /api/service`), cambia `desired_config` y envíalo de vuelta.

@@ -6,6 +6,7 @@ Creates a new deployment with the image of the active deployment (or the last pu
 
 ```http
 POST /api/service/deploy
+Host: run.hola.cloud
 ```
 
 ```bash

@@ -4,6 +4,7 @@
 
 ```http
 POST /api/service/stop
+Host: run.hola.cloud
 ```
 
 The emergency stop: the service stops receiving traffic, its containers are removed and new pushes and deployments are refused (`409`) until it is resumed. Images, configuration and volumes are kept.
@@ -22,6 +23,7 @@ Returns the service with `"suspended": true`, no `active_deployment_id`, and its
 
 ```http
 POST /api/service/resume
+Host: run.hola.cloud
 ```
 
 ```bash

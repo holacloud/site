@@ -4,6 +4,7 @@
 
 ```http
 POST /api/service/stop
+Host: run.hola.cloud
 ```
 
 紧急停止：服务不再接收流量，其容器被删除，新的 push 和部署会被拒绝（`409`），直到服务被恢复。镜像、配置和卷都会保留。
@@ -22,6 +23,7 @@ curl -X POST "https://run.hola.cloud/api/service/stop" \
 
 ```http
 POST /api/service/resume
+Host: run.hola.cloud
 ```
 
 ```bash

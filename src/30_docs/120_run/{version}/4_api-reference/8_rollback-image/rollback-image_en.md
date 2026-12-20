@@ -6,6 +6,7 @@ Deploys again a previous deployment of the service: its image digest **and** its
 
 ```http
 POST /api/service/rollback
+Host: run.hola.cloud
 ```
 
 Take the `id` of the deployment from the `deployments` of the service (`GET /api/service`).

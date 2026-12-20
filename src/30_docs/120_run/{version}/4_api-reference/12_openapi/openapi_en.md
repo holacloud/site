@@ -6,6 +6,7 @@ Returns the OpenAPI 3.1 document generated from the routes of Run. It needs no c
 
 ```http
 GET /openapi.json
+Host: run.hola.cloud
 ```
 
 ```bash

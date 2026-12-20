@@ -10,6 +10,7 @@ Solo administradores de la plataforma: la sesión de la consola de un usuario in
 
 ```http
 GET /v0/virtualhosts
+Host: glue2.hola.cloud
 ```
 
 ```bash

@@ -6,6 +6,7 @@ Returns the OpenAPI 3.1 document generated from the routes of the Glue2 API. It 
 
 ```http
 GET /openapi.json
+Host: glue2.hola.cloud
 ```
 
 ```bash

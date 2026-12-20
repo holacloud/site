@@ -6,6 +6,7 @@
 
 ```http
 POST /api/service/rollback
+Host: run.hola.cloud
 ```
 
 部署的 `id` 取自服务的 `deployments`（`GET /api/service`）。

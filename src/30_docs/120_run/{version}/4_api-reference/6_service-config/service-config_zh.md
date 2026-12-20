@@ -6,6 +6,7 @@
 
 ```http
 PUT /api/service/config
+Host: run.hola.cloud
 ```
 
 请求体包含 `repository` 和完整的 `config`。省略的字段会取默认值，而不是当前值：先读取服务（`GET /api/service`），修改 `desired_config` 后再整体发送回去。

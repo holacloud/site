@@ -6,6 +6,7 @@
 
 ```http
 GET /openapi.json
+Host: glue2.hola.cloud
 ```
 
 ```bash

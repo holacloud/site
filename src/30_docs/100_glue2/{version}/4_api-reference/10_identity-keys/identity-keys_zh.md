@@ -6,6 +6,7 @@
 
 ```http
 GET /.well-known/hola-identity-keys
+Host: glue2.hola.cloud
 ```
 
 ```bash

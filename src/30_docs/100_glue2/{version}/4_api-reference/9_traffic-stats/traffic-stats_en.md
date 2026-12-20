@@ -10,6 +10,7 @@ Platform admins only: the console session of a user listed in Glue2's admin conf
 
 ```http
 GET /v0/stats
+Host: glue2.hola.cloud
 ```
 
 ```bash

@@ -6,6 +6,7 @@ Devuelve la versión de la Consola como texto plano. No necesita credenciales.
 
 ```http
 GET /version
+Host: console.hola.cloud
 ```
 
 ```bash

@@ -6,6 +6,7 @@ Un servicio es un repositorio del registry, `<project-id>/<app>`. El primer push
 
 ```http
 GET /api/services
+Host: run.hola.cloud
 ```
 
 ```bash
@@ -20,6 +21,7 @@ Devuelve `{"services": [...]}` con los servicios del proyecto del llamante, cada
 
 ```http
 GET /api/service?repository=<project-id>/<app>
+Host: run.hola.cloud
 ```
 
 ```bash
@@ -77,6 +79,7 @@ Un repositorio de otro proyecto responde `403`; uno que no existe, `404`.
 
 ```http
 POST /api/service/create
+Host: run.hola.cloud
 ```
 
 ```bash

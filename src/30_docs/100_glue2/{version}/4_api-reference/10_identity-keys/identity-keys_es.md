@@ -6,6 +6,7 @@ Devuelve las claves públicas Ed25519 que verifican los tokens `X-Hola-Identity`
 
 ```http
 GET /.well-known/hola-identity-keys
+Host: glue2.hola.cloud
 ```
 
 ```bash

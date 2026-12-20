@@ -6,6 +6,7 @@
 
 ```http
 GET /api/services
+Host: run.hola.cloud
 ```
 
 ```bash
@@ -20,6 +21,7 @@ curl "https://run.hola.cloud/api/services" \
 
 ```http
 GET /api/service?repository=<project-id>/<app>
+Host: run.hola.cloud
 ```
 
 ```bash
@@ -77,6 +79,7 @@ curl "https://run.hola.cloud/api/service?repository=project-123/my-app" \
 
 ```http
 POST /api/service/create
+Host: run.hola.cloud
 ```
 
 ```bash

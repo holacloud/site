@@ -6,6 +6,7 @@
 
 ```http
 POST /api/service/deploy
+Host: run.hola.cloud
 ```
 
 ```bash

@@ -6,6 +6,7 @@
 
 ```http
 GET /version
+Host: console.hola.cloud
 ```
 
 ```bash
