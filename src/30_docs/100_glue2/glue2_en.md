@@ -17,7 +17,7 @@ Short-lived `holawl1...` tokens, sent as `Authorization: Bearer`, that lambdas a
 
 ## Signed identity
 
-Services never see your credentials. Glue2 forwards each authenticated request with `X-Hola-Identity`, a short-lived Ed25519-signed token with the project, the kind of caller (`user`, `apikey`, `workload`, `service`) and a request id. Services trust only that header: identity headers sent by clients (`X-Glue-Authentication`, `X-Holacloud-*`) are not trusted. See [Projects, API keys and identity](/docs/platform/identity/).
+Services never see your credentials. Glue2 forwards each authenticated request with `X-Hola-Identity`, a short-lived Ed25519-signed token with the project, the kind of caller (`user`, `apikey`, `workload`, `service`) and a request id. Services trust only that header: identity headers sent by clients (such as `X-Holacloud-*`) are not trusted. See [Projects, API keys and identity](/docs/platform/identity/).
 
 ## Routing
 

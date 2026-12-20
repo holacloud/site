@@ -1,19 +1,19 @@
 # 获取版本
 
-以纯文本返回当前 Glue2 版本。
+以纯文本返回 Glue2 的版本。不需要凭证。
 
-## 身份验证
+## 请求
 
-无。此端点为公开端点。
-
-## 示例
+```http
+GET /version
+```
 
 ```bash
-curl -X GET "https://api.hola.cloud/version"
+curl "https://glue2.hola.cloud/version"
 ```
 
 ## 响应
 
 ```text
-2.3.1
+v2.3.1
 ```

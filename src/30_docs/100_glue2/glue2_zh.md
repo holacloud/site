@@ -17,7 +17,7 @@ Glue2 接受三种凭证：
 
 ## 签名身份
 
-服务永远看不到你的凭证。Glue2 转发每个已认证的请求时都会附带 `X-Hola-Identity`，这是一个短期有效、使用 Ed25519 签名的令牌，包含项目、调用方类型（`user`、`apikey`、`workload`、`service`）以及请求 ID。服务只信任该标头：客户端发送的身份标头（`X-Glue-Authentication`、`X-Holacloud-*`）不会被信任。参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。
+服务永远看不到你的凭证。Glue2 转发每个已认证的请求时都会附带 `X-Hola-Identity`，这是一个短期有效、使用 Ed25519 签名的令牌，包含项目、调用方类型（`user`、`apikey`、`workload`、`service`）以及请求 ID。服务只信任该标头：客户端发送的身份标头（例如 `X-Holacloud-*`）不会被信任。参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。
 
 ## 路由
 

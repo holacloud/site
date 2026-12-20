@@ -1,23 +1,20 @@
 # Backend Status
 
-Returns the health status of all backend services.
-
-## Description
-
-This endpoint checks project hosts and returns an array with one status object per project host.
+Requests `https://<host>` for the first host of the first router of every project, with a 3 second timeout, and returns what each one answered.
 
 ## Authentication
 
-None. This endpoint is public.
+Platform admins only: the console session of a user listed in Glue2's admin configuration. Requests without credentials get `401`; API keys and users who are not admins get `403`.
 
 ## Request
 
-No request body required.
-
-## Example
+```http
+GET /v0/status
+```
 
 ```bash
-curl -X GET "https://api.hola.cloud/v0/status"
+curl "https://glue2.hola.cloud/v0/status" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
 ```
 
 ## Response
@@ -30,12 +27,14 @@ curl -X GET "https://api.hola.cloud/v0/status"
     "host": "my-project.hola.cloud",
     "status": 200,
     "statusText": "200 OK"
+  },
+  {
+    "id": "project-456",
+    "name": "Another Project",
+    "host": "another-project.hola.cloud",
+    "error": "Get \"https://another-project.hola.cloud\": context deadline exceeded (Client.Timeout exceeded while awaiting headers)"
   }
 ]
 ```
 
-## Error Codes
-
-| Code | Description |
-|------|-------------|
-| 200 | Status information returned successfully |
+When the request fails, the item has `error` instead of `status` and `statusText`.

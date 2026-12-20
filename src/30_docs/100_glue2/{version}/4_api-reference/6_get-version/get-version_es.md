@@ -1,19 +1,19 @@
-# Obtener Versión
+# Obtener la versión
 
-Devuelve la versión actual de Glue2 como texto plano.
+Devuelve la versión de Glue2 como texto plano. No necesita credenciales.
 
-## Autenticación
+## Petición
 
-Ninguna. Este endpoint es público.
-
-## Ejemplo
+```http
+GET /version
+```
 
 ```bash
-curl -X GET "https://api.hola.cloud/version"
+curl "https://glue2.hola.cloud/version"
 ```
 
 ## Respuesta
 
 ```text
-2.3.1
+v2.3.1
 ```

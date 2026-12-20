@@ -30,7 +30,12 @@ Glue2 routes requests based on the `Host` header. The platform services have res
 | `lambda.hola.cloud` | Lambda management API |
 | `files.hola.cloud` | Files |
 | `instantlogs.hola.cloud` | InstantLogs |
-| `run.hola.cloud` | Run registry and console |
+| `run.hola.cloud` | Run API and Docker registry |
+| `config.hola.cloud` | Config |
+| `scheduler.hola.cloud` | Scheduler |
+| `queues.hola.cloud` | Queues |
+| `kvnode.hola.cloud` | KVNode |
+| `glue2.hola.cloud` | The API of Glue2 itself (version, identity keys, usage) |
 
 Every other host belongs to a project: the subdomain the project receives when it is created, or a custom domain verified for it. Each project host is served by the project's routers (`lambda`, `static`, `container` or `proxy`), which can split a host by path prefix. See [Routing and static sites](/docs/platform/routing/).
 
@@ -59,42 +64,12 @@ When forwarding to a backend, Glue2 sets:
 
 Services verify `X-Hola-Identity` with Glue2's public keys (`https://glue2.hola.cloud/.well-known/hola-identity-keys`) and trust no other identity header. The `Authorization` header of workload credentials is never forwarded. See [Projects, API keys and identity](/docs/platform/identity/).
 
-## V0 Admin Endpoints
+## The Glue2 API
 
-Glue2 exposes a set of admin endpoints under `/v0/`:
-
-### List Virtual Hosts
+Glue2 serves a small API of its own at `https://glue2.hola.cloud`: its version, the public keys of the signed identity and the usage of your project. The `/v0/*` endpoints (hosts, traffic stats, status of the projects) are reserved to platform admins. See the [API reference](/docs/glue2/v1/api-reference/).
 
 ```bash
-curl "https://api.hola.cloud/v0/virtualhosts" \
-```
-
-```json
-["my-project.hola.cloud", "api.my-project.hola.cloud"]
-```
-
-### Traffic Stats
-
-```bash
-curl "https://api.hola.cloud/v0/stats" \
-```
-
-### Backend Health Status
-
-```bash
-curl "https://api.hola.cloud/v0/status" \
-```
-
-```json
-[
-  {
-    "id": "project-123",
-    "name": "My Project",
-    "host": "my-project.hola.cloud",
-    "status": 200,
-    "statusText": "200 OK"
-  }
-]
+curl "https://glue2.hola.cloud/.well-known/hola-identity-keys"
 ```
 
 ## Next Steps
