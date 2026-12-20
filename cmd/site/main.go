@@ -10,6 +10,7 @@ import (
 	"github.com/fulldump/gootstrap"
 
 	"github.com/holacloud/site/api"
+	"github.com/holacloud/site/statics"
 )
 
 var VERSION = "dev"
@@ -21,6 +22,12 @@ type Config struct {
 	EnableCompression bool   `json:"enable_compression"`
 	Statics           string `usage:"Define statics folder, if empty embedded files will be used"`
 	CommentsDir       string `usage:"Directory to store comments data"`
+
+	// The pages are written for hola.cloud; another installation of the
+	// platform serves them with its own hosts (see statics.Platform).
+	Domain         string `usage:"Platform base domain of the links and examples (default hola.cloud, or HOLA_DOMAIN)"`
+	PlatformScheme string `usage:"Scheme of the platform links: http or https (default: as written, or HOLA_PLATFORM_SCHEME)"`
+	PlatformPort   string `usage:"Port of the platform links (default none, or HOLA_PLATFORM_PORT)"`
 
 	ShowBanner bool `usage:"Print banner"`
 	ShowConfig bool `usage:"Print configuration and exit"`
@@ -40,6 +47,24 @@ func main() {
 	// Load config
 	goconfig.Read(c)
 
+	// Same variables as the other platform services and the hola CLI.
+	if c.Domain == "" {
+		c.Domain = os.Getenv("HOLA_DOMAIN")
+	}
+	if c.Domain == "" {
+		c.Domain = statics.DefaultDomain
+	}
+	if c.PlatformScheme == "" {
+		c.PlatformScheme = os.Getenv("HOLA_PLATFORM_SCHEME")
+	}
+	if c.PlatformPort == "" {
+		c.PlatformPort = os.Getenv("HOLA_PLATFORM_PORT")
+	}
+	if c.PlatformScheme != "" && c.PlatformScheme != "http" && c.PlatformScheme != "https" {
+		fmt.Fprintln(os.Stderr, "platformscheme must be http or https")
+		os.Exit(2)
+	}
+
 	if c.Version {
 		fmt.Println(VERSION)
 		os.Exit(0)
@@ -57,7 +82,11 @@ func main() {
 	}
 
 	// Build api and server
-	h := api.BuildWithComments(c.Statics, VERSION, c.CommentsDir)
+	platform := statics.Platform{Domain: c.Domain, Scheme: c.PlatformScheme, Port: c.PlatformPort}
+	if !platform.IsDefault() {
+		fmt.Println("Platform links:", platform.URL(""))
+	}
+	h := api.BuildWithComments(c.Statics, VERSION, c.CommentsDir, platform)
 
 	if c.EnableCompression {
 		fmt.Println("Compression enabled")
