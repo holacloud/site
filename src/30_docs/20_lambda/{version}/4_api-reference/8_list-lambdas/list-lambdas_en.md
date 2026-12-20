@@ -1,57 +1,31 @@
 # List Lambdas
 
-Lists lambdas belonging to the authenticated account.
+`GET /api/v0/lambdas` lists the lambdas of the caller's project, without their code. There is no pagination.
 
-## Authentication
-
-Requires `X-Glue-Authentication`.
-
-## HTTP Request
-
-```http
-GET /api/v0/lambdas HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
+A session without `X-Project` gets the caller's lambdas created before projects (deprecated). See [Authentication](../).
 
 ## Example
 
 ```bash
-curl -X GET "https://api.hola.cloud/api/v0/lambdas" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl "https://lambda.hola.cloud/api/v0/lambdas" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Response
 
 ```json
 [
-  {
-    "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-    "created_timestamp": 1751378400,
-    "owner": "user_123",
-    "project_id": "project_456",
-    "name": "hello-world",
-    "language": "javascript",
-    "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })",
-    "method": "GET",
-    "path": "/hello-world"
-  },
-  {
-    "id": "a2b3c4d5-e6f7-8901-bcde-f12345678901",
-    "created_timestamp": 1750408200,
-    "owner": "user_123",
-    "project_id": "project_456",
-    "name": "site-style",
-    "language": "static-css",
-    "code": "body { color: #111; }",
-    "method": "GET",
-    "path": "/site.css"
-  }
+  {"id": "6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b", "name": "hello", "method": "GET", "path": "/api/hello"},
+  {"id": "0d9e8f7a-6b5c-4d3e-2f1a-0b9c8d7e6f5a", "name": "calc", "method": "POST", "path": "/api/calc"}
 ]
 ```
 
-## Error Codes
+Use [Get Lambda](../get-lambda/) for the code and the other fields.
 
-| Code | Description |
-|------|-------------|
-| 401 | Missing or invalid authentication |
+## Errors
+
+| Status | Code | Cause |
+|--------|------|-------|
+| 401 | `unauthenticated` | No credentials |
+| 403 | `project_required` | An API key or workload without project |

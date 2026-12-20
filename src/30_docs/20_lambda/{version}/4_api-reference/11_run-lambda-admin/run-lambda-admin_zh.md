@@ -1,62 +1,50 @@
-# 运行 Lambda（管理）
+# 运行 Lambda 并获取日志
 
-通过经过认证的管理路由调用 lambda。该端点接受任何 HTTP 方法。
+`/api/v0/run/{lambda_id}` 按 id 运行 lambda，并以 JSON 返回其输出和 console 日志。它用于测试（控制台编辑器使用它）。它接受任意 HTTP 方法；查询字符串、请求头和请求体会传给 lambda。`param()` 返回 `""`：这里没有路由路径。
 
-## 认证
+Lambda 所属项目的任何身份都可以运行它。参见[认证](../)。
 
-需要 `X-Glue-Authentication`。
+## 路径参数
 
-## Path 参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
+| 参数 | 类型 | 说明 |
+|-----------|------|-------------|
 | `lambda_id` | string | Lambda 标识符 |
-
-## 请求体
-
-发送任何希望 lambda 作为 `req.body` 接收的 payload。
-
-## HTTP 请求
-
-```http
-POST /api/v0/run/f1a2b3c4-d5e6-7890-abcd-ef0123456789 HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-Content-Type: application/json
-
-{
-  "name": "Alice"
-}
-```
 
 ## 示例
 
 ```bash
-curl -X POST "https://api.hola.cloud/api/v0/run/f1a2b3c4-d5e6-7890-abcd-ef0123456789" \
-  -H "X-Glue-Authentication: YOUR_TOKEN" \
+curl -X POST "https://lambda.hola.cloud/api/v0/run/0d9e8f7a-6b5c-4d3e-2f1a-0b9c8d7e6f5a" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "name": "Alice"
-  }'
+  -d '{"a": 1, "op": "+", "b": 2}'
 ```
 
 ## 响应
 
-响应就是 lambda 处理器返回的内容。
-
 ```json
 {
-  "body": {
-    "message": "Hello, Alice!"
-  }
+  "body": "{\"result\":3}",
+  "elapsed": "2.1ms",
+  "logs": [
+    {"level": "LOG", "text": "calc 1 + 2 = 3", "timestamp": 1766223000123}
+  ]
 }
 ```
 
-## 错误码
+| 字段 | 说明 |
+|-------|-------------|
+| `body` | Lambda 写出的内容，字符串形式 |
+| `logs` | 其 `console` 输出行（`level` 为 `LOG`、`INFO`、`WARN`、`ERROR` 或 `DEBUG`；`timestamp` 以毫秒为单位），如有未捕获的异常，也会作为一行 `ERROR` 出现。没有日志时为 `null` |
+| `elapsed` | 执行时间 |
 
-| 代码 | 描述 |
-|------|------|
-| 400 | 请求体无效 |
-| 401 | 认证缺失或无效 |
-| 404 | Lambda 未找到 |
-| 500 | Lambda 执行错误 |
+Lambda 设置的状态码和响应头（`writeStatus`、`setHeader`）也会应用到此响应上。对于静态语言，响应为 `{"body": "", "logs": [], "elapsed": "..."}`。
+
+## 错误
+
+| 状态 | 响应体 | 原因 |
+|--------|------|-------|
+| 400 | `{"error": "ERROR: lambda <id>: <message>"}` | 代码无法编译 |
+| 401 | `{"error": {"code": "unauthenticated", ...}}` | 没有凭证 |
+| 403 | `{"error": {"code": "forbidden", ...}}` | Lambda 属于其他项目 |
+| 404 | `{"error": "Lambda '<id>' not found"}` | 没有该 id 的 lambda |

@@ -1,77 +1,47 @@
 # Modificar Lambda
 
-Actualiza campos soportados de una lambda existente.
+`PATCH /api/v0/lambdas/{lambda_id}` cambia los campos que envíes y deja los demás como están. La nueva ruta y el nuevo código se sirven al momento; un método o una ruta anteriores dejan de responder.
 
-## Autenticación
+Requiere el rol owner en el proyecto de la lambda. Consulta [Autenticación](../).
 
-Requiere `X-Glue-Authentication`.
-
-## Parámetros de Path
+## Parámetros de Ruta
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
 | `lambda_id` | string | Identificador de la lambda |
 
-## Cuerpo de la Solicitud
+## Cuerpo de la Petición
+
+Todos los campos son opcionales.
 
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
-| `name` | string | Nuevo nombre de la lambda |
-| `language` | string | `javascript`, `static-html`, `static-css` o `static-js` |
-| `code` | string | Nuevo código fuente o contenido estático |
-| `method` | string | Nuevo método HTTP |
-| `path` | string | Nuevo path HTTP |
-
-## Solicitud HTTP
-
-```http
-PATCH /api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789 HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: TU_TOKEN
-Content-Type: application/json
-
-{
-  "name": "hello-updated",
-  "method": "POST",
-  "path": "/hello-updated",
-  "code": "export default (req) => ({ body: { message: 'Updated lambda', data: req.body } })"
-}
-```
+| `name` | string | Nombre de la lambda |
+| `language` | string | `javascript` (cualquier otro valor), `static-html`, `static-css` o `static-js` |
+| `code` | string | Código JavaScript o contenido estático. El JavaScript debe compilar |
+| `method` | string | Método HTTP de su ruta, o `*` para cualquier método |
+| `path` | string | Ruta HTTP |
 
 ## Ejemplo
 
 ```bash
-curl -X PATCH "https://api.hola.cloud/api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789" \
-  -H "X-Glue-Authentication: TU_TOKEN" \
+curl -X PATCH "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "name": "hello-updated",
-    "method": "POST",
-    "path": "/hello-updated",
-    "code": "export default (req) => ({ body: { message: \"Updated lambda\", data: req.body } })"
-  }'
+  -d '{"code": "write(\"Hello again\");"}'
 ```
 
 ## Respuesta
 
-```json
-{
-  "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-  "created_timestamp": 1751378400,
-  "owner": "user_123",
-  "project_id": "project_456",
-  "name": "hello-updated",
-  "language": "javascript",
-  "code": "export default (req) => ({ body: { message: \"Updated lambda\", data: req.body } })",
-  "method": "POST",
-  "path": "/hello-updated"
-}
-```
+`200` con la lambda actualizada completa (el mismo objeto que [Obtener Lambda](../get-lambda/)).
 
-## Códigos de Error
+## Errores
 
-| Código | Descripción |
-|--------|-------------|
-| 400 | Cuerpo de solicitud inválido |
-| 401 | Autenticación faltante o inválida |
-| 404 | Lambda no encontrada |
+| Estado | Cuerpo | Causa |
+|--------|--------|-------|
+| 400 | `{"error": "SyntaxError: (anonymous): Line 1:25 Unexpected token ;"}` | `code` no compila; no se cambia nada |
+| 401 | `{"error": {"code": "unauthenticated", ...}}` | Sin credenciales |
+| 403 | `{"error": {"code": "forbidden", ...}}` | La lambda pertenece a otro proyecto, o falta el rol owner |
+| 404 | `{"error": "Lambda '<id>' not found"}` | No hay ninguna lambda con ese id |
+| 502 | `{"error": "Could not persist the lambda"}` | No se pudo leer o guardar la lambda |

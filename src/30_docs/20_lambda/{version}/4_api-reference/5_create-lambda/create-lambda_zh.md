@@ -1,73 +1,59 @@
 # 创建 Lambda
 
-创建带有源码或静态内容以及路由元数据的 lambda。
+`POST /api/v0/lambdas` 在调用方的项目中创建一个 lambda。其路由会立即在项目的 host 上提供。
 
-## 认证
-
-需要 `X-Glue-Authentication`。
+需要项目的 owner 角色（项目 API 密钥拥有该角色）。参见[认证](../)。
 
 ## 请求体
 
-| 字段 | 类型 | 描述 |
-|------|------|------|
-| `name` | string | 可读的 lambda 名称 |
-| `language` | string | `javascript`、`static-html`、`static-css` 或 `static-js` |
-| `code` | string | 源码或静态内容 |
-| `method` | string | lambda 路由的 HTTP 方法 |
-| `path` | string | lambda 路由的 HTTP path |
+| 字段 | 类型 | 说明 |
+|-------|------|-------------|
+| `name` | string | Lambda 名称 |
+| `language` | string | `javascript`（默认：其他任何值）、`static-html`、`static-css` 或 `static-js` |
+| `code` | string | JavaScript 源码或静态内容 |
+| `method` | string | 其路由的 HTTP 方法（`GET`、`POST`……），或用 `*` 表示任意方法 |
+| `path` | string | 其路由的 HTTP 路径，例如 `/api/items/{id}` |
 
-## HTTP 请求
-
-```http
-POST /api/v0/lambdas HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-Content-Type: application/json
-
-{
-  "name": "hello-world",
-  "language": "javascript",
-  "method": "GET",
-  "path": "/hello-world",
-  "code": "export default (req) => ({ body: { message: 'Hello, World!' } })"
-}
-```
+没有必填字段，但没有 `method` 或 `path` 的 lambda 不会在项目的 host 上提供。这里不检查代码：无法编译的 `javascript` lambda 会在其路由上返回 `500`（`PATCH` 会检查）。
 
 ## 示例
 
 ```bash
-curl -X POST "https://api.hola.cloud/api/v0/lambdas" \
-  -H "X-Glue-Authentication: YOUR_TOKEN" \
+curl -X POST "https://lambda.hola.cloud/api/v0/lambdas" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "hello-world",
+    "name": "hello",
     "language": "javascript",
     "method": "GET",
-    "path": "/hello-world",
-    "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })"
+    "path": "/api/hello",
+    "code": "write(\"Hello, \" + (query(\"name\") || \"world\"));"
   }'
 ```
 
 ## 响应
 
+`200`，返回新的 lambda：
+
 ```json
 {
-  "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-  "created_timestamp": 1751378400,
-  "owner": "user_123",
-  "project_id": "project_456",
-  "name": "hello-world",
+  "id": "6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b",
+  "created_timestamp": 1766223000123456789,
+  "owner": "user-123",
+  "project_id": "project-123",
+  "name": "hello",
   "language": "javascript",
-  "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })",
+  "code": "write(\"Hello, \" + (query(\"name\") || \"world\"));",
   "method": "GET",
-  "path": "/hello-world"
+  "path": "/api/hello"
 }
 ```
 
-## 错误码
+## 错误
 
-| 代码 | 描述 |
-|------|------|
-| 400 | 必填字段缺失或无效 |
-| 401 | 认证缺失或无效 |
-| 409 | 已存在同名 lambda |
+| 状态 | Code | 原因 |
+|--------|------|-------|
+| 401 | `unauthenticated` | 没有凭证 |
+| 403 | `project_required` | 没有项目的 API 密钥或 workload |
+| 403 | `forbidden` | 调用方在该项目上没有 owner 角色 |

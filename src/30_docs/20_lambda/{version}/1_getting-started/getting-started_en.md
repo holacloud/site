@@ -1,92 +1,98 @@
 <h1>Getting Started with Lambda</h1>
 
-This guide walks you through creating a JavaScript lambda, listing it, and invoking it through the admin and public routes.
+This guide creates a JavaScript lambda with the Lambda API, tests it, and publishes it on a host of your project.
 
 ## Prerequisites
 
-- A HolaCloud account with an `X-Glue-Authentication` token.
+- A HolaCloud project and a project API key (**project > API keys** in the console), exported as `HOLA_API_KEY` and `HOLA_API_SECRET`. See [Projects, API keys and identity](/docs/platform/identity/).
 - [curl](https://curl.se/) installed on your machine.
 
 ## Step 1: Create a Lambda
 
-Create a simple `hello-world` lambda:
+A JavaScript lambda is a script: it reads the request with functions such as `query()` and writes the response with `write()` (see [JavaScript runtime](../runtime/)).
 
 ```bash
-curl -X POST "https://api.hola.cloud/api/v0/lambdas" \
-  -H "X-Glue-Authentication: YOUR_TOKEN" \
+curl -X POST "https://lambda.hola.cloud/api/v0/lambdas" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "hello-world",
+    "name": "hello",
     "language": "javascript",
     "method": "GET",
-    "path": "/hello-world",
-    "code": "export default (req) => ({ body: { message: \"Hello, World!\", method: req.method, path: req.path } })"
+    "path": "/api/hello",
+    "code": "setHeader(\"Content-Type\", \"application/json\");\nwrite(JSON.stringify({ message: \"Hello, \" + (query(\"name\") || \"world\") }));"
   }'
 ```
 
-Expected response:
+Response:
 
 ```json
 {
-  "id": "f3b2c1a0-1234-5678-9abc-def012345678",
-  "created_timestamp": 1750507200,
-  "owner": "user_123",
-  "project_id": "project_456",
-  "name": "hello-world",
+  "id": "6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b",
+  "created_timestamp": 1766223000123456789,
+  "owner": "user-123",
+  "project_id": "project-123",
+  "name": "hello",
   "language": "javascript",
-  "code": "export default (req) => ({ body: { message: \"Hello, World!\", method: req.method, path: req.path } })",
+  "code": "setHeader(\"Content-Type\", \"application/json\");\nwrite(JSON.stringify({ message: \"Hello, \" + (query(\"name\") || \"world\") }));",
   "method": "GET",
-  "path": "/hello-world"
+  "path": "/api/hello"
 }
 ```
 
-Save the returned `id`; it is the `lambda_id` used by the run, get, update, and delete endpoints.
+Save the `id`: it is the `lambda_id` of the other endpoints.
 
 ## Step 2: List Lambdas
 
-Verify the lambda was created:
-
 ```bash
-curl "https://api.hola.cloud/api/v0/lambdas" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl "https://lambda.hola.cloud/api/v0/lambdas" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-## Step 3: Run the Lambda
-
-Invoke it through the authenticated admin route:
-
-```bash
-curl -X GET "https://api.hola.cloud/api/v0/run/YOUR_LAMBDA_ID" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
-```
-
-Expected response:
 
 ```json
-{
-  "body": {
-    "message": "Hello, World!",
-    "method": "GET",
-    "path": "/hello-world"
-  }
-}
+[
+  {"id": "6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b", "name": "hello", "method": "GET", "path": "/api/hello"}
+]
 ```
 
-You can also invoke the lambda through its public run route:
+## Step 3: Test It
+
+`/api/v0/run/{lambda_id}` runs the lambda and returns its output together with its console logs:
 
 ```bash
-curl -X GET "https://api.hola.cloud/run/YOUR_LAMBDA_ID"
+curl "https://lambda.hola.cloud/api/v0/run/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b?name=Ana" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Step 4: Check Ongoing Invocations
+```json
+{"body": "{\"message\":\"Hello, Ana\"}", "elapsed": "1.2ms", "logs": null}
+```
 
-List currently running invocations:
+## Step 4: Publish It on Your Host
+
+The project's hosts serve its lambdas through a `lambda` router. Add one for `/api` to the project's routers, in the console or with the Projects API (see [Routing and static sites](/docs/platform/routing/)):
+
+```json
+{"type": "lambda", "hosts": [{"name": "app.example.com"}], "paths": ["/api"], "config": {}}
+```
+
+Now anyone can call the lambda on its method and path:
 
 ```bash
-curl "https://api.hola.cloud/ongoing"
+curl "https://app.example.com/api/hello?name=Ana"
 ```
+
+```json
+{"message":"Hello, Ana"}
+```
+
+The [hola CLI](/docs/cli/) does all of this from a `hola.yaml` file: it creates the lambdas from local `.js` files and sets the routes.
 
 ## Next Steps
 
-- Learn how to update code and route fields in [Managing Lambda Functions](../managing-functions/).
-- Explore public run routes, mux routing, `/me`, and `/openapi` in [Invoking Lambda Functions](../invoking-functions/).
+- [JavaScript runtime](../runtime/): every function available to a lambda, and its limits.
+- [Managing Lambda Functions](../managing-functions/): update code and routes, delete lambdas.
+- [Invoking Lambda Functions](../invoking-functions/): how routes match requests, and the test endpoints.
