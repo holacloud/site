@@ -27,6 +27,8 @@ hola version
 
 ## Primeros pasos
 
+La forma más rápida de empezar es [Despliega tu primera app](/es/docs/cli/primera-app/): clona [hola-starter](https://github.com/holacloud/hola-starter), una app pequeña que usa todos los servicios, y despliégala en tu proyecto paso a paso. Para empezar de cero:
+
 1. Crea un proyecto en la [consola](https://console.hola.cloud/) y una **API key del proyecto** (**proyecto > API keys**).
 2. En el directorio de tu aplicación:
 
@@ -67,6 +69,7 @@ databases:
 
 ## Más información
 
+- [Despliega tu primera app (starter)](/es/docs/cli/primera-app/): clonar, crear un proyecto, iniciar sesión, plan y deploy; después, el mismo repositorio en un segundo proyecto.
 - [El manifiesto hola.yaml](/es/docs/cli/manifiesto/): todas las secciones del fichero.
 - [Comandos](/es/docs/cli/comandos/): qué hace cada comando, variables de entorno y códigos de salida.
 - [Nube local: hola dev](/es/docs/cli/nube-local/): ejecuta HolaCloud en tu máquina.

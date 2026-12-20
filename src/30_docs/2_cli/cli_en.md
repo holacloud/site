@@ -27,6 +27,8 @@ hola version
 
 ## First steps
 
+The fastest way to start is [Deploy your first app](/docs/cli/starter/): clone [hola-starter](https://github.com/holacloud/hola-starter), a small app that uses every service, and deploy it to your project step by step. To start from scratch instead:
+
 1. Create a project in the [console](https://console.hola.cloud/) and an **API key of the project** (**project > API keys**).
 2. In the directory of your application:
 
@@ -67,6 +69,7 @@ databases:
 
 ## Learn more
 
+- [Deploy your first app (starter)](/docs/cli/starter/): clone, create a project, log in, plan and deploy; then the same repository to a second project.
 - [The hola.yaml manifest](/docs/cli/manifest/): every section of the file.
 - [Commands](/docs/cli/commands/): what each command does, environment variables and exit codes.
 - [Local cloud: hola dev](/docs/cli/local-cloud/): run HolaCloud on your machine.

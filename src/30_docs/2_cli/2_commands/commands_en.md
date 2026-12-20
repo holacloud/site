@@ -13,7 +13,7 @@ Common flags: `--json`, `--env <name>`, `-m <file>` (`hola.yaml` by default). `h
 | `hola deploy [--prune] [--yes] [--skip-routers]` | Applies the plan. Idempotent. |
 | `hola logs [-f] [--source lambda\|run\|glue] [--tail 100] [--since 10m] [--grep re] [--request-id id]` | The [project logs](/docs/platform/project-logs/). `--json` gives one JSON event per line. |
 | `hola pull [--dir .] [--force] [--skip-routers]` | Exports the project to `hola.yaml`: lambdas (code and entries), databases, collections and indexes, the static website (configuration and files), buckets, containers (`tag:`) and secret names. |
-| `hola secrets set NAME [--from-env VAR]`, `list`, `unset NAME` | Stores (from stdin or a variable), lists (present or missing) or deletes the secrets of the containers. Never prints values. |
+| `hola secrets set NAME [--from-env VAR]`, `list`, `unset NAME` | Stores (from stdin or a variable), lists (present or missing) or deletes the secrets of the project. Never prints values. |
 | `hola open` | Prints the project's URL (its first verified host). |
 | `hola dev [--port-base 18000] [--platform-bin dir] [--once] [--prune] [--no-watch]` | The [local cloud](/docs/cli/local-cloud/). |
 | `hola dev install [--src dir] [--bin dir]` | Builds the platform binaries for `hola dev`. |
@@ -25,7 +25,7 @@ Common flags: `--json`, `--env <name>`, `-m <file>` (`hola.yaml` by default). `h
 
 Order: databases → collections → indexes → bucket → static files → buckets → lambdas → secrets (orphans) → containers → routers.
 
-Plan actions: `create`, `update`, `delete`, `noop`, `orphan`, `missing` (a secret without value) and `skip` (schedules, `--skip-routers`).
+Plan actions: `create`, `update`, `delete`, `noop`, `orphan`, `missing` (a secret without value) and `skip` (schedules, `--skip-routers`, containers in `hola dev`).
 
 - **Databases, collections, indexes**: created when missing. An index whose definition changes is deleted and created again.
 - **Static files**: only the ones that changed are uploaded.
@@ -48,11 +48,11 @@ If the platform does not accept API keys in the Projects API, `plan` and `deploy
 hola secrets set API_TOKEN                 # value from stdin (no echo in a terminal)
 printf %s "$TOKEN" | hola secrets set API_TOKEN
 hola secrets set API_TOKEN --from-env TOKEN
-hola secrets list                          # present or missing, per container
+hola secrets list                          # present or missing
 hola secrets unset API_TOKEN
 ```
 
-`hola secrets set` stores the secret in every container of the manifest (creating the service if it does not exist yet). Values never appear in the output.
+`hola secrets set` stores the value as a secret of the environment's project in Glue, encrypted and write-only. `NAME` must be in `secrets:` of `hola.yaml`. Lambdas read the new value with `hola.secret("NAME")` within 30 seconds; containers get it at their next `hola deploy` (the plan redeploys them). Values never appear in the output. Secrets are per project: deploying the same repository to another project needs `hola secrets set` there too.
 
 ## Environment variables
 
@@ -60,6 +60,7 @@ hola secrets unset API_TOKEN
 |---|---|
 | `HOLA_API_KEY`, `HOLA_API_SECRET` | The project API key; they take precedence over `credentials.json` and never touch the disk. |
 | `HOLA_ENV` | Default environment. |
+| `HOLA_PROJECT_ID` | Project of the environments without `project_id` (it picks the key stored for it; without it, the project of the API key in use). |
 | `HOLA_DOMAIN` | Platform domain (overrides the one of the manifest; for local tests). |
 | `HOLA_PLATFORM_SCHEME` | `https` (default) or `http`. |
 | `HOLA_PLATFORM_PORT` | Port of Glue (default: none). |

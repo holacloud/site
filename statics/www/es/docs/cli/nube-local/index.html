@@ -110,6 +110,7 @@
 </div>
 <div class="item active"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
+<div class="item"><a href="/es/docs/cli/primera-app/">Despliega tu primera app (starter)</a></div>
 <div class="item"><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a></div>
 <div class="item"><a href="/es/docs/cli/comandos/">Comandos</a></div>
 <div class="item active selected"><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a></div>
@@ -341,7 +342,7 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span><span style="color:#586e75">#   Logs: hola logs --env dev -f</span>
 </span></span></code></pre>
 <ol>
-<li>Arranca la plataforma en <code>127.0.0.1</code>: Glue, InceptionDB, InstantLogs, Lambda y Files (los contenedores de Run todavía no están soportados).</li>
+<li>Arranca la plataforma en <code>127.0.0.1</code>: Glue, InceptionDB, InstantLogs, Lambda y Files. Los contenedores de Run todavía no están soportados: el plan lista los <code>containers</code> del manifiesto como <code>skip</code> (con un aviso) y despliega todo lo demás, sin sus routers.</li>
 <li>La primera vez siembra un usuario de desarrollo, el proyecto, una API key del proyecto y el host verificado <code>&lt;project&gt;.localhost</code>.</li>
 <li>Despliega <code>hola.yaml</code> en el entorno <strong><code>dev</code></strong> con el mismo código que <code>hola deploy</code>. No hace falta declarar <code>dev</code> en el manifiesto, ni un <code>project_id</code>: basta con el <code>hola.yaml</code> que escribe <code>hola init</code>.</li>
 <li>Vigila el manifiesto, el directorio estático y los ficheros de las lambdas, y redespliega en cuanto dejan de cambiar (300 ms), imprimiendo qué cambió y qué se aplicó. Un manifiesto roto se informa, pero <code>hola dev</code> sigue en marcha: arréglalo y guarda.</li>

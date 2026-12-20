@@ -110,6 +110,7 @@
 </div>
 <div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
+<div class="item"><a href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a></div>
 <div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
 <div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
 <div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
@@ -482,6 +483,46 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>write(r.body);
 </span></span></code></pre>
 <p>项目始终是 lambda 所属的项目，绝不是调用方的项目。没有凭证时（例如在项目功能出现之前创建的 lambda），<code>hola.token()</code> 和 <code>hola.fetch</code> 会抛出 JavaScript 错误。详情参见 <a href="/zh/docs/platform/workload-identity/">Workload 身份</a>。</p>
+<h2 id="%E9%85%8D%E7%BD%AE%E5%92%8C%20secret%EF%BC%9A">配置和 secret：<code>hola.config</code> 与 <code>hola.secret</code></h2>
+<p>每个项目都有配置和 secret，由 Glue 保存。Lambda 在运行时读取它们：</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>返回值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hola.config(name)</code></td>
+<td>项目配置项 <code>name</code> 的值（字符串），不存在时为 <code>undefined</code></td>
+</tr>
+<tr>
+<td><code>hola.secret(name)</code></td>
+<td>项目 secret <code>name</code> 的值（字符串），不存在时为 <code>undefined</code></td>
+</tr>
+</tbody>
+</table>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span><span style="color:#268bd2">var</span> greeting <span style="color:#719e07">=</span> hola.config(<span style="color:#2aa198">&#34;WELCOME&#34;</span>) <span style="color:#719e07">||</span> <span style="color:#2aa198">&#34;Hello&#34;</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span><span style="color:#268bd2">var</span> token <span style="color:#719e07">=</span> hola.secret(<span style="color:#2aa198">&#34;ADMIN_TOKEN&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span><span style="color:#719e07">if</span> (token <span style="color:#719e07">===</span> <span style="color:#cb4b16">undefined</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  writeStatus(<span style="color:#2aa198">503</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  write(<span style="color:#2aa198">&#34;ADMIN_TOKEN is not set&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>} <span style="color:#719e07">else</span> <span style="color:#719e07">if</span> (header(<span style="color:#2aa198">&#34;Authorization&#34;</span>) <span style="color:#719e07">!==</span> <span style="color:#2aa198">&#34;Bearer &#34;</span> <span style="color:#719e07">+</span> token) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  writeStatus(<span style="color:#2aa198">401</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>  write(<span style="color:#2aa198">&#34;wrong token&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>} <span style="color:#719e07">else</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  write(greeting <span style="color:#719e07">+</span> <span style="color:#2aa198">&#34;, admin&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>}
+</span></span></code></pre>
+<ul>
+<li>每次调用只读取一次，并按 lambda 缓存 <strong>30 秒</strong>：修改会在 30 秒内到达 lambda，无需重新部署。</li>
+<li>名称需符合 <code>^[A-Z_][A-Z0-9_]{0,63}$</code>。名称无效或 Glue 出错时，会抛出带有 Glue 错误码和消息的 JavaScript 错误（绝不包含值）。</li>
+<li>绝不要把 secret 写进响应或日志行。作为安全网，通过 <code>hola.secret()</code> 读取的值（6 个字符及以上）在 lambda 的控制台输出和项目日志中显示为 <code>[secret]</code>；经过你变换的值（例如编码后的）不会被检测到。</li>
+<li>使用 <a href="/zh/docs/cli/manifest/">hola CLI</a> 设置它们：<code>hola.yaml</code> 中的 <code>config:</code>（非机密，在 git 中进行版本管理），以及用于 secret 的 <code>hola secrets set NAME</code>（加密、只写：没有任何 API 会返回它们）。Projects API 提供相同的操作：<code>PUT https://projects.hola.cloud/v0/projects/{project_id}/config/{KEY}</code> 和 <code>.../secrets/{NAME}</code>，请求体为 <code>{&#34;value&#34;: &#34;...&#34;}</code>。</li>
+<li>同样的值会以环境变量的形式到达项目的 <a href="/zh/docs/run/">Run</a> 容器。</li>
+<li>在本地 runner（<code>lc run</code>、<code>lc start</code>）中，它们来自环境变量 <code>HOLA_CONFIG_&lt;NAME&gt;</code> 和 <code>HOLA_SECRET_&lt;NAME&gt;</code>。</li>
+</ul>
 <h2 id="%E8%B0%83%E7%94%A8%E6%96%B9%EF%BC%9A">调用方：<code>auth()</code></h2>
 <p><code>auth()</code> 返回 Glue 为该请求验证的身份，匿名请求则返回 <code>null</code>：</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{
@@ -567,6 +608,9 @@
 </div>
 <div class="index-h2">
 <a href="#%E8%B0%83%E7%94%A8%E5%B9%B3%E5%8F%B0%EF%BC%9A">调用平台：</a>
+</div>
+<div class="index-h2">
+<a href="#%E9%85%8D%E7%BD%AE%E5%92%8C%20secret%EF%BC%9A">配置和 secret：</a>
 </div>
 <div class="index-h2">
 <a href="#%E8%B0%83%E7%94%A8%E6%96%B9%EF%BC%9A">调用方：</a>

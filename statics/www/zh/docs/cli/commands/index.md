@@ -13,7 +13,7 @@
 | `hola deploy [--prune] [--yes] [--skip-routers]` | 应用计划。幂等。 |
 | `hola logs [-f] [--source lambda\|run\|glue] [--tail 100] [--since 10m] [--grep re] [--request-id id]` | [项目日志](/zh/docs/platform/project-logs/)。`--json` 每行输出一个 JSON 事件。 |
 | `hola pull [--dir .] [--force] [--skip-routers]` | 将项目导出到 `hola.yaml`：lambda（代码和条目）、数据库、集合和索引、静态网站（配置和文件）、bucket、容器（`tag:`）以及 secret 名称。 |
-| `hola secrets set NAME [--from-env VAR]`、`list`、`unset NAME` | 保存（从 stdin 或某个变量读取）、列出（已存在或缺失）或删除容器的 secret。永远不会打印值。 |
+| `hola secrets set NAME [--from-env VAR]`、`list`、`unset NAME` | 保存（从 stdin 或某个变量读取）、列出（已存在或缺失）或删除项目的 secret。永远不会打印值。 |
 | `hola open` | 打印项目的 URL（其第一个已验证的 host）。 |
 | `hola dev [--port-base 18000] [--platform-bin dir] [--once] [--prune] [--no-watch]` | [本地云](/zh/docs/cli/local-cloud/)。 |
 | `hola dev install [--src dir] [--bin dir]` | 为 `hola dev` 构建平台二进制文件。 |
@@ -25,7 +25,7 @@
 
 顺序：数据库 → 集合 → 索引 → bucket → 静态文件 → 其他 bucket → lambda → secret（孤立资源）→ 容器 → router。
 
-计划操作：`create`、`update`、`delete`、`noop`、`orphan`、`missing`（没有值的 secret）和 `skip`（schedule、`--skip-routers`）。
+计划操作：`create`、`update`、`delete`、`noop`、`orphan`、`missing`（没有值的 secret）和 `skip`（schedule、`--skip-routers`、`hola dev` 中的容器）。
 
 - **数据库、集合、索引**：不存在时创建。定义发生变化的索引会被删除并重新创建。
 - **静态文件**：只上传发生变化的文件。
@@ -48,11 +48,11 @@
 hola secrets set API_TOKEN                 # 从 stdin 读取值（在终端中不回显）
 printf %s "$TOKEN" | hola secrets set API_TOKEN
 hola secrets set API_TOKEN --from-env TOKEN
-hola secrets list                          # 按容器显示已存在或缺失
+hola secrets list                          # 已存在或缺失
 hola secrets unset API_TOKEN
 ```
 
-`hola secrets set` 会将 secret 保存到清单中的每个容器（如果服务尚不存在则会创建）。值永远不会出现在输出中。
+`hola secrets set` 会把值作为该环境项目的 secret 保存在 Glue 中，加密且只写。`NAME` 必须在 `hola.yaml` 的 `secrets:` 中。Lambda 会在 30 秒内通过 `hola.secret("NAME")` 读到新值；容器在下一次 `hola deploy` 时获得它（计划会重新部署容器）。值永远不会出现在输出中。Secret 是按项目的：把同一个 repository 部署到另一个项目时，也需要在那里运行 `hola secrets set`。
 
 ## 环境变量
 
@@ -60,6 +60,7 @@ hola secrets unset API_TOKEN
 |---|---|
 | `HOLA_API_KEY`, `HOLA_API_SECRET` | 项目 API 密钥；优先级高于 `credentials.json`，并且永远不会写入磁盘。 |
 | `HOLA_ENV` | 默认环境。 |
+| `HOLA_PROJECT_ID` | 没有 `project_id` 的环境所用的项目（选用为它保存的密钥；未设置时，使用当前 API 密钥的项目）。 |
 | `HOLA_DOMAIN` | 平台域名（覆盖清单中的域名；用于本地测试）。 |
 | `HOLA_PLATFORM_SCHEME` | `https`（默认）或 `http`。 |
 | `HOLA_PLATFORM_PORT` | Glue 的端口（默认：无）。 |

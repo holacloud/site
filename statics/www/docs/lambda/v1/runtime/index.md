@@ -96,6 +96,36 @@ write(r.body);
 
 The project is always the lambda's, never the caller's. `hola.token()` and `hola.fetch` throw a JavaScript error when there is no credential (for example, for a lambda created before projects). The details are in [Workload identity](/docs/platform/workload-identity/).
 
+## Configuration and secrets: `hola.config` and `hola.secret`
+
+Every project has a configuration and secrets, stored by Glue. Lambdas read them at run time:
+
+| Function | Returns |
+|---|---|
+| `hola.config(name)` | The value of the project configuration entry `name` (a string), or `undefined` if there is none |
+| `hola.secret(name)` | The value of the project secret `name` (a string), or `undefined` if there is none |
+
+```javascript
+var greeting = hola.config("WELCOME") || "Hello";
+var token = hola.secret("ADMIN_TOKEN");
+if (token === undefined) {
+  writeStatus(503);
+  write("ADMIN_TOKEN is not set");
+} else if (header("Authorization") !== "Bearer " + token) {
+  writeStatus(401);
+  write("wrong token");
+} else {
+  write(greeting + ", admin");
+}
+```
+
+- Values are read once per invocation and cached for **30 seconds** per lambda: a change reaches the lambdas within 30 seconds, without redeploying them.
+- Names follow `^[A-Z_][A-Z0-9_]{0,63}$`. An invalid name, or an error of Glue, throws a JavaScript error with Glue's code and message (never a value).
+- Never write a secret into a response or a log line. As a safety net, values read with `hola.secret()` (6 characters or more) appear as `[secret]` in the console output of the lambda and in the project logs; values that you transform (for example, encoded) are not detected.
+- Set them with the [hola CLI](/docs/cli/manifest/): `config:` in `hola.yaml` (not secret, versioned in git) and `hola secrets set NAME` for secrets (encrypted, write-only: no API returns them). The Projects API has the same operations: `PUT https://projects.hola.cloud/v0/projects/{project_id}/config/{KEY}` and `.../secrets/{NAME}` with `{"value": "..."}`.
+- The same values reach the project's [Run](/docs/run/) containers as environment variables.
+- In the local runners (`lc run`, `lc start`), they come from the environment variables `HOLA_CONFIG_<NAME>` and `HOLA_SECRET_<NAME>`.
+
 ## The caller: `auth()`
 
 `auth()` returns the identity Glue verified for the request, or `null` for anonymous requests:

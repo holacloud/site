@@ -110,6 +110,7 @@
 </div>
 <div class="item active"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
+<div class="item"><a href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a></div>
 <div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
 <div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
 <div class="item active selected"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
@@ -341,7 +342,7 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span><span style="color:#586e75">#   Logs: hola logs --env dev -f</span>
 </span></span></code></pre>
 <ol>
-<li>它在 <code>127.0.0.1</code> 上启动平台：Glue、InceptionDB、InstantLogs、Lambda 和 Files（尚不支持 Run 容器）。</li>
+<li>它在 <code>127.0.0.1</code> 上启动平台：Glue、InceptionDB、InstantLogs、Lambda 和 Files。尚不支持 Run 容器：计划会把清单中的 <code>containers</code> 列为 <code>skip</code>（并给出警告），并部署其余所有内容，但不包括它们的 router。</li>
 <li>首次运行时，它会初始化一个开发用户、项目、一个项目 API 密钥以及已验证的 host <code>&lt;project&gt;.localhost</code>。</li>
 <li>它使用与 <code>hola deploy</code> 相同的代码将 <code>hola.yaml</code> 部署到 <strong><code>dev</code></strong> 环境。无需在清单中声明 <code>dev</code>，也不需要 <code>project_id</code>：<code>hola init</code> 写入的 <code>hola.yaml</code> 就足够了。</li>
 <li>它会监视清单、静态目录和 lambda 文件，并在它们停止变化后（300 ms）立即重新部署，同时打印发生了哪些变化以及应用了哪些变更。损坏的清单会被报告，但 <code>hola dev</code> 会继续运行：修复后保存即可。</li>

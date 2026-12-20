@@ -110,6 +110,7 @@
 </div>
 <div class="item active selected"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
+<div class="item"><a href="/docs/cli/starter/">Deploy your first app (starter)</a></div>
 <div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
 <div class="item"><a href="/docs/cli/commands/">Commands</a></div>
 <div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
@@ -353,6 +354,7 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola version
 </span></span></code></pre>
 <h2 id="First%20steps">First steps</h2>
+<p>The fastest way to start is <a href="/docs/cli/starter/">Deploy your first app</a>: clone <a href="https://github.com/holacloud/hola-starter">hola-starter</a>, a small app that uses every service, and deploy it to your project step by step. To start from scratch instead:</p>
 <ol>
 <li>
 <p>Create a project in the <a href="https://console.hola.cloud/">console</a> and an <strong>API key of the project</strong> (<strong>project &gt; API keys</strong>).</p>
@@ -391,6 +393,7 @@
 <p><code>hola deploy</code> creates the database, the collection and its index, uploads the files of <code>public/</code> to the <code>site</code> bucket, creates the lambda, and configures the routers of the project&#39;s hosts: the website at <code>/</code> and the lambda at <code>/api/sign</code>. In <code>api/sign.js</code>, <code>${db.main}</code> is replaced with the id of the database, and the lambda calls InceptionDB with <code>hola.fetch</code> (see <a href="/docs/platform/workload-identity/">Workload identity</a>).</p>
 <h2 id="Learn%20more">Learn more</h2>
 <ul>
+<li><a href="/docs/cli/starter/">Deploy your first app (starter)</a>: clone, create a project, log in, plan and deploy; then the same repository to a second project.</li>
 <li><a href="/docs/cli/manifest/">The hola.yaml manifest</a>: every section of the file.</li>
 <li><a href="/docs/cli/commands/">Commands</a>: what each command does, environment variables and exit codes.</li>
 <li><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a>: run HolaCloud on your machine.</li>

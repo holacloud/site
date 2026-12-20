@@ -9,7 +9,7 @@ hola dev
 #   Logs: hola logs --env dev -f
 ```
 
-1. It starts the platform on `127.0.0.1`: Glue, InceptionDB, InstantLogs, Lambda and Files (Run containers are not supported yet).
+1. It starts the platform on `127.0.0.1`: Glue, InceptionDB, InstantLogs, Lambda and Files. Run containers are not supported yet: the plan lists the `containers` of the manifest as `skip` (with a warning) and deploys everything else, without their routers.
 2. The first time, it seeds a development user, the project, a project API key and the verified host `<project>.localhost`.
 3. It deploys `hola.yaml` to the **`dev`** environment with the same code as `hola deploy`. There is no need to declare `dev` in the manifest, nor a `project_id`: the `hola.yaml` written by `hola init` is enough.
 4. It watches the manifest, the static directory and the lambda files, and redeploys as soon as they stop changing (300 ms), printing what changed and what was applied. A broken manifest is reported, but `hola dev` keeps running: fix it and save.

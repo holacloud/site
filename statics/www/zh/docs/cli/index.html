@@ -110,6 +110,7 @@
 </div>
 <div class="item active selected"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
+<div class="item"><a href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a></div>
 <div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
 <div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
 <div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
@@ -353,6 +354,7 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola version
 </span></span></code></pre>
 <h2 id="%E5%85%A5%E9%97%A8%E6%AD%A5%E9%AA%A4">入门步骤</h2>
+<p>最快的入门方式是<a href="/zh/docs/cli/starter/">部署你的第一个应用</a>：克隆 <a href="https://github.com/holacloud/hola-starter">hola-starter</a>（一个使用所有服务的小应用），然后一步步把它部署到你的项目。如果想从零开始：</p>
 <ol>
 <li>
 <p>在<a href="https://console.hola.cloud/">控制台</a>中创建一个项目以及一个<strong>项目 API 密钥</strong>（<strong>project &gt; API keys</strong>）。</p>
@@ -391,6 +393,7 @@
 <p><code>hola deploy</code> 会创建数据库、集合及其索引，将 <code>public/</code> 中的文件上传到 <code>site</code> bucket，创建 lambda，并配置项目 host 的 router：网站位于 <code>/</code>，lambda 位于 <code>/api/sign</code>。在 <code>api/sign.js</code> 中，<code>${db.main}</code> 会被替换为数据库的 id，lambda 通过 <code>hola.fetch</code> 调用 InceptionDB（参见 <a href="/zh/docs/platform/workload-identity/">Workload 身份</a>）。</p>
 <h2 id="%E4%BA%86%E8%A7%A3%E6%9B%B4%E5%A4%9A">了解更多</h2>
 <ul>
+<li><a href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a>：克隆、创建项目、登录、plan 和 deploy；然后把同一个 repository 部署到第二个项目。</li>
 <li><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a>：该文件的每个部分。</li>
 <li><a href="/zh/docs/cli/commands/">命令</a>：每个命令的作用、环境变量和退出码。</li>
 <li><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a>：在你的机器上运行 HolaCloud。</li>

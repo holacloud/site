@@ -9,7 +9,7 @@ hola dev
 #   Logs: hola logs --env dev -f
 ```
 
-1. 它在 `127.0.0.1` 上启动平台：Glue、InceptionDB、InstantLogs、Lambda 和 Files（尚不支持 Run 容器）。
+1. 它在 `127.0.0.1` 上启动平台：Glue、InceptionDB、InstantLogs、Lambda 和 Files。尚不支持 Run 容器：计划会把清单中的 `containers` 列为 `skip`（并给出警告），并部署其余所有内容，但不包括它们的 router。
 2. 首次运行时，它会初始化一个开发用户、项目、一个项目 API 密钥以及已验证的 host `<project>.localhost`。
 3. 它使用与 `hola deploy` 相同的代码将 `hola.yaml` 部署到 **`dev`** 环境。无需在清单中声明 `dev`，也不需要 `project_id`：`hola init` 写入的 `hola.yaml` 就足够了。
 4. 它会监视清单、静态目录和 lambda 文件，并在它们停止变化后（300 ms）立即重新部署，同时打印发生了哪些变化以及应用了哪些变更。损坏的清单会被报告，但 `hola dev` 会继续运行：修复后保存即可。

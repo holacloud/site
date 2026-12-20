@@ -110,6 +110,7 @@
 </div>
 <div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
+<div class="item"><a href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a></div>
 <div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
 <div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
 <div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
@@ -337,6 +338,7 @@
 <p>欢迎使用 HolaCloud 文档。在这里，你可以找到平台服务的指南和 API 参考。</p>
 <h2 id="%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8">快速入门</h2>
 <p>如果你刚接触 HolaCloud，请从<a href="/zh/docs/platform/">平台概览</a>开始：每个资源都属于一个项目，一个项目 API 密钥适用于所有服务，Glue 将你项目的 host 路由到你的 lambda、静态网站和容器。然后使用 <a href="/zh/docs/cli/">hola CLI</a> 在 <code>hola.yaml</code> 文件中描述你的项目，并用一条命令完成部署。</p>
+<p><strong>第一次使用？</strong><a href="/zh/docs/cli/starter/">部署你的第一个应用</a>大约需要 15 分钟：克隆一个使用所有服务（静态网站、lambda、数据库、bucket、容器、配置、secret、日志和用户登录）的入门 repository，并把它部署到你的项目。</p>
 <p>下面的每项服务都有自己的入门指南、概念文档和 API 参考，涵盖 endpoint 详情、请求示例和错误码。部分服务仍在演进，因此 API 参考应结合当前实现说明一起阅读。</p>
 <h2 id="%E5%B9%B3%E5%8F%B0">平台</h2>
 <h3 id="a"><a href="/zh/docs/platform/">平台概览</a></h3>
@@ -349,6 +351,8 @@
 <p>Lambda（<code>hola.fetch</code>）和容器（<code>HOLA_TOKEN_URL</code>）如何在不使用 API 密钥的情况下调用平台。</p>
 <h3 id="a"><a href="/zh/docs/platform/routing/">路由和静态网站</a></h3>
 <p>带路径前缀的 router、来自 bucket 的静态网站、容器 router，以及使用 API 密钥的 Projects API。</p>
+<h3 id="a"><a href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a></h3>
+<p>一步步来：克隆 hola-starter、创建项目、登录、plan、deploy、检查每项服务、secret、日志、第二个项目和本地开发。</p>
 <h3 id="a"><a href="/zh/docs/cli/">hola CLI</a></h3>
 <p>项目即代码：<code>hola.yaml</code> 清单、<code>plan</code>/<code>deploy</code>、日志、通过 <code>hola dev</code> 运行的本地云，以及面向 AI 智能体的 MCP 服务器。</p>
 <h2 id="%E6%9C%8D%E5%8A%A1">服务</h2>
@@ -413,6 +417,9 @@
 </div>
 <div class="index-h2">
 <a href="#%E5%B9%B3%E5%8F%B0">平台</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
 </div>
 <div class="index-h3">
 <a href="#a">a</a>

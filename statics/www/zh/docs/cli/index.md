@@ -27,6 +27,8 @@ hola version
 
 ## 入门步骤
 
+最快的入门方式是[部署你的第一个应用](/zh/docs/cli/starter/)：克隆 [hola-starter](https://github.com/holacloud/hola-starter)（一个使用所有服务的小应用），然后一步步把它部署到你的项目。如果想从零开始：
+
 1. 在[控制台](https://console.hola.cloud/)中创建一个项目以及一个**项目 API 密钥**（**project > API keys**）。
 2. 在你的应用目录中：
 
@@ -67,6 +69,7 @@ databases:
 
 ## 了解更多
 
+- [部署你的第一个应用（starter）](/zh/docs/cli/starter/)：克隆、创建项目、登录、plan 和 deploy；然后把同一个 repository 部署到第二个项目。
 - [hola.yaml 清单](/zh/docs/cli/manifest/)：该文件的每个部分。
 - [命令](/zh/docs/cli/commands/)：每个命令的作用、环境变量和退出码。
 - [本地云：hola dev](/zh/docs/cli/local-cloud/)：在你的机器上运行 HolaCloud。

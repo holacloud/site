@@ -110,6 +110,7 @@
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
+<div class="item"><a href="/docs/cli/starter/">Deploy your first app (starter)</a></div>
 <div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
 <div class="item"><a href="/docs/cli/commands/">Commands</a></div>
 <div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
@@ -482,6 +483,46 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>write(r.body);
 </span></span></code></pre>
 <p>The project is always the lambda&#39;s, never the caller&#39;s. <code>hola.token()</code> and <code>hola.fetch</code> throw a JavaScript error when there is no credential (for example, for a lambda created before projects). The details are in <a href="/docs/platform/workload-identity/">Workload identity</a>.</p>
+<h2 id="Configuration%20and%20secrets:%20">Configuration and secrets: <code>hola.config</code> and <code>hola.secret</code></h2>
+<p>Every project has a configuration and secrets, stored by Glue. Lambdas read them at run time:</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hola.config(name)</code></td>
+<td>The value of the project configuration entry <code>name</code> (a string), or <code>undefined</code> if there is none</td>
+</tr>
+<tr>
+<td><code>hola.secret(name)</code></td>
+<td>The value of the project secret <code>name</code> (a string), or <code>undefined</code> if there is none</td>
+</tr>
+</tbody>
+</table>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span><span style="color:#268bd2">var</span> greeting <span style="color:#719e07">=</span> hola.config(<span style="color:#2aa198">&#34;WELCOME&#34;</span>) <span style="color:#719e07">||</span> <span style="color:#2aa198">&#34;Hello&#34;</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span><span style="color:#268bd2">var</span> token <span style="color:#719e07">=</span> hola.secret(<span style="color:#2aa198">&#34;ADMIN_TOKEN&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span><span style="color:#719e07">if</span> (token <span style="color:#719e07">===</span> <span style="color:#cb4b16">undefined</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  writeStatus(<span style="color:#2aa198">503</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  write(<span style="color:#2aa198">&#34;ADMIN_TOKEN is not set&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>} <span style="color:#719e07">else</span> <span style="color:#719e07">if</span> (header(<span style="color:#2aa198">&#34;Authorization&#34;</span>) <span style="color:#719e07">!==</span> <span style="color:#2aa198">&#34;Bearer &#34;</span> <span style="color:#719e07">+</span> token) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  writeStatus(<span style="color:#2aa198">401</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>  write(<span style="color:#2aa198">&#34;wrong token&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>} <span style="color:#719e07">else</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  write(greeting <span style="color:#719e07">+</span> <span style="color:#2aa198">&#34;, admin&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>}
+</span></span></code></pre>
+<ul>
+<li>Values are read once per invocation and cached for <strong>30 seconds</strong> per lambda: a change reaches the lambdas within 30 seconds, without redeploying them.</li>
+<li>Names follow <code>^[A-Z_][A-Z0-9_]{0,63}$</code>. An invalid name, or an error of Glue, throws a JavaScript error with Glue&#39;s code and message (never a value).</li>
+<li>Never write a secret into a response or a log line. As a safety net, values read with <code>hola.secret()</code> (6 characters or more) appear as <code>[secret]</code> in the console output of the lambda and in the project logs; values that you transform (for example, encoded) are not detected.</li>
+<li>Set them with the <a href="/docs/cli/manifest/">hola CLI</a>: <code>config:</code> in <code>hola.yaml</code> (not secret, versioned in git) and <code>hola secrets set NAME</code> for secrets (encrypted, write-only: no API returns them). The Projects API has the same operations: <code>PUT https://projects.hola.cloud/v0/projects/{project_id}/config/{KEY}</code> and <code>.../secrets/{NAME}</code> with <code>{&#34;value&#34;: &#34;...&#34;}</code>.</li>
+<li>The same values reach the project&#39;s <a href="/docs/run/">Run</a> containers as environment variables.</li>
+<li>In the local runners (<code>lc run</code>, <code>lc start</code>), they come from the environment variables <code>HOLA_CONFIG_&lt;NAME&gt;</code> and <code>HOLA_SECRET_&lt;NAME&gt;</code>.</li>
+</ul>
 <h2 id="The%20caller:%20">The caller: <code>auth()</code></h2>
 <p><code>auth()</code> returns the identity Glue verified for the request, or <code>null</code> for anonymous requests:</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{
@@ -567,6 +608,9 @@
 </div>
 <div class="index-h2">
 <a href="#Calling%20the%20platform:%20">Calling the platform: </a>
+</div>
+<div class="index-h2">
+<a href="#Configuration%20and%20secrets:%20">Configuration and secrets: </a>
 </div>
 <div class="index-h2">
 <a href="#The%20caller:%20">The caller: </a>

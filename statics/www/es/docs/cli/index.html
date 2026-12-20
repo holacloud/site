@@ -110,6 +110,7 @@
 </div>
 <div class="item active selected"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
+<div class="item"><a href="/es/docs/cli/primera-app/">Despliega tu primera app (starter)</a></div>
 <div class="item"><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a></div>
 <div class="item"><a href="/es/docs/cli/comandos/">Comandos</a></div>
 <div class="item"><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a></div>
@@ -353,6 +354,7 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola version
 </span></span></code></pre>
 <h2 id="Primeros%20pasos">Primeros pasos</h2>
+<p>La forma más rápida de empezar es <a href="/es/docs/cli/primera-app/">Despliega tu primera app</a>: clona <a href="https://github.com/holacloud/hola-starter">hola-starter</a>, una app pequeña que usa todos los servicios, y despliégala en tu proyecto paso a paso. Para empezar de cero:</p>
 <ol>
 <li>
 <p>Crea un proyecto en la <a href="https://console.hola.cloud/">consola</a> y una <strong>API key del proyecto</strong> (<strong>proyecto &gt; API keys</strong>).</p>
@@ -391,6 +393,7 @@
 <p><code>hola deploy</code> crea la base de datos, la colección y su índice, sube los ficheros de <code>public/</code> al bucket <code>site</code>, crea la lambda y configura los routers de los hosts del proyecto: la web en <code>/</code> y la lambda en <code>/api/sign</code>. En <code>api/sign.js</code>, <code>${db.main}</code> se sustituye por el id de la base de datos, y la lambda llama a InceptionDB con <code>hola.fetch</code> (consulta <a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a>).</p>
 <h2 id="M%C3%A1s%20informaci%C3%B3n">Más información</h2>
 <ul>
+<li><a href="/es/docs/cli/primera-app/">Despliega tu primera app (starter)</a>: clonar, crear un proyecto, iniciar sesión, plan y deploy; después, el mismo repositorio en un segundo proyecto.</li>
 <li><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a>: todas las secciones del fichero.</li>
 <li><a href="/es/docs/cli/comandos/">Comandos</a>: qué hace cada comando, variables de entorno y códigos de salida.</li>
 <li><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a>: ejecuta HolaCloud en tu máquina.</li>

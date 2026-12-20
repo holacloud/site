@@ -9,7 +9,7 @@ hola dev
 #   Logs: hola logs --env dev -f
 ```
 
-1. Arranca la plataforma en `127.0.0.1`: Glue, InceptionDB, InstantLogs, Lambda y Files (los contenedores de Run todavía no están soportados).
+1. Arranca la plataforma en `127.0.0.1`: Glue, InceptionDB, InstantLogs, Lambda y Files. Los contenedores de Run todavía no están soportados: el plan lista los `containers` del manifiesto como `skip` (con un aviso) y despliega todo lo demás, sin sus routers.
 2. La primera vez siembra un usuario de desarrollo, el proyecto, una API key del proyecto y el host verificado `<project>.localhost`.
 3. Despliega `hola.yaml` en el entorno **`dev`** con el mismo código que `hola deploy`. No hace falta declarar `dev` en el manifiesto, ni un `project_id`: basta con el `hola.yaml` que escribe `hola init`.
 4. Vigila el manifiesto, el directorio estático y los ficheros de las lambdas, y redespliega en cuanto dejan de cambiar (300 ms), imprimiendo qué cambió y qué se aplicó. Un manifiesto roto se informa, pero `hola dev` sigue en marcha: arréglalo y guarda.

@@ -8,6 +8,7 @@ project: secuenciador                 # nombre lógico (obligatorio)
 environments:                         # al menos uno
   staging: { project_id: project-... }
   prod:    { project_id: project-... } # domain por defecto: hola.cloud
+  # app: {}                           # sin project_id: el proyecto de la API key
 
 static:                               # web estática servida desde un bucket
   dir: public/                        # directorio local (obligatorio)
@@ -31,7 +32,7 @@ databases:
 
 buckets: [uploads]                    # buckets además del de static
 
-config:                               # configuración NO secreta, versionada en git
+config:                               # configuración NO secreta del proyecto, versionada en git
   GREETING: hola
   MODE: prod
 
@@ -62,9 +63,23 @@ Notas:
 
 ## Entornos
 
-Cada entorno es un proyecto distinto (`project_id`) y, opcionalmente, otra instalación de la plataforma (`domain`, `hola.cloud` por defecto). El entorno de un comando es `--env <name>`, si no `HOLA_ENV`, y si no el único del manifiesto. `dev`, cuando el manifiesto no lo declara, es la nube local de [hola dev](/es/docs/cli/nube-local/).
+Cada entorno es un proyecto (`project_id`) y, opcionalmente, otra instalación de la plataforma (`domain`, `hola.cloud` por defecto). El entorno de un comando es `--env <name>`, si no `HOLA_ENV`, y si no el único del manifiesto. `dev`, cuando el manifiesto no lo declara, es la nube local de [hola dev](/es/docs/cli/nube-local/).
 
-La API key que se usa debe pertenecer al proyecto del entorno: si no, el comando falla con `project_mismatch`, así que una key equivocada nunca despliega en otro proyecto.
+Con un `project_id`, la API key que se usa debe pertenecer a ese proyecto: si no, el comando falla con `project_mismatch`, así que una key equivocada nunca despliega en otro proyecto.
+
+### Un repositorio, varios proyectos
+
+`project_id` es opcional. Un entorno sin él (`app: {}`) apunta al proyecto de `HOLA_PROJECT_ID` cuando esa variable está definida (con la key que `hola login` guardó para él) y, si no, al proyecto de la API key que se use (`HOLA_API_KEY`, o el último `hola login` de ese dominio). Así el mismo `hola.yaml`, sin ids, despliega en cualquier proyecto:
+
+```sh
+hola login                                # key of project 1 (it becomes the default)
+hola deploy
+hola login                                # key of project 2 (now the default)
+hola deploy
+HOLA_PROJECT_ID=project-<1> hola deploy   # back to project 1, with its stored key
+```
+
+`hola plan` y `hola deploy` muestran el proyecto de destino en su primera línea y, en un terminal, `deploy` pide confirmación con su id. [Despliega tu primera app](/es/docs/cli/primera-app/) lo usa para desplegar un repositorio en dos proyectos.
 
 ## Web estática
 
@@ -83,7 +98,7 @@ Al desplegar, el código de cada lambda se rellena con los ids del entorno:
 | `${db.<name>}` | Id de la base de datos `<name>` en el entorno |
 | `${bucket.<name>}` | Id del bucket `<name>` (`static.bucket` o `buckets`) |
 | `${env}` | Nombre del entorno |
-| `${config.<KEY>}` | Valor de `KEY` en `config` (no secreto) |
+| `${config.<KEY>}` | Valor de `KEY` en `config` (no secreto; mejor `hola.config("KEY")`, que se lee en ejecución) |
 
 ```javascript
 var DB = "${db.main}";
@@ -102,10 +117,17 @@ Las bases de datos, las colecciones y los índices se crean si faltan. Un índic
 
 ## Configuración y secretos
 
-- `config: {KEY: value}` son valores **no secretos**, versionados en git. Llegan a cada contenedor como variables de entorno (el `env` del contenedor los sustituye) y a las lambdas como marcadores `${config.KEY}`. Las lambdas no tienen variables de entorno: el valor se escribe en el código al desplegar, así que nunca debe ser secreto.
-- `secrets: [NAME]` declara **solo los nombres**. Los valores nunca están en `hola.yaml`, en el plan ni en ninguna salida; se guardan en la plataforma con `hola secrets set NAME` (consulta [Comandos](/es/docs/cli/comandos/)). Run los guarda por contenedor y los inyecta como variables de entorno en el siguiente despliegue.
-- El plan muestra cada secreto como `noop` (presente) o `missing`; `hola deploy` se niega a desplegar un contenedor al que le falta un secreto (`missing_secrets`) y no cambia nada. Cambiar un secreto redespliega el contenedor.
-- Los secretos son solo para contenedores: las lambdas no tienen secretos. Los nombres válidos tienen letras, dígitos y `_`; `HOLA_*` está reservado (Run pone esas variables), y un nombre no puede estar a la vez en `config`/`env` y en `secrets`.
+Las dos cosas son **por proyecto** y las guarda Glue: los valores de un proyecto nunca llegan a otro, así que el mismo `hola.yaml` desplegado en dos proyectos puede tener dos secretos distintos.
+
+- `config: {KEY: value}` son valores **no secretos**, versionados en git. `hola deploy` los guarda como la configuración del proyecto (plan `create`/`update`/`noop`; con la clave `config` presente, las claves del proyecto que no están en ella son huérfanas y `--prune` las borra).
+  - Las lambdas los leen en ejecución con `hola.config("KEY")` (consulta [Runtime JavaScript](/es/docs/lambda/v1/runtime/)): un cambio les llega en 30 segundos, sin redesplegar las lambdas.
+  - Los contenedores los reciben como variables de entorno (el `env` del contenedor los sustituye); un cambio redespliega los contenedores.
+  - `${config.KEY}` sigue funcionando en el código de las lambdas, pero escribe el valor en el código al desplegar.
+- `secrets: [NAME]` declara **solo los nombres**. Los valores nunca están en `hola.yaml`, en el plan ni en ninguna salida: los guardas tú con `hola secrets set NAME` (consulta [Comandos](/es/docs/cli/comandos/)). Glue los guarda cifrados (AES-256-GCM) y **de solo escritura**: ninguna API los devuelve.
+  - Las lambdas los leen con `hola.secret("NAME")`; los contenedores los reciben como variables de entorno en su siguiente despliegue.
+  - El plan muestra cada secreto como `noop` (presente) o `missing`; mientras alguno esté `missing`, `hola deploy` se niega a ejecutarse (`missing_secrets`, código de salida 2) y no cambia nada. Con la clave `secrets` presente, los secretos del proyecto que no están en ella son huérfanos.
+- Nombres: `^[A-Z_][A-Z0-9_]{0,63}$` (`HOLA_*` está reservado para la plataforma); como mucho 200 entradas de cada tipo, 32 KiB por valor y 256 KiB por proyecto.
+- En los contenedores, de mayor a menor precedencia: las variables `HOLA_*` de la plataforma, los secretos por contenedor de Run (legado), los secretos del proyecto, el `env` del contenedor y la configuración del proyecto.
 
 ## Contenedores
 
@@ -123,9 +145,11 @@ Con la clave `containers` presente (aunque sea `[]`), los demás servicios de Ru
 
 ## Schedules (solo validación)
 
-`schedules: [{name, cron, call: lambda:<name> | http: <path>}]` se valida (cron de 5 campos o `@daily`..., la lambda debe existir) pero **no se despliega**: la plataforma todavía no tiene tareas recurrentes. El plan muestra cada schedule como `skip`.
+`schedules: [{name, cron, call: lambda:<name> | http: <path>}]` se valida (cron de 5 campos o `@daily`..., la lambda debe existir) pero **no se despliega**: la plataforma todavía no tiene tareas recurrentes (el [Scheduler](/es/docs/scheduler/) es una cola de tareas diferidas de una sola vez). El plan muestra cada schedule como `skip`, que no cuenta como cambio.
 
 ## Ejemplos
+
+[hola-starter](https://github.com/holacloud/hola-starter) usa todas las secciones salvo `schedules`; [Despliega tu primera app](/es/docs/cli/primera-app/) lo recorre paso a paso.
 
 El directorio `examples/` del repositorio de `hola` (próximamente) tiene tres proyectos completos:
 

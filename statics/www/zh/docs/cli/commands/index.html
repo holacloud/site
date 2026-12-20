@@ -110,6 +110,7 @@
 </div>
 <div class="item active"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
+<div class="item"><a href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a></div>
 <div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
 <div class="item active selected"><a href="/zh/docs/cli/commands/">命令</a></div>
 <div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
@@ -381,7 +382,7 @@
 </tr>
 <tr>
 <td><code>hola secrets set NAME [--from-env VAR]</code>、<code>list</code>、<code>unset NAME</code></td>
-<td>保存（从 stdin 或某个变量读取）、列出（已存在或缺失）或删除容器的 secret。永远不会打印值。</td>
+<td>保存（从 stdin 或某个变量读取）、列出（已存在或缺失）或删除项目的 secret。永远不会打印值。</td>
 </tr>
 <tr>
 <td><code>hola open</code></td>
@@ -411,7 +412,7 @@
 </table>
 <h2 id="plan%20%E5%92%8C%20deploy">plan 和 deploy</h2>
 <p>顺序：数据库 → 集合 → 索引 → bucket → 静态文件 → 其他 bucket → lambda → secret（孤立资源）→ 容器 → router。</p>
-<p>计划操作：<code>create</code>、<code>update</code>、<code>delete</code>、<code>noop</code>、<code>orphan</code>、<code>missing</code>（没有值的 secret）和 <code>skip</code>（schedule、<code>--skip-routers</code>）。</p>
+<p>计划操作：<code>create</code>、<code>update</code>、<code>delete</code>、<code>noop</code>、<code>orphan</code>、<code>missing</code>（没有值的 secret）和 <code>skip</code>（schedule、<code>--skip-routers</code>、<code>hola dev</code> 中的容器）。</p>
 <ul>
 <li><strong>数据库、集合、索引</strong>：不存在时创建。定义发生变化的索引会被删除并重新创建。</li>
 <li><strong>静态文件</strong>：只上传发生变化的文件。</li>
@@ -431,10 +432,10 @@
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola secrets <span style="color:#b58900">set</span> API_TOKEN                 <span style="color:#586e75"># 从 stdin 读取值（在终端中不回显）</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#b58900">printf</span> %s <span style="color:#2aa198">&#34;</span><span style="color:#268bd2">$TOKEN</span><span style="color:#2aa198">&#34;</span> | hola secrets <span style="color:#b58900">set</span> API_TOKEN
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola secrets <span style="color:#b58900">set</span> API_TOKEN --from-env TOKEN
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola secrets list                          <span style="color:#586e75"># 按容器显示已存在或缺失</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola secrets list                          <span style="color:#586e75"># 已存在或缺失</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>hola secrets <span style="color:#b58900">unset</span> API_TOKEN
 </span></span></code></pre>
-<p><code>hola secrets set</code> 会将 secret 保存到清单中的每个容器（如果服务尚不存在则会创建）。值永远不会出现在输出中。</p>
+<p><code>hola secrets set</code> 会把值作为该环境项目的 secret 保存在 Glue 中，加密且只写。<code>NAME</code> 必须在 <code>hola.yaml</code> 的 <code>secrets:</code> 中。Lambda 会在 30 秒内通过 <code>hola.secret(&#34;NAME&#34;)</code> 读到新值；容器在下一次 <code>hola deploy</code> 时获得它（计划会重新部署容器）。值永远不会出现在输出中。Secret 是按项目的：把同一个 repository 部署到另一个项目时，也需要在那里运行 <code>hola secrets set</code>。</p>
 <h2 id="%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F">环境变量</h2>
 <table>
 <thead>
@@ -451,6 +452,10 @@
 <tr>
 <td><code>HOLA_ENV</code></td>
 <td>默认环境。</td>
+</tr>
+<tr>
+<td><code>HOLA_PROJECT_ID</code></td>
+<td>没有 <code>project_id</code> 的环境所用的项目（选用为它保存的密钥；未设置时，使用当前 API 密钥的项目）。</td>
 </tr>
 <tr>
 <td><code>HOLA_DOMAIN</code></td>

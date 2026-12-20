@@ -8,6 +8,7 @@ project: secuenciador                 # 逻辑名称（必填）
 environments:                         # 至少一个
   staging: { project_id: project-... }
   prod:    { project_id: project-... } # domain：默认为 hola.cloud
+  # app: {}                           # 没有 project_id：使用 API 密钥所属的项目
 
 static:                               # 从 bucket 提供的静态网站
   dir: public/                        # 本地目录（必填）
@@ -31,7 +32,7 @@ databases:
 
 buckets: [uploads]                    # 除 static 使用的 bucket 之外的其他 bucket
 
-config:                               # 非机密配置，在 git 中进行版本管理
+config:                               # 项目的非机密配置，在 git 中进行版本管理
   GREETING: hola
   MODE: prod
 
@@ -62,9 +63,23 @@ schedules:                            # 仅做验证（平台尚无 cron）
 
 ## 环境
 
-每个环境都是一个独立的项目（`project_id`），并且可以选择使用平台的另一个安装（`domain`，默认为 `hola.cloud`）。命令所使用的环境为 `--env <name>`，否则为 `HOLA_ENV`，否则为清单中唯一的那个环境。当清单未声明 `dev` 时，`dev` 指 [hola dev](/zh/docs/cli/local-cloud/) 的本地云。
+每个环境都是一个项目（`project_id`），并且可以选择使用平台的另一个安装（`domain`，默认为 `hola.cloud`）。命令所使用的环境为 `--env <name>`，否则为 `HOLA_ENV`，否则为清单中唯一的那个环境。当清单未声明 `dev` 时，`dev` 指 [hola dev](/zh/docs/cli/local-cloud/) 的本地云。
 
-所使用的 API 密钥必须属于该环境的项目：否则命令会以 `project_mismatch` 失败，因此错误的密钥永远不会部署到其他项目。
+设置了 `project_id` 时，所使用的 API 密钥必须属于该项目：否则命令会以 `project_mismatch` 失败，因此错误的密钥永远不会部署到其他项目。
+
+### 一个 repository，多个项目
+
+`project_id` 是可选的。没有它的环境（`app: {}`）在设置了 `HOLA_PROJECT_ID` 时指向该变量的项目（使用 `hola login` 为其保存的密钥），否则指向当前所用 API 密钥的项目（`HOLA_API_KEY`，或该域名最近一次 `hola login`）。这样，同一个不含 id 的 `hola.yaml` 就可以部署到任何项目：
+
+```sh
+hola login                                # key of project 1 (it becomes the default)
+hola deploy
+hola login                                # key of project 2 (now the default)
+hola deploy
+HOLA_PROJECT_ID=project-<1> hola deploy   # back to project 1, with its stored key
+```
+
+`hola plan` 和 `hola deploy` 会在第一行打印目标项目；在终端中，`deploy` 会带上项目 id 请求确认。[部署你的第一个应用](/zh/docs/cli/starter/)就用这种方式把一个 repository 部署到两个项目。
 
 ## 静态网站
 
@@ -83,7 +98,7 @@ schedules:                            # 仅做验证（平台尚无 cron）
 | `${db.<name>}` | 环境中数据库 `<name>` 的 id |
 | `${bucket.<name>}` | bucket `<name>`（`static.bucket` 或 `buckets`）的 id |
 | `${env}` | 环境名称 |
-| `${config.<KEY>}` | `config` 中 `KEY` 的值（非机密） |
+| `${config.<KEY>}` | `config` 中 `KEY` 的值（非机密；更推荐在运行时读取的 `hola.config("KEY")`） |
 
 ```javascript
 var DB = "${db.main}";
@@ -102,10 +117,17 @@ hola.fetch("inceptiondb", "/v1/databases/" + DB + "/collections/patterns:insert"
 
 ## 配置和 secret
 
-- `config: {KEY: value}` 是**非机密**值，在 git 中进行版本管理。它们以环境变量的形式传递给每个容器（容器的 `env` 会覆盖它们），并以 `${config.KEY}` 占位符的形式传递给 lambda。Lambda 没有环境变量：值会在部署时写入代码，因此它绝不能是机密。
-- `secrets: [NAME]` **只声明名称**。值永远不会出现在 `hola.yaml`、计划或任何输出中；它们通过 `hola secrets set NAME` 保存在平台上（参见[命令](/zh/docs/cli/commands/)）。Run 按容器保存它们，并在下一次部署时将其作为环境变量注入。
-- 计划中每个 secret 显示为 `noop`（已存在）或 `missing`；`hola deploy` 会拒绝部署缺少 secret 的容器（`missing_secrets`），并且不做任何更改。修改 secret 会重新部署容器。
-- Secret 仅用于容器：lambda 没有 secret。有效名称由字母、数字和 `_` 组成；`HOLA_*` 是保留名称（由 Run 设置），并且一个名称不能同时出现在 `config`/`env` 和 `secrets` 中。
+两者都是**按项目**的，由 Glue 保存：一个项目的值永远不会到达另一个项目，因此同一个 `hola.yaml` 部署到两个项目时可以有两个不同的 secret。
+
+- `config: {KEY: value}` 是**非机密**值，在 git 中进行版本管理。`hola deploy` 将它们保存为项目配置（计划中为 `create`/`update`/`noop`；存在 `config` 键时，项目中不在其中的键是孤立资源，`--prune` 会删除它们）。
+  - Lambda 在运行时用 `hola.config("KEY")` 读取它们（参见 [JavaScript Runtime](/zh/docs/lambda/v1/runtime/)）：修改会在 30 秒内生效，无需重新部署 lambda。
+  - 容器以环境变量的形式获得它们（容器的 `env` 会覆盖它们）；修改会重新部署容器。
+  - `${config.KEY}` 在 lambda 代码中仍然可用，但它会在部署时把值写入代码。
+- `secrets: [NAME]` **只声明名称**。值永远不会出现在 `hola.yaml`、计划或任何输出中：由你通过 `hola secrets set NAME` 保存（参见[命令](/zh/docs/cli/commands/)）。Glue 以加密方式（AES-256-GCM）**只写**保存它们：没有任何 API 会返回它们。
+  - Lambda 用 `hola.secret("NAME")` 读取它们；容器在下一次部署时以环境变量的形式获得它们。
+  - 计划中每个 secret 显示为 `noop`（已存在）或 `missing`；只要有一个是 `missing`，`hola deploy` 就会拒绝执行（`missing_secrets`，退出码 2），并且不做任何更改。存在 `secrets` 键时，项目中不在其中的 secret 是孤立资源。
+- 名称：`^[A-Z_][A-Z0-9_]{0,63}$`（`HOLA_*` 保留给平台）；每类最多 200 项，每个值 32 KiB，每个项目 256 KiB。
+- 在容器中，优先级从高到低依次为：平台的 `HOLA_*` 变量、Run 的旧版按容器 secret、项目 secret、容器的 `env`、项目配置。
 
 ## 容器
 
@@ -123,9 +145,11 @@ hola.fetch("inceptiondb", "/v1/databases/" + DB + "/collections/patterns:insert"
 
 ## Schedule（仅验证）
 
-`schedules: [{name, cron, call: lambda:<name> | http: <path>}]` 会被验证（5 字段 cron 或 `@daily`……，lambda 必须存在），但**不会被部署**：平台目前还没有周期性任务。计划中每个 schedule 显示为 `skip`。
+`schedules: [{name, cron, call: lambda:<name> | http: <path>}]` 会被验证（5 字段 cron 或 `@daily`……，lambda 必须存在），但**不会被部署**：平台目前还没有周期性任务（[Scheduler](/zh/docs/scheduler/) 是一次性延迟任务的队列）。计划中每个 schedule 显示为 `skip`，它不算作变更。
 
 ## 示例
+
+[hola-starter](https://github.com/holacloud/hola-starter) 使用了除 `schedules` 之外的所有部分；[部署你的第一个应用](/zh/docs/cli/starter/)会一步步带你走一遍。
 
 `hola` repository（即将推出）的 `examples/` 目录包含三个完整项目：
 

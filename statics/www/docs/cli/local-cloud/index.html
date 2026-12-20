@@ -110,6 +110,7 @@
 </div>
 <div class="item active"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
+<div class="item"><a href="/docs/cli/starter/">Deploy your first app (starter)</a></div>
 <div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
 <div class="item"><a href="/docs/cli/commands/">Commands</a></div>
 <div class="item active selected"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
@@ -341,7 +342,7 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span><span style="color:#586e75">#   Logs: hola logs --env dev -f</span>
 </span></span></code></pre>
 <ol>
-<li>It starts the platform on <code>127.0.0.1</code>: Glue, InceptionDB, InstantLogs, Lambda and Files (Run containers are not supported yet).</li>
+<li>It starts the platform on <code>127.0.0.1</code>: Glue, InceptionDB, InstantLogs, Lambda and Files. Run containers are not supported yet: the plan lists the <code>containers</code> of the manifest as <code>skip</code> (with a warning) and deploys everything else, without their routers.</li>
 <li>The first time, it seeds a development user, the project, a project API key and the verified host <code>&lt;project&gt;.localhost</code>.</li>
 <li>It deploys <code>hola.yaml</code> to the <strong><code>dev</code></strong> environment with the same code as <code>hola deploy</code>. There is no need to declare <code>dev</code> in the manifest, nor a <code>project_id</code>: the <code>hola.yaml</code> written by <code>hola init</code> is enough.</li>
 <li>It watches the manifest, the static directory and the lambda files, and redeploys as soon as they stop changing (300 ms), printing what changed and what was applied. A broken manifest is reported, but <code>hola dev</code> keeps running: fix it and save.</li>

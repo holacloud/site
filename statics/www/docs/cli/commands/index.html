@@ -110,6 +110,7 @@
 </div>
 <div class="item active"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
+<div class="item"><a href="/docs/cli/starter/">Deploy your first app (starter)</a></div>
 <div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
 <div class="item active selected"><a href="/docs/cli/commands/">Commands</a></div>
 <div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
@@ -381,7 +382,7 @@
 </tr>
 <tr>
 <td><code>hola secrets set NAME [--from-env VAR]</code>, <code>list</code>, <code>unset NAME</code></td>
-<td>Stores (from stdin or a variable), lists (present or missing) or deletes the secrets of the containers. Never prints values.</td>
+<td>Stores (from stdin or a variable), lists (present or missing) or deletes the secrets of the project. Never prints values.</td>
 </tr>
 <tr>
 <td><code>hola open</code></td>
@@ -411,7 +412,7 @@
 </table>
 <h2 id="plan%20and%20deploy">plan and deploy</h2>
 <p>Order: databases → collections → indexes → bucket → static files → buckets → lambdas → secrets (orphans) → containers → routers.</p>
-<p>Plan actions: <code>create</code>, <code>update</code>, <code>delete</code>, <code>noop</code>, <code>orphan</code>, <code>missing</code> (a secret without value) and <code>skip</code> (schedules, <code>--skip-routers</code>).</p>
+<p>Plan actions: <code>create</code>, <code>update</code>, <code>delete</code>, <code>noop</code>, <code>orphan</code>, <code>missing</code> (a secret without value) and <code>skip</code> (schedules, <code>--skip-routers</code>, containers in <code>hola dev</code>).</p>
 <ul>
 <li><strong>Databases, collections, indexes</strong>: created when missing. An index whose definition changes is deleted and created again.</li>
 <li><strong>Static files</strong>: only the ones that changed are uploaded.</li>
@@ -431,10 +432,10 @@
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola secrets <span style="color:#b58900">set</span> API_TOKEN                 <span style="color:#586e75"># value from stdin (no echo in a terminal)</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#b58900">printf</span> %s <span style="color:#2aa198">&#34;</span><span style="color:#268bd2">$TOKEN</span><span style="color:#2aa198">&#34;</span> | hola secrets <span style="color:#b58900">set</span> API_TOKEN
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola secrets <span style="color:#b58900">set</span> API_TOKEN --from-env TOKEN
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola secrets list                          <span style="color:#586e75"># present or missing, per container</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola secrets list                          <span style="color:#586e75"># present or missing</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>hola secrets <span style="color:#b58900">unset</span> API_TOKEN
 </span></span></code></pre>
-<p><code>hola secrets set</code> stores the secret in every container of the manifest (creating the service if it does not exist yet). Values never appear in the output.</p>
+<p><code>hola secrets set</code> stores the value as a secret of the environment&#39;s project in Glue, encrypted and write-only. <code>NAME</code> must be in <code>secrets:</code> of <code>hola.yaml</code>. Lambdas read the new value with <code>hola.secret(&#34;NAME&#34;)</code> within 30 seconds; containers get it at their next <code>hola deploy</code> (the plan redeploys them). Values never appear in the output. Secrets are per project: deploying the same repository to another project needs <code>hola secrets set</code> there too.</p>
 <h2 id="Environment%20variables">Environment variables</h2>
 <table>
 <thead>
@@ -451,6 +452,10 @@
 <tr>
 <td><code>HOLA_ENV</code></td>
 <td>Default environment.</td>
+</tr>
+<tr>
+<td><code>HOLA_PROJECT_ID</code></td>
+<td>Project of the environments without <code>project_id</code> (it picks the key stored for it; without it, the project of the API key in use).</td>
 </tr>
 <tr>
 <td><code>HOLA_DOMAIN</code></td>

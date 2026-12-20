@@ -96,6 +96,36 @@ write(r.body);
 
 El proyecto es siempre el de la lambda, nunca el del llamante. `hola.token()` y `hola.fetch` lanzan un error JavaScript cuando no hay credencial (por ejemplo, en una lambda creada antes de los proyectos). Los detalles están en [Identidad de workloads](/es/docs/plataforma/identidad-de-workloads/).
 
+## Configuración y secretos: `hola.config` y `hola.secret`
+
+Cada proyecto tiene una configuración y unos secretos, que guarda Glue. Las lambdas los leen en ejecución:
+
+| Función | Devuelve |
+|---|---|
+| `hola.config(name)` | El valor de la entrada `name` de la configuración del proyecto (un string), o `undefined` si no existe |
+| `hola.secret(name)` | El valor del secreto `name` del proyecto (un string), o `undefined` si no existe |
+
+```javascript
+var greeting = hola.config("WELCOME") || "Hello";
+var token = hola.secret("ADMIN_TOKEN");
+if (token === undefined) {
+  writeStatus(503);
+  write("ADMIN_TOKEN is not set");
+} else if (header("Authorization") !== "Bearer " + token) {
+  writeStatus(401);
+  write("wrong token");
+} else {
+  write(greeting + ", admin");
+}
+```
+
+- Los valores se leen una vez por invocación y se guardan en caché **30 segundos** por lambda: un cambio llega a las lambdas en 30 segundos, sin redesplegarlas.
+- Los nombres siguen `^[A-Z_][A-Z0-9_]{0,63}$`. Un nombre no válido, o un error de Glue, lanza un error JavaScript con el código y el mensaje de Glue (nunca un valor).
+- Nunca escribas un secreto en una respuesta ni en una línea de log. Como red de seguridad, los valores leídos con `hola.secret()` (de 6 caracteres o más) aparecen como `[secret]` en la salida de consola de la lambda y en los logs del proyecto; los valores que transformes (por ejemplo, codificados) no se detectan.
+- Se definen con la [CLI hola](/es/docs/cli/manifiesto/): `config:` en `hola.yaml` (no secreto, versionado en git) y `hola secrets set NAME` para los secretos (cifrados, de solo escritura: ninguna API los devuelve). La API de proyectos tiene las mismas operaciones: `PUT https://projects.hola.cloud/v0/projects/{project_id}/config/{KEY}` y `.../secrets/{NAME}` con `{"value": "..."}`.
+- Los mismos valores llegan como variables de entorno a los contenedores de [Run](/es/docs/run/) del proyecto.
+- En los runners locales (`lc run`, `lc start`), salen de las variables de entorno `HOLA_CONFIG_<NAME>` y `HOLA_SECRET_<NAME>`.
+
 ## El llamante: `auth()`
 
 `auth()` devuelve la identidad que Glue verificó para la petición, o `null` en las peticiones anónimas:

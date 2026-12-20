@@ -6,6 +6,8 @@ Bienvenido a la documentación de HolaCloud. Aquí encontrarás guías y referen
 
 Si eres nuevo en HolaCloud, empieza por la [Visión general de la plataforma](/es/docs/plataforma/): cada recurso pertenece a un proyecto, una sola API key del proyecto funciona con todos los servicios y Glue enruta los hosts de tu proyecto hacia tus lambdas, webs estáticas y contenedores. Después usa la [CLI hola](/es/docs/cli/) para describir tu proyecto en un fichero `hola.yaml` y desplegarlo con un solo comando.
 
+**¿Eres nuevo?** [Despliega tu primera app](/es/docs/cli/primera-app/) lleva unos 15 minutos: clona un repositorio de inicio que usa todos los servicios (web estática, lambdas, base de datos, bucket, contenedor, configuración, secretos, logs y login de usuarios) y despliégalo en tu proyecto.
+
 Cada servicio de abajo incluye su propia guía de inicio, documentación conceptual y una referencia API con detalles de endpoints, ejemplos de solicitud y códigos de error. Algunos servicios siguen evolucionando, por lo que conviene leer la referencia API junto con las notas respaldadas por la implementación actual.
 
 ## Plataforma
@@ -24,6 +26,9 @@ Cómo llaman las lambdas (`hola.fetch`) y los contenedores (`HOLA_TOKEN_URL`) a 
 
 ### [Enrutado y webs estáticas](/es/docs/plataforma/enrutado/)
 Routers con prefijos de ruta, webs estáticas desde un bucket, routers de contenedores y la API de proyectos con API keys.
+
+### [Despliega tu primera app (starter)](/es/docs/cli/primera-app/)
+Paso a paso: clona hola-starter, crea un proyecto, inicia sesión, plan, deploy, comprueba cada servicio, secretos, logs, un segundo proyecto y desarrollo local.
 
 ### [CLI hola](/es/docs/cli/)
 Proyectos como código: el manifiesto `hola.yaml`, `plan`/`deploy`, logs, una nube local con `hola dev` y un servidor MCP para agentes de IA.

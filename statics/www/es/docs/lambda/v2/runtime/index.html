@@ -110,6 +110,7 @@
 </div>
 <div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
+<div class="item"><a href="/es/docs/cli/primera-app/">Despliega tu primera app (starter)</a></div>
 <div class="item"><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a></div>
 <div class="item"><a href="/es/docs/cli/comandos/">Comandos</a></div>
 <div class="item"><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a></div>
@@ -482,6 +483,46 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>write(r.body);
 </span></span></code></pre>
 <p>El proyecto es siempre el de la lambda, nunca el del llamante. <code>hola.token()</code> y <code>hola.fetch</code> lanzan un error JavaScript cuando no hay credencial (por ejemplo, en una lambda creada antes de los proyectos). Los detalles están en <a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a>.</p>
+<h2 id="Configuraci%C3%B3n%20y%20secretos:%20">Configuración y secretos: <code>hola.config</code> y <code>hola.secret</code></h2>
+<p>Cada proyecto tiene una configuración y unos secretos, que guarda Glue. Las lambdas los leen en ejecución:</p>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hola.config(name)</code></td>
+<td>El valor de la entrada <code>name</code> de la configuración del proyecto (un string), o <code>undefined</code> si no existe</td>
+</tr>
+<tr>
+<td><code>hola.secret(name)</code></td>
+<td>El valor del secreto <code>name</code> del proyecto (un string), o <code>undefined</code> si no existe</td>
+</tr>
+</tbody>
+</table>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span><span style="color:#268bd2">var</span> greeting <span style="color:#719e07">=</span> hola.config(<span style="color:#2aa198">&#34;WELCOME&#34;</span>) <span style="color:#719e07">||</span> <span style="color:#2aa198">&#34;Hello&#34;</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span><span style="color:#268bd2">var</span> token <span style="color:#719e07">=</span> hola.secret(<span style="color:#2aa198">&#34;ADMIN_TOKEN&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span><span style="color:#719e07">if</span> (token <span style="color:#719e07">===</span> <span style="color:#cb4b16">undefined</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  writeStatus(<span style="color:#2aa198">503</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  write(<span style="color:#2aa198">&#34;ADMIN_TOKEN is not set&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>} <span style="color:#719e07">else</span> <span style="color:#719e07">if</span> (header(<span style="color:#2aa198">&#34;Authorization&#34;</span>) <span style="color:#719e07">!==</span> <span style="color:#2aa198">&#34;Bearer &#34;</span> <span style="color:#719e07">+</span> token) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  writeStatus(<span style="color:#2aa198">401</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>  write(<span style="color:#2aa198">&#34;wrong token&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>} <span style="color:#719e07">else</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  write(greeting <span style="color:#719e07">+</span> <span style="color:#2aa198">&#34;, admin&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>}
+</span></span></code></pre>
+<ul>
+<li>Los valores se leen una vez por invocación y se guardan en caché <strong>30 segundos</strong> por lambda: un cambio llega a las lambdas en 30 segundos, sin redesplegarlas.</li>
+<li>Los nombres siguen <code>^[A-Z_][A-Z0-9_]{0,63}$</code>. Un nombre no válido, o un error de Glue, lanza un error JavaScript con el código y el mensaje de Glue (nunca un valor).</li>
+<li>Nunca escribas un secreto en una respuesta ni en una línea de log. Como red de seguridad, los valores leídos con <code>hola.secret()</code> (de 6 caracteres o más) aparecen como <code>[secret]</code> en la salida de consola de la lambda y en los logs del proyecto; los valores que transformes (por ejemplo, codificados) no se detectan.</li>
+<li>Se definen con la <a href="/es/docs/cli/manifiesto/">CLI hola</a>: <code>config:</code> en <code>hola.yaml</code> (no secreto, versionado en git) y <code>hola secrets set NAME</code> para los secretos (cifrados, de solo escritura: ninguna API los devuelve). La API de proyectos tiene las mismas operaciones: <code>PUT https://projects.hola.cloud/v0/projects/{project_id}/config/{KEY}</code> y <code>.../secrets/{NAME}</code> con <code>{&#34;value&#34;: &#34;...&#34;}</code>.</li>
+<li>Los mismos valores llegan como variables de entorno a los contenedores de <a href="/es/docs/run/">Run</a> del proyecto.</li>
+<li>En los runners locales (<code>lc run</code>, <code>lc start</code>), salen de las variables de entorno <code>HOLA_CONFIG_&lt;NAME&gt;</code> y <code>HOLA_SECRET_&lt;NAME&gt;</code>.</li>
+</ul>
 <h2 id="El%20llamante:%20">El llamante: <code>auth()</code></h2>
 <p><code>auth()</code> devuelve la identidad que Glue verificó para la petición, o <code>null</code> en las peticiones anónimas:</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{
@@ -567,6 +608,9 @@
 </div>
 <div class="index-h2">
 <a href="#Llamar%20a%20la%20plataforma:%20">Llamar a la plataforma: </a>
+</div>
+<div class="index-h2">
+<a href="#Configuraci%C3%B3n%20y%20secretos:%20">Configuración y secretos: </a>
 </div>
 <div class="index-h2">
 <a href="#El%20llamante:%20">El llamante: </a>

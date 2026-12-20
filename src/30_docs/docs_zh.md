@@ -6,6 +6,8 @@
 
 如果你刚接触 HolaCloud，请从[平台概览](/zh/docs/platform/)开始：每个资源都属于一个项目，一个项目 API 密钥适用于所有服务，Glue 将你项目的 host 路由到你的 lambda、静态网站和容器。然后使用 [hola CLI](/zh/docs/cli/) 在 `hola.yaml` 文件中描述你的项目，并用一条命令完成部署。
 
+**第一次使用？**[部署你的第一个应用](/zh/docs/cli/starter/)大约需要 15 分钟：克隆一个使用所有服务（静态网站、lambda、数据库、bucket、容器、配置、secret、日志和用户登录）的入门 repository，并把它部署到你的项目。
+
 下面的每项服务都有自己的入门指南、概念文档和 API 参考，涵盖 endpoint 详情、请求示例和错误码。部分服务仍在演进，因此 API 参考应结合当前实现说明一起阅读。
 
 ## 平台
@@ -24,6 +26,9 @@ Lambda（`hola.fetch`）和容器（`HOLA_TOKEN_URL`）如何在不使用 API �
 
 ### [路由和静态网站](/zh/docs/platform/routing/)
 带路径前缀的 router、来自 bucket 的静态网站、容器 router，以及使用 API 密钥的 Projects API。
+
+### [部署你的第一个应用（starter）](/zh/docs/cli/starter/)
+一步步来：克隆 hola-starter、创建项目、登录、plan、deploy、检查每项服务、secret、日志、第二个项目和本地开发。
 
 ### [hola CLI](/zh/docs/cli/)
 项目即代码：`hola.yaml` 清单、`plan`/`deploy`、日志、通过 `hola dev` 运行的本地云，以及面向 AI 智能体的 MCP 服务器。

@@ -13,7 +13,7 @@ Flags comunes: `--json`, `--env <name>`, `-m <file>` (por defecto `hola.yaml`). 
 | `hola deploy [--prune] [--yes] [--skip-routers]` | Aplica el plan. Idempotente. |
 | `hola logs [-f] [--source lambda\|run\|glue] [--tail 100] [--since 10m] [--grep re] [--request-id id]` | Los [logs del proyecto](/es/docs/plataforma/logs-del-proyecto/). `--json` da un evento JSON por línea. |
 | `hola pull [--dir .] [--force] [--skip-routers]` | Exporta el proyecto a `hola.yaml`: lambdas (código y entradas), bases de datos, colecciones e índices, la web estática (configuración y ficheros), buckets, contenedores (`tag:`) y nombres de secretos. |
-| `hola secrets set NAME [--from-env VAR]`, `list`, `unset NAME` | Guarda (por stdin o desde una variable), lista (presente o falta) o borra los secretos de los contenedores. Nunca imprime valores. |
+| `hola secrets set NAME [--from-env VAR]`, `list`, `unset NAME` | Guarda (por stdin o desde una variable), lista (presente o falta) o borra los secretos del proyecto. Nunca imprime valores. |
 | `hola open` | Imprime la URL del proyecto (su primer host verificado). |
 | `hola dev [--port-base 18000] [--platform-bin dir] [--once] [--prune] [--no-watch]` | La [nube local](/es/docs/cli/nube-local/). |
 | `hola dev install [--src dir] [--bin dir]` | Compila los binarios de la plataforma para `hola dev`. |
@@ -25,7 +25,7 @@ Flags comunes: `--json`, `--env <name>`, `-m <file>` (por defecto `hola.yaml`). 
 
 Orden: bases de datos → colecciones → índices → bucket → ficheros estáticos → buckets → lambdas → secretos (huérfanos) → contenedores → routers.
 
-Acciones del plan: `create`, `update`, `delete`, `noop`, `orphan`, `missing` (un secreto sin valor) y `skip` (schedules, `--skip-routers`).
+Acciones del plan: `create`, `update`, `delete`, `noop`, `orphan`, `missing` (un secreto sin valor) y `skip` (schedules, `--skip-routers`, contenedores en `hola dev`).
 
 - **Bases de datos, colecciones, índices**: se crean si faltan. Un índice que cambia de definición se borra y se vuelve a crear.
 - **Ficheros estáticos**: solo se suben los que han cambiado.
@@ -48,11 +48,11 @@ Si la plataforma no acepta API keys en la API de proyectos, `plan` y `deploy` fa
 hola secrets set API_TOKEN                 # valor por stdin (sin eco en un terminal)
 printf %s "$TOKEN" | hola secrets set API_TOKEN
 hola secrets set API_TOKEN --from-env TOKEN
-hola secrets list                          # presente o falta, por contenedor
+hola secrets list                          # presente o falta
 hola secrets unset API_TOKEN
 ```
 
-`hola secrets set` guarda el secreto en todos los contenedores del manifiesto (creando el servicio si aún no existe). Los valores nunca aparecen en la salida.
+`hola secrets set` guarda el valor como secreto del proyecto del entorno en Glue, cifrado y de solo escritura. `NAME` tiene que estar en `secrets:` de `hola.yaml`. Las lambdas leen el valor nuevo con `hola.secret("NAME")` en 30 segundos; los contenedores lo reciben en su siguiente `hola deploy` (el plan los redespliega). Los valores nunca aparecen en la salida. Los secretos son por proyecto: desplegar el mismo repositorio en otro proyecto necesita `hola secrets set` también allí.
 
 ## Variables de entorno
 
@@ -60,6 +60,7 @@ hola secrets unset API_TOKEN
 |---|---|
 | `HOLA_API_KEY`, `HOLA_API_SECRET` | La API key del proyecto; tienen prioridad sobre `credentials.json` y nunca tocan el disco. |
 | `HOLA_ENV` | Entorno por defecto. |
+| `HOLA_PROJECT_ID` | Proyecto de los entornos sin `project_id` (elige la key guardada para él; sin ella, el proyecto de la API key que se use). |
 | `HOLA_DOMAIN` | Dominio de la plataforma (sustituye al del manifiesto; para pruebas locales). |
 | `HOLA_PLATFORM_SCHEME` | `https` (por defecto) o `http`. |
 | `HOLA_PLATFORM_PORT` | Puerto de Glue (por defecto, ninguno). |

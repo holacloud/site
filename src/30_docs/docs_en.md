@@ -6,6 +6,8 @@ Welcome to the HolaCloud documentation. Here you will find guides and API refere
 
 If you are new to HolaCloud, start with the [Platform overview](/docs/platform/): every resource belongs to a project, one project API key works with every service, and Glue routes the hosts of your project to your lambdas, static sites and containers. Then use the [hola CLI](/docs/cli/) to describe your project in a `hola.yaml` file and deploy it with one command.
 
+**New here?** [Deploy your first app](/docs/cli/starter/) takes about 15 minutes: clone a starter repository that uses every service (static site, lambdas, database, bucket, container, configuration, secrets, logs and user login) and deploy it to your project.
+
 Each service below has its own getting-started guide, conceptual documentation, and API reference with endpoint details, request examples, and error codes. Some services are still evolving, so the API reference should be read together with the current implementation-backed notes.
 
 ## Platform
@@ -24,6 +26,9 @@ How lambdas (`hola.fetch`) and containers (`HOLA_TOKEN_URL`) call the platform w
 
 ### [Routing and static sites](/docs/platform/routing/)
 Routers with path prefixes, static websites from a bucket, container routers and the Projects API with API keys.
+
+### [Deploy your first app (starter)](/docs/cli/starter/)
+Step by step: clone hola-starter, create a project, log in, plan, deploy, check each service, secrets, logs, a second project and local development.
 
 ### [hola CLI](/docs/cli/)
 Projects as code: the `hola.yaml` manifest, `plan`/`deploy`, logs, a local cloud with `hola dev` and an MCP server for AI agents.

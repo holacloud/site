@@ -8,6 +8,7 @@ project: secuenciador                 # logical name (required)
 environments:                         # at least one
   staging: { project_id: project-... }
   prod:    { project_id: project-... } # domain: hola.cloud by default
+  # app: {}                           # no project_id: the project of the API key
 
 static:                               # static website served from a bucket
   dir: public/                        # local directory (required)
@@ -31,7 +32,7 @@ databases:
 
 buckets: [uploads]                    # buckets besides the one of static
 
-config:                               # NON secret configuration, versioned in git
+config:                               # NON secret project configuration, versioned in git
   GREETING: hola
   MODE: prod
 
@@ -62,9 +63,23 @@ Notes:
 
 ## Environments
 
-Each environment is a separate project (`project_id`) and, optionally, another installation of the platform (`domain`, `hola.cloud` by default). The environment of a command is `--env <name>`, else `HOLA_ENV`, else the only one of the manifest. `dev`, when the manifest does not declare it, is the local cloud of [hola dev](/docs/cli/local-cloud/).
+Each environment is a project (`project_id`) and, optionally, another installation of the platform (`domain`, `hola.cloud` by default). The environment of a command is `--env <name>`, else `HOLA_ENV`, else the only one of the manifest. `dev`, when the manifest does not declare it, is the local cloud of [hola dev](/docs/cli/local-cloud/).
 
-The API key in use must belong to the environment's project: otherwise the command fails with `project_mismatch`, so a wrong key never deploys to another project.
+With a `project_id`, the API key in use must belong to that project: otherwise the command fails with `project_mismatch`, so a wrong key never deploys to another project.
+
+### One repository, many projects
+
+`project_id` is optional. An environment without it (`app: {}`) targets the project of `HOLA_PROJECT_ID` when that variable is set (with the key stored for it by `hola login`) and, otherwise, the project of the API key in use (`HOLA_API_KEY`, or the last `hola login` for that domain). The same `hola.yaml`, without ids, then deploys to any project:
+
+```sh
+hola login                                # key of project 1 (it becomes the default)
+hola deploy
+hola login                                # key of project 2 (now the default)
+hola deploy
+HOLA_PROJECT_ID=project-<1> hola deploy   # back to project 1, with its stored key
+```
+
+`hola plan` and `hola deploy` print the target project on their first line, and in a terminal `deploy` asks for confirmation with its id. [Deploy your first app](/docs/cli/starter/) uses this to deploy one repository to two projects.
 
 ## Static website
 
@@ -83,7 +98,7 @@ At deploy time, the code of each lambda is filled in with the ids of the environ
 | `${db.<name>}` | Id of the database `<name>` in the environment |
 | `${bucket.<name>}` | Id of the bucket `<name>` (`static.bucket` or `buckets`) |
 | `${env}` | Name of the environment |
-| `${config.<KEY>}` | Value of `KEY` in `config` (not secret) |
+| `${config.<KEY>}` | Value of `KEY` in `config` (not secret; prefer `hola.config("KEY")`, read at run time) |
 
 ```javascript
 var DB = "${db.main}";
@@ -102,10 +117,17 @@ Databases, collections and indexes are created when missing. An index whose defi
 
 ## Configuration and secrets
 
-- `config: {KEY: value}` are **non secret** values, versioned in git. They reach every container as environment variables (the container's `env` overrides them) and the lambdas as `${config.KEY}` placeholders. Lambdas have no environment variables: the value is written into the code at deploy time, so it must never be a secret.
-- `secrets: [NAME]` declares **only the names**. The values are never in `hola.yaml`, in the plan or in any output; they are stored on the platform with `hola secrets set NAME` (see [Commands](/docs/cli/commands/)). Run keeps them per container and injects them as environment variables in the next deployment.
-- The plan shows each secret as `noop` (present) or `missing`; `hola deploy` refuses to deploy a container that lacks a secret (`missing_secrets`) and changes nothing. Changing a secret redeploys the container.
-- Secrets are for containers only: lambdas have no secrets. Valid names have letters, digits and `_`; `HOLA_*` is reserved (Run sets those), and a name cannot be both in `config`/`env` and in `secrets`.
+Both are **per project** and stored by Glue: one project's values never reach another project, so the same `hola.yaml` deployed to two projects can have two different secrets.
+
+- `config: {KEY: value}` are **non secret** values, versioned in git. `hola deploy` stores them as the project configuration (plan `create`/`update`/`noop`; with the `config` key present, keys of the project that are not in it are orphans and `--prune` deletes them).
+  - Lambdas read them at run time with `hola.config("KEY")` (see [JavaScript runtime](/docs/lambda/v1/runtime/)): a change reaches them within 30 seconds, without redeploying the lambdas.
+  - Containers get them as environment variables (the container's `env` overrides them); a change redeploys the containers.
+  - `${config.KEY}` still works in lambda code, but it writes the value into the code at deploy time.
+- `secrets: [NAME]` declares **only the names**. The values are never in `hola.yaml`, in the plan or in any output: you store them with `hola secrets set NAME` (see [Commands](/docs/cli/commands/)). Glue keeps them encrypted (AES-256-GCM) and **write-only**: no API returns them.
+  - Lambdas read them with `hola.secret("NAME")`; containers get them as environment variables at their next deployment.
+  - The plan shows each secret as `noop` (present) or `missing`; while one is `missing`, `hola deploy` refuses to run (`missing_secrets`, exit code 2) and changes nothing. With the `secrets` key present, secrets of the project that are not in it are orphans.
+- Names: `^[A-Z_][A-Z0-9_]{0,63}$` (`HOLA_*` is reserved for the platform); at most 200 entries of each kind, 32 KiB per value and 256 KiB per project.
+- In containers, from highest to lowest precedence: the platform's `HOLA_*` variables, legacy per-container secrets of Run, project secrets, the container's `env`, project configuration.
 
 ## Containers
 
@@ -123,9 +145,11 @@ With the `containers` key present (even `[]`), the project's other Run services 
 
 ## Schedules (validation only)
 
-`schedules: [{name, cron, call: lambda:<name> | http: <path>}]` is validated (5-field cron or `@daily`..., the lambda must exist) but **not deployed**: the platform has no recurring tasks yet. The plan shows each schedule as `skip`.
+`schedules: [{name, cron, call: lambda:<name> | http: <path>}]` is validated (5-field cron or `@daily`..., the lambda must exist) but **not deployed**: the platform has no recurring tasks yet (the [Scheduler](/docs/scheduler/) is a queue of delayed one-off tasks). The plan shows each schedule as `skip`, which does not count as a change.
 
 ## Examples
+
+[hola-starter](https://github.com/holacloud/hola-starter) uses every section but `schedules`; [Deploy your first app](/docs/cli/starter/) walks through it.
 
 The `examples/` directory of the `hola` repository (coming soon) has three complete projects:
 

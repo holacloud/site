@@ -96,6 +96,36 @@ write(r.body);
 
 项目始终是 lambda 所属的项目，绝不是调用方的项目。没有凭证时（例如在项目功能出现之前创建的 lambda），`hola.token()` 和 `hola.fetch` 会抛出 JavaScript 错误。详情参见 [Workload 身份](/zh/docs/platform/workload-identity/)。
 
+## 配置和 secret：`hola.config` 与 `hola.secret`
+
+每个项目都有配置和 secret，由 Glue 保存。Lambda 在运行时读取它们：
+
+| 函数 | 返回值 |
+|---|---|
+| `hola.config(name)` | 项目配置项 `name` 的值（字符串），不存在时为 `undefined` |
+| `hola.secret(name)` | 项目 secret `name` 的值（字符串），不存在时为 `undefined` |
+
+```javascript
+var greeting = hola.config("WELCOME") || "Hello";
+var token = hola.secret("ADMIN_TOKEN");
+if (token === undefined) {
+  writeStatus(503);
+  write("ADMIN_TOKEN is not set");
+} else if (header("Authorization") !== "Bearer " + token) {
+  writeStatus(401);
+  write("wrong token");
+} else {
+  write(greeting + ", admin");
+}
+```
+
+- 每次调用只读取一次，并按 lambda 缓存 **30 秒**：修改会在 30 秒内到达 lambda，无需重新部署。
+- 名称需符合 `^[A-Z_][A-Z0-9_]{0,63}$`。名称无效或 Glue 出错时，会抛出带有 Glue 错误码和消息的 JavaScript 错误（绝不包含值）。
+- 绝不要把 secret 写进响应或日志行。作为安全网，通过 `hola.secret()` 读取的值（6 个字符及以上）在 lambda 的控制台输出和项目日志中显示为 `[secret]`；经过你变换的值（例如编码后的）不会被检测到。
+- 使用 [hola CLI](/zh/docs/cli/manifest/) 设置它们：`hola.yaml` 中的 `config:`（非机密，在 git 中进行版本管理），以及用于 secret 的 `hola secrets set NAME`（加密、只写：没有任何 API 会返回它们）。Projects API 提供相同的操作：`PUT https://projects.hola.cloud/v0/projects/{project_id}/config/{KEY}` 和 `.../secrets/{NAME}`，请求体为 `{"value": "..."}`。
+- 同样的值会以环境变量的形式到达项目的 [Run](/zh/docs/run/) 容器。
+- 在本地 runner（`lc run`、`lc start`）中，它们来自环境变量 `HOLA_CONFIG_<NAME>` 和 `HOLA_SECRET_<NAME>`。
+
 ## 调用方：`auth()`
 
 `auth()` 返回 Glue 为该请求验证的身份，匿名请求则返回 `null`：
