@@ -1,10 +1,8 @@
 # Delete Lambda
 
-Permanently deletes a lambda.
+`DELETE /api/v0/lambdas/{lambda_id}` deletes a lambda permanently. Its route stops being served at once.
 
-## Authentication
-
-Requires `X-Glue-Authentication`.
+Needs the owner role on the lambda's project. See [Authentication](../).
 
 ## Path Parameters
 
@@ -12,32 +10,23 @@ Requires `X-Glue-Authentication`.
 |-----------|------|-------------|
 | `lambda_id` | string | Lambda identifier |
 
-## HTTP Request
-
-```http
-DELETE /api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789 HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
-
 ## Example
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl -X DELETE "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Response
 
-```json
-{
-  "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789"
-}
-```
+`200` with the deleted lambda (the same object as [Get Lambda](../get-lambda/)).
 
-## Error Codes
+## Errors
 
-| Code | Description |
-|------|-------------|
-| 401 | Missing or invalid authentication |
-| 404 | Lambda not found |
+| Status | Body | Cause |
+|--------|------|-------|
+| 401 | `{"error": {"code": "unauthenticated", ...}}` | No credentials |
+| 403 | `{"error": {"code": "forbidden", ...}}` | The lambda belongs to another project, or the owner role is missing |
+| 404 | `{"error": "Lambda '<id>' not found"}` | No lambda with that id |
+| 502 | `{"error": "Could not delete the lambda"}` | The lambda could not be deleted from the database |

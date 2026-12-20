@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <title>Servicio seguro de almacenamiento de objetos</title>
+    <title>Almacenamiento de archivos para tus proyectos</title>
     <meta name="description" content="inceptiondb">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="canonical" href="https://hola.cloud/es/files/">
@@ -111,11 +111,11 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">📁 Files</div>
-        <h1>Servicio seguro de almacenamiento de objetos</h1>
-        <p>Files ofrece una API REST para buckets y para subir, descargar, listar, consultar metadatos y eliminar archivos.</p>
+        <h1>Almacenamiento de archivos para tus proyectos</h1>
+        <p>Files guarda archivos en buckets que pertenecen a tu proyecto, con una API HTTP sencilla y webs servidas desde un bucket en tu propio dominio.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Comenzar</a>
-            <a class="button button-secondary" href="/docs/files/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
+            <a class="button button-secondary" href="/es/docs/files/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
         </div>
     </div>
 </section>
@@ -125,33 +125,37 @@
         <div class="section-header">
             <div class="section-kicker">Files</div>
             <h2 id="Funcionalidades">Funcionalidades</h2>
-            <p>Organiza archivos en buckets y accede a ellos mediante endpoints HTTP simples.</p>
+            <p>Organiza archivos en buckets y accede a ellos con peticiones HTTP normales.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="API%20de%20buckets">API de buckets</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Crea, lista, consulta y elimina buckets con nombre y descripción.</p>
+            <h3 id="Buckets%20por%20proyecto">Buckets por proyecto</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Los buckets pertenecen al proyecto de la credencial que los crea; cualquier identidad del proyecto puede leerlos.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Operaciones%20de%20archivos">Operaciones de archivos</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Sube, descarga, lista, inspecciona y elimina archivos dentro de buckets.</p>
+            <h3 id="HTTP%20bien%20hecho">HTTP bien hecho</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Las descargas llevan <code>ETag</code>, <code>Last-Modified</code> y el <code>Content-Type</code> correcto, y admiten peticiones condicionales y <code>Range</code>.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Metadatos%20almacenados">Metadatos almacenados</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">La API devuelve tamaño, tipo MIME, timestamps y hashes de contenido.</p>
+            <h3 id="Webs%20est%C3%A1ticas">Webs estáticas</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Publica un bucket como web en tu propio host con un router <code>static</code>, también aplicaciones de una sola página.</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">Inicio rápido</div>
             <h2 id="Inicio%20r%C3%A1pido">Inicio rápido</h2>
-            <p>Empieza con Files en segundos usando la API.</p>
+            <p>Crea un bucket con una API key del proyecto.</p>
         </div>
-        <div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X POST https://files.hola.cloud/v1/buckets \
-  -H &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}&#39; \
+        <div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X POST https://files.hola.cloud/v1/buckets \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+  -H &#34;Content-Type: application/json&#34; \
   -d &#39;{&#34;name&#34;:&#34;my-bucket&#34;,&#34;description&#34;:&#34;Uploads for my app&#34;}&#39;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>POST /v1/buckets HTTP/1.1
 Host: files.hola.cloud
-X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
+Content-Type: application/json
 
 {&#34;name&#34;:&#34;my-bucket&#34;,&#34;description&#34;:&#34;Uploads for my app&#34;}</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
@@ -160,6 +164,7 @@ import (
 	&#34;fmt&#34;
 	&#34;io&#34;
 	&#34;net/http&#34;
+	&#34;os&#34;
 	&#34;encoding/json&#34;
 	&#34;strings&#34;
 )
@@ -176,7 +181,9 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;)
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
+	req.Header.Set(&#34;Content-Type&#34;, &#34;application/json&#34;)
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -205,7 +212,9 @@ curl_setopt_array($ch, [
     CURLOPT_CUSTOMREQUEST =&gt; &#39;POST&#39;,
     CURLOPT_POSTFIELDS =&gt; $body,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}&#39;,
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
+        &#39;Content-Type: application/json&#39;,
     ],
 ]);
 
@@ -216,10 +225,13 @@ if ($response === false) {
 echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
 curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;,
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
+    &#34;Content-Type&#34;: &#34;application/json&#34;,
 }
 
 payload = {&#34;description&#34;: &#34;Uploads for my app&#34;, &#34;name&#34;: &#34;my-bucket&#34;}
@@ -239,19 +251,9 @@ const payload = {&#34;description&#34;: &#34;Uploads for my app&#34;, &#34;name&
 const response = await fetch(&#34;https://files.hola.cloud/v1/buckets&#34;, {
   method: &#34;POST&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;
-  },
-  body: JSON.stringify(payload)
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const payload = {&#34;description&#34;: &#34;Uploads for my app&#34;, &#34;name&#34;: &#34;my-bucket&#34;};
-
-const response = await fetch(&#34;https://files.hola.cloud/v1/buckets&#34;, {
-  method: &#34;POST&#34;,
-  headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET,
+    &#34;Content-Type&#34;: &#34;application/json&#34;
   },
   body: JSON.stringify(payload)
 });
@@ -273,7 +275,9 @@ public class Main {
         var request = HttpRequest.newBuilder()
             .uri(URI.create(&#34;https://files.hola.cloud/v1/buckets&#34;))
             .method(&#34;POST&#34;, HttpRequest.BodyPublishers.ofString(body))
-            .header(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;)
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
+            .header(&#34;Content-Type&#34;, &#34;application/json&#34;)
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -285,33 +289,33 @@ public class Main {
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">Casos de uso</div>
             <h2 id="Casos%20de%20uso">Casos de uso</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Orquestaci%C3%B3n%20de%20microservicios">Orquestación de microservicios</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Webs%20est%C3%A1ticas">Webs estáticas</h3>
+            <p style="margin: 0; line-height: 1.6;">Sube el build de tu web y sírvelo en tu dominio con un router <code>static</code>.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Automatizaci%C3%B3n%20de%20pipelines">Automatización de pipelines</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Subidas%20de%20usuarios">Subidas de usuarios</h3>
+            <p style="margin: 0; line-height: 1.6;">Guarda las imágenes y documentos que recibe tu aplicación y sírvelos con sus hashes y tipos.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Arquitecturas%20basadas%20en%20eventos">Arquitecturas basadas en eventos</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Archivos%20para%20lambdas">Archivos para lambdas</h3>
+            <p style="margin: 0; line-height: 1.6;">Las lambdas y los contenedores leen los buckets de su proyecto con su credencial de workload, sin API keys.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Desarrollo%20de%20APIs%20backend">Desarrollo de APIs backend</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Despliegues%20desde%20CI">Despliegues desde CI</h3>
+            <p style="margin: 0; line-height: 1.6;">Sube archivos desde CI con una API key del proyecto; el CLI hola solo sube los archivos que han cambiado.</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Files.</p>
+            <h2 id="%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</h2>
+            <p>Explora la documentación o abre la consola para crear tu primer bucket.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Consola</a>
-                <a class="button button-secondary" href="/docs/files/">Documentación</a>
+                <a class="button button-secondary" href="/es/docs/files/">Documentación</a>
             </div>
         </div>
     </section>
@@ -342,13 +346,13 @@ public class Main {
 <a href="#Funcionalidades">Funcionalidades</a>
 </div>
 <div class="index-h3">
-<a href="#API%20de%20buckets">API de buckets</a>
+<a href="#Buckets%20por%20proyecto">Buckets por proyecto</a>
 </div>
 <div class="index-h3">
-<a href="#Operaciones%20de%20archivos">Operaciones de archivos</a>
+<a href="#HTTP%20bien%20hecho">HTTP bien hecho</a>
 </div>
 <div class="index-h3">
-<a href="#Metadatos%20almacenados">Metadatos almacenados</a>
+<a href="#Webs%20est%C3%A1ticas">Webs estáticas</a>
 </div>
 <div class="index-h2">
 <a href="#Inicio%20r%C3%A1pido">Inicio rápido</a>
@@ -357,19 +361,19 @@ public class Main {
 <a href="#Casos%20de%20uso">Casos de uso</a>
 </div>
 <div class="index-h3">
-<a href="#Orquestaci%C3%B3n%20de%20microservicios">Orquestación de microservicios</a>
+<a href="#Webs%20est%C3%A1ticas">Webs estáticas</a>
 </div>
 <div class="index-h3">
-<a href="#Automatizaci%C3%B3n%20de%20pipelines">Automatización de pipelines</a>
+<a href="#Subidas%20de%20usuarios">Subidas de usuarios</a>
 </div>
 <div class="index-h3">
-<a href="#Arquitecturas%20basadas%20en%20eventos">Arquitecturas basadas en eventos</a>
+<a href="#Archivos%20para%20lambdas">Archivos para lambdas</a>
 </div>
 <div class="index-h3">
-<a href="#Desarrollo%20de%20APIs%20backend">Desarrollo de APIs backend</a>
+<a href="#Despliegues%20desde%20CI">Despliegues desde CI</a>
 </div>
 <div class="index-h2">
-<a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>
+<a href="#%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</a>
 </div>
 </div>
 </div>

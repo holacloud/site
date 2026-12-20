@@ -1,60 +1,36 @@
-# Reprogramar Tarea
+# Reprogramar tarea
 
-Reprograma una tarea con un nuevo retraso o tiempo futuro.
+`POST /schedulers/{scheduler-id}/tasks/{task-id}/reschedule`
 
-## Autenticación
+Mueve una tarea programada a otra hora, conservando su payload y sus etiquetas. Requiere el rol owner (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Requiere autenticación. Pasa tu clave API mediante el encabezado `X-API-Key` o `Authorization: Bearer`.
-
-## Parámetros de Ruta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
-| task | string | Identificador único de la tarea |
-
-## Cuerpo de la Solicitud
+## Cuerpo
 
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
-| future | string | Marca de tiempo ISO 8601 para la disponibilidad |
-| delay | integer | Retraso en segundos desde ahora (alternativa a future) |
+| `future` | string | Hora RFC 3339 |
+| `delay` | string | Duración de Go desde ahora, como `15m` |
 
-```json
-{
-  "delay": "120s"
-}
-```
+Envía exactamente uno de los dos.
 
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/tarea-x1y2z3/reschedule" \
-  -H "X-API-Key: TU_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/email-43/reschedule" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "delay": "120s"
-  }'
+  -d '{"delay": "15m"}'
 ```
 
-## Ejemplo de Respuesta
+Respuesta: `204 No Content`.
 
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+## Errores
 
-```json
-{
-  "id": "tarea-x1y2z3",      "future": "2025-06-21T12:03:01Z"
-}
-```
-
-## Códigos de Error
-
-| Estado | Código | Descripción |
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 400 | validation_error | future/delay faltante o inválido |
-| 401 | unauthorized | Clave API faltante o inválida |
-| 404 | not_found | Scheduler o tarea no encontrados |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `invalid_json` | El cuerpo no es JSON válido |
+| 400 | `validation_error` | Se envían los dos o ninguno de `future` y `delay`, o un valor no válido |
+| 404 | `not_found` | El scheduler no existe |
+| 404 | `task_not_found` | La tarea no existe |
+| 409 | `task_in_flight` | La tarea está reservada; confírmala o espera a que caduque su lease |

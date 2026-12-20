@@ -1,49 +1,35 @@
-# 获取键
+# 读取 key
 
-获取集合中键的值。路径中的通配符 `*` 将被替换为键名。
+`GET /v1/collections/{collection}/keys/{key}`
 
-## 身份验证
+读取一个 key。`/keys/` 之后的全部内容就是 key，因此它可以包含 `/`；请对 `?`、`#`、`%` 和空格进行百分号编码。需要项目凭证（参见[认证](/zh/docs/kvnode/v1/api-reference/)）。
 
-需要内部身份验证。通过 `X-Glue-Authentication` 头部或 `apikey` 和 `secret` 头部传递凭据。
-
-## 路径参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| col | string | 集合名称 |
-
-## 请求示例
+## 示例
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/users/keys/user:1001" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN"
+curl -i "https://kvnode.hola.cloud/v1/collections/sessions/keys/user:1" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`，带有 `ETag: "4"`：
 
 ```json
-{
-  "key": "user:1001",
-  "collection": "users",
-  "value": {
-    "name": "Alice",
-    "email": "alice@example.com",
-    "role": "admin"
-  },
-  "created_at": "2025-06-21T10:00:00Z",
-  "updated_at": "2025-06-21T10:00:00Z"
-}
+{"key": "user:1", "value": {"cart": 3}, "version": 4, "updated_at": 1797760800}
 ```
 
-## 错误代码
+| 字段 | 说明 |
+|-------|-------------|
+| `key` | key |
+| `value` | JSON 值，与写入时相同 |
+| `version` | key 的版本；也在 `ETag` 中 |
+| `updated_at` | 最后一次写入的 Unix 时间，单位为秒 |
 
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 403 | forbidden | Missing authentication headers |
-| 404 | not_found | 未找到集合或键 |
-| 500 | internal_error | 服务器内部错误 |
+发送 `If-None-Match: "4"`，在 key 仍处于版本 4 时会得到 `304 Not Modified`（无响应体）。
+
+## 错误
+
+| 状态码 | Code | 含义 |
+|--------|------|---------|
+| 400 | `invalid_key` | 为空、不是 UTF-8 或超过 4096 字节 |
+| 404 | `not_found` | key 或 collection 不存在 |

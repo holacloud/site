@@ -1,61 +1,37 @@
-# 延长Lease
+# 延长 lease
 
-延长当前预留任务的租约。
+`POST /schedulers/{scheduler-id}/tasks/{task-id}/extend`
 
-## 身份验证
-
-需要身份验证。通过 `X-API-Key` 或 `Authorization: Bearer` 头部传递 API 密钥。
-
-## 路径参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| id | string | 调度器的唯一标识符 |
-| task | string | 任务的唯一标识符 |
+为 worker 已预留的任务提供更多时间。延长时长会加到当前 lease 的过期时间上。需要 owner 角色（参见[认证](/zh/docs/scheduler/v1/api-reference/)）。
 
 ## 请求体
 
-| 字段 | 类型 | 描述 |
-|------|------|------|
-| extension | integer | 额外的租约时间（秒） |
+| 字段 | 类型 | 说明 |
+|-------|------|-------------|
+| `extension` | string | 必填。正的 Go 时长，例如 `30s` 或 `5m` |
 
-```json
-{
-  "extension": "30s"
-}
-```
-
-## 请求示例
+## 示例
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-x1y2z3/extend" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/email-42/extend" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "extension": "30s"
-  }'
+  -d '{"extension": "1m"}'
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
-{
-  "id": "task-x1y2z3",
-  "lease_expires_at": "2025-06-21T12:02:31Z"
-}
+{"lease_expires_at": "2026-12-20T10:12:30Z"}
 ```
 
-## 错误代码
+## 错误
 
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 400 | validation_error | 缺少或无效的 extension 值 |
-| 401 | unauthorized | 缺少或无效的 API 密钥 |
-| 404 | not_found | 未找到调度器或任务 |
-| 409 | conflict | 任务当前未被预留或租约已过期 |
-| 500 | internal_error | 服务器内部错误 |
+| 状态码 | Code | 含义 |
+|--------|------|---------|
+| 400 | `invalid_json` | 请求体不是有效的 JSON |
+| 400 | `validation_error` | `extension` 缺失或无效 |
+| 400 | `invalid_lease` | `extension` 为零或负数 |
+| 404 | `not_found` | scheduler 不存在 |
+| 404 | `task_not_found` | 任务不在进行中（未被预留，或其 lease 已过期） |

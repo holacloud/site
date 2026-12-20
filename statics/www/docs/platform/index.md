@@ -20,7 +20,12 @@ All the traffic to the platform passes through Glue: the service hosts (`<servic
 | `lambda.hola.cloud` | Lambda management API |
 | `files.hola.cloud` | Files |
 | `instantlogs.hola.cloud` | InstantLogs |
-| `run.hola.cloud` | Run: Docker registry and console |
+| `run.hola.cloud` | Run: API and Docker registry |
+| `config.hola.cloud` | Config |
+| `scheduler.hola.cloud` | Scheduler |
+| `queues.hola.cloud` | Queues |
+| `kvnode.hola.cloud` | KVNode |
+| `glue2.hola.cloud` | Glue2 API: identity keys, usage |
 
 There are three kinds of credentials:
 

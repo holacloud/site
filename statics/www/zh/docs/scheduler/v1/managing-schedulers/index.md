@@ -1,182 +1,101 @@
-# ManagingSchedulers
+# 管理 scheduler
 
-本文档涵盖调度器的生命周期：创建（含元数据）、列表（含搜索和过滤）、更新配置、运行状况监控和删除。
+scheduler 是项目中的一个具名队列。它的 id 由你选择，并且只在项目内唯一：其他项目可以拥有同名的 scheduler。
 
-## 创建调度器
+所有示例都使用项目 API 密钥；参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。
 
-使用显示名称创建新的调度器：
+## 创建
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "display_name": "email-scheduler"
-  }'
+  -d '{"id": "emails", "display_name": "Emails", "description": "Outgoing email jobs"}'
 ```
 
-```http
-POST /schedulers HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: YOUR_API_KEY
-Content-Type: application/json
+- `id`（必填）：最多 64 个字母、数字、`-` 或 `_`。
+- `display_name`（可选，最多 128 个字符）和 `description`（可选，最多 512 个字符）。
 
-{
-  "display_name": "email-scheduler"
-}
+响应 `201 Created` 并返回该 scheduler；如果项目中已存在该 id，则返回 `409 conflict`。
+
+## 默认 scheduler
+
+每个项目都有一个名为 `default` 的 scheduler。它在首次使用时创建（列出 scheduler 或调用 `/schedulers/default/...`），且不能删除。
+
+## 列出
+
+```bash
+curl "https://scheduler.hola.cloud/schedulers?search=mail" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-预期响应：
+`search`（或 `q`）是可选的，按不区分大小写的方式匹配 id、显示名称或描述。
 
 ```json
 {
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "email-scheduler",
-  "ready": true,
-  "scheduled": 0,
-  "inflight": 0
+  "default_scheduler_id": "default",
+  "schedulers": [
+    {
+      "id": "emails",
+      "project_id": "project-123",
+      "ready": true,
+      "scheduled": 3,
+      "inflight": 1,
+      "display_name": "Emails",
+      "description": "Outgoing email jobs",
+      "created_at": "2026-12-20T10:00:00Z",
+      "updated_at": "2026-12-20T10:00:00Z"
+    }
+  ]
 }
 ```
 
-## 列出调度器
+只会列出你项目中的 scheduler。`scheduled` 和 `inflight` 是当前的任务数量。
 
-列出您账户中的所有调度器（公共）：
-
-```bash
-curl "https://api.hola.cloud/schedulers"
-```
-
-```http
-GET /schedulers HTTP/1.1
-Host: api.hola.cloud
-```
-
-预期响应：
-
-```json
-[
-  {
-    "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "display_name": "email-scheduler",
-    "ready": true,
-    "scheduled": 5,
-    "inflight": 0
-  },
-  {
-    "id": "sched-b2c3d4e5-f6a7-8901-bcde-f12345678901",
-    "display_name": "report-generator",
-    "ready": true,
-    "scheduled": 0,
-    "inflight": 0
-  }
-]
-```
-
-## 获取调度器详情
-
-通过ID检索单个调度器：
+## 获取
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+curl "https://scheduler.hola.cloud/schedulers/emails" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-```http
-GET /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890 HTTP/1.1
-Host: api.hola.cloud
-```
+返回 `{"scheduler": {...}}`，或 `404 not_found`。
 
-预期响应：
+## 更新
 
-```json
-{
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "email-scheduler",
-  "ready": true,
-  "scheduled": 5,
-  "inflight": 0
-}
-```
-
-## 更新调度器
-
-更新显示名称或其他元数据：
+`PATCH` 和 `PUT` 的行为相同：发送你想修改的字段。
 
 ```bash
-curl -X PATCH "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X PATCH "https://scheduler.hola.cloud/schedulers/emails" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "display_name": "email-scheduler-v2"
-  }'
+  -d '{"display_name": "Transactional emails"}'
 ```
 
-```http
-PATCH /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890 HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: YOUR_API_KEY
-Content-Type: application/json
+只能修改 `display_name` 和 `description`；空字符串会清空它们。id 不能重命名。
 
-{
-  "display_name": "email-scheduler-v2"
-}
-```
-
-预期响应：
-
-```json
-{
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "email-scheduler-v2",
-  "ready": true,
-  "scheduled": 5,
-  "inflight": 0
-}
-```
-
-PUT可以与PATCH互换使用。
-
-## 运行状况监控
-
-随时检查调度器的运行状态：
+## 健康状态
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/health"
+curl "https://scheduler.hola.cloud/schedulers/emails/health" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-```http
-GET /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/health HTTP/1.1
-Host: api.hola.cloud
-```
-
-预期响应：
 
 ```json
-{
-  "status": "ok",
-  "ready": true,
-  "scheduled": 0,
-  "inflight": 0,
-  "scheduler_id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"6
-}
+{"status": "ok", "ready": true, "scheduled": 3, "inflight": 1, "scheduler_id": "emails"}
 ```
 
-非`ok`状态表示调度器不可用或处于降级状态。
-
-## 删除调度器
-
-永久删除调度器及其所有任务：
+## 删除
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "X-API-Key: YOUR_API_KEY"
+curl -X DELETE "https://scheduler.hola.cloud/schedulers/emails" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-```http
-DELETE /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890 HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: YOUR_API_KEY
-```
-
-预期响应：HTTP `204 No Content`。
-
-删除后，调度器ID将不再有效，所有待处理任务将被丢弃。
+响应 `204 No Content`。该 scheduler 及其所有任务（已调度的和进行中的）都会被丢弃。删除 `default` 会返回 `400 validation_error`。

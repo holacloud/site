@@ -17,7 +17,7 @@ Tokens `holawl1...` de corta duración, enviados como `Authorization: Bearer`, q
 
 ## Identidad firmada
 
-Los servicios nunca ven tus credenciales. Glue2 reenvía cada petición autenticada con `X-Hola-Identity`, un token de corta duración firmado con Ed25519 que lleva el proyecto, el tipo de llamante (`user`, `apikey`, `workload`, `service`) y un id de petición. Los servicios solo confían en esa cabecera: las cabeceras de identidad que envían los clientes (`X-Glue-Authentication`, `X-Holacloud-*`) no son de confianza. Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
+Los servicios nunca ven tus credenciales. Glue2 reenvía cada petición autenticada con `X-Hola-Identity`, un token de corta duración firmado con Ed25519 que lleva el proyecto, el tipo de llamante (`user`, `apikey`, `workload`, `service`) y un id de petición. Los servicios solo confían en esa cabecera: las cabeceras de identidad que envían los clientes (como `X-Holacloud-*`) no son de confianza. Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
 
 ## Enrutamiento
 

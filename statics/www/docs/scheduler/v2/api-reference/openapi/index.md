@@ -1,37 +1,13 @@
-# OpenAPI Specification
+# OpenAPI document
 
-Returns the OpenAPI specification for the Scheduler API.
+`GET /openapi.json`
 
-## Authentication
+Returns an OpenAPI 3.1 document generated from the routes of the service. It is public: no credential is needed.
 
-This endpoint is public. No authentication required.
-
-## Example Request
+## Example
 
 ```bash
-curl "https://api.hola.cloud/openapi.json"
+curl "https://scheduler.hola.cloud/openapi.json"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
-
-```json
-{
-  "openapi": "3.1.0",
-  "info": {
-    "title": "Scheduler API",
-    "version": "1.0.0"
-  },
-  "paths": {}
-}
-```
-
-## Error Codes
-
-| Status | Code | Description |
-|--------|------|-------------|
-| 500 | internal_error | Internal server error |
+Response `200 OK`: a JSON document with `"openapi": "3.1.0"`, `servers` (the host you called, `https://` and `http://`) and `paths` (every route and method). Request and response bodies are not described there: use this reference for them. The `info` block (`"title": "InceptionGPT"`) is a leftover of the code template and does not describe Scheduler.

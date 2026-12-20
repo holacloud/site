@@ -1,59 +1,48 @@
-# Create Scheduler
+# Create scheduler
 
-Creates a new scheduler.
+`POST /schedulers`
 
-## Authentication
+Creates a scheduler in the project of the credential. Requires the owner role (see [Authentication](/docs/scheduler/v1/api-reference/)).
 
-Requires authentication. Pass your API key via `X-API-Key` or `Authorization: Bearer` header.
+## Body
 
-## Request Body
+| Field | Type | Description |
+|-------|------|-------------|
+| `id` | string | Required. Up to 64 letters, digits, `-` or `_`. Unique in the project |
+| `display_name` | string | Optional, up to 128 characters |
+| `description` | string | Optional, up to 512 characters |
 
-```json
-{
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "my-scheduler"
-}
-```
-
-## Example Request
+## Example
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "display_name": "my-scheduler"
-  }'
+  -d '{"id": "jobs", "display_name": "Background jobs"}'
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-```
+Response `201 Created`:
 
 ```json
 {
   "scheduler": {
-    "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "id": "jobs",
+    "project_id": "project-123",
     "ready": true,
     "scheduled": 0,
     "inflight": 0,
-    "display_name": "my-scheduler",
-    "created_at": "2025-06-21T10:00:00Z",
-    "updated_at": "2025-06-21T10:00:00Z"
+    "display_name": "Background jobs",
+    "created_at": "2026-12-20T10:00:00Z",
+    "updated_at": "2026-12-20T10:00:00Z"
   }
 }
 ```
 
-## Error Codes
+## Errors
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 400 | invalid_json | Invalid JSON payload |
-| 400 | validation_error | Missing or invalid id, display_name, or description |
-| 401 | unauthorized | Missing or invalid API key |
-| 409 | conflict | Scheduler already exists |
-| 500 | internal_error | Internal server error |
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `invalid_json` | The body is not valid JSON |
+| 400 | `validation_error` | Missing or invalid `id`, or a text field too long |
+| 409 | `conflict` | The project already has a scheduler with that id |

@@ -1,32 +1,28 @@
-# Create Bucket
+# Create bucket
 
-Create a bucket owned by the authenticated user.
+`POST /v1/buckets` creates a bucket in the caller's project.
 
 ## Authentication
 
-Requires `X-Glue-Authentication`.
+Owner of the project. See [Authentication](/docs/files/v1/api-reference/).
 
-## Request Body
+## Request body
 
-```json
-{
-  "name": "my-new-bucket",
-  "description": "Optional bucket description"
-}
-```
+| Field | Type | Description |
+|-------|------|-------------|
+| `name` | string | Optional. Letters, digits, `_` and `-`, up to 64 characters; trimmed. Without a name, the `id` is used. |
+| `description` | string | Optional, up to 4096 characters. |
 
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `name` | string | no | Letters, digits, `_`, and `-`, up to 64 characters. If empty, the generated bucket ID is used. |
-| `description` | string | no | Description up to 4096 characters. |
+An invalid `name` or `description` is rejected, today with status `500`.
 
 ## Request
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/buckets" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
+curl -X POST "https://files.hola.cloud/v1/buckets" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{"name":"my-new-bucket","description":"Optional bucket description"}'
+  -d '{"name": "assets", "description": "Static assets of my app"}'
 ```
 
 ## Response
@@ -34,18 +30,19 @@ curl -X POST "https://api.hola.cloud/v1/buckets" \
 ```json
 {
   "id": "bucket-550e8400-e29b-41d4-a716-446655440000",
-  "project_id": "",
+  "project_id": "project-123",
   "created_timestamp": 1782045600000000000,
   "owners": ["user-123"],
-  "name": "my-new-bucket",
-  "description": "Optional bucket description"
+  "name": "assets",
+  "description": "Static assets of my app"
 }
 ```
 
-## Error Codes
+## Errors
 
 | Status | Description |
 |--------|-------------|
-| 401 | Missing or invalid `X-Glue-Authentication` |
-| 409 | Bucket already exists |
-| 500 | Persistence error |
+| 401 | `unauthenticated`: no valid credential |
+| 403 | `project_required`: the credential has no project |
+| 403 | `forbidden`: not an owner of the project |
+| 500 | Storage error |

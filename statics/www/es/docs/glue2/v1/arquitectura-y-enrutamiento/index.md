@@ -30,7 +30,12 @@ Glue2 enruta las peticiones según la cabecera `Host`. Los servicios de la plata
 | `lambda.hola.cloud` | API de gestión de Lambda |
 | `files.hola.cloud` | Files |
 | `instantlogs.hola.cloud` | InstantLogs |
-| `run.hola.cloud` | Registry y consola de Run |
+| `run.hola.cloud` | API y registry Docker de Run |
+| `config.hola.cloud` | Config |
+| `scheduler.hola.cloud` | Scheduler |
+| `queues.hola.cloud` | Queues |
+| `kvnode.hola.cloud` | KVNode |
+| `glue2.hola.cloud` | La API del propio Glue2 (versión, claves de identidad, consumo) |
 
 Todos los demás hosts pertenecen a un proyecto: el subdominio que recibe el proyecto al crearse, o un dominio propio verificado para él. Cada host de un proyecto lo sirven los routers del proyecto (`lambda`, `static`, `container` o `proxy`), que pueden repartir un host por prefijo de ruta. Consulta [Enrutado y webs estáticas](/es/docs/plataforma/enrutado/).
 
@@ -59,42 +64,12 @@ Al reenviar a un backend, Glue2 pone:
 
 Los servicios verifican `X-Hola-Identity` con las claves públicas de Glue2 (`https://glue2.hola.cloud/.well-known/hola-identity-keys`) y no confían en ninguna otra cabecera de identidad. La cabecera `Authorization` de las credenciales de workload nunca se reenvía. Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
 
-## Endpoints de administración V0
+## La API de Glue2
 
-Glue2 expone un conjunto de endpoints de administración bajo `/v0/`:
-
-### Listar hosts virtuales
+Glue2 sirve una pequeña API propia en `https://glue2.hola.cloud`: su versión, las claves públicas de la identidad firmada y el consumo de tu proyecto. Los endpoints `/v0/*` (hosts, estadísticas de tráfico, estado de los proyectos) están reservados a los administradores de la plataforma. Consulta la [referencia de API](/es/docs/glue2/v1/api-reference/).
 
 ```bash
-curl "https://api.hola.cloud/v0/virtualhosts" \
-```
-
-```json
-["my-project.hola.cloud", "api.my-project.hola.cloud"]
-```
-
-### Estadísticas de tráfico
-
-```bash
-curl "https://api.hola.cloud/v0/stats" \
-```
-
-### Estado de salud del backend
-
-```bash
-curl "https://api.hola.cloud/v0/status" \
-```
-
-```json
-[
-  {
-    "id": "project-123",
-    "name": "My Project",
-    "host": "my-project.hola.cloud",
-    "status": 200,
-    "statusText": "200 OK"
-  }
-]
+curl "https://glue2.hola.cloud/.well-known/hola-identity-keys"
 ```
 
 ## Siguientes pasos

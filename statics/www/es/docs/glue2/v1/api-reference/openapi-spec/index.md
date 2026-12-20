@@ -1,82 +1,34 @@
-# OpenAPI Especificación
+# Especificación OpenAPI
 
-Devuelve la especificación OpenAPI de la puerta de enlace Glue2.
+Devuelve el documento OpenAPI 3.1 generado a partir de las rutas de la API de Glue2. No necesita credenciales.
 
-## Descripción
+## Petición
 
-Este endpoint sirve el documento de especificación OpenAPI 3.0 que describe todas las rutas, formatos de solicitud y esquemas de respuesta expuestos por la puerta de enlace. La especificación se genera automáticamente a partir de las definiciones de ruta.
-
-## Autenticación
-
-Ninguna. Este endpoint es público.
-
-## Solicitud
-
-No se requiere cuerpo en la solicitud.
-
-## Ejemplo
+```http
+GET /openapi.json
+Host: glue2.hola.cloud
+```
 
 ```bash
-curl -X GET "https://api.hola.cloud/openapi.json"
+curl "https://glue2.hola.cloud/openapi.json"
 ```
 
 ## Respuesta
 
 ```json
 {
-  "openapi": "3.0.3",
+  "openapi": "3.1.0",
   "info": {
-    "title": "Glue2 API Gateway",
-    "version": "2.3.1",
-    "description": "Puerta de enlace central de API para servicios HolaCloud"
+    "title": "HolaCloud - Glue2",
+    "description": "The software that keeps all HolaCloud services together.",
+    "version": "v2.3.1"
   },
-  "paths": {
-    "/version": {
-      "get": {
-        "summary": "Obtener versión de la puerta de enlace",
-        "responses": {
-          "200": {
-            "description": "Información de versión"
-          }
-        }
-      }
-    },
-    "/v0/virtualhosts": {
-      "get": {
-        "summary": "Listar hosts virtuales",
-        "responses": {
-          "200": {
-            "description": "Tabla de enrutamiento"
-          }
-        }
-      }
-    },
-    "/v0/stats": {
-      "get": {
-        "summary": "Obtener estadísticas de tráfico",
-        "responses": {
-          "200": {
-            "description": "Estadísticas de tráfico"
-          }
-        }
-      }
-    },
-    "/v0/status": {
-      "get": {
-        "summary": "Estado de salud del backend",
-        "responses": {
-          "200": {
-            "description": "Estado del servicio"
-          }
-        }
-      }
-    }
-  }
+  "servers": [
+    {"url": "https://glue2.hola.cloud"},
+    {"url": "http://glue2.hola.cloud"}
+  ],
+  "paths": {}
 }
 ```
 
-## Códigos de Error
-
-| Código | Descripción |
-|--------|-------------|
-| 200 | Especificación OpenAPI devuelta correctamente |
+Aquí el documento aparece recortado: `paths` lista las rutas de la [referencia de API](/es/docs/glue2/v1/api-reference/), sin los cuerpos de petición y respuesta.

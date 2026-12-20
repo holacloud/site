@@ -1,33 +1,36 @@
-# Delete File
+# Delete file
 
-Delete a file from a bucket. The file path is specified after `/files/`.
+`DELETE /v1/buckets/{bucket_id}/files/{name}` deletes a file and its content.
 
 ## Authentication
 
-Requires `X-Glue-Authentication`.
+Owner of the project. See [Authentication](/docs/files/v1/api-reference/).
 
-## Path Parameters
+## Path parameters
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `bucket_id` | string | The bucket ID |
-| `*` | string | File path |
+| Parameter | Description |
+|-----------|-------------|
+| `bucket_id` | Bucket id |
+| `name` | File name, the rest of the path; can contain `/` |
 
 ## Request
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/images/logo.png" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl -X DELETE "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/img/logo.png" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Response
 
-Returns an empty successful response when the file is removed.
+`200` with an empty body.
 
-## Error Codes
+## Errors
 
 | Status | Description |
 |--------|-------------|
-| 401 | Missing or invalid `X-Glue-Authentication` |
-| 404 | File not found |
-| 500 | Persistence or filesystem error |
+| 401 | `unauthenticated`: no valid credential |
+| 403 | `forbidden`: not an owner of the project |
+| 404 | `NotFound`: the bucket does not exist or belongs to another project |
+| 404 | `FileNotFound`: the file does not exist |
+| 500 | Storage error |

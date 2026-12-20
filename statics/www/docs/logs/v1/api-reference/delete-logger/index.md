@@ -1,44 +1,20 @@
-
 # Delete Logger
 
-Delete a logger and all its associated log entries permanently.
-
-## Authentication
-
-Requires management credentials:
-
-- `Api-Key` — Your API key
-- `Api-Secret` — Your API secret
-
-## Path Parameters
-
-| Parameter | Description |
-|-----------|-------------|
-| `id` | The unique identifier of the logger |
-
-## Request
+`DELETE /v1/loggers/{id}` deletes a manual logger, its logs and its archive. Needs the owner role. The project logger can not be deleted.
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/loggers/logger_xyz789" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET"
-```
-
-```http
-DELETE /v1/loggers/logger_xyz789 HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
+curl -X DELETE "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Response
 
-HTTP `204 No Content`.
+`200 OK` with the deleted logger (the same fields as [Get Logger](/docs/logs/v1/api-reference/get-logger/)).
 
-## Error Codes
+## Errors
 
-| Code | Description |
-|------|-------------|
-| 401 | Missing or invalid API credentials |
-| 403 | API credentials do not have access to this logger |
-| 404 | Logger not found |
+| Status | When |
+|--------|------|
+| 401 | No credentials |
+| 403 | The logger belongs to another project, the caller is not an owner, or it is the project logger |

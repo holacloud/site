@@ -1,64 +1,44 @@
 # 预留任务
 
-预留一个可用的任务进行处理。任务进入由 `worktime` 定义的租约期。
+`POST /schedulers/{scheduler-id}/tasks/reserve`
 
-## 身份验证
-
-需要身份验证。通过 `X-API-Key` 或 `Authorization: Bearer` 头部传递 API 密钥。
-
-## 路径参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| id | string | 调度器的唯一标识符 |
+取出最早可用的任务，并将其以 `worktime` 时长租给调用者。如果没有可用任务，请求最多等待 `worktime`。需要 owner 角色（参见[认证](/zh/docs/scheduler/v1/api-reference/)）。
 
 ## 请求体
 
-| 字段 | 类型 | 描述 |
-|------|------|------|
-| worktime | integer | 租约持续时间（秒） |
+| 字段 | 类型 | 说明 |
+|-------|------|-------------|
+| `worktime` | string | 必填。正的 Go 时长，例如 `30s` 或 `2m`：既是 lease 时长，也是最长等待时间 |
 
-```json
-{
-  "worktime": "30s"
-}
-```
-
-## 请求示例
+## 示例
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/reserve" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/reserve" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "worktime": "30s"
-  }'
+  -d '{"worktime": "30s"}'
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
 {
-  "id": "task-x1y2z3",
-  "payload": {
-    "type": "send_email",
-    "to": "user@example.com",
-    "template": "welcome"
-  },
-  "lease_expires_at": "2025-06-21T12:02:01Z"
+  "id": "email-42",
+  "payload": {"to": "user@example.com"},
+  "lease_expires_at": "2026-12-20T10:10:30Z",
+  "labels": ["email"]
 }
 ```
 
-## 错误代码
+如果在 `worktime` 内没有任务变为可用，响应为 `204 No Content`，响应体为空。
 
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 401 | unauthorized | 缺少或无效的 API 密钥 |
-| 404 | not_found | 未找到调度器 |
-| 409 | conflict | 没有可用于预留的任务 |
-| 500 | internal_error | 服务器内部错误 |
+请在 `lease_expires_at` 之前用 [`DELETE`](/zh/docs/scheduler/v1/api-reference/acknowledge-task/) 确认任务，或[延长 lease](/zh/docs/scheduler/v1/api-reference/extend-lease/)。否则任务会回到队列中。
+
+## 错误
+
+| 状态码 | Code | 含义 |
+|--------|------|---------|
+| 400 | `invalid_json` | 请求体不是有效的 JSON |
+| 400 | `validation_error` | `worktime` 缺失、无效或不是正数 |
+| 404 | `not_found` | scheduler 不存在 |

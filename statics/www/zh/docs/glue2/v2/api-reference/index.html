@@ -152,15 +152,16 @@
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/create-lambda/">创建 Lambda</a></div>
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/delete-lambda/">删除 Lambda</a></div>
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/get-lambda/">获取 Lambda</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/list-lambdas/">列出 Lambdas</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/list-lambdas/">列出 Lambda</a></div>
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/modify-lambda/">修改 Lambda</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/mux-router/">Mux Router</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda-admin/">运行 Lambda（管理）</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda-public/">运行 Lambda（公开）</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/ongoing/">列出正在运行的调用</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/me/">获取当前用户</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/mux-router/">Mux 预览</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda-admin/">运行 Lambda 并获取日志</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda/">运行 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/ongoing/">列出正在进行的调用</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/me/">获取当前身份</a></div>
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/openapi/">OpenAPI 规范</a></div>
 </div>
+<div class="item"><a href="/zh/docs/lambda/v2/runtime/">JavaScript Runtime</a></div>
 </div>
 <div class="item"><a href="/zh/docs/files/">Files</a></div>
 <div class="children">
@@ -177,7 +178,6 @@
 <div class="item"><a href="/zh/docs/files/v2/api-reference/get-bucket/">获取 Bucket</a></div>
 <div class="item"><a href="/zh/docs/files/v2/api-reference/list-buckets/">列出 Buckets</a></div>
 <div class="item"><a href="/zh/docs/files/v2/api-reference/list-files/">列出文件</a></div>
-<div class="item"><a href="/zh/docs/files/v2/api-reference/modify-bucket/">修改 Bucket</a></div>
 <div class="item"><a href="/zh/docs/files/v2/api-reference/upload-file/">上传文件</a></div>
 </div>
 </div>
@@ -190,10 +190,10 @@
 <div class="item"><a href="/zh/docs/config/v2/api-reference/create-config/">创建 Config</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/delete-config/">删除配置</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/get-config/">获取 Config</a></div>
-<div class="item"><a href="/zh/docs/config/v2/api-reference/get-user-config/">获取用户配置</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/get-user-config/">获取用户偏好</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/list-configs/">列出 Config</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/patch-config/">修补 Config</a></div>
-<div class="item"><a href="/zh/docs/config/v2/api-reference/update-user-config/">更新用户配置</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/update-user-config/">更新用户偏好</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/openapi/">OpenAPI 规范</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/version/">版本</a></div>
 </div>
@@ -201,31 +201,31 @@
 <div class="item"><a href="/zh/docs/logs/">InstantLogs</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/logs/v2/getting-started/">入门</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/ingesting-logs/">摄入 Logs</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/ingesting-logs/">摄入日志</a></div>
 <div class="item"><a href="/zh/docs/logs/v2/streaming-filtering/">流式传输和过滤</a></div>
 <div class="item"><a href="/zh/docs/logs/v2/api-reference/">InstantLogs API 参考</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger/">创建 Logger</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger-apikey/">Create Logger API Key</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger/">Delete Logger</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger-apikey/">Delete Logger API Key</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/filter-logs/">过滤 Logs</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/get-logger/">Get Logger</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/ingest-framed-events/">摄入帧事件</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/ingest-logs/">摄入 Logs</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/list-loggers/">列出 Loggers</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger-apikey/">创建 Logger API 密钥</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger/">删除 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger-apikey/">删除 Logger API 密钥</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/filter-logs/">过滤日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/get-logger/">获取 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/ingest-logs/">摄入日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/list-loggers/">列出 Logger</a></div>
 <div class="item"><a href="/zh/docs/logs/v2/api-reference/logger-stats/">Logger 统计</a></div>
 <div class="item"><a href="/zh/docs/logs/v2/api-reference/stream-events/">流式传输事件</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/add-owner/">添加 Logger 所有者</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-owner/">删除 Logger 所有者</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/add-owner/">添加 Logger Owner</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-owner/">删除 Logger Owner</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/archive/">归档</a></div>
 </div>
 </div>
-<div class="item"><a href="/zh/docs/queues/">Tailon 队列</a></div>
+<div class="item"><a href="/zh/docs/queues/">队列</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/queues/v2/getting-started/">入门</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/managing-queues/">管理队列</a></div>
-<div class="item"><a href="/zh/docs/queues/v2/producing-consuming/">生产和消费</a></div>
-<div class="item"><a href="/zh/docs/queues/v2/api-reference/">Tailon API 参考</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/producing-consuming/">生产与消费</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/">队列 API 参考</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/create-queue/">创建队列</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/delete-queue/">删除队列</a></div>
@@ -234,59 +234,50 @@
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/list-queues/">列出队列</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/read-messages/">读取消息</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/write-messages/">写入消息</a></div>
-<div class="item"><a href="/zh/docs/queues/v2/api-reference/release/">版本发布</a></div>
-<div class="item"><a href="/zh/docs/queues/v2/api-reference/me/">我的信息</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/release/">Release</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/me/">Me</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/openapi/">OpenAPI</a></div>
 </div>
 </div>
-<div class="item"><a href="/zh/docs/scheduler/">调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/">Scheduler</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/scheduler/v2/getting-started/">快速开始</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/managing-schedulers/">ManagingSchedulers</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/managing-schedulers/">管理 scheduler</a></div>
 <div class="item"><a href="/zh/docs/scheduler/v2/task-lifecycle/">任务生命周期</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/">调度器 API 参考</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/">Scheduler API 参考</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/scheduler/v2/api-reference/acknowledge-task/">确认任务</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/create-scheduler/">创建调度器</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/delete-scheduler/">删除调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/create-scheduler/">创建 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/delete-scheduler/">删除 scheduler</a></div>
 <div class="item"><a href="/zh/docs/scheduler/v2/api-reference/enqueue-task/">入队任务</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/extend-lease/">延长Lease</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/get-scheduler/">获取调度器</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-schedulers/">列出Schedulers</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-tasks/">列出Tasks</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/patch-scheduler/">修改调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/extend-lease/">延长 lease</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/get-scheduler/">获取 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-schedulers/">列出 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-tasks/">列出任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/patch-scheduler/">更新 scheduler（PATCH）</a></div>
 <div class="item"><a href="/zh/docs/scheduler/v2/api-reference/reschedule-task/">重新调度任务</a></div>
 <div class="item"><a href="/zh/docs/scheduler/v2/api-reference/reserve-task/">预留任务</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/scheduler-health/">调度器健康检查</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/task-stream/">任务流式传输</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/update-scheduler/">更新调度器</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/scheduler-health/">Scheduler 健康状态</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/task-stream/">任务流</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/update-scheduler/">更新 scheduler（PUT）</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/openapi/">OpenAPI 文档</a></div>
 </div>
 </div>
-<div class="item"><a href="/zh/docs/kvnode/">Kvnode</a></div>
+<div class="item"><a href="/zh/docs/kvnode/">KVNode</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/kvnode/v2/getting-started/">GettingStarted</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/collections-and-keys/">CollectionsAndKeys</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/replication/">Replication</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/collections-and-keys/">Collections 与 Keys</a></div>
 <div class="item"><a href="/zh/docs/kvnode/v2/api-reference/">KVNode API 参考</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/create-collection/">创建集合</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-collection/">删除集合</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-key/">删除键</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/get-key/">获取键</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/health-check/">健康检查Check</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-collections/">列出Collections</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-keys/">列出Keys</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/node-metrics/">节点指标</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/node-status/">节点状态</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/readiness-check/">就绪检查Check</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/set-key/">设置键</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/livez/">存活检查</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/startupz/">启动检查</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/openapi/">OpenAPI 规范</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/replicate/">复制</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/create-collection/">创建 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-collection/">删除 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-key/">删除 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/get-key/">读取 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/health-check/">健康检查</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-collections/">列出 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-keys/">列出 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/set-key/">写入 key</a></div>
 </div>
-<div class="item"><a href="/zh/docs/kvnode/v2/sdk-reference/">SDK 参考</a></div>
 </div>
 <div class="item"><a href="/zh/docs/console/">控制台</a></div>
 <div class="children">
@@ -294,7 +285,7 @@
 <div class="item"><a href="/zh/docs/console/v2/managing-projects/">管理项目和服务</a></div>
 <div class="item"><a href="/zh/docs/console/v2/api-reference/">控制台 API 参考</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/console/v2/api-reference/fake-api/">模拟Api</a></div>
+<div class="item"><a href="/zh/docs/console/v2/api-reference/fake-api/">Fake API</a></div>
 <div class="item"><a href="/zh/docs/console/v2/api-reference/get-version/">获取版本</a></div>
 </div>
 </div>
@@ -308,9 +299,9 @@
 <div class="item"><a href="/zh/docs/glue2/v2/api-reference/backend-status/">后端状态</a></div>
 <div class="item"><a href="/zh/docs/glue2/v2/api-reference/get-version/">获取版本</a></div>
 <div class="item"><a href="/zh/docs/glue2/v2/api-reference/list-virtualhosts/">列出虚拟主机</a></div>
-<div class="item"><a href="/zh/docs/glue2/v2/api-reference/openapi-spec/">OpenAPI规范</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/openapi-spec/">OpenAPI 规范</a></div>
 <div class="item"><a href="/zh/docs/glue2/v2/api-reference/traffic-stats/">流量统计</a></div>
-<div class="item"><a href="/zh/docs/glue2/v2/api-reference/secret/">密钥</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/identity-keys/">身份公钥</a></div>
 </div>
 </div>
 <div class="item"><a href="/zh/docs/holamail/">Holamail</a></div>
@@ -323,19 +314,16 @@
 </div>
 <div class="item"><a href="/zh/docs/run/">Run</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/run/v2/getting-started/">快速开始</a></div>
+<div class="item"><a href="/zh/docs/run/v2/getting-started/">快速入门</a></div>
 <div class="item"><a href="/zh/docs/run/v2/api-reference/">Run API 参考</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/run/v2/api-reference/console-data/">Console 数据</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/services/">服务</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/service-config/">服务配置</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/deploy/">部署</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/rollback-image/">回滚</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/stop-container/">停止和恢复</a></div>
 <div class="item"><a href="/zh/docs/run/v2/api-reference/docker-registry/">Docker Registry</a></div>
 <div class="item"><a href="/zh/docs/run/v2/api-reference/get-version/">获取版本</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/rollback-image/">回滚镜像</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/save-environment/">保存环境变量</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/save-volumes/">保存卷</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/start-container/">启动仓库</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/stop-container/">停止仓库</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/healthz/">健康检查</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/readyz/">就绪检查</a></div>
 <div class="item"><a href="/zh/docs/run/v2/api-reference/openapi/">OpenAPI 规范</a></div>
 </div>
 </div>
@@ -346,46 +334,223 @@
     
     <div class="document">
     <h1>Glue2 API 参考</h1>
-<p>Glue2 是 HolaCloud 的中央 API 网关。大多数端点是公开的，但 <code>/v0/secret</code> 下的端点需要 glueauth.Require 身份验证。</p>
-<h2 id="%E7%AB%AF%E7%82%B9">端点</h2>
+<p>Glue2 是位于所有 HolaCloud host 之前的网关。除了路由之外，它还在 <code>https://glue2.hola.cloud</code> 提供一个小型的自有 API。Projects API（项目、host、router、API 密钥）由 <code>https://projects.hola.cloud</code> 提供：参见<a href="/zh/docs/glue2/v1/api-keys/">管理 API 密钥</a>和<a href="/zh/docs/platform/routing/">路由和静态网站</a>。</p>
+<h2 id="%E8%AE%A4%E8%AF%81">认证</h2>
+<p>公开端点不需要凭证。项目的用量可以使用项目 API 密钥（<code>Api-Key</code> 和 <code>Api-Secret</code> 标头）或带 <code>X-Project: &lt;project-id&gt;</code> 的控制台会话读取。参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。</p>
+<p><code>/v0/*</code> 端点仅限<strong>平台管理员</strong>使用：即在 Glue2 管理员配置中列出的用户的控制台会话。API 密钥永远不是管理员。不带凭证的请求返回 <code>401</code>；API 密钥和非管理员用户返回 <code>403</code>。</p>
+<h2 id="%E5%85%AC%E5%BC%80%E7%AB%AF%E7%82%B9">公开端点</h2>
 <table>
 <thead>
 <tr>
 <th>方法</th>
 <th>路径</th>
-<th>描述</th>
+<th>说明</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>GET</code></td>
 <td><code>/version</code></td>
-<td>返回网关版本</td>
+<td><a href="/zh/docs/glue2/v1/api-reference/get-version/">Glue2 的版本</a></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
-<td><code>/v0/virtualhosts</code></td>
-<td>列出路由表</td>
-</tr>
-<tr>
-<td><code>GET</code></td>
-<td><code>/v0/stats</code></td>
-<td>获取流量统计</td>
-</tr>
-<tr>
-<td><code>GET</code></td>
-<td><code>/v0/status</code></td>
-<td>检查后端服务健康状态</td>
-</tr>
-<tr>
-<td><code>GET</code></td>
-<td><code>/v0/secret</code></td>
-<td>受保护的测试端点</td>
+<td><code>/.well-known/hola-identity-keys</code></td>
+<td><a href="/zh/docs/glue2/v1/api-reference/identity-keys/">用于验证 <code>X-Hola-Identity</code> 的公钥</a></td>
 </tr>
 <tr>
 <td><code>GET</code></td>
 <td><code>/openapi.json</code></td>
-<td>OpenAPI 规范</td>
+<td><a href="/zh/docs/glue2/v1/api-reference/openapi-spec/">OpenAPI 规范</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="%E9%A1%B9%E7%9B%AE%E7%AB%AF%E7%82%B9">项目端点</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/v1/usage</code></td>
+<td>调用方项目的用量</td>
+</tr>
+</tbody>
+</table>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://glue2.hola.cloud/v1/usage?from=2026-12-01T00:00:00Z&amp;to=2027-01-01T00:00:00Z&amp;granularity=day&#34; \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v1/usage?from=2026-12-01T00:00:00Z&amp;to=2027-01-01T00:00:00Z&amp;granularity=day HTTP/1.1
+Host: glue2.hola.cloud
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
+</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
+package main
+
+import (
+	&#34;fmt&#34;
+	&#34;io&#34;
+	&#34;net/http&#34;
+	&#34;os&#34;
+)
+
+func main() {
+	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://glue2.hola.cloud/v1/usage?from=2026-12-01T00:00:00Z&amp;to=2027-01-01T00:00:00Z&amp;granularity=day&#34;, nil)
+	if err != nil {
+		panic(err)
+	}
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	responseBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(resp.Status)
+	fmt.Println(string(responseBody))
+}
+</code></pre></div><div class="http-request-panel" data-http-panel="php" role="tabpanel"><pre><code>&lt;?php
+// PHP 8+ with the curl extension. Save as example.php and run: php example.php
+
+$ch = curl_init();
+
+curl_setopt_array($ch, [
+    CURLOPT_URL =&gt; &#39;https://glue2.hola.cloud/v1/usage?from=2026-12-01T00:00:00Z&amp;to=2027-01-01T00:00:00Z&amp;granularity=day&#39;,
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
+    CURLOPT_HTTPHEADER =&gt; [
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
+    ],
+]);
+
+$response = curl_exec($ch);
+if ($response === false) {
+    throw new Exception(curl_error($ch));
+}
+echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
+curl_close($ch);
+</code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
+import requests
+
+headers = {
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
+}
+
+response = requests.request(
+    &#34;GET&#34;,
+    &#34;https://glue2.hola.cloud/v1/usage?from=2026-12-01T00:00:00Z&amp;to=2027-01-01T00:00:00Z&amp;granularity=day&#34;,
+    headers=headers
+)
+
+print(response.status_code)
+print(response.text)
+</code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
+const response = await fetch(&#34;https://glue2.hola.cloud/v1/usage?from=2026-12-01T00:00:00Z&amp;to=2027-01-01T00:00:00Z&amp;granularity=day&#34;, {
+  method: &#34;GET&#34;,
+  headers: {
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET
+  }
+});
+
+console.log(response.status);
+console.log(await response.text());
+</code></pre></div><div class="http-request-panel" data-http-panel="java" role="tabpanel"><pre><code>// Java 17+, standard library only. Save as Main.java and run: java Main.java
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        var request = HttpRequest.newBuilder()
+            .uri(URI.create(&#34;https://glue2.hola.cloud/v1/usage?from=2026-12-01T00:00:00Z&amp;to=2027-01-01T00:00:00Z&amp;granularity=day&#34;))
+            .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
+            .build();
+
+        var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}</code></pre></div></div>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  <span style="color:#268bd2">&#34;project_id&#34;</span>: <span style="color:#2aa198">&#34;project-123&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  <span style="color:#268bd2">&#34;from&#34;</span>: <span style="color:#2aa198">&#34;2026-12-01T00:00:00Z&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  <span style="color:#268bd2">&#34;to&#34;</span>: <span style="color:#2aa198">&#34;2027-01-01T00:00:00Z&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>  <span style="color:#268bd2">&#34;granularity&#34;</span>: <span style="color:#2aa198">&#34;day&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>  <span style="color:#268bd2">&#34;lines&#34;</span>: [
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>    {<span style="color:#268bd2">&#34;project_id&#34;</span>: <span style="color:#2aa198">&#34;project-123&#34;</span>, <span style="color:#268bd2">&#34;service&#34;</span>: <span style="color:#2aa198">&#34;glue&#34;</span>, <span style="color:#268bd2">&#34;meter&#34;</span>: <span style="color:#2aa198">&#34;requests&#34;</span>, <span style="color:#268bd2">&#34;unit&#34;</span>: <span style="color:#2aa198">&#34;count&#34;</span>, <span style="color:#268bd2">&#34;bucket&#34;</span>: <span style="color:#2aa198">&#34;2026-12-01T00:00:00Z&#34;</span>, <span style="color:#268bd2">&#34;quantity&#34;</span>: <span style="color:#2aa198">1520</span>}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>  ]
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9">9</a></span><span>}
+</span></span></code></pre>
+<p><code>from</code> 和 <code>to</code> 为 RFC 3339 时间（<code>from</code> 默认为当月开始）；<code>granularity</code> 为 <code>hour</code>、<code>day</code>，留空则表示整个区间。</p>
+<h2 id="%E5%B9%B3%E5%8F%B0%E6%9C%8D%E5%8A%A1">平台服务</h2>
+<p>由平台服务自身使用其服务 API 密钥调用：</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POST</code></td>
+<td><code>/v1/usage</code></td>
+<td>上报用量记录</td>
+</tr>
+<tr>
+<td><code>POST</code></td>
+<td><code>/v1/workload-credentials</code></td>
+<td>为 lambda 或容器签发 workload 凭证，参见 <a href="/zh/docs/platform/workload-identity/">Workload 身份</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="%E5%B9%B3%E5%8F%B0%E7%AE%A1%E7%90%86%E5%91%98">平台管理员</h2>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET</code></td>
+<td><code>/v0/virtualhosts</code></td>
+<td><a href="/zh/docs/glue2/v1/api-reference/list-virtualhosts/">列出网关已知的 host</a></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/v0/stats</code></td>
+<td><a href="/zh/docs/glue2/v1/api-reference/traffic-stats/">按 host 统计的流量</a></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/v0/status</code></td>
+<td><a href="/zh/docs/glue2/v1/api-reference/backend-status/">每个项目第一个 host 的状态</a></td>
+</tr>
+<tr>
+<td><code>GET</code></td>
+<td><code>/v0/usage</code></td>
+<td>所有项目的用量，或通过 <code>?project=&lt;project-id&gt;</code> 指定某个项目</td>
 </tr>
 </tbody>
 </table>
@@ -412,7 +577,19 @@
 </div>
 </div>
 <div class="index"><div class="index-h2">
-<a href="#%E7%AB%AF%E7%82%B9">端点</a>
+<a href="#%E8%AE%A4%E8%AF%81">认证</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%85%AC%E5%BC%80%E7%AB%AF%E7%82%B9">公开端点</a>
+</div>
+<div class="index-h2">
+<a href="#%E9%A1%B9%E7%9B%AE%E7%AB%AF%E7%82%B9">项目端点</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%B9%B3%E5%8F%B0%E6%9C%8D%E5%8A%A1">平台服务</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%B9%B3%E5%8F%B0%E7%AE%A1%E7%90%86%E5%91%98">平台管理员</a>
 </div>
 </div>
 </div>

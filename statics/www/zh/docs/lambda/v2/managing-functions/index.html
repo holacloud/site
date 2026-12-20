@@ -152,15 +152,16 @@
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/create-lambda/">创建 Lambda</a></div>
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/delete-lambda/">删除 Lambda</a></div>
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/get-lambda/">获取 Lambda</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/list-lambdas/">列出 Lambdas</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/list-lambdas/">列出 Lambda</a></div>
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/modify-lambda/">修改 Lambda</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/mux-router/">Mux Router</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda-admin/">运行 Lambda（管理）</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda-public/">运行 Lambda（公开）</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/ongoing/">列出正在运行的调用</a></div>
-<div class="item"><a href="/zh/docs/lambda/v2/api-reference/me/">获取当前用户</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/mux-router/">Mux 预览</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda-admin/">运行 Lambda 并获取日志</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda/">运行 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/ongoing/">列出正在进行的调用</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/me/">获取当前身份</a></div>
 <div class="item"><a href="/zh/docs/lambda/v2/api-reference/openapi/">OpenAPI 规范</a></div>
 </div>
+<div class="item"><a href="/zh/docs/lambda/v2/runtime/">JavaScript Runtime</a></div>
 </div>
 <div class="item"><a href="/zh/docs/files/">Files</a></div>
 <div class="children">
@@ -177,7 +178,6 @@
 <div class="item"><a href="/zh/docs/files/v2/api-reference/get-bucket/">获取 Bucket</a></div>
 <div class="item"><a href="/zh/docs/files/v2/api-reference/list-buckets/">列出 Buckets</a></div>
 <div class="item"><a href="/zh/docs/files/v2/api-reference/list-files/">列出文件</a></div>
-<div class="item"><a href="/zh/docs/files/v2/api-reference/modify-bucket/">修改 Bucket</a></div>
 <div class="item"><a href="/zh/docs/files/v2/api-reference/upload-file/">上传文件</a></div>
 </div>
 </div>
@@ -190,10 +190,10 @@
 <div class="item"><a href="/zh/docs/config/v2/api-reference/create-config/">创建 Config</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/delete-config/">删除配置</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/get-config/">获取 Config</a></div>
-<div class="item"><a href="/zh/docs/config/v2/api-reference/get-user-config/">获取用户配置</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/get-user-config/">获取用户偏好</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/list-configs/">列出 Config</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/patch-config/">修补 Config</a></div>
-<div class="item"><a href="/zh/docs/config/v2/api-reference/update-user-config/">更新用户配置</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/update-user-config/">更新用户偏好</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/openapi/">OpenAPI 规范</a></div>
 <div class="item"><a href="/zh/docs/config/v2/api-reference/version/">版本</a></div>
 </div>
@@ -201,31 +201,31 @@
 <div class="item"><a href="/zh/docs/logs/">InstantLogs</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/logs/v2/getting-started/">入门</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/ingesting-logs/">摄入 Logs</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/ingesting-logs/">摄入日志</a></div>
 <div class="item"><a href="/zh/docs/logs/v2/streaming-filtering/">流式传输和过滤</a></div>
 <div class="item"><a href="/zh/docs/logs/v2/api-reference/">InstantLogs API 参考</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger/">创建 Logger</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger-apikey/">Create Logger API Key</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger/">Delete Logger</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger-apikey/">Delete Logger API Key</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/filter-logs/">过滤 Logs</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/get-logger/">Get Logger</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/ingest-framed-events/">摄入帧事件</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/ingest-logs/">摄入 Logs</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/list-loggers/">列出 Loggers</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger-apikey/">创建 Logger API 密钥</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger/">删除 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger-apikey/">删除 Logger API 密钥</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/filter-logs/">过滤日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/get-logger/">获取 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/ingest-logs/">摄入日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/list-loggers/">列出 Logger</a></div>
 <div class="item"><a href="/zh/docs/logs/v2/api-reference/logger-stats/">Logger 统计</a></div>
 <div class="item"><a href="/zh/docs/logs/v2/api-reference/stream-events/">流式传输事件</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/add-owner/">添加 Logger 所有者</a></div>
-<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-owner/">删除 Logger 所有者</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/add-owner/">添加 Logger Owner</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-owner/">删除 Logger Owner</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/archive/">归档</a></div>
 </div>
 </div>
-<div class="item"><a href="/zh/docs/queues/">Tailon 队列</a></div>
+<div class="item"><a href="/zh/docs/queues/">队列</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/queues/v2/getting-started/">入门</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/managing-queues/">管理队列</a></div>
-<div class="item"><a href="/zh/docs/queues/v2/producing-consuming/">生产和消费</a></div>
-<div class="item"><a href="/zh/docs/queues/v2/api-reference/">Tailon API 参考</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/producing-consuming/">生产与消费</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/">队列 API 参考</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/create-queue/">创建队列</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/delete-queue/">删除队列</a></div>
@@ -234,59 +234,50 @@
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/list-queues/">列出队列</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/read-messages/">读取消息</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/write-messages/">写入消息</a></div>
-<div class="item"><a href="/zh/docs/queues/v2/api-reference/release/">版本发布</a></div>
-<div class="item"><a href="/zh/docs/queues/v2/api-reference/me/">我的信息</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/release/">Release</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/me/">Me</a></div>
 <div class="item"><a href="/zh/docs/queues/v2/api-reference/openapi/">OpenAPI</a></div>
 </div>
 </div>
-<div class="item"><a href="/zh/docs/scheduler/">调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/">Scheduler</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/scheduler/v2/getting-started/">快速开始</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/managing-schedulers/">ManagingSchedulers</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/managing-schedulers/">管理 scheduler</a></div>
 <div class="item"><a href="/zh/docs/scheduler/v2/task-lifecycle/">任务生命周期</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/">调度器 API 参考</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/">Scheduler API 参考</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/scheduler/v2/api-reference/acknowledge-task/">确认任务</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/create-scheduler/">创建调度器</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/delete-scheduler/">删除调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/create-scheduler/">创建 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/delete-scheduler/">删除 scheduler</a></div>
 <div class="item"><a href="/zh/docs/scheduler/v2/api-reference/enqueue-task/">入队任务</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/extend-lease/">延长Lease</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/get-scheduler/">获取调度器</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-schedulers/">列出Schedulers</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-tasks/">列出Tasks</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/patch-scheduler/">修改调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/extend-lease/">延长 lease</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/get-scheduler/">获取 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-schedulers/">列出 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-tasks/">列出任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/patch-scheduler/">更新 scheduler（PATCH）</a></div>
 <div class="item"><a href="/zh/docs/scheduler/v2/api-reference/reschedule-task/">重新调度任务</a></div>
 <div class="item"><a href="/zh/docs/scheduler/v2/api-reference/reserve-task/">预留任务</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/scheduler-health/">调度器健康检查</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/task-stream/">任务流式传输</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/update-scheduler/">更新调度器</a></div>
-<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/scheduler-health/">Scheduler 健康状态</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/task-stream/">任务流</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/update-scheduler/">更新 scheduler（PUT）</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/openapi/">OpenAPI 文档</a></div>
 </div>
 </div>
-<div class="item"><a href="/zh/docs/kvnode/">Kvnode</a></div>
+<div class="item"><a href="/zh/docs/kvnode/">KVNode</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/kvnode/v2/getting-started/">GettingStarted</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/collections-and-keys/">CollectionsAndKeys</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/replication/">Replication</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/collections-and-keys/">Collections 与 Keys</a></div>
 <div class="item"><a href="/zh/docs/kvnode/v2/api-reference/">KVNode API 参考</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/create-collection/">创建集合</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-collection/">删除集合</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-key/">删除键</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/get-key/">获取键</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/health-check/">健康检查Check</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-collections/">列出Collections</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-keys/">列出Keys</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/node-metrics/">节点指标</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/node-status/">节点状态</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/readiness-check/">就绪检查Check</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/set-key/">设置键</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/livez/">存活检查</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/startupz/">启动检查</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/openapi/">OpenAPI 规范</a></div>
-<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/replicate/">复制</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/create-collection/">创建 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-collection/">删除 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-key/">删除 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/get-key/">读取 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/health-check/">健康检查</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-collections/">列出 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-keys/">列出 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/set-key/">写入 key</a></div>
 </div>
-<div class="item"><a href="/zh/docs/kvnode/v2/sdk-reference/">SDK 参考</a></div>
 </div>
 <div class="item"><a href="/zh/docs/console/">控制台</a></div>
 <div class="children">
@@ -294,7 +285,7 @@
 <div class="item"><a href="/zh/docs/console/v2/managing-projects/">管理项目和服务</a></div>
 <div class="item"><a href="/zh/docs/console/v2/api-reference/">控制台 API 参考</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/console/v2/api-reference/fake-api/">模拟Api</a></div>
+<div class="item"><a href="/zh/docs/console/v2/api-reference/fake-api/">Fake API</a></div>
 <div class="item"><a href="/zh/docs/console/v2/api-reference/get-version/">获取版本</a></div>
 </div>
 </div>
@@ -308,9 +299,9 @@
 <div class="item"><a href="/zh/docs/glue2/v2/api-reference/backend-status/">后端状态</a></div>
 <div class="item"><a href="/zh/docs/glue2/v2/api-reference/get-version/">获取版本</a></div>
 <div class="item"><a href="/zh/docs/glue2/v2/api-reference/list-virtualhosts/">列出虚拟主机</a></div>
-<div class="item"><a href="/zh/docs/glue2/v2/api-reference/openapi-spec/">OpenAPI规范</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/openapi-spec/">OpenAPI 规范</a></div>
 <div class="item"><a href="/zh/docs/glue2/v2/api-reference/traffic-stats/">流量统计</a></div>
-<div class="item"><a href="/zh/docs/glue2/v2/api-reference/secret/">密钥</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/identity-keys/">身份公钥</a></div>
 </div>
 </div>
 <div class="item"><a href="/zh/docs/holamail/">Holamail</a></div>
@@ -323,19 +314,16 @@
 </div>
 <div class="item"><a href="/zh/docs/run/">Run</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/run/v2/getting-started/">快速开始</a></div>
+<div class="item"><a href="/zh/docs/run/v2/getting-started/">快速入门</a></div>
 <div class="item"><a href="/zh/docs/run/v2/api-reference/">Run API 参考</a></div>
 <div class="children">
-<div class="item"><a href="/zh/docs/run/v2/api-reference/console-data/">Console 数据</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/services/">服务</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/service-config/">服务配置</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/deploy/">部署</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/rollback-image/">回滚</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/stop-container/">停止和恢复</a></div>
 <div class="item"><a href="/zh/docs/run/v2/api-reference/docker-registry/">Docker Registry</a></div>
 <div class="item"><a href="/zh/docs/run/v2/api-reference/get-version/">获取版本</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/rollback-image/">回滚镜像</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/save-environment/">保存环境变量</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/save-volumes/">保存卷</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/start-container/">启动仓库</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/stop-container/">停止仓库</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/healthz/">健康检查</a></div>
-<div class="item"><a href="/zh/docs/run/v2/api-reference/readyz/">就绪检查</a></div>
 <div class="item"><a href="/zh/docs/run/v2/api-reference/openapi/">OpenAPI 规范</a></div>
 </div>
 </div>
@@ -346,65 +334,71 @@
     
     <div class="document">
     <h1>管理 Lambda 函数</h1>
-<p>创建 lambda 后，可以使用管理 API 查看它、更新支持的字段、列出账户中的所有 lambdas，或删除它。</p>
+<p>创建 lambda 之后，可以使用 Lambda API 查看它、更新其字段、列出项目的 lambda，或删除它。所有示例都使用项目 API 密钥；带 <code>X-Project</code> 的控制台会话同样可用（参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>）。</p>
 <h2 id="%E5%87%BD%E6%95%B0%E7%BB%93%E6%9E%84">函数结构</h2>
-<p>JavaScript lambdas 导出默认处理器。处理器接收请求对象，并返回希望 HolaCloud 发回的响应 body。</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span><span style="color:#268bd2">export</span> <span style="color:#719e07">default</span> (req) =&gt; {
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>  <span style="color:#719e07">return</span> {
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span>    body<span style="color:#719e07">:</span> {
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>      method<span style="color:#719e07">:</span> req.method,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>      path<span style="color:#719e07">:</span> req.path,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>      headers<span style="color:#719e07">:</span> req.headers,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>      data<span style="color:#719e07">:</span> req.body
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>  };
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>};
+<p><code>javascript</code> lambda 是一个脚本，每个请求都会从头到尾运行一次。它不导出 handler：它通过全局函数读取请求并写入响应。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span><span style="color:#586e75">// POST /api/calc  {&#34;a&#34;: 1, &#34;op&#34;: &#34;+&#34;, &#34;b&#34;: 2} -&gt; {&#34;result&#34;: 3}
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span><span style="color:#586e75"></span><span style="color:#268bd2">function</span> reply(status, data) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span>  setHeader(<span style="color:#2aa198">&#34;Content-Type&#34;</span>, <span style="color:#2aa198">&#34;application/json; charset=utf-8&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  writeStatus(status);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  write(JSON.stringify(data));
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span><span style="color:#268bd2">var</span> input;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span><span style="color:#719e07">try</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  input <span style="color:#719e07">=</span> JSON.parse(body() <span style="color:#719e07">||</span> <span style="color:#2aa198">&#34;{}&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>} <span style="color:#719e07">catch</span> (e) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L12"><a style="outline: none; text-decoration:none; color:inherit" href="#L12">12</a></span><span>  input <span style="color:#719e07">=</span> <span style="color:#cb4b16">null</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L13"><a style="outline: none; text-decoration:none; color:inherit" href="#L13">13</a></span><span>}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L14"><a style="outline: none; text-decoration:none; color:inherit" href="#L14">14</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L15"><a style="outline: none; text-decoration:none; color:inherit" href="#L15">15</a></span><span><span style="color:#719e07">if</span> (<span style="color:#719e07">!</span>input <span style="color:#719e07">||</span> <span style="color:#719e07">typeof</span> input.a <span style="color:#719e07">!==</span> <span style="color:#2aa198">&#34;number&#34;</span> <span style="color:#719e07">||</span> <span style="color:#719e07">typeof</span> input.b <span style="color:#719e07">!==</span> <span style="color:#2aa198">&#34;number&#34;</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L16"><a style="outline: none; text-decoration:none; color:inherit" href="#L16">16</a></span><span>  reply(<span style="color:#2aa198">400</span>, { error<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;a and b must be numbers&#34;</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L17"><a style="outline: none; text-decoration:none; color:inherit" href="#L17">17</a></span><span>} <span style="color:#719e07">else</span> <span style="color:#719e07">if</span> (input.op <span style="color:#719e07">===</span> <span style="color:#2aa198">&#34;+&#34;</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L18"><a style="outline: none; text-decoration:none; color:inherit" href="#L18">18</a></span><span>  reply(<span style="color:#2aa198">200</span>, { result<span style="color:#719e07">:</span> input.a <span style="color:#719e07">+</span> input.b });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L19"><a style="outline: none; text-decoration:none; color:inherit" href="#L19">19</a></span><span>} <span style="color:#719e07">else</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L20"><a style="outline: none; text-decoration:none; color:inherit" href="#L20">20</a></span><span>  reply(<span style="color:#2aa198">400</span>, { error<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;unsupported operation&#34;</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L21"><a style="outline: none; text-decoration:none; color:inherit" href="#L21">21</a></span><span>}
 </span></span></code></pre>
-<p>静态 lambdas 使用一种静态语言模式：<code>static-html</code>、<code>static-css</code> 或 <code>static-js</code>。在这些模式中，<code>code</code> 是对应 lambda 提供的内容。</p>
+<p>所有函数（<code>body</code>、<code>param</code>、<code>query</code>、<code>auth</code>、<code>fetch</code>、<code>hola.fetch</code>、<code>console</code>……）见 <a href="../runtime/">JavaScript runtime</a>。</p>
+<p>静态语言（<code>static-html</code>、<code>static-css</code> 和 <code>static-js</code>）在其 method 和 path 上按原样提供 <code>code</code>，<code>Content-Type</code> 分别为 <code>text/html</code>、<code>text/css</code> 或 <code>text/javascript</code>。</p>
 <h2 id="%E6%9B%B4%E6%96%B0%20Lambda">更新 Lambda</h2>
-<p>使用 <code>PATCH /api/v0/lambdas/{lambda_id}</code> 更新 <code>name</code>、<code>language</code>、<code>code</code>、<code>method</code> 或 <code>path</code>。</p>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X PATCH &#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34; \
-  -H &#34;X-Glue-Authentication: YOUR_TOKEN&#34; \
+<p><code>PATCH /api/v0/lambdas/{lambda_id}</code> 只修改你发送的字段：<code>name</code>、<code>language</code>、<code>code</code>、<code>method</code>、<code>path</code>。</p>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X PATCH &#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34; \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
   -H &#34;Content-Type: application/json&#34; \
-  -d &#39;{
-    &#34;name&#34;: &#34;hello-updated&#34;,
-    &#34;method&#34;: &#34;POST&#34;,
-    &#34;path&#34;: &#34;/hello-updated&#34;,
-    &#34;code&#34;: &#34;export default (req) =&gt; ({ body: { message: \&#34;Updated lambda\&#34;, data: req.body } })&#34;
-  }&#39;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>PATCH /api/v0/lambdas/YOUR_LAMBDA_ID HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
+  -d &#39;{&#34;method&#34;: &#34;POST&#34;, &#34;path&#34;: &#34;/api/hello&#34;, &#34;code&#34;: &#34;write(\&#34;Hello, \&#34; + body());&#34;}&#39;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>PATCH /api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b HTTP/1.1
+Host: lambda.hola.cloud
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
 Content-Type: application/json
 
-{
-    &#34;name&#34;: &#34;hello-updated&#34;,
-    &#34;method&#34;: &#34;POST&#34;,
-    &#34;path&#34;: &#34;/hello-updated&#34;,
-    &#34;code&#34;: &#34;export default (req) =&gt; ({ body: { message: \&#34;Updated lambda\&#34;, data: req.body } })&#34;
-  }</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
+{&#34;method&#34;: &#34;POST&#34;, &#34;path&#34;: &#34;/api/hello&#34;, &#34;code&#34;: &#34;write(\&#34;Hello, \&#34; + body());&#34;}</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
 import (
 	&#34;fmt&#34;
 	&#34;io&#34;
 	&#34;net/http&#34;
+	&#34;os&#34;
 	&#34;encoding/json&#34;
 	&#34;strings&#34;
 )
 
 func main() {
-	payload := map[string]any{&#34;code&#34;: &#34;export default (req) =&gt; ({ body: { message: \&#34;Updated lambda\&#34;, data: req.body } })&#34;, &#34;method&#34;: &#34;POST&#34;, &#34;name&#34;: &#34;hello-updated&#34;, &#34;path&#34;: &#34;/hello-updated&#34;}
+	payload := map[string]any{&#34;code&#34;: &#34;write(\&#34;Hello, \&#34; + body());&#34;, &#34;method&#34;: &#34;POST&#34;, &#34;path&#34;: &#34;/api/hello&#34;}
 	bodyBytes, err := json.Marshal(payload)
 	if err != nil {
 		panic(err)
 	}
 	body := string(bodyBytes)
 
-	req, err := http.NewRequest(&#34;PATCH&#34;, &#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;, strings.NewReader(body))
+	req, err := http.NewRequest(&#34;PATCH&#34;, &#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;YOUR_TOKEN&#34;)
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
 	req.Header.Set(&#34;Content-Type&#34;, &#34;application/json&#34;)
 
 	resp, err := http.DefaultClient.Do(req)
@@ -423,18 +417,19 @@ func main() {
 </code></pre></div><div class="http-request-panel" data-http-panel="php" role="tabpanel"><pre><code>&lt;?php
 // PHP 8+ with the curl extension. Save as example.php and run: php example.php
 
-$payload = [&#39;code&#39; =&gt; &#39;export default (req) =&gt; ({ body: { message: &#34;Updated lambda&#34;, data: req.body } })&#39;, &#39;method&#39; =&gt; &#39;POST&#39;, &#39;name&#39; =&gt; &#39;hello-updated&#39;, &#39;path&#39; =&gt; &#39;/hello-updated&#39;];
+$payload = [&#39;code&#39; =&gt; &#39;write(&#34;Hello, &#34; + body());&#39;, &#39;method&#39; =&gt; &#39;POST&#39;, &#39;path&#39; =&gt; &#39;/api/hello&#39;];
 $body = json_encode($payload);
 
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#39;,
+    CURLOPT_URL =&gt; &#39;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;PATCH&#39;,
     CURLOPT_POSTFIELDS =&gt; $body,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: YOUR_TOKEN&#39;,
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
         &#39;Content-Type: application/json&#39;,
     ],
 ]);
@@ -446,18 +441,20 @@ if ($response === false) {
 echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
 curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;,
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
     &#34;Content-Type&#34;: &#34;application/json&#34;,
 }
 
-payload = {&#34;code&#34;: &#34;export default (req) =&gt; ({ body: { message: \&#34;Updated lambda\&#34;, data: req.body } })&#34;, &#34;method&#34;: &#34;POST&#34;, &#34;name&#34;: &#34;hello-updated&#34;, &#34;path&#34;: &#34;/hello-updated&#34;}
+payload = {&#34;code&#34;: &#34;write(\&#34;Hello, \&#34; + body());&#34;, &#34;method&#34;: &#34;POST&#34;, &#34;path&#34;: &#34;/api/hello&#34;}
 
 response = requests.request(
     &#34;PATCH&#34;,
-    &#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;,
+    &#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;,
     headers=headers,
     json=payload
 )
@@ -465,25 +462,13 @@ response = requests.request(
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const payload = {&#34;code&#34;: &#34;export default (req) =&gt; ({ body: { message: \&#34;Updated lambda\&#34;, data: req.body } })&#34;, &#34;method&#34;: &#34;POST&#34;, &#34;name&#34;: &#34;hello-updated&#34;, &#34;path&#34;: &#34;/hello-updated&#34;};
+const payload = {&#34;code&#34;: &#34;write(\&#34;Hello, \&#34; + body());&#34;, &#34;method&#34;: &#34;POST&#34;, &#34;path&#34;: &#34;/api/hello&#34;};
 
-const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;, {
+const response = await fetch(&#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;, {
   method: &#34;PATCH&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;,
-    &#34;Content-Type&#34;: &#34;application/json&#34;
-  },
-  body: JSON.stringify(payload)
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const payload = {&#34;code&#34;: &#34;export default (req) =&gt; ({ body: { message: \&#34;Updated lambda\&#34;, data: req.body } })&#34;, &#34;method&#34;: &#34;POST&#34;, &#34;name&#34;: &#34;hello-updated&#34;, &#34;path&#34;: &#34;/hello-updated&#34;};
-
-const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;, {
-  method: &#34;PATCH&#34;,
-  headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;,
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET,
     &#34;Content-Type&#34;: &#34;application/json&#34;
   },
   body: JSON.stringify(payload)
@@ -500,18 +485,14 @@ import java.net.http.HttpResponse;
 public class Main {
     public static void main(String[] args) throws Exception {
         var body = &#34;&#34;&#34;
-{
-    &#34;name&#34;: &#34;hello-updated&#34;,
-    &#34;method&#34;: &#34;POST&#34;,
-    &#34;path&#34;: &#34;/hello-updated&#34;,
-    &#34;code&#34;: &#34;export default (req) =&gt; ({ body: { message: \&#34;Updated lambda\&#34;, data: req.body } })&#34;
-  }
+{&#34;method&#34;: &#34;POST&#34;, &#34;path&#34;: &#34;/api/hello&#34;, &#34;code&#34;: &#34;write(\&#34;Hello, \&#34; + body());&#34;}
 &#34;&#34;&#34;;
 
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;))
+            .uri(URI.create(&#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;))
             .method(&#34;PATCH&#34;, HttpRequest.BodyPublishers.ofString(body))
-            .header(&#34;X-Glue-Authentication&#34;, &#34;YOUR_TOKEN&#34;)
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
             .header(&#34;Content-Type&#34;, &#34;application/json&#34;)
             .build();
 
@@ -520,25 +501,16 @@ public class Main {
         System.out.println(response.body());
     }
 }</code></pre></div></div>
-<p>预期响应：</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>  <span style="color:#268bd2">&#34;id&#34;</span>: <span style="color:#2aa198">&#34;f3b2c1a0-1234-5678-9abc-def012345678&#34;</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span>  <span style="color:#268bd2">&#34;created_timestamp&#34;</span>: <span style="color:#2aa198">1750507200</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  <span style="color:#268bd2">&#34;owner&#34;</span>: <span style="color:#2aa198">&#34;user_123&#34;</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  <span style="color:#268bd2">&#34;project_id&#34;</span>: <span style="color:#2aa198">&#34;project_456&#34;</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>  <span style="color:#268bd2">&#34;name&#34;</span>: <span style="color:#2aa198">&#34;hello-updated&#34;</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  <span style="color:#268bd2">&#34;language&#34;</span>: <span style="color:#2aa198">&#34;javascript&#34;</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>  <span style="color:#268bd2">&#34;code&#34;</span>: <span style="color:#2aa198">&#34;export default (req) =&gt; ({ body: { message: \&#34;Updated lambda\&#34;, data: req.body } })&#34;</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>  <span style="color:#268bd2">&#34;method&#34;</span>: <span style="color:#2aa198">&#34;POST&#34;</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  <span style="color:#268bd2">&#34;path&#34;</span>: <span style="color:#2aa198">&#34;/hello-updated&#34;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>}
+<p>响应是更新后的 lambda。修改立即生效：旧的 method 和 path 不再响应。如果新的 <code>code</code> 无法编译，lambda 不会被修改，响应为 <code>400</code> 并附带错误，例如：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{<span style="color:#268bd2">&#34;error&#34;</span>: <span style="color:#2aa198">&#34;SyntaxError: (anonymous): Line 1:25 Unexpected token ;&#34;</span>}
 </span></span></code></pre>
 <h2 id="%E6%9F%A5%E7%9C%8B%20Lambda%20%E8%AF%A6%E6%83%85">查看 Lambda 详情</h2>
-<p>按 ID 获取一个 lambda：</p>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34; \
-  -H &#34;X-Glue-Authentication: YOUR_TOKEN&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /api/v0/lambdas/YOUR_LAMBDA_ID HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34; \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b HTTP/1.1
+Host: lambda.hola.cloud
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
 </code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
@@ -546,14 +518,16 @@ import (
 	&#34;fmt&#34;
 	&#34;io&#34;
 	&#34;net/http&#34;
+	&#34;os&#34;
 )
 
 func main() {
-	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;, nil)
+	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;, nil)
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;YOUR_TOKEN&#34;)
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -574,11 +548,12 @@ func main() {
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#39;,
+    CURLOPT_URL =&gt; &#39;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: YOUR_TOKEN&#39;,
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
     ],
 ]);
 
@@ -589,34 +564,28 @@ if ($response === false) {
 echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
 curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;,
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
 }
 
 response = requests.request(
     &#34;GET&#34;,
-    &#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;,
+    &#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;,
     headers=headers
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;, {
+const response = await fetch(&#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;, {
   method: &#34;GET&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;
-  }
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET
   }
 });
 
@@ -631,9 +600,10 @@ import java.net.http.HttpResponse;
 public class Main {
     public static void main(String[] args) throws Exception {
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;))
+            .uri(URI.create(&#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;))
             .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
-            .header(&#34;X-Glue-Authentication&#34;, &#34;YOUR_TOKEN&#34;)
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -641,11 +611,14 @@ public class Main {
         System.out.println(response.body());
     }
 }</code></pre></div></div>
-<h2 id="%E5%88%97%E5%87%BA%E6%89%80%E6%9C%89%20Lambdas">列出所有 Lambdas</h2>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/api/v0/lambdas&#34; \
-  -H &#34;X-Glue-Authentication: YOUR_TOKEN&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /api/v0/lambdas HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
+<h2 id="%E5%88%97%E5%87%BA%E6%89%80%E6%9C%89%20Lambda">列出所有 Lambda</h2>
+<p>列出项目的 lambda（不含代码）：</p>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://lambda.hola.cloud/api/v0/lambdas&#34; \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /api/v0/lambdas HTTP/1.1
+Host: lambda.hola.cloud
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
 </code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
@@ -653,14 +626,16 @@ import (
 	&#34;fmt&#34;
 	&#34;io&#34;
 	&#34;net/http&#34;
+	&#34;os&#34;
 )
 
 func main() {
-	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://api.hola.cloud/api/v0/lambdas&#34;, nil)
+	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://lambda.hola.cloud/api/v0/lambdas&#34;, nil)
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;YOUR_TOKEN&#34;)
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -681,11 +656,12 @@ func main() {
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://api.hola.cloud/api/v0/lambdas&#39;,
+    CURLOPT_URL =&gt; &#39;https://lambda.hola.cloud/api/v0/lambdas&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: YOUR_TOKEN&#39;,
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
     ],
 ]);
 
@@ -696,34 +672,28 @@ if ($response === false) {
 echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
 curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;,
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
 }
 
 response = requests.request(
     &#34;GET&#34;,
-    &#34;https://api.hola.cloud/api/v0/lambdas&#34;,
+    &#34;https://lambda.hola.cloud/api/v0/lambdas&#34;,
     headers=headers
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas&#34;, {
+const response = await fetch(&#34;https://lambda.hola.cloud/api/v0/lambdas&#34;, {
   method: &#34;GET&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;
-  }
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET
   }
 });
 
@@ -738,9 +708,10 @@ import java.net.http.HttpResponse;
 public class Main {
     public static void main(String[] args) throws Exception {
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://api.hola.cloud/api/v0/lambdas&#34;))
+            .uri(URI.create(&#34;https://lambda.hola.cloud/api/v0/lambdas&#34;))
             .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
-            .header(&#34;X-Glue-Authentication&#34;, &#34;YOUR_TOKEN&#34;)
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -749,11 +720,12 @@ public class Main {
     }
 }</code></pre></div></div>
 <h2 id="%E5%88%A0%E9%99%A4%20Lambda">删除 Lambda</h2>
-<p>永久删除一个 lambda：</p>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X DELETE &#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34; \
-  -H &#34;X-Glue-Authentication: YOUR_TOKEN&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>DELETE /api/v0/lambdas/YOUR_LAMBDA_ID HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X DELETE &#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34; \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>DELETE /api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b HTTP/1.1
+Host: lambda.hola.cloud
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
 </code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
@@ -761,14 +733,16 @@ import (
 	&#34;fmt&#34;
 	&#34;io&#34;
 	&#34;net/http&#34;
+	&#34;os&#34;
 )
 
 func main() {
-	req, err := http.NewRequest(&#34;DELETE&#34;, &#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;, nil)
+	req, err := http.NewRequest(&#34;DELETE&#34;, &#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;, nil)
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;YOUR_TOKEN&#34;)
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -789,11 +763,12 @@ func main() {
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#39;,
+    CURLOPT_URL =&gt; &#39;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;DELETE&#39;,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: YOUR_TOKEN&#39;,
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
     ],
 ]);
 
@@ -804,34 +779,28 @@ if ($response === false) {
 echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
 curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;,
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
 }
 
 response = requests.request(
     &#34;DELETE&#34;,
-    &#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;,
+    &#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;,
     headers=headers
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;, {
+const response = await fetch(&#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;, {
   method: &#34;DELETE&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;
-  }
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;, {
-  method: &#34;DELETE&#34;,
-  headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;YOUR_TOKEN&#34;
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET
   }
 });
 
@@ -846,9 +815,10 @@ import java.net.http.HttpResponse;
 public class Main {
     public static void main(String[] args) throws Exception {
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://api.hola.cloud/api/v0/lambdas/YOUR_LAMBDA_ID&#34;))
+            .uri(URI.create(&#34;https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b&#34;))
             .method(&#34;DELETE&#34;, HttpRequest.BodyPublishers.noBody())
-            .header(&#34;X-Glue-Authentication&#34;, &#34;YOUR_TOKEN&#34;)
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -856,7 +826,9 @@ public class Main {
         System.out.println(response.body());
     }
 }</code></pre></div></div>
-<p>删除成功后会返回已删除 lambda 的 API 响应或确认 payload，具体取决于已部署的 API 版本。</p>
+<p>响应是被删除的 lambda，其路由立即停止响应。</p>
+<h2 id="%E6%9D%83%E9%99%90">权限</h2>
+<p>项目的任何身份都可以读取和运行其 lambda；创建、更新和删除需要 owner 角色。其他项目的 lambda 返回 <code>403 forbidden</code>。所有端点和错误见 <a href="../api-reference/">API 参考</a>。</p>
 
 
     <div id="comments-section">
@@ -889,10 +861,13 @@ public class Main {
 <a href="#%E6%9F%A5%E7%9C%8B%20Lambda%20%E8%AF%A6%E6%83%85">查看 Lambda 详情</a>
 </div>
 <div class="index-h2">
-<a href="#%E5%88%97%E5%87%BA%E6%89%80%E6%9C%89%20Lambdas">列出所有 Lambdas</a>
+<a href="#%E5%88%97%E5%87%BA%E6%89%80%E6%9C%89%20Lambda">列出所有 Lambda</a>
 </div>
 <div class="index-h2">
 <a href="#%E5%88%A0%E9%99%A4%20Lambda">删除 Lambda</a>
+</div>
+<div class="index-h2">
+<a href="#%E6%9D%83%E9%99%90">权限</a>
 </div>
 </div>
 </div>

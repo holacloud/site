@@ -1,30 +1,37 @@
-# OpenAPI Specification
+# Especificación OpenAPI
 
-Devuelve la especificación OpenAPI del servicio Run.
+Devuelve el documento OpenAPI 3.1 generado a partir de las rutas de Run. No necesita credenciales.
 
-## Solicitud
+## Petición
 
 ```http
 GET /openapi.json
+Host: run.hola.cloud
 ```
 
-## Ejemplo
-
 ```bash
-curl "https://api.hola.cloud/openapi.json"
+curl "https://run.hola.cloud/openapi.json"
 ```
 
 ## Respuesta
 
-Devuelve la especificación OpenAPI como JSON.
-
 ```json
 {
-  "openapi": "3.0.0",
+  "openapi": "3.1.0",
   "info": {
-    "title": "HolaCloud Run API",
-    "version": "1.0.0"
+    "title": "HolaRun",
+    "version": "1"
   },
-  "paths": {}
+  "servers": [
+    {"url": "https://run.hola.cloud"},
+    {"url": "http://run.hola.cloud"}
+  ],
+  "paths": {
+    "/api/service/images": {
+      "get": {"operationId": "ServiceImages", "responses": {}}
+    }
+  }
 }
 ```
+
+Aquí el documento aparece recortado. Lista las rutas y los métodos, pero no los cuerpos de petición y respuesta: esta referencia los describe.

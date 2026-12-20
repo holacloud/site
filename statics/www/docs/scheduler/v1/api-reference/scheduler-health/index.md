@@ -1,43 +1,26 @@
-# Scheduler Health
+# Scheduler health
 
-Returns the health status of a scheduler.
+`GET /schedulers/{scheduler-id}/health`
 
-## Authentication
+Returns the number of scheduled and in-flight tasks of a scheduler. Requires a project credential (see [Authentication](/docs/scheduler/v1/api-reference/)).
 
-This endpoint is public. No authentication required.
-
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| id | string | The unique identifier of the scheduler |
-
-## Example Request
+## Example
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/health"
+curl "https://scheduler.hola.cloud/schedulers/jobs/health" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`:
 
 ```json
-{
-  "status": "ok",
-  "ready": true,
-  "scheduled": 3,
-  "inflight": 1,
-  "scheduler_id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-}
+{"status": "ok", "ready": true, "scheduled": 4, "inflight": 1, "scheduler_id": "jobs"}
 ```
 
-## Error Codes
+## Errors
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 404 | not_found | Scheduler not found |
-| 500 | internal_error | Internal server error |
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `validation_error` | Invalid scheduler id |
+| 404 | `not_found` | The scheduler does not exist |

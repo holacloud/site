@@ -1,18 +1,42 @@
-# Obtener Bucket
+# Obtener bucket
 
-Obtiene un bucket por ID para el usuario autenticado.
+`GET /v1/buckets/{bucket_id}` devuelve un bucket del proyecto del llamante.
 
 ## Autenticación
 
-Requiere `X-Glue-Authentication`.
+Cualquier identidad del proyecto. Consulta [Autenticación](/es/docs/files/v1/api-reference/).
 
-## Solicitud
+## Parámetros de ruta
+
+| Parámetro | Descripción |
+|-----------|-------------|
+| `bucket_id` | Id del bucket |
+
+## Petición
 
 ```bash
-curl "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Respuesta
 
-Objeto bucket con `id`, `project_id`, `created_timestamp`, `owners`, `name` y `description`.
+```json
+{
+  "id": "bucket-550e8400-e29b-41d4-a716-446655440000",
+  "project_id": "project-123",
+  "created_timestamp": 1782045600000000000,
+  "owners": ["user-123"],
+  "name": "assets",
+  "description": "Static assets of my app"
+}
+```
+
+## Errores
+
+| Estado | Descripción |
+|--------|-------------|
+| 401 | `unauthenticated`: sin credencial válida |
+| 404 | `NotFound`: el bucket no existe o pertenece a otro proyecto |
+| 500 | Error de almacenamiento |

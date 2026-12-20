@@ -1,51 +1,43 @@
 # 获取 Lambda
 
-按 ID 获取指定 lambda。
+`GET /api/v0/lambdas/{lambda_id}` 返回一个 lambda，包括其代码。
 
-## 认证
+Lambda 所属项目的任何身份都可以读取它。参见[认证](../)。
 
-需要 `X-Glue-Authentication`。
+## 路径参数
 
-## Path 参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
+| 参数 | 类型 | 说明 |
+|-----------|------|-------------|
 | `lambda_id` | string | Lambda 标识符 |
-
-## HTTP 请求
-
-```http
-GET /api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789 HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
 
 ## 示例
 
 ```bash
-curl -X GET "https://api.hola.cloud/api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## 响应
 
 ```json
 {
-  "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-  "created_timestamp": 1751378400,
-  "owner": "user_123",
-  "project_id": "project_456",
-  "name": "hello-world",
+  "id": "6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b",
+  "created_timestamp": 1766223000123456789,
+  "owner": "user-123",
+  "project_id": "project-123",
+  "name": "hello",
   "language": "javascript",
-  "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })",
+  "code": "write(\"Hello, \" + (query(\"name\") || \"world\"));",
   "method": "GET",
-  "path": "/hello-world"
+  "path": "/api/hello"
 }
 ```
 
-## 错误码
+## 错误
 
-| 代码 | 描述 |
-|------|------|
-| 401 | 认证缺失或无效 |
-| 404 | Lambda 未找到 |
+| 状态 | 响应体 | 原因 |
+|--------|------|-------|
+| 401 | `{"error": {"code": "unauthenticated", ...}}` | 没有凭证 |
+| 403 | `{"error": {"code": "forbidden", ...}}` | Lambda 属于其他项目 |
+| 404 | `{"error": "Lambda '<id>' not found"}` | 没有该 id 的 lambda |

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh">
 <head>
-    <title>安全对象存储服务</title>
+    <title>为你的项目提供文件存储</title>
     <meta name="description" content="inceptiondb">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="canonical" href="https://hola.cloud/zh/files/">
@@ -111,11 +111,11 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">📁 Files</div>
-        <h1>安全对象存储服务</h1>
-        <p>Files 提供用于 bucket 以及文件上传、下载、列表、元数据和删除的 REST API。</p>
+        <h1>为你的项目提供文件存储</h1>
+        <p>Files 将文件存储在属于你的项目的 bucket 中，提供简单的 HTTP API，并可在你自己的域名上通过 bucket 提供网站。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
-            <a class="button button-secondary" href="/docs/files/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
+            <a class="button button-secondary" href="/zh/docs/files/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
         </div>
     </div>
 </section>
@@ -125,33 +125,37 @@
         <div class="section-header">
             <div class="section-kicker">Files</div>
             <h2 id="%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD">核心功能</h2>
-            <p>使用 bucket 组织文件，并通过简单的 HTTP endpoint 访问它们。</p>
+            <p>使用 bucket 组织文件，并通过普通的 HTTP 请求访问它们。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Bucket%20API">Bucket API</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">创建、列出、读取和删除带名称与描述的 bucket。</p>
+            <h3 id="%E6%8C%89%E9%A1%B9%E7%9B%AE%E5%88%92%E5%88%86%E7%9A%84%20bucket">按项目划分的 bucket</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">bucket 属于创建它的凭证所在的项目；项目的任何身份都可以读取它们。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C">文件操作</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">在 bucket 中上传、下载、列出、查看和删除文件。</p>
+            <h3 id="%E8%A7%84%E8%8C%83%E7%9A%84%20HTTP">规范的 HTTP</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">下载带有 <code>ETag</code>、<code>Last-Modified</code> 和正确的 <code>Content-Type</code>，并支持条件请求和 <code>Range</code> 请求。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="%E5%AD%98%E5%82%A8%E7%9A%84%E5%85%83%E6%95%B0%E6%8D%AE">存储的元数据</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">API 会返回大小、MIME 类型、时间戳和内容哈希。</p>
+            <h3 id="%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99">静态网站</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 <code>static</code> router 在你自己的 host 上将 bucket 发布为网站，也支持单页应用。</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">快速开始</div>
             <h2 id="%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</h2>
-            <p>使用 API 在几秒内开始使用 Files。</p>
+            <p>使用项目 API 密钥创建 bucket。</p>
         </div>
-        <div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X POST https://files.hola.cloud/v1/buckets \
-  -H &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}&#39; \
+        <div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X POST https://files.hola.cloud/v1/buckets \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+  -H &#34;Content-Type: application/json&#34; \
   -d &#39;{&#34;name&#34;:&#34;my-bucket&#34;,&#34;description&#34;:&#34;Uploads for my app&#34;}&#39;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>POST /v1/buckets HTTP/1.1
 Host: files.hola.cloud
-X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
+Content-Type: application/json
 
 {&#34;name&#34;:&#34;my-bucket&#34;,&#34;description&#34;:&#34;Uploads for my app&#34;}</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
@@ -160,6 +164,7 @@ import (
 	&#34;fmt&#34;
 	&#34;io&#34;
 	&#34;net/http&#34;
+	&#34;os&#34;
 	&#34;encoding/json&#34;
 	&#34;strings&#34;
 )
@@ -176,7 +181,9 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;)
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
+	req.Header.Set(&#34;Content-Type&#34;, &#34;application/json&#34;)
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -205,7 +212,9 @@ curl_setopt_array($ch, [
     CURLOPT_CUSTOMREQUEST =&gt; &#39;POST&#39;,
     CURLOPT_POSTFIELDS =&gt; $body,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}&#39;,
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
+        &#39;Content-Type: application/json&#39;,
     ],
 ]);
 
@@ -216,10 +225,13 @@ if ($response === false) {
 echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
 curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;,
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
+    &#34;Content-Type&#34;: &#34;application/json&#34;,
 }
 
 payload = {&#34;description&#34;: &#34;Uploads for my app&#34;, &#34;name&#34;: &#34;my-bucket&#34;}
@@ -239,19 +251,9 @@ const payload = {&#34;description&#34;: &#34;Uploads for my app&#34;, &#34;name&
 const response = await fetch(&#34;https://files.hola.cloud/v1/buckets&#34;, {
   method: &#34;POST&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;
-  },
-  body: JSON.stringify(payload)
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const payload = {&#34;description&#34;: &#34;Uploads for my app&#34;, &#34;name&#34;: &#34;my-bucket&#34;};
-
-const response = await fetch(&#34;https://files.hola.cloud/v1/buckets&#34;, {
-  method: &#34;POST&#34;,
-  headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET,
+    &#34;Content-Type&#34;: &#34;application/json&#34;
   },
   body: JSON.stringify(payload)
 });
@@ -273,7 +275,9 @@ public class Main {
         var request = HttpRequest.newBuilder()
             .uri(URI.create(&#34;https://files.hola.cloud/v1/buckets&#34;))
             .method(&#34;POST&#34;, HttpRequest.BodyPublishers.ofString(body))
-            .header(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;)
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
+            .header(&#34;Content-Type&#34;, &#34;application/json&#34;)
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -285,33 +289,33 @@ public class Main {
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">用例</div>
             <h2 id="%E5%B8%B8%E8%A7%81%E7%94%A8%E4%BE%8B">常见用例</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="%E5%BE%AE%E6%9C%8D%E5%8A%A1%E7%BC%96%E6%8E%92">微服务编排</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99">静态网站</h3>
+            <p style="margin: 0; line-height: 1.6;">上传网站的构建产物，并通过 <code>static</code> router 在你的域名上提供服务。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E8%87%AA%E5%8A%A8%E5%8C%96">数据管道自动化</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="%E7%94%A8%E6%88%B7%E4%B8%8A%E4%BC%A0">用户上传</h3>
+            <p style="margin: 0; line-height: 1.6;">存储应用收到的图片和文档，并连同其哈希和类型一起提供下载。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%E6%9E%B6%E6%9E%84">事件驱动架构</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="%E4%BE%9B%20lambda%20%E4%BD%BF%E7%94%A8%E7%9A%84%E6%96%87%E4%BB%B6">供 lambda 使用的文件</h3>
+            <p style="margin: 0; line-height: 1.6;">lambda 和容器使用其 workload 凭证读取所在项目的 bucket，无需 API 密钥。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="%E5%90%8E%E7%AB%AF%20API%20%E5%BC%80%E5%8F%91">后端 API 开发</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="%E4%BB%8E%20CI%20%E9%83%A8%E7%BD%B2">从 CI 部署</h3>
+            <p style="margin: 0; line-height: 1.6;">在 CI 中使用项目 API 密钥上传文件；hola CLI 只上传发生变化的文件。</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Files.</p>
+            <h2 id="%E5%87%86%E5%A4%87%E5%A5%BD%E5%BC%80%E5%A7%8B%E4%BA%86%E5%90%97%EF%BC%9F">准备好开始了吗？</h2>
+            <p>浏览文档，或打开控制台创建你的第一个 bucket。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
-                <a class="button button-secondary" href="/docs/files/">文档中心</a>
+                <a class="button button-secondary" href="/zh/docs/files/">文档中心</a>
             </div>
         </div>
     </section>
@@ -342,13 +346,13 @@ public class Main {
 <a href="#%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD">核心功能</a>
 </div>
 <div class="index-h3">
-<a href="#Bucket%20API">Bucket API</a>
+<a href="#%E6%8C%89%E9%A1%B9%E7%9B%AE%E5%88%92%E5%88%86%E7%9A%84%20bucket">按项目划分的 bucket</a>
 </div>
 <div class="index-h3">
-<a href="#%E6%96%87%E4%BB%B6%E6%93%8D%E4%BD%9C">文件操作</a>
+<a href="#%E8%A7%84%E8%8C%83%E7%9A%84%20HTTP">规范的 HTTP</a>
 </div>
 <div class="index-h3">
-<a href="#%E5%AD%98%E5%82%A8%E7%9A%84%E5%85%83%E6%95%B0%E6%8D%AE">存储的元数据</a>
+<a href="#%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99">静态网站</a>
 </div>
 <div class="index-h2">
 <a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a>
@@ -357,19 +361,19 @@ public class Main {
 <a href="#%E5%B8%B8%E8%A7%81%E7%94%A8%E4%BE%8B">常见用例</a>
 </div>
 <div class="index-h3">
-<a href="#%E5%BE%AE%E6%9C%8D%E5%8A%A1%E7%BC%96%E6%8E%92">微服务编排</a>
+<a href="#%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99">静态网站</a>
 </div>
 <div class="index-h3">
-<a href="#%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E8%87%AA%E5%8A%A8%E5%8C%96">数据管道自动化</a>
+<a href="#%E7%94%A8%E6%88%B7%E4%B8%8A%E4%BC%A0">用户上传</a>
 </div>
 <div class="index-h3">
-<a href="#%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%E6%9E%B6%E6%9E%84">事件驱动架构</a>
+<a href="#%E4%BE%9B%20lambda%20%E4%BD%BF%E7%94%A8%E7%9A%84%E6%96%87%E4%BB%B6">供 lambda 使用的文件</a>
 </div>
 <div class="index-h3">
-<a href="#%E5%90%8E%E7%AB%AF%20API%20%E5%BC%80%E5%8F%91">后端 API 开发</a>
+<a href="#%E4%BB%8E%20CI%20%E9%83%A8%E7%BD%B2">从 CI 部署</a>
 </div>
 <div class="index-h2">
-<a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>
+<a href="#%E5%87%86%E5%A4%87%E5%A5%BD%E5%BC%80%E5%A7%8B%E4%BA%86%E5%90%97%EF%BC%9F">准备好开始了吗？</a>
 </div>
 </div>
 </div>

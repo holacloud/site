@@ -1,57 +1,31 @@
-# 列出 Lambdas
+# 列出 Lambda
 
-列出属于已认证账户的 lambdas。
+`GET /api/v0/lambdas` 列出调用方项目的 lambda，不含其代码。没有分页。
 
-## 认证
-
-需要 `X-Glue-Authentication`。
-
-## HTTP 请求
-
-```http
-GET /api/v0/lambdas HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
+不带 `X-Project` 的会话会得到调用方在项目功能出现之前创建的 lambda（已弃用）。参见[认证](../)。
 
 ## 示例
 
 ```bash
-curl -X GET "https://api.hola.cloud/api/v0/lambdas" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl "https://lambda.hola.cloud/api/v0/lambdas" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## 响应
 
 ```json
 [
-  {
-    "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-    "created_timestamp": 1751378400,
-    "owner": "user_123",
-    "project_id": "project_456",
-    "name": "hello-world",
-    "language": "javascript",
-    "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })",
-    "method": "GET",
-    "path": "/hello-world"
-  },
-  {
-    "id": "a2b3c4d5-e6f7-8901-bcde-f12345678901",
-    "created_timestamp": 1750408200,
-    "owner": "user_123",
-    "project_id": "project_456",
-    "name": "site-style",
-    "language": "static-css",
-    "code": "body { color: #111; }",
-    "method": "GET",
-    "path": "/site.css"
-  }
+  {"id": "6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b", "name": "hello", "method": "GET", "path": "/api/hello"},
+  {"id": "0d9e8f7a-6b5c-4d3e-2f1a-0b9c8d7e6f5a", "name": "calc", "method": "POST", "path": "/api/calc"}
 ]
 ```
 
-## 错误码
+代码和其他字段请使用[获取 Lambda](../get-lambda/)。
 
-| 代码 | 描述 |
-|------|------|
-| 401 | 认证缺失或无效 |
+## 错误
+
+| 状态 | Code | 原因 |
+|--------|------|-------|
+| 401 | `unauthenticated` | 没有凭证 |
+| 403 | `project_required` | 没有项目的 API 密钥或 workload |

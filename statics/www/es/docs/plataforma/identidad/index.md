@@ -77,6 +77,7 @@ Tu propio código también recibe la identidad verificada:
 | Config | Configuraciones `v0` (`v1` guarda las preferencias de cada usuario) |
 | Scheduler | Schedulers: cada proyecto tiene su propio espacio de nombres |
 | Queues | Colas: cada proyecto tiene su propio espacio de nombres, así que dos proyectos pueden tener cada uno una cola `jobs` |
+| KVNode | Colecciones: cada proyecto tiene su propio espacio de nombres |
 
 Las reglas son las mismas en todas partes:
 

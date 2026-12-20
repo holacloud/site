@@ -1,51 +1,52 @@
+# 获取 Logger
 
-# Get Logger
-
-根据 ID 获取特定日志记录器的详细信息。
-
-## 认证
-
-需要管理凭据：
-
-- `Api-Key` — 您的 API 密钥
-- `Api-Secret` — 您的 API 密钥密码
-
-## 路径参数
-
-| 参数 | 描述 |
-|------|-------------|
-| `id` | 日志记录器的唯一标识符 |
-
-## 请求
+`GET /v1/loggers/{id}` 返回调用方项目中的一个 logger。对于被平台封禁的 logger 也可用，以便查看 `banned`。
 
 ```bash
-curl "https://api.hola.cloud/v1/loggers/logger_xyz789" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET"
-```
-
-```http
-GET /v1/loggers/logger_xyz789 HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
+curl "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## 响应
 
 ```json
 {
-  "id": "logger_xyz789",
-  "name": "my-app-logger",
-  "secret": "lgs_abc123def456",
-  "created_at": "2025-06-20T14:22:00Z"
+  "id": "logger-5f0c2b9e-8f3a-4c41-9d0e-2a7b6c1d3e4f",
+  "name": "app",
+  "creation_date": "2026-12-20T10:00:00Z",
+  "owners": ["user-123"],
+  "api_keys": [],
+  "usage": {
+    "bytes_sent": 11,
+    "bytes_received": 17,
+    "bytes_filtered": 17,
+    "num_ingests": 1,
+    "num_filters": 1
+  },
+  "project_id": "project-123",
+  "kind": "manual",
+  "archive_limit": 1073741824,
+  "archive": {
+    "bytes": 0,
+    "limit": 1073741824,
+    "blocks": 0
+  }
 }
 ```
 
-## 错误代码
+| 字段 | 描述 |
+|-------|-------------|
+| `kind` | `project`（项目 logger）或 `manual` |
+| `usage` | 自 logger 创建以来的字节数和请求数 |
+| `archive_limit` | 磁盘上保留的归档字节数 |
+| `archive` | 已使用的归档：字节数和块数 |
+| `banned` | 仅当平台封禁了该 logger 时出现：`date`、`reason`、`by` |
+| `owners`、`api_keys` | 已弃用的 logger 级访问 |
 
-| 代码 | 描述 |
-|------|------|
-| 401 | 缺少或无效的 API 凭据 |
-| 403 | API 凭据无权访问此日志记录器 |
-| 404 | 日志记录器未找到 |
+## 错误
+
+| 状态码 | 何时 |
+|--------|------|
+| 401 | 没有凭证 |
+| 403 | logger 属于其他项目 |

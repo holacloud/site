@@ -1,50 +1,50 @@
-# Listar Schedulers
+# Listar schedulers
 
-Devuelve una lista de todos los schedulers.
+`GET /schedulers`
 
-## Autenticación
+Lista los schedulers del proyecto, ordenados por id. Requiere una credencial del proyecto (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Este endpoint es público. No requiere autenticación.
+## Parámetros de consulta
 
-## Parámetros de Consulta
+| Parámetro | Descripción |
+|-----------|-------------|
+| `search` (o `q`) | Opcional. Deja los schedulers cuyo id, nombre visible o descripción contiene el texto (sin distinguir mayúsculas) |
 
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| search | string | Filtrar schedulers por nombre (coincidencia parcial) |
-| q | string | Consulta de búsqueda general |
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl "https://api.hola.cloud/schedulers?search=mi"
+curl "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`:
 
 ```json
 {
+  "default_scheduler_id": "default",
   "schedulers": [
     {
-      "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-      "display_name": "mi-scheduler",
+      "id": "default",
+      "project_id": "project-123",
       "ready": true,
-      "scheduled": 5,
+      "scheduled": 0,
       "inflight": 0,
-      "created_at": "2025-06-20T10:00:00Z",
-      "updated_at": "2025-06-21T08:30:00Z"
+      "created_at": "2026-12-20T09:00:00Z",
+      "updated_at": "2026-12-20T09:00:00Z"
+    },
+    {
+      "id": "jobs",
+      "project_id": "project-123",
+      "ready": true,
+      "scheduled": 4,
+      "inflight": 1,
+      "display_name": "Background jobs",
+      "created_at": "2026-12-20T10:00:00Z",
+      "updated_at": "2026-12-20T10:00:00Z"
     }
-  ],
-  "total": 1
+  ]
 }
 ```
 
-## Códigos de Error
-
-| Estado | Código | Descripción |
-|--------|--------|-------------|
-| 500 | internal_error | Error interno del servidor |
+El scheduler `default` del proyecto se crea la primera vez que se lista o se usa.

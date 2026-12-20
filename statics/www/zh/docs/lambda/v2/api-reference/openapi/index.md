@@ -1,54 +1,28 @@
 # OpenAPI 规范
 
-返回 Lambda API 的 OpenAPI 规范文档。
-
-## 认证
-
-需要 `X-Glue-Authentication`。
-
-## HTTP 请求
-
-```http
-GET /api/v0/openapi HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
+`GET /openapi` 返回根据 Lambda API 的路由生成的 OpenAPI 3.0 文档。它不需要凭证。
 
 ## 示例
 
 ```bash
-curl -X GET "https://api.hola.cloud/api/v0/openapi" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl "https://lambda.hola.cloud/openapi"
 ```
 
 ## 响应
 
-返回完整的 OpenAPI 规范 JSON 文档。
+节选：
 
 ```json
 {
-  "openapi": "3.0.3",
-  "info": {
-    "title": "Lambda API",
-    "version": "1.0.0"
-  },
-  "paths": {
-    "/api/v0/lambdas": {
-      "get": {
-        "summary": "List lambdas",
-        "responses": {
-          "200": {
-            "description": "List of lambdas"
-          }
-        }
-      }
-    }
-  }
+    "openapi": "3.0.0",
+    "info": {"version": "1", "title": "Gopress"},
+    "servers": [{"url": "https://fincaman.dataless.io"}],
+    "paths": {
+        "/api/v0/lambdas": {"get": {"operationId": "ListLambdas"}, "post": {"operationId": "CreateLambda"}},
+        "/api/v0/lambdas/{lambda_id}": {"get": {"operationId": "GetLambda"}}
+    },
+    "components": {"schemas": {}}
 }
 ```
 
-## 错误码
-
-| 代码 | 描述 |
-|------|------|
-| 401 | 认证缺失或无效 |
+该文档是自动生成的，并不完整：其中的 `info` 和 `servers` 是占位值（请使用 `https://lambda.hola.cloud`），也没有描述响应和错误。本参考才是该 API 的权威说明。

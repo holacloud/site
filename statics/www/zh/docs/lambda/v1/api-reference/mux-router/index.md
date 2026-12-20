@@ -1,45 +1,35 @@
-# Mux Router
+# Mux 预览
 
-通过带所有者范围的 path 路由公开请求。不需要认证。
+`/mux/{project_id}/*` 在 Lambda API host 上提供项目的路由，按与项目 host 相同的方式匹配 method 和 path：`/mux/project-123/api/hello` 由路径为 `/api/hello` 的 lambda 提供。控制台编辑器用它来预览 lambda。
 
-mux 路由为 `/mux/{owner_id}/*`。剩余 path 会转发给所有者的 lambda 路由逻辑。
+它被刻意限制，因为它运行在 Lambda API 的源（origin）上，访问者的会话在那里有效：
 
-## Path 参数
+- 它需要**用户会话**（控制台 cookie）。使用 API 密钥或 workload 时，每个匹配的路由都返回 `403`。
+- 它只提供**调用用户自己创建的** lambda。由他人创建的 lambda 的路由返回 `403 forbidden`，并提示使用项目域名。
 
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| `owner_id` | string | 所有者标识符 |
-| `*` | path | 转发到所有者范围的剩余 path |
+要调用项目的 lambda，请使用项目的 host（参见[调用 Lambda 函数](../../invoking-functions/)）。
 
-## HTTP 请求
+## 路径参数
 
-```http
-GET /mux/user_123/hello-world HTTP/1.1
-Host: api.hola.cloud
-```
+| 参数 | 类型 | 说明 |
+|-----------|------|-------------|
+| `project_id` | string | 项目 id（对于在项目功能出现之前创建的 lambda，为 owner 的用户 id） |
+| `*` | path | 路由路径 |
 
 ## 示例
 
 ```bash
-curl -X GET "https://api.hola.cloud/mux/user_123/hello-world"
+curl "https://lambda.hola.cloud/mux/project-123/api/hello?name=Ana" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
 ```
 
 ## 响应
 
-响应由所有者路由选中的 lambda 产生。
+Lambda 自身的响应。没有 lambda 匹配时，返回空的 `200`；项目没有任何 lambda 时，返回 `200` 和文本 `Owner id '<project_id>' does not exist`。
 
-```json
-{
-  "body": {
-    "message": "Hello from mux",
-    "path": "/hello-world"
-  }
-}
-```
+## 错误
 
-## 错误码
-
-| 代码 | 描述 |
-|------|------|
-| 404 | 所有者或 lambda 路由未找到 |
-| 500 | Lambda 执行错误 |
+| 状态 | Code | 原因 |
+|--------|------|-------|
+| 401 | `unauthenticated` | 没有凭证 |
+| 403 | `forbidden` | 匹配到的 lambda 不是调用用户创建的 |

@@ -1,73 +1,59 @@
 # Crear Lambda
 
-Crea una lambda con código fuente o contenido estático y metadatos de ruta.
+`POST /api/v0/lambdas` crea una lambda en el proyecto del llamante. Su ruta se sirve en los hosts del proyecto al momento.
 
-## Autenticación
+Requiere el rol owner en el proyecto (las API keys del proyecto lo tienen). Consulta [Autenticación](../).
 
-Requiere `X-Glue-Authentication`.
-
-## Cuerpo de la Solicitud
+## Cuerpo de la Petición
 
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
-| `name` | string | Nombre legible de la lambda |
-| `language` | string | `javascript`, `static-html`, `static-css` o `static-js` |
-| `code` | string | Código fuente o contenido estático |
-| `method` | string | Método HTTP para la ruta de la lambda |
-| `path` | string | Path HTTP para la ruta de la lambda |
+| `name` | string | Nombre de la lambda |
+| `language` | string | `javascript` (por defecto: cualquier otro valor), `static-html`, `static-css` o `static-js` |
+| `code` | string | Código JavaScript o contenido estático |
+| `method` | string | Método HTTP de su ruta (`GET`, `POST`...), o `*` para cualquier método |
+| `path` | string | Ruta HTTP, como `/api/items/{id}` |
 
-## Solicitud HTTP
-
-```http
-POST /api/v0/lambdas HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: TU_TOKEN
-Content-Type: application/json
-
-{
-  "name": "hello-world",
-  "language": "javascript",
-  "method": "GET",
-  "path": "/hello-world",
-  "code": "export default (req) => ({ body: { message: 'Hello, World!' } })"
-}
-```
+Ningún campo es obligatorio, pero una lambda sin `method` o sin `path` no se sirve en los hosts del proyecto. El código no se comprueba aquí: una lambda `javascript` que no compila responde `500` en su ruta (`PATCH` sí lo comprueba).
 
 ## Ejemplo
 
 ```bash
-curl -X POST "https://api.hola.cloud/api/v0/lambdas" \
-  -H "X-Glue-Authentication: TU_TOKEN" \
+curl -X POST "https://lambda.hola.cloud/api/v0/lambdas" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "hello-world",
+    "name": "hello",
     "language": "javascript",
     "method": "GET",
-    "path": "/hello-world",
-    "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })"
+    "path": "/api/hello",
+    "code": "write(\"Hello, \" + (query(\"name\") || \"world\"));"
   }'
 ```
 
 ## Respuesta
 
+`200` con la nueva lambda:
+
 ```json
 {
-  "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-  "created_timestamp": 1751378400,
-  "owner": "user_123",
-  "project_id": "project_456",
-  "name": "hello-world",
+  "id": "6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b",
+  "created_timestamp": 1766223000123456789,
+  "owner": "user-123",
+  "project_id": "project-123",
+  "name": "hello",
   "language": "javascript",
-  "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })",
+  "code": "write(\"Hello, \" + (query(\"name\") || \"world\"));",
   "method": "GET",
-  "path": "/hello-world"
+  "path": "/api/hello"
 }
 ```
 
-## Códigos de Error
+## Errores
 
-| Código | Descripción |
-|--------|-------------|
-| 400 | Campos requeridos faltantes o inválidos |
-| 401 | Autenticación faltante o inválida |
-| 409 | Ya existe una lambda con el mismo nombre |
+| Estado | Código | Causa |
+|--------|--------|-------|
+| 401 | `unauthenticated` | Sin credenciales |
+| 403 | `project_required` | Una API key o un workload sin proyecto |
+| 403 | `forbidden` | El llamante no tiene el rol owner en el proyecto |

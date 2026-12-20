@@ -1,20 +1,30 @@
-# Get User Config
+# Get user preferences
 
-Retrieve the authenticated user's config entries map.
+`GET /v1/config` returns the preferences object of the session's user, `{}` if nothing was stored yet. It is the same object in every project.
 
 ## Authentication
 
-Requires `X-Glue-Authentication`.
+A console session (with or without `X-Project`). API keys and workload credentials get `403 user_required`. See [Authentication](/docs/config/v1/api-reference/).
+
+## Request
 
 ```bash
-curl "https://api.hola.cloud/v1/config" \
-  -H "X-Glue-Authentication: YOUR_GLUE_TOKEN"
+curl "https://config.hola.cloud/v1/config" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
 ```
+
+## Response
 
 ```json
 {
-  "entries": {
-    "feature.newCheckout": true
-  }
+  "sidebar": {"collapsed": true},
+  "theme": "dark"
 }
 ```
+
+## Errors
+
+| Status | Description |
+|--------|-------------|
+| 401 | `unauthenticated`: no valid credential |
+| 403 | `user_required`: not a user session |

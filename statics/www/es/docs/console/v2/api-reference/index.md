@@ -1,18 +1,14 @@
-# Referencia de la API de la Consola
+# Referencia de API de la Consola
 
-La Consola expone un conjunto de endpoints de API simulados utilizados por la interfaz web durante el desarrollo y el modo de demostración. Estos endpoints simulan servicios backend y no requieren autenticación.
+La Consola es una aplicación web servida en `https://console.hola.cloud`. No tiene una API propia para tus recursos: la interfaz llama a las APIs públicas de cada servicio (`projects.hola.cloud`, `inceptiondb.hola.cloud`, `lambda.hola.cloud`, `files.hola.cloud`...) con tu sesión y la cabecera `X-Project`.
+
+## Autenticación
+
+Los endpoints de abajo son públicos y no necesitan credenciales. Para trabajar con tus recursos desde un script, llama a los servicios con una API key del proyecto: consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
 
 ## Endpoints
 
 | Método | Ruta | Descripción |
 |--------|------|-------------|
-| `GET` | `/version` | Devuelve la versión actual de la Consola |
-| `GET` | `/fakeapi/*` | Endpoints simulados para desarrollo |
-
-### GET /version
-
-Devuelve la cadena de versión del servicio Consola.
-
-### GET /fakeapi/*
-
-Endpoint comodín que proporciona datos simulados para varios servicios backend, incluyendo autenticación, InceptionDB, Lambda, Files y gestión de proyectos.
+| `GET` | `/version` | [Versión de la Consola](/es/docs/console/v1/api-reference/get-version/) |
+| `GET` | `/fakeapi/...` | [Datos de demostración fijos para el desarrollo local](/es/docs/console/v1/api-reference/fake-api/) |

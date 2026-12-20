@@ -1,38 +1,39 @@
-# 获取当前用户
+# 获取当前身份
 
-返回已认证用户的信息。
-
-## 认证
-
-需要 `X-Glue-Authentication`。
-
-## HTTP 请求
-
-```http
-GET /api/v0/me HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
+`GET /me` 返回调用方经 Glue 验证后的身份。
 
 ## 示例
 
 ```bash
-curl -X GET "https://api.hola.cloud/api/v0/me" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl "https://lambda.hola.cloud/me" \
+  -H "Cookie: YOUR_SESSION_COOKIE" \
+  -H "X-Project: project-123"
 ```
 
 ## 响应
 
+对于带 `X-Project: project-123` 的用户会话：
+
 ```json
 {
-  "id": "user_123",
-  "email": "user@example.com",
-  "created_at": "2025-01-15T08:00:00Z"
+  "id": "user-123",
+  "nick": "ana",
+  "picture": "https://example.com/ana.png",
+  "email": "ana@example.com",
+  "kind": "user",
+  "project_id": "project-123"
 }
 ```
 
-## 错误码
+| 字段 | 说明 |
+|-------|-------------|
+| `id` | 用户 id；对于 API 密钥或 workload，为其 subject（`apikey:<id>`、`workload:lambda:<id>`） |
+| `nick`、`picture`、`email` | 用户的个人资料；API 密钥和 workload 为空 |
+| `kind` | `user`、`apikey`、`workload` 或 `service` |
+| `project_id` | 请求所操作的项目（不带 `X-Project` 的会话为空） |
 
-| 代码 | 描述 |
-|------|------|
-| 401 | 认证缺失或无效 |
+## 错误
+
+| 状态 | 原因 |
+|--------|-------|
+| 401 | 没有凭证（响应体为空） |

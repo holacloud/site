@@ -1,73 +1,35 @@
-
 # Create Logger API Key
 
-Create a new API key for a logger. API keys allow management access to the logger.
+> Deprecated: use [project API keys](/docs/platform/identity/), which work with every logger of the project and every service.
 
-## Authentication
-
-Requires management credentials:
-
-- `Api-Key` — Your API key
-- `Api-Secret` — Your API secret
-
-## Path Parameters
-
-| Parameter | Description |
-|-----------|-------------|
-| `id` | The unique identifier of the logger |
-
-## Request Body
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `name` | string | yes | A label to identify this API key |
-
-```json
-{
-  "name": "ci-cd-key"
-}
-```
-
-## Request
+`POST /v1/loggers/{id}/apiKeys` creates a key that gives full access (read, ingest and manage) to one logger only. Needs the owner role.
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/loggers/logger_xyz789/apiKeys" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET" \
+curl -X POST "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/apiKeys" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "name": "ci-cd-key"
-  }'
-```
-
-```http
-POST /v1/loggers/logger_xyz789/apiKeys HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
-Content-Type: application/json
-
-{
-  "name": "ci-cd-key"
-}
+  -d '{"name": "ci"}'
 ```
 
 ## Response
 
+The `secret` is returned only once:
+
 ```json
 {
-  "id": "ak_123456",
-  "name": "ci-cd-key",
-  "key": "lgs_api_key_value",
-  "created_at": "2025-06-20T15:00:00Z"
+  "name": "ci",
+  "key": "3b9f6c2e-1d4a-4f0b-9c8e-7a6d5e4f3a2b",
+  "secret": "9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b",
+  "creation_date": "2026-12-20T10:00:00Z"
 }
 ```
 
-## Error Codes
+Send it like a project key, in `Api-Key` and `Api-Secret`, to the endpoints of that logger.
 
-| Code | Description |
-|------|-------------|
-| 400 | Missing or invalid `name` field |
-| 401 | Missing or invalid API credentials |
-| 403 | API credentials do not have access to this logger |
-| 404 | Logger not found |
+## Errors
+
+| Status | When |
+|--------|------|
+| 401 | No credentials |
+| 403 | The logger belongs to another project, or the caller is not an owner |

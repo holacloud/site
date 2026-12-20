@@ -1,11 +1,11 @@
 # Release
 
-Devuelve la versión de release del servidor.
+`GET /release` devuelve la versión del servicio, como un string JSON. Es público.
 
 ```bash
-curl "https://api.hola.cloud/release"
+curl "https://queues.hola.cloud/release"
 ```
 
 ```json
-"v1.0.0"
+"v0.0.3"
 ```

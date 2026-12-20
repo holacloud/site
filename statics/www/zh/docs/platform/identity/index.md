@@ -77,6 +77,7 @@ Glue 转发每个已认证的请求时都会附带 `X-Hola-Identity` 标头：�
 | Config | `v0` 配置（`v1` 保存每个用户的偏好设置） |
 | Scheduler | Scheduler：每个项目都有自己的命名空间 |
 | Queues | 队列：每个项目都有自己的命名空间，因此两个项目可以各自拥有一个 `jobs` 队列 |
+| KVNode | Collection：每个项目都有自己的命名空间 |
 
 各处规则相同：
 

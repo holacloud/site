@@ -1,34 +1,45 @@
 # InstantLogs
 
-InstantLogs 提供用于原始字节摄入以及流式传输/过滤的 HTTP logger。
+InstantLogs 将日志保存在内存中，因此可以在日志到达时通过 HTTP 实时跟踪和过滤，并把较旧的数据归档到磁盘。服务地址为 `https://instantlogs.hola.cloud`。
+
+每个 logger 都属于一个项目。共有两种：
+
+| 类型 | Id | 存储内容 | 读取方式 |
+|------|----|----------|----------|
+| `project` | `logger-project-<project-id>` | 带元数据的事件：你的 lambda、容器和 Glue 请求的日志，以及你发送到 `POST /v1/ingest` 的内容 | `GET /v1/loggers/{id}/events` |
+| `manual` | `logger-<uuid>` | 原始行，与发送时完全一致 | `GET /v1/loggers/{id}/filter` |
+
+每个项目都有自己的项目 logger，首次使用时创建，无法删除：参见[项目日志](/zh/docs/platform/project-logs/)。如需把其他日志分开存放，可创建 manual logger。
 
 ## 认证
 
-请求经由 Glue，Glue 验证凭证并转发签名身份。在任何端点上都可以使用项目 API 密钥（`Api-Key`/`Api-Secret`）或带有 `X-Project` 的会话。Logger 属于某个项目：项目的任何身份都可以读取它们并向其摄入数据，只有项目 owner 才能创建或删除 logger。每个 logger 单独的 API 密钥和 owner 仍然可用，但已被弃用：请使用项目 API 密钥。
-
-## 项目 Logger
-
-每个项目都有一个默认 logger：`logger-project-<project-id>`，按需创建且无法删除。平台会将项目的 lambda、Run 容器的日志以及 Glue 的访问日志发送到这里，并附带 `source`、`level` 和 `request_id` 等元数据。参见[项目日志](/zh/docs/platform/project-logs/)。
+使用项目 API 密钥（`Api-Key` 和 `Api-Secret` 标头），或带有 `X-Project` 的控制台会话。项目的任何身份都可以读取其 logger 并向其摄入数据；创建和删除 logger 需要 owner 角色（目前每个成员和每个项目 API 密钥都是 owner）。参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。
 
 ```bash
-echo "hello" | curl -X POST "https://instantlogs.hola.cloud/v1/ingest" \
-  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" --data-binary @-
+curl "https://instantlogs.hola.cloud/v1/loggers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
+
+## 存储
+
+logger 将最近的数据保存在内存中，共 10 个 1 MiB 的块。块写满后会被压缩并归档到磁盘，最旧的块随之移出内存。每个 logger 最多保留 1 GiB 归档（`archive_limit`），超出后删除最旧的归档块。读取（`/filter`、`/events`）覆盖内存中的数据；更早的数据在[归档](/zh/docs/logs/v1/api-reference/archive/)中。
 
 ## API 概览
 
 | 方法 | 路径 | 描述 |
 |--------|------|-------------|
-| GET | `/v1/project/logger` | 调用方项目的默认 logger，不存在时自动创建 |
-| POST | `/v1/ingest` | 向项目 logger 追加内容，每行一个事件（`?source=`、`?level=`） |
-| GET | `/v1/loggers` | 项目的 logger 列表，项目 logger 排在首位 |
-| POST | `/v1/loggers` | 在调用方的项目中创建一个手动 logger |
-| GET | `/v1/loggers/{id}` | 获取 logger 详情，包括 owner 和 API 密钥 |
-| DELETE | `/v1/loggers/{id}` | 删除 logger |
-| POST | `/v1/loggers/{id}/ingest` | 摄入原始请求字节，返回 `{ "n": bytes }` |
-| GET | `/v1/loggers/{id}/filter?regex=...` | 流式返回匹配正则表达式的条目 |
-| GET | `/v1/loggers/{id}/events` | 流式返回事件；只要存在 `follow` 参数即启用跟随 |
-| GET | `/v1/loggers/{id}/stats` | 获取运行时统计信息 |
-| POST | `/v1/loggers/{id}/apiKeys` | 创建 logger API 密钥（已弃用） |
-| DELETE | `/v1/loggers/{id}/apiKeys/{apiKey}` | 删除 logger API 密钥（已弃用） |
-| POST | `/v1/ingest/events` | 仅限平台服务：按 `metadata.project_id` 路由到各项目 logger 的 logframe 事件，返回 `events` 和 `bytes` |
+| GET | `/v1/project/logger` | 调用方的项目 logger，不存在时创建 |
+| POST | `/v1/ingest` | 向项目 logger 追加事件 |
+| GET | `/v1/loggers` | 项目的 logger，项目 logger 排在最前 |
+| POST | `/v1/loggers` | 创建 manual logger |
+| GET | `/v1/loggers/{id}` | 获取 logger 及其用量 |
+| DELETE | `/v1/loggers/{id}` | 删除 manual logger |
+| POST | `/v1/loggers/{id}/ingest` | 向 logger 追加数据 |
+| GET | `/v1/loggers/{id}/filter` | 匹配 `regex` 的行，可选择持续跟随新行 |
+| GET | `/v1/loggers/{id}/events` | NDJSON 或文本格式的事件，可选择持续跟随新事件 |
+| GET | `/v1/loggers/{id}/stats` | 运行时统计 |
+| GET | `/v1/loggers/{id}/archive` | 归档块 |
+| GET | `/v1/loggers/{id}/archive/{block}` | 下载归档块（gzip） |
+
+每个 logger 单独的 API 密钥和 owner（`/v1/loggers/{id}/apiKeys`、`/v1/loggers/{id}/owners`）仍然可用，但已弃用：请使用项目 API 密钥。参见 [API 参考](/zh/docs/logs/v1/api-reference/)。

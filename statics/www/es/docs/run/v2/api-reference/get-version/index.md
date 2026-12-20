@@ -1,15 +1,20 @@
-# Obtener versión
+# Obtener la versión
 
-Devuelve la versión actual de Run como texto plano.
+Devuelve la versión de Run como texto plano. No necesita credenciales.
+
+## Petición
 
 ```http
 GET /version
+Host: run.hola.cloud
 ```
 
 ```bash
-curl "https://api.hola.cloud/version"
+curl "https://run.hola.cloud/version"
 ```
 
+## Respuesta
+
 ```text
-1.5.2
+v1.4.0
 ```

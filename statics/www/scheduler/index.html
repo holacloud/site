@@ -112,7 +112,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">⏰ Scheduler</div>
         <h1>Delayed task queue with leases</h1>
-        <p>Scheduler manages delayed tasks, lease-based reservation, task acknowledgement, and task snapshots over HTTP.</p>
+        <p>Enqueue tasks for later, let your workers reserve them with a lease and acknowledge them when they are done. Each project has its own schedulers.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Get started</a>
             <a class="button button-secondary" href="/docs/scheduler/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentation</a>
@@ -125,18 +125,18 @@
         <div class="section-header">
             <div class="section-kicker">Scheduler</div>
             <h2 id="Key%20features">Key features</h2>
-            <p>Create scheduler namespaces, enqueue delayed tasks, reserve work, extend leases, and acknowledge completion.</p>
+            <p>Create schedulers in your project, enqueue delayed tasks, reserve work, extend leases and acknowledge completion.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="Delayed%20tasks">Delayed tasks</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Enqueue JSON payloads with explicit task IDs and Go-style durations such as <code>30s</code> or <code>5m</code>.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Enqueue JSON payloads with your own task ids, at an RFC 3339 time or after a duration such as <code>30s</code> or <code>5m</code>.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="Lease-based%20workers">Lease-based workers</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Reserve tasks for a work window, extend leases, then acknowledge or reschedule tasks.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Reserve a task for a work window, extend the lease, then acknowledge or reschedule it. Tasks whose lease expires are delivered again.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="Snapshot%20stream">Snapshot stream</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Observe scheduled and in-flight tasks through snapshot responses and SSE snapshots.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Watch scheduled and in-flight tasks with paginated lists, label filters and a Server-Sent Events stream.</p>
           </div>
         </div>
     </section>
@@ -145,12 +145,17 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2 id="Quick%20start">Quick start</h2>
-            <p>Get started with Scheduler in seconds using the API.</p>
+            <p>Create a scheduler and enqueue a task with a project API key.</p>
         </div>
         <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl -X POST https://scheduler.hola.cloud/schedulers \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  -d &#39;{&#34;id&#34;:&#34;jobs&#34;,&#34;display_name&#34;:&#34;Background jobs&#34;}&#39; \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  &amp;&amp; curl -X POST https://scheduler.hola.cloud/schedulers/jobs/tasks \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  -d &#39;{&#34;id&#34;:&#34;task-001&#34;,&#34;delay&#34;:&#34;60s&#34;,&#34;payload&#34;:{&#34;job&#34;:&#34;backup&#34;},&#34;labels&#34;:[&#34;kind:backup&#34;]}&#39;</span></span></code></pre>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  -H &#34;Content-Type: application/json&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  -d &#39;{&#34;id&#34;:&#34;jobs&#34;,&#34;display_name&#34;:&#34;Background jobs&#34;}&#39;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>curl -X POST https://scheduler.hola.cloud/schedulers/jobs/tasks \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>  -H &#34;Content-Type: application/json&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9">9</a></span><span>  -d &#39;{&#34;id&#34;:&#34;backup-1&#34;,&#34;delay&#34;:&#34;60s&#34;,&#34;payload&#34;:{&#34;job&#34;:&#34;backup&#34;}}&#39;</span></span></code></pre>
     </section>
 
     <section class="section">
@@ -160,17 +165,17 @@
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Microservices%20orchestration">Microservices orchestration</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Delayed%20emails%20and%20notifications">Delayed emails and notifications</h3>
+            <p style="margin: 0; line-height: 1.6;">Send a reminder ten minutes after a sign-up, or a follow-up tomorrow at 9:00.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Data%20pipeline%20automation">Data pipeline automation</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Retries%20with%20backoff">Retries with backoff</h3>
+            <p style="margin: 0; line-height: 1.6;">Reschedule a failed job a few minutes later instead of retrying in a tight loop.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Event-driven%20architectures">Event-driven architectures</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Worker%20pools">Worker pools</h3>
+            <p style="margin: 0; line-height: 1.6;">Several workers reserve tasks from the same scheduler; a lease keeps each task with one worker at a time.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="API%20backend%20development">API backend development</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Timeouts%20and%20expirations">Timeouts and expirations</h3>
+            <p style="margin: 0; line-height: 1.6;">Enqueue a check for when something should have happened, and cancel it if it did.</p>
           </div>
         </div>
     </section>
@@ -178,7 +183,7 @@
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
             <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Scheduler.</p>
+            <p>Read the documentation or open the console to start building with Scheduler.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Console</a>
                 <a class="button button-secondary" href="/docs/scheduler/">Documentation</a>
@@ -227,16 +232,16 @@
 <a href="#Common%20use%20cases">Common use cases</a>
 </div>
 <div class="index-h3">
-<a href="#Microservices%20orchestration">Microservices orchestration</a>
+<a href="#Delayed%20emails%20and%20notifications">Delayed emails and notifications</a>
 </div>
 <div class="index-h3">
-<a href="#Data%20pipeline%20automation">Data pipeline automation</a>
+<a href="#Retries%20with%20backoff">Retries with backoff</a>
 </div>
 <div class="index-h3">
-<a href="#Event-driven%20architectures">Event-driven architectures</a>
+<a href="#Worker%20pools">Worker pools</a>
 </div>
 <div class="index-h3">
-<a href="#API%20backend%20development">API backend development</a>
+<a href="#Timeouts%20and%20expirations">Timeouts and expirations</a>
 </div>
 <div class="index-h2">
 <a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>

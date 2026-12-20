@@ -112,7 +112,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">🚀 Run</div>
         <h1>容器执行服务，内置 Docker 注册表</h1>
-        <p>Run 将面向 push 的 Docker Registry v2 子集与 console endpoints 结合，用于启动、停止、回滚和配置 repository。</p>
+        <p>将 Docker 镜像推送到项目的 registry，Run 就会部署它，并且只有在新版本健康时才会取代上一个版本。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
             <a class="button button-secondary" href="/docs/run/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
@@ -125,18 +125,18 @@
         <div class="section-header">
             <div class="section-kicker">Run</div>
             <h2 id="%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD">核心功能</h2>
-            <p>将容器镜像推送到内置 registry，并通过 console API 管理 repository runtime 状态。</p>
+            <p>push 即部署，通过控制台或 API 配置，需要时随时回滚。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Repository%20Runtime">Repository Runtime</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">启动、停止和回滚与 repository 关联的 runtime。</p>
+            <h3 id="Push%20%E5%8D%B3%E9%83%A8%E7%BD%B2">Push 即部署</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">任意 tag 的完整 push 都会部署服务。在新版本接受连接并保持健康之前，上一个版本会继续提供服务。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="%E7%8E%AF%E5%A2%83%E5%92%8C%E5%8D%B7">环境和卷</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 console API 保存环境变量和卷定义。</p>
+            <h3 id="%E9%85%8D%E7%BD%AE%E5%92%8C%20secret">配置和 secret</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">内部端口、CPU 和内存、环境变量、配置文件、卷，以及值永远不会被返回的 secret。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="%E9%9D%A2%E5%90%91%20Push%20%E7%9A%84%20Registry">面向 Push 的 Registry</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">使用已实现的 Docker Registry v2 上传 endpoints 推送镜像层和 manifests。</p>
+            <h3 id="%E5%8E%86%E5%8F%B2%E5%92%8C%E5%9B%9E%E6%BB%9A">历史和回滚</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">每个部署都保存其镜像和配置，因此回滚会同时恢复两者。紧急情况下可以立即暂停服务。</p>
           </div>
         </div>
     </section>
@@ -145,14 +145,14 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2 id="%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</h2>
-            <p>Get started with Run in seconds using the API.</p>
+            <p>使用项目 API 密钥登录，push，然后检查部署。</p>
         </div>
-        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span># 查看 repository console data
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl &#39;https://run.hola.cloud/api/console?repository=my-project/my-app&#39;
+        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>docker login run.hola.cloud -u &#34;$HOLA_API_KEY&#34; -p &#34;$HOLA_API_SECRET&#34;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>docker build --push -t run.hola.cloud/&lt;project-id&gt;/my-app:latest .
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span># 启动 repository runtime
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>curl -X POST https://run.hola.cloud/api/console/start \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>  -d &#39;{&#34;repository&#34;:&#34;my-project/my-app&#34;,&#34;reference&#34;:&#34;latest&#34;}&#39;</span></span></code></pre>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>curl &#34;https://run.hola.cloud/api/service?repository=&lt;project-id&gt;/my-app&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</span></span></code></pre>
     </section>
 
     <section class="section">
@@ -179,8 +179,8 @@
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Run.</p>
+            <h2 id="%E5%87%86%E5%A4%87%E5%A5%BD%E5%BC%80%E5%A7%8B%E4%BA%86%E5%90%97%EF%BC%9F">准备好开始了吗？</h2>
+            <p>浏览文档或打开控制台，开始使用 Run 进行构建。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
                 <a class="button button-secondary" href="/docs/run/">文档中心</a>
@@ -214,13 +214,13 @@
 <a href="#%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD">核心功能</a>
 </div>
 <div class="index-h3">
-<a href="#Repository%20Runtime">Repository Runtime</a>
+<a href="#Push%20%E5%8D%B3%E9%83%A8%E7%BD%B2">Push 即部署</a>
 </div>
 <div class="index-h3">
-<a href="#%E7%8E%AF%E5%A2%83%E5%92%8C%E5%8D%B7">环境和卷</a>
+<a href="#%E9%85%8D%E7%BD%AE%E5%92%8C%20secret">配置和 secret</a>
 </div>
 <div class="index-h3">
-<a href="#%E9%9D%A2%E5%90%91%20Push%20%E7%9A%84%20Registry">面向 Push 的 Registry</a>
+<a href="#%E5%8E%86%E5%8F%B2%E5%92%8C%E5%9B%9E%E6%BB%9A">历史和回滚</a>
 </div>
 <div class="index-h2">
 <a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a>
@@ -241,7 +241,7 @@
 <a href="#%E5%90%8E%E7%AB%AF%20API%20%E5%BC%80%E5%8F%91">后端 API 开发</a>
 </div>
 <div class="index-h2">
-<a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>
+<a href="#%E5%87%86%E5%A4%87%E5%A5%BD%E5%BC%80%E5%A7%8B%E4%BA%86%E5%90%97%EF%BC%9F">准备好开始了吗？</a>
 </div>
 </div>
 </div>

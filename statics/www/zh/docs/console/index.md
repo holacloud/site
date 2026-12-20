@@ -1,32 +1,24 @@
 # 控制台
 
-控制台是 HolaCloud 的基于 Web 的管理界面。它提供了一个统一的平台来管理所有 HolaCloud 服务——数据库、函数、文件、配置等。
+控制台是 HolaCloud 的 Web 界面，地址为 [https://console.hola.cloud](https://console.hola.cloud)。它将一个项目各服务的界面集中在一处：数据库、lambda、配置、文件以及项目本身，下方还有项目的实时日志。
 
-![控制台仪表板](img/console.png)
+![控制台仪表板](/img/console.png)
 
-## 功能特性
+## 功能
 
-### 仪表板
-一目了然地监控项目的整体运行状况。仪表板显示服务状态、近期活动以及每个活跃服务的关键指标。
+### 项目
+使用 Google 或 GitHub 登录后，你可以看到自己的项目并创建新项目。之后打开的所有内容都作用于所选项目：控制台会在每个请求中发送该项目（`X-Project`）。
 
-### 数据库管理
-直接在浏览器中浏览、查询和管理 InceptionDB 数据库。创建集合、检查文档、执行临时查询，无需离开控制台。
+### 项目资源
+侧边栏列出项目的 InceptionDB 数据库（及其集合）、Files bucket 和 lambda。每一项都在自己的标签页中打开。
 
-### Lambda 管理
-查看、创建、编辑和调用 Lambda 函数。控制台包含内置代码编辑器和调用日志查看器，用于调试无服务器函数。
+### 服务标签页
+固定的标签页为所选项目嵌入各服务的界面：**InceptionDB**、**Lambdas**、**Config**、**Files** 和 **Projects API**。最后一个用于管理项目：host 和域名、router、owner 以及 API 密钥。
 
-### 文件浏览器
-上传、下载和组织 Files 服务中的文件。浏览器支持目录导航、文件预览和批量操作。
+### 实时日志
+底部面板实时显示来自 InstantLogs 的[项目日志](/zh/docs/platform/project-logs/)：lambda 和容器的输出以及 Glue 的访问日志。
 
-### 配置编辑器
-通过结构化编辑器管理应用程序配置。单独编辑键、以 JSON 格式导入/导出配置，并跟踪变更历史。
+## 后续步骤
 
-### 日志查看器
-实时流式传输和搜索 InstantLogs 的日志。按严重级别、服务或时间范围过滤，快速定位问题。
-
-### 项目设置
-配置当前控制台 UI 公开的项目设置。
-
-## 访问方式
-
-身份验证后，可通过项目的 HolaCloud 仪表板 URL 访问控制台。详细设置和使用说明可在应用程序内部找到。
+- [快速入门](/zh/docs/console/v1/getting-started/)
+- [管理项目](/zh/docs/console/v1/managing-projects/)

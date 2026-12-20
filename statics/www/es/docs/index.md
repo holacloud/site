@@ -34,28 +34,28 @@ Proyectos como código: el manifiesto `hola.yaml`, `plan`/`deploy`, logs, una nu
 Base de datos NoSQL documental. Almacena y consulta documentos JSON con esquema dinámico, colecciones e índices. Ideal para aplicaciones que necesitan modelos de datos flexibles.
 
 ### [Lambda](/es/docs/lambda/)
-Plataforma de ejecución de funciones. Despliega funciones JavaScript y activos estáticos detrás de endpoints HTTP.
+Plataforma de ejecución de funciones. Funciones JavaScript y activos estáticos servidos en las rutas de los hosts de tu proyecto.
 
 ### [Files](/es/docs/files/)
 API de archivos. Sube, descarga, lista, inspecciona y elimina archivos organizados en buckets.
 
 ### [Config](/es/docs/config/)
-API de configuración. Almacena y actualiza entradas de configuración JSON por usuario.
+API de configuración. Configuraciones del proyecto con entradas de texto con nombre (v0) y preferencias de cada usuario (v1).
 
 ### [InstantLogs](/es/docs/logs/)
 Ingesta y streaming de logs en tiempo real. Cada proyecto tiene su propio logger; recoge logs raw o framed, filtra con expresiones regulares y transmite eventos.
 
 ### [Tailon](/es/docs/queues/)
-API de colas de mensajes. Crea colas, escribe mensajes JSON y lee JSON delimitado por saltos de línea desde colas con nombre.
+API de colas de mensajes. Colas en memoria de cada proyecto: escribe mensajes JSON y léelos como JSON delimitado por saltos de línea.
 
 ### [Scheduler](/es/docs/scheduler/)
 Cola de tareas diferidas. Encola tareas diferidas puntuales, resérvalas con leases y transmite snapshots del scheduler.
 
 ### [KVNode](/es/docs/kvnode/)
-API clave-valor con colecciones, claves, estado de nodo, métricas y sincronización root/replica.
+Almacén clave-valor de cada proyecto: colecciones de valores JSON con escrituras versionadas.
 
 ### [Consola](/es/docs/console/)
-Superficie web de consola para servicios HolaCloud, incluidas las APIs fake actuales usadas por la UI.
+La consola web: proyectos, API keys, hosts y routers, y una pestaña por servicio.
 
 ### [Glue2](/es/docs/glue2/)
 El gateway que está delante de todos los servicios: autentica cada petición una sola vez (sesiones, API keys del proyecto, credenciales de workload), firma la identidad del llamante, enruta hosts y rutas, y escribe el log de acceso de cada proyecto.
@@ -64,7 +64,7 @@ El gateway que está delante de todos los servicios: autentica cada petición un
 Servidor SMTP básico de pruebas. Acepta y registra mensajes SMTP para pruebas y desarrollo.
 
 ### [Run](/es/docs/run/)
-Contenedores Docker: un push al registry del proyecto despliega, y el contenedor se sirve con un router `container`. Inicia, detiene y revierte runtimes de repositorio.
+Contenedores Docker: un push al registry del proyecto despliega, y el contenedor se sirve con un router `container`. Despliega, revierte, detiene y reanuda servicios, con configuración, secretos y copias de seguridad de volúmenes.
 
 ## Referencia de API
 

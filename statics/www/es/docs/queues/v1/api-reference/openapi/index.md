@@ -1,9 +1,7 @@
 # OpenAPI
 
-Devuelve la especificación OpenAPI generada automáticamente.
+`GET /openapi.json` devuelve la especificación OpenAPI del servicio, generada a partir de sus rutas. Es público.
 
 ```bash
-curl "https://api.hola.cloud/openapi.json"
+curl "https://queues.hola.cloud/openapi.json"
 ```
-
-La respuesta es un documento JSON que cumple con la especificación OpenAPI.

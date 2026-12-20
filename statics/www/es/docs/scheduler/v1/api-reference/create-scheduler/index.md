@@ -1,52 +1,48 @@
-# Crear Scheduler
+# Crear scheduler
 
-Crea un nuevo scheduler.
+`POST /schedulers`
 
-## Autenticación
+Crea un scheduler en el proyecto de la credencial. Requiere el rol owner (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Requiere autenticación. Pasa tu clave API mediante el encabezado `X-API-Key` o `Authorization: Bearer`.
+## Cuerpo
 
-## Cuerpo de la Solicitud
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| `id` | string | Obligatorio. Hasta 64 letras, dígitos, `-` o `_`. Único en el proyecto |
+| `display_name` | string | Opcional, hasta 128 caracteres |
+| `description` | string | Opcional, hasta 512 caracteres |
 
-```json
-{
-  "display_name": "mi-scheduler"
-}
-```
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers" \
-  -H "X-API-Key: TU_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "display_name": "mi-scheduler"
-  }'
+  -d '{"id": "jobs", "display_name": "Background jobs"}'
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 202 Accepted
-Content-Type: application/json
-```
+Respuesta `201 Created`:
 
 ```json
 {
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "mi-scheduler",
-  "ready": true,
-  "scheduled": 0,
-  "inflight": 0,
-  "created_at": "2025-06-21T10:00:00Z"
+  "scheduler": {
+    "id": "jobs",
+    "project_id": "project-123",
+    "ready": true,
+    "scheduled": 0,
+    "inflight": 0,
+    "display_name": "Background jobs",
+    "created_at": "2026-12-20T10:00:00Z",
+    "updated_at": "2026-12-20T10:00:00Z"
+  }
 }
 ```
 
-## Códigos de Error
+## Errores
 
-| Estado | Código | Descripción |
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 400 | validation_error | display_name faltante o inválido |
-| 401 | unauthorized | Clave API faltante o inválida |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `invalid_json` | El cuerpo no es JSON válido |
+| 400 | `validation_error` | Falta el `id` o no es válido, o un campo de texto es demasiado largo |
+| 409 | `conflict` | El proyecto ya tiene un scheduler con ese id |

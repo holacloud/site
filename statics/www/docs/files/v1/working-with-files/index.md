@@ -1,93 +1,130 @@
-# Working With Files
+# Working with files
 
-Files are addressed by the path after `/files/`. Listing uses the path after `/list/` as a prefix filter.
+A file is addressed by its name after `/files/`. Names can contain `/` (`img/logo.png`), but there are no real directories: listing filters the names by the prefix after `/list/`. Names are URL-decoded, so `my%20file.txt` is `my file.txt`.
 
-## Upload a File
+Any identity of the project can download and list files; uploading and deleting needs the owner role (`403 forbidden`).
+
+## Upload a file
+
+The body is stored as is (it is not a multipart form):
 
 ```bash
-curl -X PUT "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/notes/readme.txt" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
-  -H "Content-Type: text/plain" \
-  --data-binary @readme.txt
+curl -X PUT "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/img/logo.png" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  --data-binary @logo.png
 ```
-
-Response:
 
 ```json
 {
-  "id": "file-9f0b7b3c-1d2e-4a5f-8b9c-0123456789ab",
-  "uuid": "9f0b7b3c-1d2e-4a5f-8b9c-0123456789ab",
-  "created_timestamp": 1782045660000000000,
-  "updated_timestamp": 1782045660000000000,
+  "id": "file-2c7e5a1b-8d4f-4e3a-9b6c-5d8e7f9a0b1c",
+  "uuid": "2c7e5a1b-8d4f-4e3a-9b6c-5d8e7f9a0b1c",
+  "project_id": "project-123",
+  "created_timestamp": 1782045720000000000,
+  "updated_timestamp": 1782045720000000000,
   "owners": ["user-123"],
   "status": "available",
   "size": 24576,
-  "name": "notes/readme.txt",
+  "name": "img/logo.png",
   "bucket": "bucket-550e8400-e29b-41d4-a716-446655440000",
-  "hash_md5": "example-md5",
-  "hash_sha256": "example-sha256",
-  "mime_type": "text/plain; charset=utf-8"
+  "hash_md5": "3f2a9c0d7b1e4f6a8c5d2e9b0a7f1c34",
+  "hash_sha256": "9b1d4e7a2c5f8e0b3a6d9c2f5e8b1a4d7c0f3e6b9a2d5c8f1e4b7a0d3c6f9e2b",
+  "mime_type": "image/png"
 }
 ```
 
-## Download a File
+- Uploading a name that already exists replaces its contents and keeps its `id` and `created_timestamp`. Readers get the old or the new version, never a mix.
+- `mime_type` is chosen by the extension, then by the `Content-Type` of the request (except `application/octet-stream`, `application/x-www-form-urlencoded` and `multipart/form-data`), then by the first bytes of the content.
+
+## Download a file
 
 ```bash
-curl "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/notes/readme.txt" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
-  -o readme.txt
+curl "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/img/logo.png" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -o logo.png
 ```
 
-The response body is the stored file content. `Content-Type` is set from the stored `mime_type`.
-
-## Get File JSON Metadata
-
-Use `?metadata` on the download endpoint to return the file object as JSON.
+The response carries `Content-Type` (by extension, else the stored `mime_type`), `Content-Length`, `ETag` (the SHA-256 of the content) and `Last-Modified`, plus `Content-Security-Policy: sandbox` and `X-Content-Type-Options: nosniff`. Conditional requests answer `304` and `Range` requests `206`:
 
 ```bash
-curl "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/notes/readme.txt?metadata" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl -i "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/img/logo.png" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H 'If-None-Match: "9b1d4e7a2c5f8e0b3a6d9c2f5e8b1a4d7c0f3e6b9a2d5c8f1e4b7a0d3c6f9e2b"'
 ```
 
-## List Files
+## Get the metadata of a file
+
+`?metadata` returns the file object instead of its content:
 
 ```bash
-curl "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/list/notes/" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/img/logo.png?metadata" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-Response:
+```json
+{
+  "id": "file-2c7e5a1b-8d4f-4e3a-9b6c-5d8e7f9a0b1c",
+  "uuid": "2c7e5a1b-8d4f-4e3a-9b6c-5d8e7f9a0b1c",
+  "project_id": "project-123",
+  "created_timestamp": 1782045720000000000,
+  "updated_timestamp": 1782045720000000000,
+  "owners": ["user-123"],
+  "status": "available",
+  "size": 24576,
+  "name": "img/logo.png",
+  "bucket": "bucket-550e8400-e29b-41d4-a716-446655440000",
+  "hash_md5": "3f2a9c0d7b1e4f6a8c5d2e9b0a7f1c34",
+  "hash_sha256": "9b1d4e7a2c5f8e0b3a6d9c2f5e8b1a4d7c0f3e6b9a2d5c8f1e4b7a0d3c6f9e2b",
+  "mime_type": "image/png"
+}
+```
+
+`HEAD` returns the headers of a download without the body:
+
+```bash
+curl -I "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/img/logo.png" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
+
+## List files
+
+```bash
+curl "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/list/img/" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
 ```json
 [
   {
-    "id": "file-9f0b7b3c-1d2e-4a5f-8b9c-0123456789ab",
-    "name": "notes/readme.txt",
     "bucket": "bucket-550e8400-e29b-41d4-a716-446655440000",
-    "created_timestamp": 1782045660000000000,
-    "updated_timestamp": 1782045660000000000,
+    "created_timestamp": 1782045720000000000,
+    "hash_md5": "3f2a9c0d7b1e4f6a8c5d2e9b0a7f1c34",
+    "hash_sha256": "9b1d4e7a2c5f8e0b3a6d9c2f5e8b1a4d7c0f3e6b9a2d5c8f1e4b7a0d3c6f9e2b",
+    "id": "file-2c7e5a1b-8d4f-4e3a-9b6c-5d8e7f9a0b1c",
+    "mime_type": "image/png",
+    "name": "img/logo.png",
+    "owners": ["user-123"],
+    "project_id": "project-123",
     "size": 24576,
-    "mime_type": "text/plain; charset=utf-8",
-    "hash_md5": "example-md5",
-    "hash_sha256": "example-sha256",
     "status": "available",
-    "owners": ["user-123"]
+    "updated_timestamp": 1782045720000000000
   }
 ]
 ```
 
-## HEAD File
+## Delete a file
 
 ```bash
-curl -I "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/notes/readme.txt" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl -X DELETE "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/img/logo.png" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-The handler sets `Last-Modified` and `Content-Length`.
+The response is `200` with an empty body; a file that does not exist answers `404`.
 
-## Delete a File
-
-```bash
-curl -X DELETE "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/notes/readme.txt" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
-```
+To serve the files of a bucket as a website, see [Routing and static sites](/docs/platform/routing/).

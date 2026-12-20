@@ -1,44 +1,20 @@
+# Borrar Logger
 
-# Delete Logger
-
-Elimina un logger y todas sus entradas de log asociadas de forma permanente.
-
-## Autenticación
-
-Requiere credenciales de gestión:
-
-- `Api-Key` — Tu clave API
-- `Api-Secret` — Tu secreto de API
-
-## Parámetros de Ruta
-
-| Parámetro | Descripción |
-|-----------|-------------|
-| `id` | El identificador único del logger |
-
-## Solicitud
+`DELETE /v1/loggers/{id}` borra un logger manual, sus logs y su archivo. Requiere el rol owner. El logger del proyecto no se puede borrar.
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/loggers/logger_xyz789" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET"
-```
-
-```http
-DELETE /v1/loggers/logger_xyz789 HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
+curl -X DELETE "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Respuesta
 
-HTTP `204 Sin Contenido`.
+`200 OK` con el logger borrado (los mismos campos que en [Obtener Logger](/es/docs/logs/v1/api-reference/get-logger/)).
 
-## Códigos de Error
+## Errores
 
-| Código | Descripción |
-|--------|-------------|
-| 401 | Credenciales de API faltantes o inválidas |
-| 403 | Las credenciales no tienen acceso a este logger |
-| 404 | Logger no encontrado |
+| Estado | Cuándo |
+|--------|--------|
+| 401 | Sin credenciales |
+| 403 | El logger pertenece a otro proyecto, el llamante no es owner, o es el logger del proyecto |

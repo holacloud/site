@@ -1,31 +1,27 @@
 # Fake API
 
-Fixed mock endpoints that serve Console development and demo data.
+Fixed mock responses that let the Console run without the real services. The interface uses them only when it is opened on `localhost` (`make run` in the console repository, `http://localhost:8080`); everywhere else it calls the real APIs.
 
-## Description
+They need no credentials and always return the same data: they are not connected to your projects.
 
-The Console service exposes only the fake API routes listed below. These endpoints allow the UI to run without the real backend services. Paths not listed here are not part of the Console fake API.
+## Routes
 
-## Sub-routes
+| Method | Path | Replaces |
+|--------|------|----------|
+| `GET` | `/fakeapi/authapi/auth/me` | The signed-in user |
+| `GET` | `/fakeapi/projectsapi/v0/projects` | `GET https://projects.hola.cloud/v0/projects` |
+| `GET` | `/fakeapi/projectsapi/v0/projects/{projectid}` | `GET https://projects.hola.cloud/v0/projects/{projectid}` |
+| `GET` | `/fakeapi/inceptionapi/v1/databases` | `GET https://inceptiondb.hola.cloud/v1/databases` |
+| `GET` | `/fakeapi/inceptionapi/v1/databases/{databaseid}/collections` | `GET https://inceptiondb.hola.cloud/v1/databases/{databaseid}/collections` |
+| `GET` | `/fakeapi/lambdasapi/api/v0/lambdas` | `GET https://lambda.hola.cloud/api/v0/lambdas` |
+| `GET` | `/fakeapi/filesapi/v1/buckets` | `GET https://files.hola.cloud/v1/buckets` |
 
-| Method | Path | Description |
-|--------|------|-------------|
-| `GET` | `/fakeapi/authapi/auth/me` | Returns the current mock user |
-| `GET` | `/fakeapi/inceptionapi/v1/databases` | Lists mock databases |
-| `GET` | `/fakeapi/inceptionapi/v1/databases/{databaseid}/collections` | Lists mock collections for a database |
-| `GET` | `/fakeapi/lambdasapi/api/v0/lambdas` | Lists mock lambdas |
-| `GET` | `/fakeapi/projectsapi/v0/projects` | Lists mock projects |
-| `GET` | `/fakeapi/projectsapi/v0/projects/{projectid}` | Returns one mock project |
-| `GET` | `/fakeapi/filesapi/v1/buckets` | Lists mock buckets |
-
-## Authentication
-
-None. These mock endpoints are unauthenticated.
+Any other path under `/fakeapi/` answers `404`.
 
 ## Example
 
 ```bash
-curl -X GET "https://api.hola.cloud/fakeapi/authapi/auth/me"
+curl "https://console.hola.cloud/fakeapi/authapi/auth/me"
 ```
 
 ```json
@@ -38,22 +34,7 @@ curl -X GET "https://api.hola.cloud/fakeapi/authapi/auth/me"
 ```
 
 ```bash
-curl -X GET "https://api.hola.cloud/fakeapi/projectsapi/v0/projects"
-```
-
-```json
-[
-  {
-    "id": "project-00000000-0000-0000-0000-000000000001",
-    "name": "Hello",
-    "host": "red-pepper.holacloud.app",
-    "owners": ["user1"]
-  }
-]
-```
-
-```bash
-curl -X GET "https://api.hola.cloud/fakeapi/lambdasapi/api/v0/lambdas"
+curl "https://console.hola.cloud/fakeapi/lambdasapi/api/v0/lambdas"
 ```
 
 ```json
@@ -67,9 +48,4 @@ curl -X GET "https://api.hola.cloud/fakeapi/lambdasapi/api/v0/lambdas"
 ]
 ```
 
-## Error Codes
-
-| Code | Description |
-|------|-------------|
-| 200 | Mock data returned successfully |
-| 404 | Path under `/fakeapi/` not recognized |
+The real response has more items; the example shows the first one.

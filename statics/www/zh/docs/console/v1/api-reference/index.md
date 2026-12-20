@@ -1,18 +1,14 @@
 # 控制台 API 参考
 
-控制台公开了一组模拟 API 端点，用于在开发和演示模式下的 Web 界面。这些端点模拟后端服务，无需身份验证。
+控制台是一个部署在 `https://console.hola.cloud` 的 Web 应用。它没有用于管理你资源的自有 API：界面使用你的会话和 `X-Project` 标头调用各服务的公开 API（`projects.hola.cloud`、`inceptiondb.hola.cloud`、`lambda.hola.cloud`、`files.hola.cloud`……）。
+
+## 认证
+
+下列端点是公开的，不需要凭证。如需在脚本中操作你的资源，请使用项目 API 密钥调用各服务：参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。
 
 ## 端点
 
-| 方法 | 路径 | 描述 |
+| 方法 | 路径 | 说明 |
 |--------|------|-------------|
-| `GET` | `/version` | 返回当前控制台版本 |
-| `GET` | `/fakeapi/*` | 用于开发的模拟 API 端点 |
-
-### GET /version
-
-返回控制台服务的版本字符串。
-
-### GET /fakeapi/*
-
-通配符端点，为各种后端服务提供模拟数据，包括身份验证、InceptionDB、Lambda、Files 和项目管理。
+| `GET` | `/version` | [控制台的版本](/zh/docs/console/v1/api-reference/get-version/) |
+| `GET` | `/fakeapi/...` | [用于本地开发的固定演示数据](/zh/docs/console/v1/api-reference/fake-api/) |

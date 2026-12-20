@@ -1,34 +1,22 @@
-# Eliminar Scheduler
+# Borrar scheduler
 
-Elimina un scheduler y todas sus tareas.
+`DELETE /schedulers/{scheduler-id}`
 
-## Autenticación
+Borra un scheduler del proyecto y descarta todas sus tareas, programadas y en curso. Requiere el rol owner (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Requiere autenticación. Pasa tu clave API mediante el encabezado `X-API-Key` o `Authorization: Bearer`.
-
-## Parámetros de Ruta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "X-API-Key: TU_API_KEY"
+curl -X DELETE "https://scheduler.hola.cloud/schedulers/jobs" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
+Respuesta: `204 No Content`.
 
-```http
-HTTP/1.1 204 No Content
-```
+## Errores
 
-## Códigos de Error
-
-| Estado | Código | Descripción |
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 401 | unauthorized | Clave API faltante o inválida |
-| 404 | not_found | Scheduler no encontrado |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `validation_error` | Id no válido, o un intento de borrar el scheduler `default` |
+| 404 | `not_found` | El proyecto no tiene ningún scheduler con ese id |

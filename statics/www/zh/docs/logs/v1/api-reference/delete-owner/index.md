@@ -1,50 +1,23 @@
+# 删除 Logger Owner
 
-# 删除 Logger 所有者
+> 已弃用：logger 的访问权限按项目判定。
 
-从日志记录器中移除所有者。所有者不能移除自己。
-
-## 认证
-
-需要管理凭据：
-
-- `Api-Key` — 您的 API 密钥
-- `Api-Secret` — 您的 API 密钥密码
-
-## 路径参数
-
-| 参数 | 描述 |
-|------|-------------|
-| `id` | 日志记录器的唯一标识符 |
-| `ownerId` | 要移除的所有者的用户 ID |
-
-## 请求
+`DELETE /v1/loggers/{id}/owners/{ownerId}` 从 logger 的 `owners` 中移除一个用户 id。需要 owner 角色。用户不能移除自己。
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/loggers/logger_xyz789/owners/user_abc123" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET"
-```
-
-```http
-DELETE /v1/loggers/logger_xyz789/owners/user_abc123 HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
+curl -X DELETE "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/owners/user-456" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## 响应
 
-返回更新后的所有者列表。
+`204 No Content`，即使该用户不是 owner 也是如此。
 
-```json
-["user_def456"]
-```
+## 错误
 
-## 错误代码
-
-| 代码 | 描述 |
-|------|------|
-| 400 | 所有者不能移除自己 |
-| 401 | 缺少或无效的 API 凭据 |
-| 403 | API 凭据无权访问此日志记录器 |
-| 404 | 日志记录器未找到 |
+| 状态码 | 何时 |
+|--------|------|
+| 401 | 没有凭证 |
+| 403 | logger 属于其他项目，或调用方不是 owner |
+| 500 | 调用方试图移除自己 |

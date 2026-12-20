@@ -1,61 +1,37 @@
-# Extender Lease
+# Extender lease
 
-Extiende la concesión de una tarea actualmente reservada.
+`POST /schedulers/{scheduler-id}/tasks/{task-id}/extend`
 
-## Autenticación
+Da más tiempo a un worker sobre una tarea que ha reservado. La extensión se suma a la caducidad actual del lease. Requiere el rol owner (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Requiere autenticación. Pasa tu clave API mediante el encabezado `X-API-Key` o `Authorization: Bearer`.
-
-## Parámetros de Ruta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
-| task | string | Identificador único de la tarea |
-
-## Cuerpo de la Solicitud
+## Cuerpo
 
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
-| extension | integer | Tiempo adicional de concesión en segundos |
+| `extension` | string | Obligatorio. Duración de Go positiva, como `30s` o `5m` |
 
-```json
-{
-  "extension": "30s"
-}
-```
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/tarea-x1y2z3/extend" \
-  -H "X-API-Key: TU_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/email-42/extend" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "extension": "30s"
-  }'
+  -d '{"extension": "1m"}'
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`:
 
 ```json
-{
-  "id": "tarea-x1y2z3",
-  "lease_expires_at": "2025-06-21T12:02:31Z"
-}
+{"lease_expires_at": "2026-12-20T10:12:30Z"}
 ```
 
-## Códigos de Error
+## Errores
 
-| Estado | Código | Descripción |
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 400 | validation_error | Valor de extensión faltante o inválido |
-| 401 | unauthorized | Clave API faltante o inválida |
-| 404 | not_found | Scheduler o tarea no encontrados |
-| 409 | conflict | La tarea no está reservada o la concesión ya expiró |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `invalid_json` | El cuerpo no es JSON válido |
+| 400 | `validation_error` | Falta `extension` o no es válida |
+| 400 | `invalid_lease` | `extension` es cero o negativa |
+| 404 | `not_found` | El scheduler no existe |
+| 404 | `task_not_found` | La tarea no está en curso (no reservada, o con el lease ya caducado) |

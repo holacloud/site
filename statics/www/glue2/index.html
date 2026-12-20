@@ -112,7 +112,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">🔗 Glue2</div>
         <h1>API Gateway and authentication layer</h1>
-        <p>Glue2 is HolaCloud&#39;s host-based reverse proxy and service glue layer.</p>
+        <p>Glue2 is the gateway in front of every HolaCloud host: it authenticates each request once, routes it and signs the identity the services trust.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Get started</a>
             <a class="button button-secondary" href="/docs/glue2/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentation</a>
@@ -125,18 +125,18 @@
         <div class="section-header">
             <div class="section-kicker">Glue2</div>
             <h2 id="Key%20features">Key features</h2>
-            <p>Route virtual hosts, inject HolaCloud authentication headers, and inspect gateway status and traffic stats.</p>
+            <p>Route hosts and paths, authenticate once, and forward a signed identity to every service.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Virtual%20hosts">Virtual hosts</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">List the virtual hosts currently known by the gateway.</p>
+            <h3 id="Hosts%20and%20routers">Hosts and routers</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Platform services have their own hosts; project hosts are served by lambda, static, container and proxy routers, split by path prefix.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Authentication%20context">Authentication context</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Inject JSON authentication context through <code>X-Glue-Authentication</code> when a project requires it.</p>
+            <h3 id="Signed%20identity">Signed identity</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Sessions, project API keys and workload credentials become a short-lived <code>X-Hola-Identity</code> token signed with Ed25519, the only identity services trust.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Gateway%20diagnostics">Gateway diagnostics</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Expose version, virtual hosts, project host status, OpenAPI, and traffic statistics endpoints.</p>
+            <h3 id="Access%20logs">Access logs</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Every request to the hosts of a project, and every call it makes to the platform, is logged to the project logger.</p>
           </div>
         </div>
     </section>
@@ -145,11 +145,13 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2 id="Quick%20start">Quick start</h2>
-            <p>Get started with Glue2 in seconds using the API.</p>
+            <p>The public endpoints of the Glue2 API need no credentials.</p>
         </div>
-        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl https://glue2.hola.cloud/version
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl https://glue2.hola.cloud/v0/virtualhosts
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>curl https://glue2.hola.cloud/v0/stats</span></span></code></pre>
+        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span># Version of the gateway
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl https://glue2.hola.cloud/version
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span># Public keys that verify X-Hola-Identity
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>curl https://glue2.hola.cloud/.well-known/hola-identity-keys</span></span></code></pre>
     </section>
 
     <section class="section">
@@ -211,13 +213,13 @@
 <a href="#Key%20features">Key features</a>
 </div>
 <div class="index-h3">
-<a href="#Virtual%20hosts">Virtual hosts</a>
+<a href="#Hosts%20and%20routers">Hosts and routers</a>
 </div>
 <div class="index-h3">
-<a href="#Authentication%20context">Authentication context</a>
+<a href="#Signed%20identity">Signed identity</a>
 </div>
 <div class="index-h3">
-<a href="#Gateway%20diagnostics">Gateway diagnostics</a>
+<a href="#Access%20logs">Access logs</a>
 </div>
 <div class="index-h2">
 <a href="#Quick%20start">Quick start</a>

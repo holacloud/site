@@ -1,36 +1,24 @@
-# Confirmar Tarea
+# Confirmar tarea
 
-Confirma y elimina una tarea del scheduler. Debe llamarse después de que un trabajador procese exitosamente una tarea reservada.
+`DELETE /schedulers/{scheduler-id}/tasks/{task-id}`
 
-## Autenticación
+Elimina una tarea. Los workers la llaman cuando terminan una tarea reservada; también cancela una tarea que todavía está programada. Requiere el rol owner (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Requiere autenticación. Pasa tu clave API mediante el encabezado `X-API-Key` o `Authorization: Bearer`.
-
-## Parámetros de Ruta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
-| task | string | Identificador único de la tarea |
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/tarea-x1y2z3" \
-  -H "X-API-Key: TU_API_KEY"
+curl -X DELETE "https://scheduler.hola.cloud/schedulers/jobs/tasks/email-42" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
+Respuesta: `204 No Content`.
 
-```http
-HTTP/1.1 204 No Content
-```
+Si el lease ya caducó, la tarea ha vuelto a la lista de programadas y esta llamada la elimina igualmente, aunque otro worker la haya reservado de nuevo mientras tanto.
 
-## Códigos de Error
+## Errores
 
-| Estado | Código | Descripción |
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 401 | unauthorized | Clave API faltante o inválida |
-| 404 | not_found | Scheduler o tarea no encontrados |
-| 409 | conflict | La tarea no está reservada actualmente |
-| 500 | internal_error | Error interno del servidor |
+| 404 | `not_found` | El scheduler no existe |
+| 404 | `task_not_found` | La tarea no existe (ya confirmada o nunca encolada) |

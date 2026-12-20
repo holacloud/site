@@ -1,79 +1,31 @@
-
 # 控制台快速入门
 
-控制台是所有 HolaCloud 服务的统一控制平面。它提供了一个集中的 Web 界面，用于管理数据库、函数、文件、配置、日志、队列等——全部通过一个仪表板完成。
+控制台是 HolaCloud 的 Web 界面。它将一个项目的各项服务并排展示：数据库、lambda、配置和文件，以及项目设置和实时日志。
 
-![控制台仪表板](img/console.png)
+![控制台仪表板](/img/console.png)
 
 ## 登录
 
-访问 [https://console.hola.cloud](https://console.hola.cloud) 并使用您的 HolaCloud 账户凭据登录。如果您使用的是演示或开发模式，模拟 API 端点将处于活动状态，让您无需真实后端即可探索所有功能。
+打开 [https://console.hola.cloud](https://console.hola.cloud)，使用 Google 或 GitHub 登录。会话保存在适用于 HolaCloud 各 host 的 cookie 中，因此控制台中嵌入的各服务界面也会使用它。
+
+## 选择项目
+
+登录后可以看到你的项目。如果还没有项目，控制台会请你输入名称并创建第一个项目。点击某个项目即可打开它：项目 ID 会写入控制台的 URL，控制台发出的每个请求都会在 `X-Project` 标头中携带它。
+
+## 使用项目
+
+- **侧边栏**列出项目的数据库（展开可查看其集合）、bucket 和 lambda。点击其中一项即可在新标签页中打开。
+- 固定的**标签页**为所选项目嵌入 InceptionDB、Lambdas、Config、Files 和 Projects API。
+- 底部的**日志面板**实时显示[项目日志](/zh/docs/platform/project-logs/)；可以点击箭头将其折叠。
+
+## 使用 API
+
+控制台所做的一切都通过各服务的公开 API 完成。如需自动化，请在 **Projects API** 标签页中创建项目 API 密钥，然后直接调用各服务：
 
 ```bash
-# 示例：通过模拟 API 检查登录会话
-curl -X GET "https://console.hola.cloud/fakeapi/authapi/auth/me"
+curl "https://inceptiondb.hola.cloud/v1/databases" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-预期响应：
-
-```json
-{
-  "email": "fulanez@gmail.com",
-  "id": "user-1234",
-  "nick": "fulanez"
-}
-```
-
-## 导航仪表板
-
-登录后，主仪表板将显示：
-
-- **服务状态** — 每个 HolaCloud 服务的健康指示器（InceptionDB、Lambda、Files、Config、InstantLogs、Queues、Scheduler）。
-- **最近活动** — 项目中执行的操作的时间顺序信息流。
-- **关键指标** — 使用摘要，如请求计数、存储大小和函数调用次数。
-
-使用左侧边栏在各个部分之间切换：仪表板、数据库、函数、文件、配置、日志、队列、调度程序和项目设置。
-
-## 查看服务状态和最近活动
-
-仪表板上的每张服务卡片都显示其当前状态（运行正常、降级或离线）。点击卡片可进入该服务的详细视图。最近活动信息流可按服务类型和时间范围进行筛选。
-
-```bash
-# 通过模拟 API 获取项目活动
-curl -X GET "https://console.hola.cloud/fakeapi/projectsapi/v0/projects"
-```
-
-```json
-[
-  { "id": "project-00000000-0000-0000-0000-000000000001", "name": "Hello" }
-]
-```
-
-## 切换项目
-
-如果您属于多个项目，请使用侧边栏顶部的项目选择器。整个界面将切换到所选项目及其服务的上下文。
-
-```bash
-# 列出可用项目
-curl -X GET "https://console.hola.cloud/fakeapi/projectsapi/v0/projects"
-```
-
-```json
-[
-  { "id": "project-00000000-0000-0000-0000-000000000001", "name": "Hello" }
-]
-```
-
-## 访问文档和支持
-
-控制台包含一个内置帮助菜单（顶部栏中的问号图标），提供以下链接：
-
-- 本文档网站
-- API 参考
-- 社区论坛
-- 支持工单系统
-- 服务状态页面
-
-## 总结
-
-控制台是所有 HolaCloud 服务的统一控制平面。无论您是在生产环境中运行，还是在演示模式下探索，控制台都能让您从一个地方全面了解和掌控您的云资源。
+参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。

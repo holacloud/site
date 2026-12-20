@@ -1,38 +1,39 @@
-# List Buckets
+# List buckets
 
-List buckets owned by the authenticated user.
+`GET /v1/buckets` returns the buckets of the caller's project. `created_h` is `created_timestamp` as a date.
 
 ## Authentication
 
-Requires `X-Glue-Authentication`.
+Any identity of the project. See [Authentication](/docs/files/v1/api-reference/).
 
 ## Request
 
 ```bash
-curl "https://api.hola.cloud/v1/buckets" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl "https://files.hola.cloud/v1/buckets" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Response
 
-The response is a JSON array.
-
 ```json
 [
   {
+    "created_h": "2026-06-21T12:40:00Z",
+    "created_timestamp": 1782045600000000000,
+    "description": "Static assets of my app",
     "id": "bucket-550e8400-e29b-41d4-a716-446655440000",
     "name": "assets",
-    "description": "Application assets",
-    "created_timestamp": 1782045600000000000,
-    "created_h": "2026-06-21T10:00:00Z",
-    "owners": ["user-123"]
+    "owners": ["user-123"],
+    "project_id": "project-123"
   }
 ]
 ```
 
-## Error Codes
+## Errors
 
 | Status | Description |
 |--------|-------------|
-| 401 | Missing or invalid `X-Glue-Authentication` |
-| 500 | Persistence error |
+| 401 | `unauthenticated`: no valid credential |
+| 403 | `project_required`: the credential has no project |
+| 500 | Storage error |

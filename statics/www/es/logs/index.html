@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <title>Ingesta y streaming de logs en tiempo real</title>
+    <title>Logs en tiempo real para tu proyecto</title>
     <meta name="description" content="inceptiondb">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="canonical" href="https://hola.cloud/es/logs/">
@@ -111,11 +111,11 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">📊 InstantLogs</div>
-        <h1>Ingesta y streaming de logs en tiempo real</h1>
-        <p>InstantLogs ingiere streams de logs raw y expone filtrado, streaming, claves API y estadísticas de loggers por HTTP.</p>
+        <h1>Logs en tiempo real para tu proyecto</h1>
+        <p>InstantLogs reúne en un solo sitio los logs de tus lambdas, contenedores y peticiones, y te permite enviar, seguir y filtrar tus propios logs por HTTP.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Comenzar</a>
-            <a class="button button-secondary" href="/docs/logs/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
+            <a class="button button-secondary" href="/es/docs/logs/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
         </div>
     </div>
 </section>
@@ -125,65 +125,65 @@
         <div class="section-header">
             <div class="section-kicker">InstantLogs</div>
             <h2 id="Funcionalidades">Funcionalidades</h2>
-            <p>Everything you need to build, deploy, and scale with InstantLogs on HolaCloud.</p>
+            <p>Un logger por proyecto desde el primer momento, y tantos loggers propios como necesites.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Ingesta%20de%20alto%20rendimiento">Ingesta de alto rendimiento</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Envía millones de eventos de log por segundo con agrupación automática.</p>
+            <h3 id="Logs%20del%20proyecto">Logs del proyecto</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Cada proyecto tiene un logger con la salida de sus lambdas y contenedores y el log de acceso de Glue, enlazados por <code>request_id</code>.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="Live%20tail%20y%20filtros">Live tail y filtros</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Visualiza logs en tiempo real con potentes filtros y búsqueda.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Sigue los logs a medida que llegan y fíltralos con expresiones regulares (<code>regex</code>, <code>follow</code>).</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Retenci%C3%B3n%20y%20archivado">Retención y archivado</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Políticas de retención configurables con archivado en almacenamiento frío.</p>
+            <h3 id="Archivo">Archivo</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Los bloques llenos se comprimen y se guardan en disco, hasta 1 GiB por logger, listos para descargar.</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">Inicio rápido</div>
             <h2 id="Inicio%20r%C3%A1pido">Inicio rápido</h2>
-            <p>Get started with InstantLogs in seconds using the API.</p>
+            <p>Crea un logger y envía una línea con la API key de tu proyecto.</p>
         </div>
-        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl -X POST https://logs.hola.cloud/v1/loggers \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  -H &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}&#39; \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  -d &#39;{&#34;name&#34;:&#34;app-logger&#34;}&#39; \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  &amp;&amp; printf &#39;info Hello world\n&#39; | curl https://logs.hola.cloud/v1/loggers/logger-123/ingest \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>  -H &#39;Api-Key: $LOGGER_KEY&#39; -H &#39;Api-Secret: $LOGGER_SECRET&#39; \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>  --data-binary @-</span></span></code></pre>
+        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl -X POST &#34;https://instantlogs.hola.cloud/v1/loggers&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  -d &#39;{&#34;name&#34;: &#34;app&#34;}&#39;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>printf &#39;info Hello world\n&#39; | curl -X POST &#34;https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/ingest&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34; --data-binary @-</span></span></code></pre>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">Casos de uso</div>
             <h2 id="Casos%20de%20uso">Casos de uso</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Orquestaci%C3%B3n%20de%20microservicios">Orquestación de microservicios</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with InstantLogs on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Depurar%20una%20petici%C3%B3n">Depurar una petición</h3>
+            <p style="margin: 0; line-height: 1.6;">Sigue un <code>request_id</code> desde el log de acceso de Glue hasta los logs de la lambda que la sirvió.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Automatizaci%C3%B3n%20de%20pipelines">Automatización de pipelines</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with InstantLogs on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Seguir%20un%20despliegue">Seguir un despliegue</h3>
+            <p style="margin: 0; line-height: 1.6;">Observa el stdout y el stderr de tus contenedores mientras despliegas.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Arquitecturas%20basadas%20en%20eventos">Arquitecturas basadas en eventos</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with InstantLogs on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Logs%20de%20aplicaci%C3%B3n">Logs de aplicación</h3>
+            <p style="margin: 0; line-height: 1.6;">Envía las líneas de tu aplicación a un logger aparte y fíltralas después.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Desarrollo%20de%20APIs%20backend">Desarrollo de APIs backend</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with InstantLogs on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Scripts%20y%20CI">Scripts y CI</h3>
+            <p style="margin: 0; line-height: 1.6;">Registra logs desde cualquier script o pipeline con una petición HTTP y una API key del proyecto.</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with InstantLogs.</p>
+            <h2 id="%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</h2>
+            <p>Explora la documentación o abre la consola para ver los logs de tu proyecto.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Consola</a>
-                <a class="button button-secondary" href="/docs/logs/">Documentación</a>
+                <a class="button button-secondary" href="/es/docs/logs/">Documentación</a>
             </div>
         </div>
     </section>
@@ -214,13 +214,13 @@
 <a href="#Funcionalidades">Funcionalidades</a>
 </div>
 <div class="index-h3">
-<a href="#Ingesta%20de%20alto%20rendimiento">Ingesta de alto rendimiento</a>
+<a href="#Logs%20del%20proyecto">Logs del proyecto</a>
 </div>
 <div class="index-h3">
 <a href="#Live%20tail%20y%20filtros">Live tail y filtros</a>
 </div>
 <div class="index-h3">
-<a href="#Retenci%C3%B3n%20y%20archivado">Retención y archivado</a>
+<a href="#Archivo">Archivo</a>
 </div>
 <div class="index-h2">
 <a href="#Inicio%20r%C3%A1pido">Inicio rápido</a>
@@ -229,19 +229,19 @@
 <a href="#Casos%20de%20uso">Casos de uso</a>
 </div>
 <div class="index-h3">
-<a href="#Orquestaci%C3%B3n%20de%20microservicios">Orquestación de microservicios</a>
+<a href="#Depurar%20una%20petici%C3%B3n">Depurar una petición</a>
 </div>
 <div class="index-h3">
-<a href="#Automatizaci%C3%B3n%20de%20pipelines">Automatización de pipelines</a>
+<a href="#Seguir%20un%20despliegue">Seguir un despliegue</a>
 </div>
 <div class="index-h3">
-<a href="#Arquitecturas%20basadas%20en%20eventos">Arquitecturas basadas en eventos</a>
+<a href="#Logs%20de%20aplicaci%C3%B3n">Logs de aplicación</a>
 </div>
 <div class="index-h3">
-<a href="#Desarrollo%20de%20APIs%20backend">Desarrollo de APIs backend</a>
+<a href="#Scripts%20y%20CI">Scripts y CI</a>
 </div>
 <div class="index-h2">
-<a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>
+<a href="#%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</a>
 </div>
 </div>
 </div>

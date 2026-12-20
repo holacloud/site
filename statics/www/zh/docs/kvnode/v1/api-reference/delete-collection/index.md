@@ -1,42 +1,26 @@
-# 删除集合
+# 删除 collection
 
-删除集合及其所有键。
+`DELETE /v1/collections/{collection}`
 
-## 身份验证
+删除项目中的一个 collection 及其所有 key。该操作无法撤销。需要 owner 角色（参见[认证](/zh/docs/kvnode/v1/api-reference/)）。
 
-需要内部身份验证。通过 `X-Glue-Authentication` 头部或 `apikey` 和 `secret` 头部传递凭据。
-
-## 路径参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| col | string | 集合名称 |
-
-## 请求示例
+## 示例
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/users" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN"
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/sessions" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
-{
-  "ok": true,
-  "collection": "users"
-}
+{"ok": true, "collection": "sessions"}
 ```
 
-## 错误代码
+## 错误
 
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 403 | forbidden | Missing authentication headers |
-| 404 | not_found | 未找到集合 |
-| 500 | internal_error | 服务器内部错误 |
+| 状态码 | Code | 含义 |
+|--------|------|---------|
+| 400 | `invalid_collection` | 名称无效或过长 |
+| 409 | `collection_busy` | 对该 collection 的写入仍在等待处理；请重试 |

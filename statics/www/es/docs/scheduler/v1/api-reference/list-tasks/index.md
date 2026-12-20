@@ -1,58 +1,49 @@
-# Listar Tasks
+# Listar tareas
 
-Lista las tareas de un scheduler, con paginación separada para tareas programadas y en vuelo.
+`GET /schedulers/{scheduler-id}/tasks`
 
-## Autenticación
+Devuelve las tareas programadas y las tareas en curso de un scheduler, como dos listas paginadas por separado. Requiere una credencial del proyecto (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Este endpoint es público. No requiere autenticación.
+## Parámetros de consulta
 
-## Parámetros de Ruta
+| Parámetro | Por defecto | Descripción |
+|-----------|-------------|-------------|
+| `scheduled_page` | 1 | Página de la lista `scheduled` |
+| `scheduled_per_page` | 25 | Tamaño de página de `scheduled` (100 como máximo) |
+| `inflight_page` | 1 | Página de la lista `inflight` |
+| `inflight_per_page` | 25 | Tamaño de página de `inflight` (100 como máximo) |
+| `label` | | Deja las tareas que tienen esta etiqueta (sin distinguir mayúsculas) |
+| `search` | | Deja las tareas cuyo id, etiquetas o payload contienen el texto (sin distinguir mayúsculas, hasta 256 caracteres) |
 
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
-
-## Parámetros de Consulta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| scheduled_page | integer | Número de página para tareas programadas (predeterminado: 1) |
-| scheduled_per_page | integer | Elementos por página para tareas programadas (predeterminado: 20) |
-| inflight_page | integer | Número de página para tareas en vuelo (predeterminado: 1) |
-| inflight_per_page | integer | Elementos por página para tareas en vuelo (predeterminado: 20) |
-| search | string | Buscar tareas por contenido del payload |
-| label | string | Filtrar por etiqueta (formato: clave:valor) |
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks?label=prioridad:alta"
+curl "https://scheduler.hola.cloud/schedulers/jobs/tasks?label=email" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`:
 
 ```json
 {
   "scheduled": [
-      {
-        "id": "tarea-x1y2z3",      "future": "2025-06-21T12:01:01Z",
-        "labels": ["project:onboarding", "priority:high"]
-      }
+    {"id": "email-43", "future": "2026-12-20T10:20:00Z", "payload": {"to": "other@example.com"}, "labels": ["email"]}
   ],
-  "inflight": [],
-  "scheduled_meta": { "total": 1, "page": 1, "per_page": 25, "total_pages": 1 },
-  "inflight_meta": { "total": 0, "page": 1, "per_page": 25, "total_pages": 0 }
+  "inflight": [
+    {"id": "email-42", "future": "2026-12-20T10:10:00Z", "lease_expires_at": "2026-12-20T10:11:30Z", "payload": {"to": "user@example.com"}, "labels": ["email"]}
+  ],
+  "scheduled_meta": {"page": 1, "per_page": 25, "total": 1, "total_pages": 1},
+  "inflight_meta": {"page": 1, "per_page": 25, "total": 1, "total_pages": 1},
+  "applied_filters": {"label": "email"}
 }
 ```
 
-## Códigos de Error
+`future` es la hora a la que la tarea quedó (o quedará) disponible; `lease_expires_at` solo aparece en las tareas en curso. `applied_filters` solo aparece cuando se usa `label` o `search`.
 
-| Estado | Código | Descripción |
+## Errores
+
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 404 | not_found | Scheduler no encontrado |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `validation_error` | Un parámetro de página no es un entero positivo, o un filtro es demasiado largo |
+| 404 | `not_found` | El scheduler no existe |

@@ -1,15 +1,20 @@
 # 获取版本
 
-以纯文本返回当前 Run 服务版本。
+以纯文本返回 Run 的版本。不需要凭证。
+
+## 请求
 
 ```http
 GET /version
+Host: run.hola.cloud
 ```
 
 ```bash
-curl "https://api.hola.cloud/version"
+curl "https://run.hola.cloud/version"
 ```
 
+## 响应
+
 ```text
-1.5.2
+v1.4.0
 ```

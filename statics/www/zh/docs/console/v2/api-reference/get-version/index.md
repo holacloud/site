@@ -1,33 +1,20 @@
 # 获取版本
 
-返回控制台服务的当前版本。
-
-## 描述
-
-此端点以纯文本返回配置的控制台版本。无需身份验证。
-
-## 身份验证
-
-无。此端点为公开端点。
+以纯文本返回控制台的版本。不需要凭证。
 
 ## 请求
 
-无需请求体。
-
-## 示例
+```http
+GET /version
+Host: console.hola.cloud
+```
 
 ```bash
-curl -X GET "https://api.hola.cloud/version"
+curl "https://console.hola.cloud/version"
 ```
 
 ## 响应
 
 ```text
-1.0.0
+v1.8.0
 ```
-
-## 错误码
-
-| 状态码 | 描述 |
-|--------|------|
-| 200 | 成功返回版本信息 |

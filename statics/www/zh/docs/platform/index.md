@@ -20,7 +20,12 @@ HolaCloud 是一组位于同一个网关 Glue 后面的服务（数据库、函�
 | `lambda.hola.cloud` | Lambda 管理 API |
 | `files.hola.cloud` | Files |
 | `instantlogs.hola.cloud` | InstantLogs |
-| `run.hola.cloud` | Run：Docker registry 和控制台 |
+| `run.hola.cloud` | Run：API 和 Docker registry |
+| `config.hola.cloud` | Config |
+| `scheduler.hola.cloud` | Scheduler |
+| `queues.hola.cloud` | Queues |
+| `kvnode.hola.cloud` | KVNode |
+| `glue2.hola.cloud` | Glue2 API：身份公钥、用量 |
 
 凭证有三种：
 

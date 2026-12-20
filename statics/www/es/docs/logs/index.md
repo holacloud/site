@@ -1,34 +1,45 @@
 # InstantLogs
 
-InstantLogs proporciona loggers HTTP para ingesta de bytes crudos y streaming/filtrado.
+InstantLogs guarda los logs en memoria, así que se pueden seguir y filtrar por HTTP a medida que llegan, y archiva en disco los datos más antiguos. Se sirve en `https://instantlogs.hola.cloud`.
+
+Cada logger pertenece a un proyecto. Hay dos tipos:
+
+| Tipo | Id | Qué guarda | Se lee con |
+|------|----|------------|------------|
+| `project` | `logger-project-<project-id>` | Eventos con metadatos: los logs de tus lambdas, contenedores y peticiones de Glue, y lo que envíes a `POST /v1/ingest` | `GET /v1/loggers/{id}/events` |
+| `manual` | `logger-<uuid>` | Líneas en crudo, tal como las envías | `GET /v1/loggers/{id}/filter` |
+
+Cada proyecto tiene su logger del proyecto, que se crea la primera vez que se usa y no se puede borrar: consulta [Logs del proyecto](/es/docs/plataforma/logs-del-proyecto/). Crea loggers manuales para separar otros logs.
 
 ## Autenticación
 
-Las peticiones llegan a través de Glue, que verifica la credencial y reenvía una identidad firmada. Usa una API key del proyecto (`Api-Key`/`Api-Secret`) o una sesión con `X-Project` en cualquier endpoint. Los loggers pertenecen a un proyecto: cualquier identidad del proyecto puede leerlos e ingerir en ellos, y solo los owners del proyecto pueden crear o borrar loggers. Las API keys y los owners de cada logger siguen funcionando pero están obsoletos: usa las API keys del proyecto.
-
-## Logger del proyecto
-
-Cada proyecto tiene un logger por defecto, `logger-project-<project-id>`, que se crea bajo demanda y no se puede borrar. La plataforma envía ahí los logs de las lambdas del proyecto, de sus contenedores de Run y el log de acceso de Glue, con metadatos como `source`, `level` y `request_id`. Consulta [Logs del proyecto](/es/docs/plataforma/logs-del-proyecto/).
+Usa una API key del proyecto (cabeceras `Api-Key` y `Api-Secret`) o una sesión de la consola con `X-Project`. Cualquier identidad del proyecto puede leer sus loggers e ingerir en ellos; crear y borrar loggers requiere el rol owner (hoy todos los miembros y todas las API keys del proyecto). Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
 
 ```bash
-echo "hello" | curl -X POST "https://instantlogs.hola.cloud/v1/ingest" \
-  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" --data-binary @-
+curl "https://instantlogs.hola.cloud/v1/loggers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Resumen de API
+## Almacenamiento
+
+Un logger guarda sus datos más recientes en memoria, en 10 bloques de 1 MiB. Cuando un bloque se llena, se comprime y se archiva en disco, y el bloque más antiguo sale de la memoria. Cada logger guarda hasta 1 GiB de archivo (`archive_limit`); a partir de ahí se borran los bloques archivados más antiguos. Las lecturas (`/filter`, `/events`) cubren los datos en memoria; los anteriores están en el [archivo](/es/docs/logs/v1/api-reference/archive/).
+
+## Resumen de la API
 
 | Método | Ruta | Descripción |
 |--------|------|-------------|
-| GET | `/v1/project/logger` | El logger por defecto del proyecto del llamante, creado si no existe |
-| POST | `/v1/ingest` | Añadir al logger del proyecto, un evento por línea (`?source=`, `?level=`) |
+| GET | `/v1/project/logger` | El logger del proyecto del llamante, creado si no existe |
+| POST | `/v1/ingest` | Añade eventos al logger del proyecto |
 | GET | `/v1/loggers` | Los loggers del proyecto, primero el logger del proyecto |
-| POST | `/v1/loggers` | Crear un logger manual en el proyecto del llamante |
-| GET | `/v1/loggers/{id}` | Obtener detalles del logger, incluidos owners y API keys |
-| DELETE | `/v1/loggers/{id}` | Eliminar un logger |
-| POST | `/v1/loggers/{id}/ingest` | Ingerir bytes crudos del request, devuelve `{ "n": bytes }` |
-| GET | `/v1/loggers/{id}/filter?regex=...` | Transmitir entradas que coinciden con una regex |
-| GET | `/v1/loggers/{id}/events` | Transmitir eventos; `follow` se activa por presencia del flag |
-| GET | `/v1/loggers/{id}/stats` | Obtener estadísticas de ejecución |
-| POST | `/v1/loggers/{id}/apiKeys` | Crear una API key del logger (obsoleto) |
-| DELETE | `/v1/loggers/{id}/apiKeys/{apiKey}` | Eliminar una API key del logger (obsoleto) |
-| POST | `/v1/ingest/events` | Solo para servicios de la plataforma: eventos logframe enrutados por `metadata.project_id` al logger de cada proyecto, devuelve `events` y `bytes` |
+| POST | `/v1/loggers` | Crea un logger manual |
+| GET | `/v1/loggers/{id}` | Un logger, con su uso |
+| DELETE | `/v1/loggers/{id}` | Borra un logger manual |
+| POST | `/v1/loggers/{id}/ingest` | Añade datos a un logger |
+| GET | `/v1/loggers/{id}/filter` | Líneas que cumplen `regex`, opcionalmente siguiendo las nuevas |
+| GET | `/v1/loggers/{id}/events` | Eventos en NDJSON o texto, opcionalmente siguiendo los nuevos |
+| GET | `/v1/loggers/{id}/stats` | Estadísticas de ejecución |
+| GET | `/v1/loggers/{id}/archive` | Bloques archivados |
+| GET | `/v1/loggers/{id}/archive/{block}` | Descarga un bloque archivado (gzip) |
+
+Las API keys y los owners de cada logger (`/v1/loggers/{id}/apiKeys`, `/v1/loggers/{id}/owners`) siguen funcionando pero están obsoletos: usa las API keys del proyecto. Consulta la [referencia de la API](/es/docs/logs/v1/api-reference/).

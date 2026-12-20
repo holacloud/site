@@ -34,28 +34,28 @@ Projects as code: the `hola.yaml` manifest, `plan`/`deploy`, logs, a local cloud
 NoSQL document database. Store and query JSON documents with dynamic schema, collections, and indexes. Ideal for applications that need flexible data models.
 
 ### [Lambda](/docs/lambda/)
-Function execution platform. Deploy JavaScript functions and static assets behind HTTP endpoints.
+Function execution platform. JavaScript functions and static assets served on the routes of your project hosts.
 
 ### [Files](/docs/files/)
 File storage API. Upload, download, list, inspect, and delete files organized in buckets.
 
 ### [Config](/docs/config/)
-Configuration API. Store and update user-scoped JSON configuration entries.
+Configuration API. Project configs of named string entries (v0) and per-user preferences (v1).
 
 ### [InstantLogs](/docs/logs/)
 Real-time log ingestion and streaming. Every project has its own logger; collect raw or framed logs, filter with regular expressions, and stream events.
 
 ### [Tailon](/docs/queues/)
-Message queue API. Create queues, write JSON messages, and read newline-delimited JSON from named queues.
+Message queue API. Per-project in-memory queues: write JSON messages and read them as newline-delimited JSON.
 
 ### [Scheduler](/docs/scheduler/)
 Delayed task queue. Enqueue one-off delayed tasks, reserve them with leases, and stream scheduler snapshots.
 
 ### [KVNode](/docs/kvnode/)
-Key-value API with collections, keys, node status, metrics, and root/replica synchronization.
+Per-project key-value store: collections of JSON values with versioned writes.
 
 ### [Console](/docs/console/)
-Web-based console surface for HolaCloud services, including the current fake API endpoints used by the UI.
+The web console: projects, API keys, hosts and routers, and a tab per service.
 
 ### [Glue2](/docs/glue2/)
 The gateway in front of every service: authenticates each request once (sessions, project API keys, workload credentials), signs the caller identity, routes hosts and paths, and writes the access log of each project.
@@ -64,7 +64,7 @@ The gateway in front of every service: authenticates each request once (sessions
 Basic SMTP test server. Accepts and logs SMTP messages for testing and development.
 
 ### [Run](/docs/run/)
-Docker containers: a push to the project registry deploys, and the container is served by a `container` router. Start, stop, and roll back repository runtimes.
+Docker containers: a push to the project registry deploys, and the container is served by a `container` router. Deploy, roll back, stop and resume services, with config, secrets and volume backups.
 
 ## API Reference
 

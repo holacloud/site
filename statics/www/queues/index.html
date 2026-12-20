@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Message queue and async workload system</title>
+    <title>Simple HTTP message queues</title>
     <meta name="description" content="inceptiondb">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="canonical" href="https://hola.cloud/queues/">
@@ -110,9 +110,9 @@
     radial-gradient(circle at top left, rgba(6, 182, 212, 0.30), transparent 55%),
     #0f172a;">
     <div class="hero-inner">
-        <div class="hero-eyebrow">📨 Tailon</div>
-        <h1>Message queue and async workload system</h1>
-        <p>Tailon is a lightweight JSON message queue API with simple queue creation, writes, reads, and queue stats.</p>
+        <div class="hero-eyebrow">📨 Queues</div>
+        <h1>Simple HTTP message queues</h1>
+        <p>Queues (Tailon) is a lightweight in-memory queue for JSON messages: create a queue, write messages and read them over HTTP.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Get started</a>
             <a class="button button-secondary" href="/docs/queues/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentation</a>
@@ -123,20 +123,20 @@
 <div class="landing">
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Tailon</div>
+            <div class="section-kicker">Queues</div>
             <h2 id="Key%20features">Key features</h2>
-            <p>Use Tailon when you need a straightforward HTTP queue for JSON messages.</p>
+            <p>Use it when you need a straightforward HTTP queue between your services.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Named%20queues">Named queues</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Create queues by name and inspect their current length, reads, and writes.</p>
+            <h3 id="Per-project%20queues">Per-project queues</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Each project has its own namespace of named queues, with their length, reads and writes.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="JSON%20writes">JSON writes</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Write JSON payloads directly to a queue through the <code>:write</code> endpoint.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Write one or many JSON messages in a single request to the <code>:write</code> endpoint.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="Blocking%20reads">Blocking reads</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Read messages from the <code>:read</code> endpoint as newline-delimited JSON.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">The <code>:read</code> endpoint waits for messages and streams them as newline-delimited JSON; each message goes to one reader.</p>
           </div>
         </div>
     </section>
@@ -145,12 +145,18 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2 id="Quick%20start">Quick start</h2>
-            <p>Get started with Tailon in seconds using the API.</p>
+            <p>Create a queue, write a message and read it with your project API key.</p>
         </div>
-        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl -X POST https://queues.hola.cloud/v1/queues \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  -d &#39;{&#34;name&#34;:&#34;orders&#34;}&#39; \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  &amp;&amp; curl -X POST https://queues.hola.cloud/v1/queues/orders:write \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  -d &#39;{&#34;message&#34;:&#34;order-12345&#34;}&#39;</span></span></code></pre>
+        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span>curl -X POST &#34;https://queues.hola.cloud/v1/queues&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span>  -d &#39;{&#34;name&#34;: &#34;jobs&#34;}&#39;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>curl -X POST &#34;https://queues.hola.cloud/v1/queues/jobs:write&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  --data-binary &#39;{&#34;task&#34;: &#34;resize&#34;, &#34;id&#34;: 1}&#39;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>curl &#34;https://queues.hola.cloud/v1/queues/jobs:read&#34; -H &#34;Limit: 1&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</span></span></code></pre>
     </section>
 
     <section class="section">
@@ -160,17 +166,17 @@
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Microservices%20orchestration">Microservices orchestration</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Background%20jobs">Background jobs</h3>
+            <p style="margin: 0; line-height: 1.6;">Let a web request enqueue work and a worker container process it.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Data%20pipeline%20automation">Data pipeline automation</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Decoupling%20services">Decoupling services</h3>
+            <p style="margin: 0; line-height: 1.6;">Producers and consumers only share a queue name and talk plain HTTP.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Event-driven%20architectures">Event-driven architectures</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Lambdas%20and%20containers">Lambdas and containers</h3>
+            <p style="margin: 0; line-height: 1.6;">Code running on HolaCloud uses its workload credential, with no keys to manage.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="API%20backend%20development">API backend development</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Prototypes">Prototypes</h3>
+            <p style="margin: 0; line-height: 1.6;">A queue in one request, with no broker to install or configure.</p>
           </div>
         </div>
     </section>
@@ -178,7 +184,7 @@
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
             <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Tailon.</p>
+            <p>Explore the documentation or open the console to create a project API key.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Console</a>
                 <a class="button button-secondary" href="/docs/queues/">Documentation</a>
@@ -212,7 +218,7 @@
 <a href="#Key%20features">Key features</a>
 </div>
 <div class="index-h3">
-<a href="#Named%20queues">Named queues</a>
+<a href="#Per-project%20queues">Per-project queues</a>
 </div>
 <div class="index-h3">
 <a href="#JSON%20writes">JSON writes</a>
@@ -227,16 +233,16 @@
 <a href="#Common%20use%20cases">Common use cases</a>
 </div>
 <div class="index-h3">
-<a href="#Microservices%20orchestration">Microservices orchestration</a>
+<a href="#Background%20jobs">Background jobs</a>
 </div>
 <div class="index-h3">
-<a href="#Data%20pipeline%20automation">Data pipeline automation</a>
+<a href="#Decoupling%20services">Decoupling services</a>
 </div>
 <div class="index-h3">
-<a href="#Event-driven%20architectures">Event-driven architectures</a>
+<a href="#Lambdas%20and%20containers">Lambdas and containers</a>
 </div>
 <div class="index-h3">
-<a href="#API%20backend%20development">API backend development</a>
+<a href="#Prototypes">Prototypes</a>
 </div>
 <div class="index-h2">
 <a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>

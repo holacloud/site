@@ -1,71 +1,38 @@
 # Docker Registry
 
-Run implements the push-oriented subset of Docker Registry v2 needed by Docker clients to upload image blobs and manifests. It is not a full pull-capable registry API.
+Run includes the Docker Registry v2 endpoints that `docker push` and `docker pull` use, at `run.hola.cloud`. Your service is a repository `<project-id>/<app>`, and a complete push of any tag deploys it.
 
-## Authentication
+## Login
 
-Registry endpoints require Basic Authentication configured through `docker login`.
-
-```bash
-docker login run.hola.cloud
-```
-
-## Supported Endpoints
-
-### GET /v2/
-
-Check that the registry API is available.
+Use a project API key as user name and password:
 
 ```bash
-curl -X GET "https://api.hola.cloud/v2/" \
-  -H "Authorization: Basic <base64-credentials>"
+docker login run.hola.cloud -u "$HOLA_API_KEY" -p "$HOLA_API_SECRET"
 ```
 
-### HEAD /v2/*
+Glue validates the key and forwards the identity of its project to Run. That identity can only push and pull repositories that start with its project id: other repositories answer `403` (`DENIED`). Pushing needs the owner role.
 
-Check blob or manifest existence during a push workflow.
-
-### POST /v2/:repository/blobs/uploads/
-
-Start a blob upload and receive an upload UUID.
+## Push and pull
 
 ```bash
-curl -X POST "https://api.hola.cloud/v2/my-project/my-app/blobs/uploads/" \
-  -H "Authorization: Basic <base64-credentials>"
+docker build --push -t run.hola.cloud/project-123/my-app:latest .
+docker pull run.hola.cloud/project-123/my-app:latest
 ```
 
-### PATCH /v2/:repository/blobs/uploads/:uuid
+The first push creates the service `project-123/my-app` in the project. Every image is kept until you delete it (console, or `DELETE /api/service/image`); the image quota of the service (`image_quota_bytes`) limits the space they use. Pushing to a suspended service is refused.
 
-Upload blob data.
+## Endpoints
 
-```bash
-curl -X PATCH "https://api.hola.cloud/v2/my-project/my-app/blobs/uploads/abc-123" \
-  -H "Authorization: Basic <base64-credentials>" \
-  -H "Content-Type: application/octet-stream" \
-  --data-binary @layer.tar
-```
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/v2/` | API version check (`Docker-Distribution-API-Version: registry/2.0`) |
+| `HEAD` | `/v2/<repository>/blobs/<digest>` | Check whether a blob exists |
+| `GET` | `/v2/<repository>/blobs/<digest>` | Download a blob |
+| `POST` | `/v2/<repository>/blobs/uploads/` | Start a blob upload |
+| `PATCH` | `/v2/<repository>/blobs/uploads/<uuid>` | Upload blob data |
+| `PUT` | `/v2/<repository>/blobs/uploads/<uuid>?digest=<digest>` | Finish a blob upload |
+| `HEAD` | `/v2/<repository>/manifests/<reference>` | Check whether a manifest exists |
+| `GET` | `/v2/<repository>/manifests/<reference>` | Download a manifest |
+| `PUT` | `/v2/<repository>/manifests/<reference>` | Push a manifest and queue a deployment (`201`) |
 
-### PUT /v2/:repository/blobs/uploads/:uuid
-
-Finalize a blob upload with its digest.
-
-```bash
-curl -X PUT "https://api.hola.cloud/v2/my-project/my-app/blobs/uploads/abc-123?digest=sha256:a1b2c3d4..." \
-  -H "Authorization: Basic <base64-credentials>" \
-  -H "Content-Type: application/octet-stream"
-```
-
-### PUT /v2/:repository/manifests/:reference
-
-Push a manifest for a tag or reference.
-
-```bash
-curl -X PUT "https://api.hola.cloud/v2/my-project/my-app/manifests/latest" \
-  -H "Authorization: Basic <base64-credentials>" \
-  -H "Content-Type: application/vnd.docker.distribution.manifest.v2+json" \
-  --data-binary @manifest.json
-```
-
-## Not Supported
-
-Do not rely on Run as a full Registry v2 pull implementation. The documented registry surface is the push-oriented subset above.
+Listing repositories (`/v2/_catalog`), listing tags and deleting through the registry API are not supported. To list or delete images use `GET /api/service/images` and `DELETE /api/service/image`.

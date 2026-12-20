@@ -1,10 +1,8 @@
 # Modify Lambda
 
-Updates supported fields on an existing lambda.
+`PATCH /api/v0/lambdas/{lambda_id}` changes the fields you send and leaves the others as they are. The new route and code are served at once; an old method or path stops answering.
 
-## Authentication
-
-Requires `X-Glue-Authentication`.
+Needs the owner role on the lambda's project. See [Authentication](../).
 
 ## Path Parameters
 
@@ -14,64 +12,36 @@ Requires `X-Glue-Authentication`.
 
 ## Request Body
 
+All fields are optional.
+
 | Field | Type | Description |
 |-------|------|-------------|
-| `name` | string | New lambda name |
-| `language` | string | `javascript`, `static-html`, `static-css`, or `static-js` |
-| `code` | string | New source code or static content |
-| `method` | string | New HTTP method |
-| `path` | string | New HTTP path |
-
-## HTTP Request
-
-```http
-PATCH /api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789 HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-Content-Type: application/json
-
-{
-  "name": "hello-updated",
-  "method": "POST",
-  "path": "/hello-updated",
-  "code": "export default (req) => ({ body: { message: 'Updated lambda', data: req.body } })"
-}
-```
+| `name` | string | Lambda name |
+| `language` | string | `javascript` (any other value), `static-html`, `static-css`, or `static-js` |
+| `code` | string | JavaScript source or static content. JavaScript must compile |
+| `method` | string | HTTP method of its route, or `*` for any method |
+| `path` | string | HTTP path of its route |
 
 ## Example
 
 ```bash
-curl -X PATCH "https://api.hola.cloud/api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789" \
-  -H "X-Glue-Authentication: YOUR_TOKEN" \
+curl -X PATCH "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "name": "hello-updated",
-    "method": "POST",
-    "path": "/hello-updated",
-    "code": "export default (req) => ({ body: { message: \"Updated lambda\", data: req.body } })"
-  }'
+  -d '{"code": "write(\"Hello again\");"}'
 ```
 
 ## Response
 
-```json
-{
-  "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-  "created_timestamp": 1751378400,
-  "owner": "user_123",
-  "project_id": "project_456",
-  "name": "hello-updated",
-  "language": "javascript",
-  "code": "export default (req) => ({ body: { message: \"Updated lambda\", data: req.body } })",
-  "method": "POST",
-  "path": "/hello-updated"
-}
-```
+`200` with the whole updated lambda (the same object as [Get Lambda](../get-lambda/)).
 
-## Error Codes
+## Errors
 
-| Code | Description |
-|------|-------------|
-| 400 | Invalid request body |
-| 401 | Missing or invalid authentication |
-| 404 | Lambda not found |
+| Status | Body | Cause |
+|--------|------|-------|
+| 400 | `{"error": "SyntaxError: (anonymous): Line 1:25 Unexpected token ;"}` | `code` does not compile; nothing is changed |
+| 401 | `{"error": {"code": "unauthenticated", ...}}` | No credentials |
+| 403 | `{"error": {"code": "forbidden", ...}}` | The lambda belongs to another project, or the owner role is missing |
+| 404 | `{"error": "Lambda '<id>' not found"}` | No lambda with that id |
+| 502 | `{"error": "Could not persist the lambda"}` | The lambda could not be read or saved |

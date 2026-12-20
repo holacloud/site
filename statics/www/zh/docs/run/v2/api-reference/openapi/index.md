@@ -1,30 +1,37 @@
 # OpenAPI 规范
 
-返回 Run 服务的 OpenAPI 规范。
+返回根据 Run 的路由生成的 OpenAPI 3.1 文档。不需要凭证。
 
 ## 请求
 
 ```http
 GET /openapi.json
+Host: run.hola.cloud
 ```
 
-## 示例
-
 ```bash
-curl "https://api.hola.cloud/openapi.json"
+curl "https://run.hola.cloud/openapi.json"
 ```
 
 ## 响应
 
-以 JSON 格式返回 OpenAPI 规范。
-
 ```json
 {
-  "openapi": "3.0.0",
+  "openapi": "3.1.0",
   "info": {
-    "title": "HolaCloud Run API",
-    "version": "1.0.0"
+    "title": "HolaRun",
+    "version": "1"
   },
-  "paths": {}
+  "servers": [
+    {"url": "https://run.hola.cloud"},
+    {"url": "http://run.hola.cloud"}
+  ],
+  "paths": {
+    "/api/service/images": {
+      "get": {"operationId": "ServiceImages", "responses": {}}
+    }
+  }
 }
 ```
+
+此处的文档已做删减。它列出路径和方法，但不包含请求体和响应体：本参考文档对它们做了说明。

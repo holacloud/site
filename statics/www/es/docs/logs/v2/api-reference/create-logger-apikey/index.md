@@ -1,73 +1,35 @@
+# Crear API Key del Logger
 
-# Create Logger API Key
+> Obsoleto: usa las [API keys del proyecto](/es/docs/plataforma/identidad/), que funcionan con todos los loggers del proyecto y con todos los servicios.
 
-Crea una nueva clave API para un logger. Las claves API permiten acceso de gestión al logger.
-
-## Autenticación
-
-Requiere credenciales de gestión:
-
-- `Api-Key` — Tu clave API
-- `Api-Secret` — Tu secreto de API
-
-## Parámetros de Ruta
-
-| Parámetro | Descripción |
-|-----------|-------------|
-| `id` | El identificador único del logger |
-
-## Cuerpo de la Solicitud
-
-| Campo | Tipo | Requerido | Descripción |
-|-------|------|-----------|-------------|
-| `name` | string | sí | Una etiqueta para identificar esta clave API |
-
-```json
-{
-  "name": "clave-ci-cd"
-}
-```
-
-## Solicitud
+`POST /v1/loggers/{id}/apiKeys` crea una key que da acceso completo (leer, ingerir y gestionar) a un solo logger. Requiere el rol owner.
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/loggers/logger_xyz789/apiKeys" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET" \
+curl -X POST "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/apiKeys" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "name": "clave-ci-cd"
-  }'
-```
-
-```http
-POST /v1/loggers/logger_xyz789/apiKeys HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
-Content-Type: application/json
-
-{
-  "name": "clave-ci-cd"
-}
+  -d '{"name": "ci"}'
 ```
 
 ## Respuesta
 
+El `secret` solo se devuelve una vez:
+
 ```json
 {
-  "id": "ak_123456",
-  "name": "clave-ci-cd",
-  "key": "lgs_api_key_value",
-  "created_at": "2025-06-20T15:00:00Z"
+  "name": "ci",
+  "key": "3b9f6c2e-1d4a-4f0b-9c8e-7a6d5e4f3a2b",
+  "secret": "9e8d7c6b-5a4f-4e3d-8c2b-1a0f9e8d7c6b",
+  "creation_date": "2026-12-20T10:00:00Z"
 }
 ```
 
-## Códigos de Error
+Envíala como una key del proyecto, en `Api-Key` y `Api-Secret`, a los endpoints de ese logger.
 
-| Código | Descripción |
-|--------|-------------|
-| 400 | Falta el campo `name` o es inválido |
-| 401 | Credenciales de API faltantes o inválidas |
-| 403 | Las credenciales no tienen acceso a este logger |
-| 404 | Logger no encontrado |
+## Errores
+
+| Estado | Cuándo |
+|--------|--------|
+| 401 | Sin credenciales |
+| 403 | El logger pertenece a otro proyecto, o el llamante no es owner |

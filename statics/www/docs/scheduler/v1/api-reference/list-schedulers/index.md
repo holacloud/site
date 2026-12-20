@@ -1,50 +1,50 @@
-# List Schedulers
+# List schedulers
 
-Returns a list of all schedulers.
+`GET /schedulers`
 
-## Authentication
+Lists the schedulers of the project, sorted by id. Requires a project credential (see [Authentication](/docs/scheduler/v1/api-reference/)).
 
-This endpoint is public. No authentication required.
+## Query parameters
 
-## Query Parameters
+| Parameter | Description |
+|-----------|-------------|
+| `search` (or `q`) | Optional. Keeps schedulers whose id, display name or description contains the text (case-insensitive) |
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| search | string | Filter schedulers by display name (partial match) |
-| q | string | General search query |
-
-## Example Request
+## Example
 
 ```bash
-curl "https://api.hola.cloud/schedulers?search=my"
+curl "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`:
 
 ```json
 {
+  "default_scheduler_id": "default",
   "schedulers": [
     {
-      "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-      "display_name": "my-scheduler",
+      "id": "default",
+      "project_id": "project-123",
       "ready": true,
-      "scheduled": 5,
+      "scheduled": 0,
       "inflight": 0,
-      "created_at": "2025-06-20T10:00:00Z",
-      "updated_at": "2025-06-21T08:30:00Z"
+      "created_at": "2026-12-20T09:00:00Z",
+      "updated_at": "2026-12-20T09:00:00Z"
+    },
+    {
+      "id": "jobs",
+      "project_id": "project-123",
+      "ready": true,
+      "scheduled": 4,
+      "inflight": 1,
+      "display_name": "Background jobs",
+      "created_at": "2026-12-20T10:00:00Z",
+      "updated_at": "2026-12-20T10:00:00Z"
     }
-  ],
-  "total": 1
+  ]
 }
 ```
 
-## Error Codes
-
-| Status | Code | Description |
-|--------|------|-------------|
-| 500 | internal_error | Internal server error |
+The `default` scheduler of the project is created the first time it is listed or used.

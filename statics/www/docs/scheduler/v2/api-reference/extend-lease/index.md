@@ -1,61 +1,37 @@
-# Extend Lease
+# Extend lease
 
-Extends the lease on a currently reserved task.
+`POST /schedulers/{scheduler-id}/tasks/{task-id}/extend`
 
-## Authentication
+Gives a worker more time on a task it reserved. The extension is added to the current lease expiry. Requires the owner role (see [Authentication](/docs/scheduler/v1/api-reference/)).
 
-Requires authentication. Pass your API key via `X-API-Key` or `Authorization: Bearer` header.
-
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| id | string | The unique identifier of the scheduler |
-| task | string | The unique identifier of the task |
-
-## Request Body
+## Body
 
 | Field | Type | Description |
 |-------|------|-------------|
-| extension | string | Additional lease time as a Go duration string, such as `30s` or `2m` |
+| `extension` | string | Required. Positive Go duration, such as `30s` or `5m` |
 
-```json
-{
-  "extension": "30s"
-}
-```
-
-## Example Request
+## Example
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-x1y2z3/extend" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/email-42/extend" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "extension": "30s"
-  }'
+  -d '{"extension": "1m"}'
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`:
 
 ```json
-{
-  "lease_expires_at": "2025-06-21T12:02:31Z"
-}
+{"lease_expires_at": "2026-12-20T10:12:30Z"}
 ```
 
-## Error Codes
+## Errors
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 400 | invalid_json | Invalid JSON payload |
-| 400 | validation_error | Missing or invalid extension value |
-| 400 | invalid_lease | Extension must be positive |
-| 401 | unauthorized | Missing or invalid API key |
-| 404 | task_not_found | Task not found |
-| 500 | internal_error | Internal server error |
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `invalid_json` | The body is not valid JSON |
+| 400 | `validation_error` | Missing or invalid `extension` |
+| 400 | `invalid_lease` | `extension` is zero or negative |
+| 404 | `not_found` | The scheduler does not exist |
+| 404 | `task_not_found` | The task is not in flight (not reserved, or its lease already expired) |

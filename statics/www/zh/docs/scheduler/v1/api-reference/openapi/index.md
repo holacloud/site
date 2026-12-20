@@ -1,37 +1,13 @@
-# OpenAPI 规范
+# OpenAPI 文档
 
-返回 Scheduler API 的 OpenAPI 规范。
+`GET /openapi.json`
 
-## 身份验证
+返回根据服务路由生成的 OpenAPI 3.1 文档。它是公开的：不需要凭证。
 
-此端点为公开，无需身份验证。
-
-## 请求示例
+## 示例
 
 ```bash
-curl "https://api.hola.cloud/openapi.json"
+curl "https://scheduler.hola.cloud/openapi.json"
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
-
-```json
-{
-  "openapi": "3.1.0",
-  "info": {
-    "title": "Scheduler API",
-    "version": "1.0.0"
-  },
-  "paths": {}
-}
-```
-
-## 错误代码
-
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 500 | internal_error | 服务器内部错误 |
+响应 `200 OK`：一个 JSON 文档，包含 `"openapi": "3.1.0"`、`servers`（你调用的 host，`https://` 和 `http://`）以及 `paths`（每个路由和方法）。其中没有描述请求体和响应体：请使用本参考了解它们。`info` 块（`"title": "InceptionGPT"`）是代码模板遗留下来的内容，并不描述 Scheduler。

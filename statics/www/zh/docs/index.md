@@ -34,28 +34,28 @@ Lambda（`hola.fetch`）和容器（`HOLA_TOKEN_URL`）如何在不使用 API �
 NoSQL 文档数据库。使用动态结构、集合和索引存储并查询 JSON 文档。非常适合需要灵活数据模型的应用。
 
 ### [Lambda](/zh/docs/lambda/)
-函数执行平台。将 JavaScript 函数和静态资源部署到 HTTP endpoint 后面。
+函数执行平台。JavaScript 函数和静态资源由项目 host 的路由提供服务。
 
 ### [Files](/zh/docs/files/)
 文件存储 API。上传、下载、列出、查看和删除按 bucket 组织的文件。
 
 ### [Config](/zh/docs/config/)
-配置 API。存储和更新用户级 JSON 配置条目。
+配置 API。项目配置（带名称的字符串条目，v0）和每个用户的偏好设置（v1）。
 
 ### [InstantLogs](/zh/docs/logs/)
 实时日志采集与流式传输。每个项目都有自己的 logger；采集 raw 或 framed logs，使用正则表达式过滤，并流式读取事件。
 
 ### [Tailon](/zh/docs/queues/)
-消息队列 API。创建队列，写入 JSON 消息，并从命名队列读取换行分隔的 JSON。
+消息队列 API。每个项目的内存队列：写入 JSON 消息，并以换行分隔的 JSON 读取。
 
 ### [Scheduler](/zh/docs/scheduler/)
 延迟任务队列。入队一次性延迟任务，使用 lease 预留任务，并流式读取 scheduler snapshots。
 
 ### [KVNode](/zh/docs/kvnode/)
-键值 API，包含 collections、keys、节点状态、指标和 root/replica 同步。
+每个项目的键值存储：JSON 值的 collection，支持带版本的写入。
 
 ### [控制台](/zh/docs/console/)
-HolaCloud 服务的 Web console surface，包括当前 UI 使用的 fake API endpoints。
+Web 控制台：项目、API 密钥、host 和 router，以及每个服务的标签页。
 
 ### [Glue2](/zh/docs/glue2/)
 位于每个服务前面的网关：对每个请求只认证一次（会话、项目 API 密钥、workload 凭证），对调用方身份进行签名，路由 host 和路径，并写入每个项目的访问日志。
@@ -64,7 +64,7 @@ HolaCloud 服务的 Web console surface，包括当前 UI 使用的 fake API end
 基础 SMTP 测试服务器。接收并记录 SMTP 消息，用于测试和开发。
 
 ### [Run](/zh/docs/run/)
-Docker 容器：push 到项目 registry 即完成部署，容器由 `container` router 提供服务。启动、停止和回滚 repository runtimes。
+Docker 容器：push 到项目 registry 即完成部署，容器由 `container` router 提供服务。部署、回滚、停止和恢复服务，并管理配置、secrets 和卷备份。
 
 ## API 参考
 

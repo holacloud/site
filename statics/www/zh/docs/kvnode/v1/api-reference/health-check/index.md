@@ -1,32 +1,19 @@
-# 健康检查Check
+# 健康检查
 
-返回 KVNode 的健康状态。
+`GET /healthz`、`GET /livez`、`GET /startupz`、`GET /readyz`
 
-## 身份验证
+公开的探针：不需要凭证。它们只报告节点是否响应，不提供关于节点的详细信息。
 
-此端点为公开，无需身份验证。
-
-## 请求示例
+## 示例
 
 ```bash
-curl "https://api.hola.cloud/healthz"
+curl "https://kvnode.hola.cloud/healthz"
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
-{
-  "status": "ok"
-}
+{"ok": true}
 ```
 
-## 错误代码
-
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 500 | internal_error | 节点不健康 |
+`/healthz`、`/livez` 和 `/startupz` 在进程运行期间返回 `200`。`/readyz` 在节点尚未准备好提供服务时（例如尚未与其父节点同步的 replica）返回 `503` 和 `{"ok": false}`。

@@ -30,7 +30,12 @@ Glue2 根据 `Host` 标头路由请求。平台服务使用保留的 host：
 | `lambda.hola.cloud` | Lambda 管理 API |
 | `files.hola.cloud` | Files |
 | `instantlogs.hola.cloud` | InstantLogs |
-| `run.hola.cloud` | Run registry 和控制台 |
+| `run.hola.cloud` | Run API 和 Docker registry |
+| `config.hola.cloud` | Config |
+| `scheduler.hola.cloud` | Scheduler |
+| `queues.hola.cloud` | Queues |
+| `kvnode.hola.cloud` | KVNode |
+| `glue2.hola.cloud` | Glue2 自身的 API（版本、身份公钥、用量） |
 
 其他所有 host 都属于某个项目：项目创建时获得的子域名，或为其验证过的自定义域名。每个项目 host 由该项目的 router（`lambda`、`static`、`container` 或 `proxy`）提供服务，router 可以按路径前缀拆分一个 host。参见[路由和静态网站](/zh/docs/platform/routing/)。
 
@@ -59,42 +64,12 @@ Glue2 根据 `Host` 标头路由请求。平台服务使用保留的 host：
 
 服务使用 Glue2 的公钥（`https://glue2.hola.cloud/.well-known/hola-identity-keys`）验证 `X-Hola-Identity`，不信任任何其他身份标头。Workload 凭证的 `Authorization` 标头永远不会被转发。参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。
 
-## V0 管理端点
+## Glue2 API
 
-Glue2 在 `/v0/` 下公开了一组管理端点：
-
-### 列出虚拟主机
+Glue2 在 `https://glue2.hola.cloud` 提供一个小型的自有 API：它的版本、签名身份的公钥以及你项目的用量。`/v0/*` 端点（host、流量统计、项目状态）仅限平台管理员使用。参见 [API 参考](/zh/docs/glue2/v1/api-reference/)。
 
 ```bash
-curl "https://api.hola.cloud/v0/virtualhosts" \
-```
-
-```json
-["my-project.hola.cloud", "api.my-project.hola.cloud"]
-```
-
-### 流量统计
-
-```bash
-curl "https://api.hola.cloud/v0/stats" \
-```
-
-### 后端健康状态
-
-```bash
-curl "https://api.hola.cloud/v0/status" \
-```
-
-```json
-[
-  {
-    "id": "project-123",
-    "name": "My Project",
-    "host": "my-project.hola.cloud",
-    "status": 200,
-    "statusText": "200 OK"
-  }
-]
+curl "https://glue2.hola.cloud/.well-known/hola-identity-keys"
 ```
 
 ## 后续步骤

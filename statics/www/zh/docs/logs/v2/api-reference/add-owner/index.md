@@ -1,70 +1,24 @@
+# 添加 Logger Owner
 
-# 添加 Logger 所有者
+> 已弃用：logger 的访问权限按项目判定。请将成员加入项目。
 
-为日志记录器添加所有者。所有者拥有对日志记录器的管理访问权限。
-
-## 认证
-
-需要管理凭据：
-
-- `Api-Key` — 您的 API 密钥
-- `Api-Secret` — 您的 API 密钥密码
-
-## 路径参数
-
-| 参数 | 描述 |
-|------|-------------|
-| `id` | 日志记录器的唯一标识符 |
-
-## 请求体
-
-| 字段 | 类型 | 必填 | 描述 |
-|------|------|------|------|
-| `user_id` | string | 是 | 要添加为所有者的用户 ID |
-
-```json
-{
-  "user_id": "user_abc123"
-}
-```
-
-## 请求
+`POST /v1/loggers/{id}/owners` 将一个用户 id 添加到 logger 的 `owners`。owner 只对项目出现之前创建的 logger（没有 `project_id`）授予访问权限；在项目的 logger 中，该列表仅供参考。需要 owner 角色。
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/loggers/logger_xyz789/owners" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET" \
+curl -X POST "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/owners" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "user_id": "user_abc123"
-  }'
-```
-
-```http
-POST /v1/loggers/logger_xyz789/owners HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
-Content-Type: application/json
-
-{
-  "user_id": "user_abc123"
-}
+  -d '{"user_id": "user-456"}'
 ```
 
 ## 响应
 
-返回更新后的所有者列表。
+`204 No Content`，即使该用户已经是 owner 也是如此。
 
-```json
-["user_def456", "user_abc123"]
-```
+## 错误
 
-## 错误代码
-
-| 代码 | 描述 |
-|------|------|
-| 400 | `user_id` 字段缺失或无效 |
-| 401 | 缺少或无效的 API 凭据 |
-| 403 | API 凭据无权访问此日志记录器 |
-| 404 | 日志记录器未找到 |
+| 状态码 | 何时 |
+|--------|------|
+| 401 | 没有凭证 |
+| 403 | logger 属于其他项目，或调用方不是 owner |

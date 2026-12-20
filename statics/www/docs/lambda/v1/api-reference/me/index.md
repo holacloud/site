@@ -1,38 +1,39 @@
-# Get Current User
+# Get Current Identity
 
-Returns information about the authenticated user.
-
-## Authentication
-
-Requires `X-Glue-Authentication`.
-
-## HTTP Request
-
-```http
-GET /api/v0/me HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
+`GET /me` returns the identity of the caller, as Glue verified it.
 
 ## Example
 
 ```bash
-curl -X GET "https://api.hola.cloud/api/v0/me" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl "https://lambda.hola.cloud/me" \
+  -H "Cookie: YOUR_SESSION_COOKIE" \
+  -H "X-Project: project-123"
 ```
 
 ## Response
 
+For a user session with `X-Project: project-123`:
+
 ```json
 {
-  "id": "user_123",
-  "email": "user@example.com",
-  "created_at": "2025-01-15T08:00:00Z"
+  "id": "user-123",
+  "nick": "ana",
+  "picture": "https://example.com/ana.png",
+  "email": "ana@example.com",
+  "kind": "user",
+  "project_id": "project-123"
 }
 ```
 
-## Error Codes
+| Field | Description |
+|-------|-------------|
+| `id` | The user id; for an API key or a workload, its subject (`apikey:<id>`, `workload:lambda:<id>`) |
+| `nick`, `picture`, `email` | The user's profile; empty for API keys and workloads |
+| `kind` | `user`, `apikey`, `workload` or `service` |
+| `project_id` | The project the request acts on (empty for a session without `X-Project`) |
 
-| Code | Description |
-|------|-------------|
-| 401 | Missing or invalid authentication |
+## Errors
+
+| Status | Cause |
+|--------|-------|
+| 401 | No credentials (empty body) |

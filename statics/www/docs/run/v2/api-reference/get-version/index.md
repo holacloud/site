@@ -1,21 +1,20 @@
 # Get Version
 
-Returns the current Run service version as plain text.
+Returns the version of Run as plain text. It needs no credentials.
 
 ## Request
 
 ```http
 GET /version
+Host: run.hola.cloud
 ```
 
-## Example
-
 ```bash
-curl "https://api.hola.cloud/version"
+curl "https://run.hola.cloud/version"
 ```
 
 ## Response
 
 ```text
-1.5.2
+v1.4.0
 ```

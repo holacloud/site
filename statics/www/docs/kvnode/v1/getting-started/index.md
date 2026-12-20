@@ -1,126 +1,99 @@
-# Getting Started
+# Getting started
 
-This guide walks you through the basic operations of KVNode: health checks, collection management, and key-value operations.
+This guide creates a collection, writes a key, reads it, lists keys and deletes them.
 
-## Health Check
+## Prerequisites
 
-Verify the node is running:
+- A project API key (console: **project > API keys**), exported as environment variables:
 
 ```bash
-curl "https://api.hola.cloud/healthz"
+export HOLA_API_KEY="your-api-key"
+export HOLA_API_SECRET="your-api-secret"
 ```
 
-Expected response:
+- [curl](https://curl.se/).
+
+See [Projects, API keys and identity](/docs/platform/identity/) for sessions and workload credentials.
+
+## 1. Create a collection
+
+```bash
+curl -X POST "https://kvnode.hola.cloud/v1/collections/settings" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
 ```json
-{"ok":true,"node":"node-1","role":"primary"}
+{"ok": true, "collection": "settings"}
 ```
 
-## Readiness Check
+Creating a collection that already exists is not an error. Writing a key also creates its collection if needed.
 
-Check if the node is ready to serve traffic (verifies parent connection for replicas):
+## 2. Write a key
+
+The body is an object with a single field, `value`, that holds any JSON value:
 
 ```bash
-curl "https://api.hola.cloud/readyz"
+curl -X POST "https://kvnode.hola.cloud/v1/collections/settings/keys/theme" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"value": {"mode": "dark", "font_size": 14}}'
 ```
-
-Expected response when ready:
 
 ```json
-{"ok":true,"node":"node-1","role":"primary","ready":true,"checks":{"wal_replayed":true,"parent_connected":true}}
+{"ok": true, "seq": 1, "version": 1}
 ```
 
-## Create a Collection
-
-Collections are containers for key-value pairs. Create one with a POST request:
+## 3. Read it
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections" \
-  -H "apikey: your-api-key" \
-  -H "secret: your-api-secret" \
-  -d '{"name": "my-collection"}'
+curl "https://kvnode.hola.cloud/v1/collections/settings/keys/theme" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Expected response:
 
 ```json
-{"ok":true,"collection":"my-collection"}
+{"key": "theme", "value": {"mode": "dark", "font_size": 14}, "version": 1, "updated_at": 1797760800}
 ```
 
-## Set a Key-Value Pair
+`updated_at` is a Unix time in seconds. A key that does not exist answers `404`.
 
-Store a JSON value under a key inside a collection:
+## 4. List keys
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections/my-collection/keys/*" \
-  -H "apikey: your-api-key" \
-  -H "secret: your-api-secret" \
-  -d '{"value": {"user": "alice", "role": "admin"}}'
+curl "https://kvnode.hola.cloud/v1/collections/settings/keys?limit=10" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-The `*` path segment captures the key name. To set the key `user:alice`, use:
-
-```bash
-curl -X POST "https://api.hola.cloud/v1/collections/my-collection/keys/user:alice" \
-  -H "apikey: your-api-key" \
-  -H "secret: your-api-secret" \
-  -d '{"value": {"user": "alice", "role": "admin"}}'
-```
-
-Expected response:
 
 ```json
-{"ok":true,"seq":1,"version":1}
+{"items": [{"key": "theme", "value": {"mode": "dark", "font_size": 14}, "version": 1, "updated_at": 1797760800}]}
 ```
 
-## Get a Key
-
-Retrieve the value for a specific key:
+## 5. Delete the key and the collection
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/my-collection/keys/user:alice" \
-  -H "apikey: your-api-key" \
-  -H "secret: your-api-secret"
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/settings/keys/theme" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Expected response:
 
 ```json
-{"key":"user:alice","value":{"user":"alice","role":"admin"},"version":1,"updatedAt":"2025-01-01T00:00:00Z"}
+{"ok": true, "seq": 2, "version": 2}
 ```
-
-## List Keys with Prefix
-
-List all keys in a collection, optionally filtered by prefix and limited in count:
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/my-collection/keys?prefix=user:&limit=10" \
-  -H "apikey: your-api-key" \
-  -H "secret: your-api-secret"
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/settings" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Expected response:
 
 ```json
-[{"key":"user:alice","value":{"user":"alice","role":"admin"},"version":1}]
+{"ok": true, "collection": "settings"}
 ```
 
-## Delete a Key
+## Next steps
 
-Remove a key from a collection:
-
-```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/my-collection/keys/user:alice" \
-  -H "apikey: your-api-key" \
-  -H "secret: your-api-secret"
-```
-
-Expected response:
-
-```json
-{"ok":true,"seq":2,"version":2}
-```
-
-## Summary
-
-You have now performed the basic KVNode operations: health checks, collection creation, and full CRUD on key-value pairs. From here, explore replication configuration and multi-language SDK integration.
+- [Collections and keys](/docs/kvnode/v1/collections-and-keys/): pagination, versions and conditional writes.
+- [API reference](/docs/kvnode/v1/api-reference/)
