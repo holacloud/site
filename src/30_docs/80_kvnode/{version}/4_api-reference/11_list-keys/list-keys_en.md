@@ -1,61 +1,41 @@
-# List Keys
+# List keys
 
-Lists keys in a collection with optional pagination and prefix filtering.
+`GET /v1/collections/{collection}/keys`
 
-## Authentication
+Returns keys and their values in lexicographic order, one page at a time. Requires a project credential (see [Authentication](/docs/kvnode/v1/api-reference/)).
 
-Requires internal authentication. Pass credentials via `X-Glue-Authentication` header, or `apikey` and `secret` headers.
+## Query parameters
 
-## Path Parameters
+| Parameter | Description |
+|-----------|-------------|
+| `prefix` | Optional. Only keys that start with it |
+| `start` | Optional. First key to return (inclusive); use the `next` of the previous page |
+| `limit` | Optional. 1 to 1000; other values use the default, 100 |
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| col | string | The name of the collection |
-
-## Query Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| limit | integer | Maximum number of keys to return (default: 100) |
-| prefix | string | Filter keys by prefix |
-
-## Example Request
+## Example
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/users/keys?prefix=user:&limit=10" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN"
+curl "https://kvnode.hola.cloud/v1/collections/sessions/keys?prefix=user:&limit=2" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`:
 
 ```json
 {
   "items": [
-    {
-      "key": "user:1001",
-      "value": { "name": "Alice" },
-      "version": 1,
-      "updatedAt": "2025-06-20T15:30:00Z"
-    },
-    {
-      "key": "user:1002",
-      "value": { "name": "Bob" },
-      "version": 1,
-      "updatedAt": "2025-06-21T08:00:00Z"
-    }
+    {"key": "user:1", "value": {"cart": 3}, "version": 4, "updated_at": 1797760800},
+    {"key": "user:2", "value": {"cart": 0}, "version": 1, "updated_at": 1797760805}
   ],
-  "next": "user:1002"
+  "next": "user:3"
 }
 ```
 
-## Error Codes
+`next` is only present when there are more keys.
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 403 | forbidden | Missing authentication headers |
-| 500 | internal_error | Internal server error |
+## Errors
+
+| Status | Code | Meaning |
+|--------|------|---------|
+| 404 | `missing_collection` | The collection does not exist |

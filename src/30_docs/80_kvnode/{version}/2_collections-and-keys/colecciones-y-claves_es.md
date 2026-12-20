@@ -1,146 +1,81 @@
-# Colecciones Y Claves
+# Colecciones y claves
 
-KVNode organiza los datos en **colecciones**, cada una contiene pares **clave-valor**. Este documento cubre la gestión de colecciones y las operaciones con claves en detalle.
+## Colecciones
 
-## Gestión de Colecciones
+Una colección es un conjunto de claves de tu proyecto. Su nombre empieza por una letra o un dígito y puede contener letras, dígitos, `_`, `-` y `.`. KVNode la guarda como `<project-id>.<name>` con 128 caracteres como máximo en total, así que con los ids de proyecto habituales el nombre puede tener unos 80 caracteres; los nombres más largos reciben `400 invalid_collection`.
 
-### Crear una Colección
-
-```bash
-curl -X POST "https://api.hola.cloud/v1/collections" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret" \
-  -d '{"name": "mi-coleccion"}'
-```
-
-Respuesta:
-
-```json
-{"ok":true,"collection":"mi-coleccion"}
-```
-
-Las colecciones se crean al instante. Si la colección ya existe, la operación es idempotente.
-
-### Listar Colecciones
+| Operación | Petición |
+|---|---|
+| Crear (idempotente) | `POST /v1/collections/{collection}` |
+| Listar las colecciones del proyecto | `GET /v1/collections` |
+| Borrar con todas sus claves | `DELETE /v1/collections/{collection}` |
 
 ```bash
-curl "https://api.hola.cloud/v1/collections" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret"
+curl "https://kvnode.hola.cloud/v1/collections" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Respuesta:
 
 ```json
-{"collections":["mi-coleccion","config","sesiones"]}
+{"collections": ["sessions", "settings"]}
 ```
 
-### Eliminar una Colección
+Escribir una clave en una colección que no existe la crea. Borrar una colección no se puede deshacer; mientras haya escrituras pendientes en ella responde `409 collection_busy`.
+
+## Claves
+
+Todo lo que va después de `/keys/` en la ruta es la clave: cualquier cadena UTF-8 no vacía de hasta 4096 bytes. Las claves pueden contener `/` (`users/42/profile`). Codifica con porcentajes los caracteres que tienen significado en las URL, como `?`, `#`, `%` o los espacios.
+
+Los valores son cualquier valor JSON de hasta 1 MiB: objetos, arrays, cadenas, números, booleanos o `null`. El cuerpo de la escritura debe ser exactamente `{"value": ...}`; cualquier otro campo se rechaza con `400 invalid_json`.
+
+## Listado y paginación
+
+`GET /v1/collections/{collection}/keys` devuelve las claves en orden lexicográfico, con sus valores:
+
+| Parámetro | Descripción |
+|---|---|
+| `prefix` | Solo las claves que empiezan por él |
+| `start` | Empieza en esta clave (incluida) |
+| `limit` | Tamaño de página, de 1 a 1000 (100 por defecto) |
+
+Cuando hay más claves, la respuesta incluye `next`: envíalo como `start` para obtener la página siguiente.
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/mi-coleccion" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret"
+curl "https://kvnode.hola.cloud/v1/collections/sessions/keys?prefix=user:&limit=2" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Respuesta:
 
 ```json
-{"ok":true,"collection":"mi-coleccion"}
+{
+  "items": [
+    {"key": "user:1", "value": {"cart": 3}, "version": 4, "updated_at": 1797760800},
+    {"key": "user:2", "value": {"cart": 0}, "version": 1, "updated_at": 1797760805}
+  ],
+  "next": "user:3"
+}
 ```
 
-Eliminar una colección borra todas las claves almacenadas en ella. Esta operación no se puede deshacer.
+## Versiones y peticiones condicionales
 
-## Operaciones con Claves
+Cada escritura y cada borrado devuelve la nueva `version` de la clave, también como cabecera `ETag` (`"4"`). Las lecturas devuelven la versión actual en el cuerpo y en `ETag`.
 
-Las claves de KVNode son cadenas de texto que pueden contener cualquier carácter UTF-8. Los valores deben ser JSON válido.
+| Cabecera | En | Efecto |
+|---|---|---|
+| `If-Match: "4"` | escritura, borrado | Solo se aplica si la clave está en la versión 4; si no, `412 version_conflict` |
+| `If-None-Match: *` | escritura | Crea la clave solo si no existe; si no, `412 version_conflict` |
+| `If-None-Match: "4"` | lectura | `304 Not Modified` si la clave sigue en la versión 4 |
+| `Idempotency-Key: <id>` | escritura, borrado | Si la última escritura de la clave llevaba el mismo id y el mismo cuerpo, KVNode devuelve su resultado en lugar de escribir de nuevo (reintentos seguros); el mismo id con otro cuerpo recibe `409 idempotency_conflict` |
 
-### Establecer una Clave
+Ejemplo: actualizar una clave solo si nadie la ha cambiado desde que la leíste:
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections/mi-coleccion/keys/config:tema" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret" \
-  -d '{"value": {"modo": "oscuro", "tamanoFuente": 14}}'
+curl -X POST "https://kvnode.hola.cloud/v1/collections/sessions/keys/user:1" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -H 'If-Match: "4"' \
+  -d '{"value": {"cart": 4}}'
 ```
 
-La respuesta incluye el número de secuencia y la versión:
-
-```json
-{"ok":true,"seq":3,"version":1}
-```
-
-Cada escritura exitosa devuelve un `seq` (secuencia global) y un `version` (versión por clave) que aumentan monotónicamente, útiles para control de concurrencia optimista.
-
-### Obtener una Clave
-
-```bash
-curl "https://api.hola.cloud/v1/collections/mi-coleccion/keys/config:tema" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret"
-```
-
-Respuesta:
-
-```json
-{"key":"config:tema","value":{"modo":"oscuro","tamanoFuente":14},"version":1,"updatedAt":"2025-01-01T00:00:00Z"}
-```
-
-Intentar obtener una clave que no existe devuelve un error 404.
-
-### Eliminar una Clave
-
-```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/mi-coleccion/keys/config:tema" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret"
-```
-
-Respuesta:
-
-```json
-{"ok":true,"seq":4,"version":2}
-```
-
-### Listar Claves con Prefijo y Límite
-
-```bash
-curl "https://api.hola.cloud/v1/collections/mi-coleccion/keys?prefix=config:&limit=20" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret"
-```
-
-Tanto `prefix` como `limit` son parámetros de consulta opcionales:
-- `prefix` — filtra las claves que comienzan con la cadena indicada
-- `limit` — limita la cantidad de registros devueltos (por defecto: sin límite)
-
-Respuesta:
-
-```json
-[
-  {"key":"config:tema","value":{"modo":"oscuro","tamanoFuente":14},"version":1,"updatedAt":"2025-01-01T00:00:00Z"},
-  {"key":"config:idioma","value":"es-ES","version":1,"updatedAt":"2025-01-01T00:00:01Z"}
-]
-```
-
-## Convenciones para Nombres de Claves
-
-Aunque KVNode acepta cualquier cadena UTF-8 como clave, recomendamos seguir estas convenciones:
-
-- **Usa espacios de nombres con dos puntos**: `app:modulo:clave` (ej. `config:basedatos:host`)
-- **Evita caracteres especiales** que puedan interferir con la codificación URL (`/`, `?`, `#`)
-- **Mantén las claves legibles** — los nombres significativos simplifican la depuración
-- **Sé consistente** — elige un patrón de nomenclatura y aplícalo en todas las colecciones
-
-## Tipos de Valor
-
-Todos los valores deben ser JSON válido. KVNode soporta:
-
-- **Objetos**: `{"usuario": "alice", "rol": "admin"}`
-- **Arreglos**: `["item1", "item2"]`
-- **Cadenas**: `"hola mundo"`
-- **Números**: `42` o `3.14`
-- **Booleanos**: `true` o `false`
-- **Null**: `null`
-
-El tamaño máximo del valor está determinado por la configuración del backend de WAL.
+`seq` en las respuestas de escritura es la posición de la escritura en el log de la colección; solo sirve para comparar escrituras de la misma colección.

@@ -1,43 +1,36 @@
-# Kvnode
+# KVNode
 
-KVNode es un almacén clave-valor distribuido y replicado, diseñado para alta disponibilidad y acceso de baja latencia. Forma parte del ecosistema HolaCloud y expone una API HTTP simple para almacenar y recuperar valores JSON.
+KVNode es un almacén clave-valor para valores JSON. Tu proyecto tiene sus propias **colecciones**; cada colección contiene **claves**, y cada clave un valor JSON con una versión. Cada escritura devuelve una nueva versión, que puedes usar para concurrencia optimista (`If-Match`) y lecturas condicionales (`ETag`).
 
-## Características Principales
+La API se sirve en `https://kvnode.hola.cloud`, a través de Glue, con las mismas credenciales que el resto de la plataforma:
 
-### Persistencia Basada en WAL
-Cada escritura se registra en un Write-Ahead Log (WAL) antes de aplicarse al almacenamiento en memoria. Esto garantiza durabilidad y permite la replicación sin interrupciones entre nodos.
+```bash
+curl "https://kvnode.hola.cloud/v1/collections" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
-### Backends de WAL Intercambiables
-KVNode soporta múltiples backends de WAL — memoria, Kafka, PostgreSQL, Redis y MongoDB — para que elijas la capa de persistencia que mejor se adapte a tu infraestructura.
+## Cómo funciona
 
-### SDKs Multi-Lenguaje
-Hay SDKs oficiales disponibles para Go, Python, Java, JavaScript, Kotlin, PHP y Node.js, facilitando la integración de KVNode en cualquier pila tecnológica.
+- **Las colecciones pertenecen al proyecto** de la credencial. Dos proyectos pueden tener cada uno una colección `sessions`: cada uno solo ve la suya. KVNode las guarda internamente como `<project-id>.<collection>`, pero tú siempre usas el nombre corto.
+- **Las claves** son cualquier cadena UTF-8 no vacía de hasta 4096 bytes, `/` incluida. **Los valores** son cualquier valor JSON de hasta 1 MiB.
+- **Versiones**: cada clave tiene una versión que crece con cada escritura o borrado. Las escrituras responden `{"ok": true, "seq": ..., "version": ...}` y una cabecera `ETag`.
+- **Durabilidad**: las escrituras van a un write-ahead log antes de confirmarse.
 
-### Consistencia Fuerte
-Las escrituras se replican de forma síncrona o asíncrona según el backend de WAL, con semántica linealizable para operaciones sobre una sola clave.
+Las lecturas necesitan cualquier identidad del proyecto; las escrituras y los borrados necesitan el rol owner, que hoy tienen todos los miembros y todas las API keys del proyecto. Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
 
-## Casos de Uso
+## Casos de uso
 
-- **Almacenamiento de Configuración**: Guarda la configuración de tu aplicación como pares clave-valor con replicación automática entre nodos.
-- **Feature Flags**: Administra interruptores de funcionalidad de forma centralizada y propaga los cambios en tiempo real.
-- **Descubrimiento de Servicios**: Registra y descubre endpoints de servicio con lecturas de baja latencia.
-- **Almacén de Sesiones**: Almacena sesiones de usuario con búsquedas rápidas y replicación integrada para tolerancia a fallos.
+- Ajustes de la aplicación y feature flags.
+- Almacenamiento de sesiones o de estado con lecturas rápidas por clave.
+- Documentos pequeños actualizados con concurrencia optimista.
 
-## Resumen de la API
+## En esta sección
 
-KVNode expone una API RESTful en `https://api.hola.cloud`. Todos los endpoints que modifican datos requieren autenticación interna mediante clave y secreto de API, o mediante el encabezado de autenticación del gateway Glue.
+- [Primeros pasos](/es/docs/kvnode/v1/primeros-pasos/): crea una colección, escribe, lee, lista y borra claves.
+- [Colecciones y claves](/es/docs/kvnode/v1/colecciones-y-claves/): reglas de nombres, paginación, versiones y escrituras condicionales.
+- [Referencia de la API](/es/docs/kvnode/v1/api-reference/): todos los endpoints.
 
-| Método | Ruta | Descripción | Autenticación |
-|--------|------|-------------|---------------|
-| GET | /healthz | Verificación de salud | Pública |
-| GET | /readyz | Disponibilidad (verifica conexión con el padre) | Pública |
-| GET | /v1/status | Estado del nodo (colecciones, replicación, uptime) | Interna |
-| GET | /v1/metrics | Métricas del nodo (escrituras, lecturas) | Interna |
-| GET | /v1/collections | Listar colecciones | Interna |
-| POST | /v1/collections | Crear colección | Interna |
-| DELETE | /v1/collections/{col} | Eliminar colección | Interna |
-| GET | /v1/collections/{col}/keys | Listar claves (límite, prefijo) | Interna |
-| GET | /v1/collections/{col}/keys/* | Obtener valor de clave | Interna |
-| POST | /v1/collections/{col}/keys/* | Establecer valor de clave | Interna |
-| DELETE | /v1/collections/{col}/keys/* | Eliminar clave | Interna |
-| POST | /v1/replicate | Flujo de replicación (NDJSON) | Interna |
+## Endpoints de operador
+
+KVNode también tiene endpoints para quien opera los nodos: estado, métricas y el stream de replicación entre nodos (`/v1/status`, `/v1/metrics`, `/metrics`, `/v1/replicate`). Necesitan tokens de operador y no están disponibles para las credenciales de proyecto, que reciben `403 forbidden`.

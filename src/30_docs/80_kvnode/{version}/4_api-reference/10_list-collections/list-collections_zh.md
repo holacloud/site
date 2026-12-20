@@ -1,34 +1,21 @@
-# 列出Collections
+# 列出 collection
 
-返回 KVNode 中所有集合的列表。
+`GET /v1/collections`
 
-## 身份验证
+按字母顺序返回项目中 collection 的名称。需要项目凭证（参见[认证](/zh/docs/kvnode/v1/api-reference/)）。
 
-需要内部身份验证。通过 `X-Glue-Authentication` 头部或 `apikey` 和 `secret` 头部传递凭据。
-
-## 请求示例
+## 示例
 
 ```bash
-curl "https://api.hola.cloud/v1/collections" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN"
+curl "https://kvnode.hola.cloud/v1/collections" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
-{
-  "collections": ["users", "sessions"]
-}
+{"collections": ["sessions", "settings"]}
 ```
 
-## 错误代码
-
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 403 | forbidden | Missing authentication headers |
-| 500 | internal_error | 服务器内部错误 |
+只会列出项目的 collection，并使用它们的短名称。

@@ -3,8 +3,8 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">🔑 KVNode</div>
-        <h1>Almacén clave-valor replicado de alto rendimiento</h1>
-        <p>KVNode expone colecciones y claves por HTTP, con sincronización root/replica mediante su protocolo WAL.</p>
+        <h1>Almacén clave-valor para valores JSON</h1>
+        <p>KVNode guarda valores JSON por colección y clave, con escrituras versionadas y peticiones condicionales. Cada proyecto tiene sus propias colecciones.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Comenzar</a>
             <a class="button button-secondary" href="/docs/kvnode/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
@@ -17,18 +17,18 @@
         <div class="section-header">
             <div class="section-kicker">KVNode</div>
             <h2>Funcionalidades</h2>
-            <p>Guarda valores por colección y clave, lista claves y replica cambios entre nodos.</p>
+            <p>Guarda valores por colección y clave, lista claves por prefijo y actualízalas de forma segura con versiones.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>Colecciones y claves</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Crea colecciones y establece, obtiene, lista o elimina claves con la API HTTP v1.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Crea colecciones y escribe, lee, lista o borra claves con la API HTTP v1.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Modelo root/replica</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Las réplicas siguen a un nodo root usando los comandos de protocolo implementados por KVNode.</p>
+            <h3>Colecciones por proyecto</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Las colecciones pertenecen a tu proyecto: otro proyecto puede usar los mismos nombres sin ver nunca tus datos.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>Escrituras versionadas</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Las operaciones de escritura devuelven información de secuencia y versión para sincronización.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Cada escritura devuelve una nueva versión y un <code>ETag</code>; usa <code>If-Match</code> e <code>Idempotency-Key</code> para actualizaciones concurrentes y reintentos seguros.</p>
           </div>
         </div>
     </section>
@@ -37,14 +37,15 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2>Inicio rápido</h2>
-            <p>Empieza con KVNode en segundos usando la API.</p>
+            <p>Escribe una clave y léela con una API key del proyecto.</p>
         </div>
-        <pre><code>curl -X POST https://kvnode.hola.cloud/v1/collections \
-  -H 'Api-Key: $API_KEY' -H 'Api-Secret: $API_SECRET' \
-  -d '{"collection":"users"}' \
-  && curl -X POST https://kvnode.hola.cloud/v1/collections/users/keys/123 \
-  -H 'Api-Key: $API_KEY' -H 'Api-Secret: $API_SECRET' \
-  -d '{"value":{"name":"Alice"}}'</code></pre>
+        <pre><code>curl -X POST https://kvnode.hola.cloud/v1/collections/users/keys/123 \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"value":{"name":"Alice"}}'
+
+curl https://kvnode.hola.cloud/v1/collections/users/keys/123 \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET"</code></pre>
     </section>
 
     <section class="section">
@@ -54,25 +55,25 @@
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Orquestación de microservicios</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Ajustes y feature flags</h3>
+            <p style="margin: 0; line-height: 1.6;">Guarda los ajustes de tu aplicación como documentos JSON y léelos por clave.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Automatización de pipelines</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Sesiones y estado de usuario</h3>
+            <p style="margin: 0; line-height: 1.6;">Guarda pequeños documentos por usuario con lecturas rápidas por clave.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Arquitecturas basadas en eventos</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Concurrencia optimista</h3>
+            <p style="margin: 0; line-height: 1.6;">Actualiza un documento solo si nadie lo cambió desde que lo leíste.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Desarrollo de APIs backend</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Listados por prefijo</h3>
+            <p style="margin: 0; line-height: 1.6;">Agrupa claves con prefijos como <code>user:42:</code> y lístalas página a página.</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with KVNode.</p>
+            <h2>¿Listo para empezar?</h2>
+            <p>Lee la documentación o abre la consola para empezar a construir con KVNode.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Consola</a>
                 <a class="button button-secondary" href="/docs/kvnode/">Documentación</a>

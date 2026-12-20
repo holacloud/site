@@ -1,146 +1,81 @@
-# CollectionsAndKeys
+# Collections 与 Keys
 
-KVNode 将数据组织到**集合**中，每个集合包含**键值对**。本文档详细介绍集合管理和键操作。
+## Collection
 
-## 集合管理
+collection 是项目中一组 key 的集合。其名称以字母或数字开头，可以包含字母、数字、`_`、`-` 和 `.`。KVNode 将其存储为 `<project-id>.<name>`，总长度最多 128 个字符，因此使用常见的项目 id 时，名称大约可以有 80 个字符；更长的名称会得到 `400 invalid_collection`。
 
-### 创建集合
-
-```bash
-curl -X POST "https://api.hola.cloud/v1/collections" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret" \
-  -d '{"name": "my-collection"}'
-```
-
-响应：
-
-```json
-{"ok":true,"collection":"my-collection"}
-```
-
-集合会立即创建。如果集合已存在，则该操作是幂等的。
-
-### 列出集合
+| 操作 | 请求 |
+|---|---|
+| 创建（幂等） | `POST /v1/collections/{collection}` |
+| 列出项目的 collection | `GET /v1/collections` |
+| 删除（连同其所有 key） | `DELETE /v1/collections/{collection}` |
 
 ```bash
-curl "https://api.hola.cloud/v1/collections" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret"
+curl "https://kvnode.hola.cloud/v1/collections" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-响应：
 
 ```json
-{"collections":["my-collection","config","sessions"]}
+{"collections": ["sessions", "settings"]}
 ```
 
-### 删除集合
+在不存在的 collection 中写入 key 会创建该 collection。删除 collection 无法撤销；如果仍有对它的写入在等待处理，会返回 `409 collection_busy`。
+
+## Key
+
+路径中 `/keys/` 之后的全部内容就是 key：任意非空的 UTF-8 字符串，最长 4096 字节。key 可以包含 `/`（`users/42/profile`）。对在 URL 中有特殊含义的字符（例如 `?`、`#`、`%` 或空格）进行百分号编码。
+
+值是任意 JSON 值，最大 1 MiB：对象、数组、字符串、数字、布尔值或 `null`。写入的请求体必须恰好是 `{"value": ...}`；其他字段会被拒绝，返回 `400 invalid_json`。
+
+## 列出和分页
+
+`GET /v1/collections/{collection}/keys` 按字典序返回 key 及其值：
+
+| 参数 | 说明 |
+|---|---|
+| `prefix` | 只返回以它开头的 key |
+| `start` | 从该 key 开始（包含） |
+| `limit` | 每页条数，1 到 1000（默认 100） |
+
+如果还有更多 key，响应中会包含 `next`：将其作为 `start` 发送即可获取下一页。
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/my-collection" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret"
+curl "https://kvnode.hola.cloud/v1/collections/sessions/keys?prefix=user:&limit=2" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-响应：
 
 ```json
-{"ok":true,"collection":"my-collection"}
+{
+  "items": [
+    {"key": "user:1", "value": {"cart": 3}, "version": 4, "updated_at": 1797760800},
+    {"key": "user:2", "value": {"cart": 0}, "version": 1, "updated_at": 1797760805}
+  ],
+  "next": "user:3"
+}
 ```
 
-删除集合将移除其中存储的所有键。此操作不可撤销。
+## 版本和条件请求
 
-## 键操作
+每次写入和删除都会返回该 key 的新 `version`，同时也作为 `ETag` 标头（`"4"`）返回。读取会在响应体和 `ETag` 中返回当前版本。
 
-KVNode 的键是字符串，可以包含任何 UTF-8 字符。值必须是有效的 JSON。
+| 标头 | 适用于 | 效果 |
+|---|---|---|
+| `If-Match: "4"` | 写入、删除 | 仅当 key 处于版本 4 时才执行；否则返回 `412 version_conflict` |
+| `If-None-Match: *` | 写入 | 仅当 key 不存在时才创建；否则返回 `412 version_conflict` |
+| `If-None-Match: "4"` | 读取 | 如果 key 仍处于版本 4，返回 `304 Not Modified` |
+| `Idempotency-Key: <id>` | 写入、删除 | 如果该 key 的最后一次写入带有相同的 id 和请求体，KVNode 会返回那次的结果而不再重复写入（安全重试）；相同 id 但请求体不同会得到 `409 idempotency_conflict` |
 
-### 设置键
+示例：仅当自你读取以来没有人修改过该 key 时才更新它：
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections/my-collection/keys/settings:theme" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret" \
-  -d '{"value": {"mode": "dark", "fontSize": 14}}'
+curl -X POST "https://kvnode.hola.cloud/v1/collections/sessions/keys/user:1" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -H 'If-Match: "4"' \
+  -d '{"value": {"cart": 4}}'
 ```
 
-响应包含序列号和版本号：
-
-```json
-{"ok":true,"seq":3,"version":1}
-```
-
-每次成功写入都会返回单调递增的 `seq`（全局序列号）和 `version`（每个键的版本号），可用于乐观并发控制。
-
-### 获取键
-
-```bash
-curl "https://api.hola.cloud/v1/collections/my-collection/keys/settings:theme" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret"
-```
-
-响应：
-
-```json
-{"key":"settings:theme","value":{"mode":"dark","fontSize":14},"version":1,"updatedAt":"2025-01-01T00:00:00Z"}
-```
-
-尝试获取不存在的键将返回 404 错误。
-
-### 删除键
-
-```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/my-collection/keys/settings:theme" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret"
-```
-
-响应：
-
-```json
-{"ok":true,"seq":4,"version":2}
-```
-
-### 按前缀和限制列出键
-
-```bash
-curl "https://api.hola.cloud/v1/collections/my-collection/keys?prefix=settings:&limit=20" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret"
-```
-
-`prefix` 和 `limit` 都是可选的查询参数：
-- `prefix` — 过滤以指定字符串开头的键
-- `limit` — 限制返回的记录数量（默认：无限制）
-
-响应：
-
-```json
-[
-  {"key":"settings:theme","value":{"mode":"dark","fontSize":14},"version":1,"updatedAt":"2025-01-01T00:00:00Z"},
-  {"key":"settings:locale","value":"en-US","version":1,"updatedAt":"2025-01-01T00:00:01Z"}
-]
-```
-
-## 键命名约定
-
-虽然 KVNode 接受任何 UTF-8 字符串作为键，但我们建议遵循以下约定：
-
-- **使用冒号命名空间**：`app:module:key`（例如 `config:database:host`）
-- **避免特殊字符**，以免与 URL 编码冲突（`/`、`?`、`#`）
-- **保持键名可读**——有意义的名称便于调试
-- **保持一致性**——选择命名模式并在所有集合中统一使用
-
-## 值类型
-
-所有值必须是有效的 JSON。KVNode 支持：
-
-- **对象**：`{"user": "alice", "role": "admin"}`
-- **数组**：`["item1", "item2"]`
-- **字符串**：`"hello world"`
-- **数字**：`42` 或 `3.14`
-- **布尔值**：`true` 或 `false`
-- **空值**：`null`
-
-最大值大小由 WAL 后端配置决定。
+写入响应中的 `seq` 是该写入在 collection 日志中的位置；它只用于比较同一个 collection 中的写入。

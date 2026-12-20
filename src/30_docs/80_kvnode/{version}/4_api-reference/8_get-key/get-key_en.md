@@ -1,49 +1,35 @@
-# Get Key
+# Get key
 
-Gets the value of a key in a collection. The wildcard `*` in the path is replaced with the key name.
+`GET /v1/collections/{collection}/keys/{key}`
 
-## Authentication
+Reads a key. Everything after `/keys/` is the key, so it may contain `/`; percent-encode `?`, `#`, `%` and spaces. Requires a project credential (see [Authentication](/docs/kvnode/v1/api-reference/)).
 
-Requires internal authentication. Pass credentials via `X-Glue-Authentication` header, or `apikey` and `secret` headers.
-
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| col | string | The name of the collection |
-
-## Example Request
+## Example
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/users/keys/user:1001" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN"
+curl -i "https://kvnode.hola.cloud/v1/collections/sessions/keys/user:1" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK` with `ETag: "4"`:
 
 ```json
-{
-  "key": "user:1001",
-  "collection": "users",
-  "value": {
-    "name": "Alice",
-    "email": "alice@example.com",
-    "role": "admin"
-  },
-  "created_at": "2025-06-21T10:00:00Z",
-  "updated_at": "2025-06-21T10:00:00Z"
-}
+{"key": "user:1", "value": {"cart": 3}, "version": 4, "updated_at": 1797760800}
 ```
 
-## Error Codes
+| Field | Description |
+|-------|-------------|
+| `key` | The key |
+| `value` | The JSON value, as written |
+| `version` | Version of the key; also in `ETag` |
+| `updated_at` | Unix time of the last write, in seconds |
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 403 | forbidden | Missing authentication headers |
-| 404 | not_found | Collection or key not found |
-| 500 | internal_error | Internal server error |
+Send `If-None-Match: "4"` to get `304 Not Modified` (no body) while the key is still at version 4.
+
+## Errors
+
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `invalid_key` | Empty, not UTF-8 or longer than 4096 bytes |
+| 404 | `not_found` | The key or the collection does not exist |

@@ -1,117 +1,99 @@
-# Primeros Pasos
+# Primeros pasos
 
-Esta guía te muestra las operaciones básicas de KVNode: verificación de salud, gestión de colecciones y operaciones con clave-valor.
+Esta guía crea una colección, escribe una clave, la lee, lista claves y las borra.
 
-## Verificación de Salud
+## Requisitos previos
 
-Verifica que el nodo esté funcionando:
-
-```bash
-curl "https://api.hola.cloud/healthz"
-```
-
-Respuesta esperada:
-
-```json
-{"ok":true,"node":"node-1","role":"primary"}
-```
-
-## Verificación de Disponibilidad
-
-Comprueba si el nodo está listo para recibir tráfico (verifica la conexión con el nodo padre en réplicas):
+- Una API key del proyecto (consola: **proyecto > API keys**), exportada como variables de entorno:
 
 ```bash
-curl "https://api.hola.cloud/readyz"
+export HOLA_API_KEY="your-api-key"
+export HOLA_API_SECRET="your-api-secret"
 ```
 
-Respuesta esperada cuando está listo:
+- [curl](https://curl.se/).
 
-```json
-{"ok":true,"node":"node-1","role":"primary","ready":true,"checks":{"wal_replayed":true,"parent_connected":true}}
-```
+Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/) para sesiones y credenciales de workload.
 
-## Crear una Colección
-
-Las colecciones son contenedores de pares clave-valor. Crea una con una solicitud POST:
+## 1. Crea una colección
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret" \
-  -d '{"name": "mi-coleccion"}'
+curl -X POST "https://kvnode.hola.cloud/v1/collections/settings" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Respuesta esperada:
 
 ```json
-{"ok":true,"collection":"mi-coleccion"}
+{"ok": true, "collection": "settings"}
 ```
 
-## Establecer un Par Clave-Valor
+Crear una colección que ya existe no es un error. Escribir una clave también crea su colección si hace falta.
 
-Almacena un valor JSON bajo una clave dentro de una colección:
+## 2. Escribe una clave
+
+El cuerpo es un objeto con un único campo, `value`, que contiene cualquier valor JSON:
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections/mi-coleccion/keys/usuario:alice" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret" \
-  -d '{"value": {"usuario": "alice", "rol": "admin"}}'
+curl -X POST "https://kvnode.hola.cloud/v1/collections/settings/keys/theme" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"value": {"mode": "dark", "font_size": 14}}'
 ```
-
-Respuesta esperada:
 
 ```json
-{"ok":true,"seq":1,"version":1}
+{"ok": true, "seq": 1, "version": 1}
 ```
 
-## Obtener una Clave
-
-Recupera el valor de una clave específica:
+## 3. Léela
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/mi-coleccion/keys/usuario:alice" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret"
+curl "https://kvnode.hola.cloud/v1/collections/settings/keys/theme" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Respuesta esperada:
 
 ```json
-{"key":"usuario:alice","value":{"usuario":"alice","rol":"admin"},"version":1,"updatedAt":"2025-01-01T00:00:00Z"}
+{"key": "theme", "value": {"mode": "dark", "font_size": 14}, "version": 1, "updated_at": 1797760800}
 ```
 
-## Listar Claves con Prefijo
+`updated_at` es una hora Unix en segundos. Una clave que no existe responde `404`.
 
-Lista todas las claves en una colección, opcionalmente filtradas por prefijo y limitadas en cantidad:
+## 4. Lista las claves
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/mi-coleccion/keys?prefix=usuario:&limit=10" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret"
+curl "https://kvnode.hola.cloud/v1/collections/settings/keys?limit=10" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Respuesta esperada:
 
 ```json
-[{"key":"usuario:alice","value":{"usuario":"alice","rol":"admin"},"version":1}]
+{"items": [{"key": "theme", "value": {"mode": "dark", "font_size": 14}, "version": 1, "updated_at": 1797760800}]}
 ```
 
-## Eliminar una Clave
-
-Elimina una clave de una colección:
+## 5. Borra la clave y la colección
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/mi-coleccion/keys/usuario:alice" \
-  -H "apikey: tu-api-key" \
-  -H "secret: tu-api-secret"
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/settings/keys/theme" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Respuesta esperada:
 
 ```json
-{"ok":true,"seq":2,"version":2}
+{"ok": true, "seq": 2, "version": 2}
 ```
 
-## Resumen
+```bash
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/settings" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
-Has realizado las operaciones básicas de KVNode: verificación de salud, creación de colecciones y CRUD completo sobre pares clave-valor. A partir de aquí, explora la configuración de replicación y la integración con los SDKs multi-lenguaje.
+```json
+{"ok": true, "collection": "settings"}
+```
+
+## Siguientes pasos
+
+- [Colecciones y claves](/es/docs/kvnode/v1/colecciones-y-claves/): paginación, versiones y escrituras condicionales.
+- [Referencia de la API](/es/docs/kvnode/v1/api-reference/)

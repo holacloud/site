@@ -1,45 +1,34 @@
-# Delete Key
+# Delete key
 
-Deletes a key from a collection. The wildcard `*` in the path is replaced with the key name.
+`DELETE /v1/collections/{collection}/keys/{key}`
 
-## Authentication
+Deletes a key. The key keeps its version history: the delete gets a new version, and a later write continues from it. Requires the owner role (see [Authentication](/docs/kvnode/v1/api-reference/)).
 
-Requires internal authentication. Pass credentials via `X-Glue-Authentication` header, or `apikey` and `secret` headers.
+## Headers
 
-## Path Parameters
+| Header | Description |
+|--------|-------------|
+| `If-Match: "<version>"` | Optional. Delete only if the key is at that version |
+| `Idempotency-Key` | Optional. Makes retries safe (see [Collections and keys](/docs/kvnode/v1/collections-and-keys/)) |
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| col | string | The name of the collection |
-
-## Example Request
+## Example
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/users/keys/user:1001" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN"
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/sessions/keys/user:1" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`, with the new version also in the `ETag` header:
 
 ```json
-{
-  "ok": true,
-  "seq": 2,
-  "version": 2
-}
+{"ok": true, "seq": 9, "version": 5}
 ```
 
-## Error Codes
+## Errors
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 403 | forbidden | Missing authentication headers |
-| 404 | missing_collection | Collection does not exist |
-| 404 | not_found | Key not found |
-| 502 | parent_unavailable | Parent node is not reachable |
-| 500 | internal_error | Internal server error |
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `invalid_precondition` | Malformed `If-Match` or `Idempotency-Key` |
+| 409 | `idempotency_conflict` | `Idempotency-Key` reused with a different request |
+| 412 | `version_conflict` | The key is not at the `If-Match` version |

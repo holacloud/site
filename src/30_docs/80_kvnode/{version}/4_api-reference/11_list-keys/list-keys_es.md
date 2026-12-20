@@ -1,62 +1,41 @@
-# Listar Keys
+# Listar claves
 
-Lista las claves de una colección con paginación opcional y filtrado por prefijo.
+`GET /v1/collections/{collection}/keys`
 
-## Autenticación
+Devuelve las claves y sus valores en orden lexicográfico, una página cada vez. Requiere una credencial del proyecto (consulta [Autenticación](/es/docs/kvnode/v1/api-reference/)).
 
-Requiere autenticación interna. Pasa las credenciales mediante el encabezado `X-Glue-Authentication`, o los encabezados `apikey` y `secret`.
+## Parámetros de consulta
 
-## Parámetros de Ruta
+| Parámetro | Descripción |
+|-----------|-------------|
+| `prefix` | Opcional. Solo las claves que empiezan por él |
+| `start` | Opcional. Primera clave que se devuelve (incluida); usa el `next` de la página anterior |
+| `limit` | Opcional. De 1 a 1000; cualquier otro valor usa el valor por defecto, 100 |
 
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| col | string | Nombre de la colección |
-
-## Parámetros de Consulta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| limit | integer | Número máximo de claves a devolver (predeterminado: 100) |
-| prefix | string | Filtrar claves por prefijo |
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/usuarios/keys?prefix=usuario:&limit=10" \
-  -H "X-Glue-Authentication: TU_TOKEN_AUTH"
+curl "https://kvnode.hola.cloud/v1/collections/sessions/keys?prefix=user:&limit=2" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`:
 
 ```json
 {
   "items": [
-    {
-      "key": "usuario:1001",
-      "value": { "name": "Alice" },
-      "version": 1,
-      "updatedAt": "2025-06-20T15:30:00Z"
-    },
-    {
-      "key": "usuario:1002",
-      "value": { "name": "Bob" },
-      "version": 1,
-      "updatedAt": "2025-06-21T08:00:00Z"
-    }
+    {"key": "user:1", "value": {"cart": 3}, "version": 4, "updated_at": 1797760800},
+    {"key": "user:2", "value": {"cart": 0}, "version": 1, "updated_at": 1797760805}
   ],
-  "next": "user:1002"
+  "next": "user:3"
 }
 ```
 
-## Códigos de Error
+`next` solo aparece cuando hay más claves.
 
-| Estado | Código | Descripción |
+## Errores
+
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 403 | forbidden | Missing authentication headers |
-| 404 | not_found | Colección no encontrada |
-| 500 | internal_error | Error interno del servidor |
+| 404 | `missing_collection` | La colección no existe |

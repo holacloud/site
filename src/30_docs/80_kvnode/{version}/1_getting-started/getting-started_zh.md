@@ -1,117 +1,99 @@
-# GettingStarted
+# 入门
 
-本指南将带您了解 KVNode 的基本操作：健康检查、集合管理以及键值操作。
+本指南创建一个 collection，写入一个 key，读取它，列出 key 并删除它们。
 
-## 健康检查
+## 前提条件
 
-验证节点是否正常运行：
-
-```bash
-curl "https://api.hola.cloud/healthz"
-```
-
-预期响应：
-
-```json
-{"ok":true,"node":"node-1","role":"primary"}
-```
-
-## 就绪检查
-
-检查节点是否已准备好处理流量（检查副本的父节点连接）：
+- 一个项目 API 密钥（控制台：**project > API keys**），导出为环境变量：
 
 ```bash
-curl "https://api.hola.cloud/readyz"
+export HOLA_API_KEY="your-api-key"
+export HOLA_API_SECRET="your-api-secret"
 ```
 
-就绪时的预期响应：
+- [curl](https://curl.se/)。
 
-```json
-{"ok":true,"node":"node-1","role":"primary","ready":true,"checks":{"wal_replayed":true,"parent_connected":true}}
-```
+关于会话和 workload 凭证，请参阅[项目、API 密钥和身份](/zh/docs/platform/identity/)。
 
-## 创建集合
-
-集合是键值对的容器。通过 POST 请求创建一个集合：
+## 1. 创建 collection
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret" \
-  -d '{"name": "my-collection"}'
+curl -X POST "https://kvnode.hola.cloud/v1/collections/settings" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-预期响应：
 
 ```json
-{"ok":true,"collection":"my-collection"}
+{"ok": true, "collection": "settings"}
 ```
 
-## 设置键值对
+创建一个已存在的 collection 不会报错。写入 key 时，如有需要也会自动创建其 collection。
 
-在集合中的某个键下存储 JSON 值：
+## 2. 写入 key
+
+请求体是一个只有一个字段 `value` 的对象，该字段可以是任意 JSON 值：
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections/my-collection/keys/user:alice" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret" \
-  -d '{"value": {"user": "alice", "role": "admin"}}'
+curl -X POST "https://kvnode.hola.cloud/v1/collections/settings/keys/theme" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"value": {"mode": "dark", "font_size": 14}}'
 ```
-
-预期响应：
 
 ```json
-{"ok":true,"seq":1,"version":1}
+{"ok": true, "seq": 1, "version": 1}
 ```
 
-## 获取键
-
-检索特定键的值：
+## 3. 读取
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/my-collection/keys/user:alice" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret"
+curl "https://kvnode.hola.cloud/v1/collections/settings/keys/theme" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-预期响应：
 
 ```json
-{"key":"user:alice","value":{"user":"alice","role":"admin"},"version":1,"updatedAt":"2025-01-01T00:00:00Z"}
+{"key": "theme", "value": {"mode": "dark", "font_size": 14}, "version": 1, "updated_at": 1797760800}
 ```
 
-## 按前缀列出键
+`updated_at` 是以秒为单位的 Unix 时间。不存在的 key 返回 `404`。
 
-列出集合中的所有键，可按前缀过滤并限制数量：
+## 4. 列出 key
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/my-collection/keys?prefix=user:&limit=10" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret"
+curl "https://kvnode.hola.cloud/v1/collections/settings/keys?limit=10" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-预期响应：
 
 ```json
-[{"key":"user:alice","value":{"user":"alice","role":"admin"},"version":1}]
+{"items": [{"key": "theme", "value": {"mode": "dark", "font_size": 14}, "version": 1, "updated_at": 1797760800}]}
 ```
 
-## 删除键
-
-从集合中删除一个键：
+## 5. 删除 key 和 collection
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/my-collection/keys/user:alice" \
-  -H "apikey: 你的API密钥" \
-  -H "secret: 你的API密钥secret"
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/settings/keys/theme" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-预期响应：
 
 ```json
-{"ok":true,"seq":2,"version":2}
+{"ok": true, "seq": 2, "version": 2}
 ```
 
-## 总结
+```bash
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/settings" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
-您已经完成了 KVNode 的基本操作：健康检查、集合创建以及键值对的完整 CRUD。接下来，可以探索复制配置和多语言 SDK 集成。
+```json
+{"ok": true, "collection": "settings"}
+```
+
+## 后续步骤
+
+- [Collections 与 Keys](/zh/docs/kvnode/v1/collections-and-keys/)：分页、版本和条件写入。
+- [API 参考](/zh/docs/kvnode/v1/api-reference/)

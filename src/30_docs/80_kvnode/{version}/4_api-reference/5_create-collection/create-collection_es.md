@@ -1,49 +1,28 @@
-# Crear Colección
+# Crear colección
 
-Crea una nueva colección en el nodo KVNode.
+`POST /v1/collections/{collection}`
 
-## Autenticación
+Crea una colección en el proyecto. Es idempotente: una colección que ya existe no es un error. Escribir una clave también crea su colección, así que esta llamada es opcional. Requiere el rol owner (consulta [Autenticación](/es/docs/kvnode/v1/api-reference/)).
 
-Requiere autenticación interna. Pasa las credenciales mediante el encabezado `X-Glue-Authentication`, o los encabezados `apikey` y `secret`.
+El nombre empieza por una letra o un dígito y contiene letras, dígitos, `_`, `-` o `.`; junto con el id del proyecto debe caber en 128 caracteres (consulta [Colecciones y claves](/es/docs/kvnode/v1/colecciones-y-claves/)).
 
-## Cuerpo de la Solicitud
-
-```json
-{
-  "name": "usuarios"
-}
-```
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections" \
-  -H "X-Glue-Authentication: TU_TOKEN_AUTH" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "usuarios"
-  }'
+curl -X POST "https://kvnode.hola.cloud/v1/collections/sessions" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`:
 
 ```json
-{
-  "ok": true,
-  "collection": "usuarios"
-}
+{"ok": true, "collection": "sessions"}
 ```
 
-## Códigos de Error
+## Errores
 
-| Estado | Código | Descripción |
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 400 | invalid_json | Nombre de colección faltante o inválido |
-| 403 | forbidden | Missing authentication headers |
-| 409 | conflict | La colección ya existe |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `invalid_collection` | Nombre no válido o demasiado largo |
+| 507 | `dataset_capacity_exceeded` | El nodo no admite más colecciones |

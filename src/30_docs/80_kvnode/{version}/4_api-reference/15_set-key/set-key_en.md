@@ -1,69 +1,51 @@
-# Set Key
+# Set key
 
-Sets the value of a key in a collection. The wildcard `*` in the path is replaced with the key name.
+`POST /v1/collections/{collection}/keys/{key}`
 
-## Authentication
+Creates or replaces the value of a key. The collection is created if it does not exist. Requires the owner role (see [Authentication](/docs/kvnode/v1/api-reference/)).
 
-Requires internal authentication. Pass credentials via `X-Glue-Authentication` header, or `apikey` and `secret` headers.
+## Body
 
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| col | string | The name of the collection |
-
-## Request Body
+Exactly one JSON object with one field:
 
 | Field | Type | Description |
 |-------|------|-------------|
-| value | any | The JSON value to store |
+| `value` | any JSON | Required. Up to 1 MiB |
 
-```json
-{
-  "value": {
-    "name": "Alice",
-    "email": "alice@example.com",
-    "role": "admin"
-  }
-}
-```
+## Headers
 
-## Example Request
+| Header | Description |
+|--------|-------------|
+| `If-Match: "<version>"` | Optional. Write only if the key is at that version |
+| `If-None-Match: *` | Optional. Write only if the key does not exist |
+| `Idempotency-Key` | Optional. Makes retries safe (see [Collections and keys](/docs/kvnode/v1/collections-and-keys/)) |
+
+## Example
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections/users/keys/user:1001" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN" \
+curl -X POST "https://kvnode.hola.cloud/v1/collections/sessions/keys/user:1" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "value": {
-      "name": "Alice",
-      "email": "alice@example.com",
-      "role": "admin"
-    }
-  }'
+  -d '{"value": {"cart": 3}}'
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`, with the new version also in the `ETag` header:
 
 ```json
-{
-  "ok": true,
-  "seq": 1,
-  "version": 1
-}
+{"ok": true, "seq": 8, "version": 4}
 ```
 
-## Error Codes
+`version` is the new version of the key; `seq` is the position of the write in the collection's log.
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 400 | invalid_json | Missing or invalid value |
-| 403 | forbidden | Missing authentication headers |
-| 404 | missing_collection | Collection does not exist |
-| 502 | parent_unavailable | Parent node is not reachable |
-| 500 | internal_error | Internal server error |
+## Errors
+
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `invalid_json` | Missing `value`, extra fields or invalid JSON |
+| 400 | `invalid_key` | Empty, not UTF-8 or longer than 4096 bytes |
+| 400 | `invalid_precondition` | Malformed precondition headers |
+| 409 | `idempotency_conflict` | `Idempotency-Key` reused with a different request |
+| 412 | `version_conflict` | The precondition failed |
+| 413 | `value_too_large` | The value is larger than 1 MiB |
+| 507 | `dataset_capacity_exceeded` | The node is full |

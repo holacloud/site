@@ -1,32 +1,19 @@
-# Salud Check
+# Comprobaciones de salud
 
-Devuelve el estado de salud del nodo KVNode.
+`GET /healthz`, `GET /livez`, `GET /startupz`, `GET /readyz`
 
-## Autenticación
+Sondas públicas: no hace falta ninguna credencial. Solo indican si el nodo responde, sin detalles sobre él.
 
-Este endpoint es público. No requiere autenticación.
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl "https://api.hola.cloud/healthz"
+curl "https://kvnode.hola.cloud/healthz"
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`:
 
 ```json
-{
-  "status": "ok"
-}
+{"ok": true}
 ```
 
-## Códigos de Error
-
-| Estado | Código | Descripción |
-|--------|--------|-------------|
-| 500 | internal_error | El nodo no está saludable |
+`/healthz`, `/livez` y `/startupz` responden `200` mientras el proceso está en marcha. `/readyz` responde `503` con `{"ok": false}` mientras el nodo no está listo para servir (por ejemplo, una réplica que no está sincronizada con su padre).

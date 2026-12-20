@@ -1,34 +1,21 @@
-# List Collections
+# List collections
 
-Returns a list of all collections in the KVNode.
+`GET /v1/collections`
 
-## Authentication
+Returns the names of the project's collections, in alphabetical order. Requires a project credential (see [Authentication](/docs/kvnode/v1/api-reference/)).
 
-Requires internal authentication. Pass credentials via `X-Glue-Authentication` header, or `apikey` and `secret` headers.
-
-## Example Request
+## Example
 
 ```bash
-curl "https://api.hola.cloud/v1/collections" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN"
+curl "https://kvnode.hola.cloud/v1/collections" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`:
 
 ```json
-{
-  "collections": ["users", "sessions"]
-}
+{"collections": ["sessions", "settings"]}
 ```
 
-## Error Codes
-
-| Status | Code | Description |
-|--------|------|-------------|
-| 403 | forbidden | Missing authentication headers |
-| 500 | internal_error | Internal server error |
+Only the project's collections are listed, with their short names.
