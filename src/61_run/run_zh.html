@@ -4,7 +4,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">🚀 Run</div>
         <h1>容器执行服务，内置 Docker 注册表</h1>
-        <p>Run 将面向 push 的 Docker Registry v2 子集与 console endpoints 结合，用于启动、停止、回滚和配置 repository。</p>
+        <p>将 Docker 镜像推送到项目的 registry，Run 就会部署它，并且只有在新版本健康时才会取代上一个版本。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
             <a class="button button-secondary" href="/docs/run/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
@@ -17,18 +17,18 @@
         <div class="section-header">
             <div class="section-kicker">Run</div>
             <h2>核心功能</h2>
-            <p>将容器镜像推送到内置 registry，并通过 console API 管理 repository runtime 状态。</p>
+            <p>push 即部署，通过控制台或 API 配置，需要时随时回滚。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Repository Runtime</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">启动、停止和回滚与 repository 关联的 runtime。</p>
+            <h3>Push 即部署</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">任意 tag 的完整 push 都会部署服务。在新版本接受连接并保持健康之前，上一个版本会继续提供服务。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>环境和卷</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 console API 保存环境变量和卷定义。</p>
+            <h3>配置和 secret</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">内部端口、CPU 和内存、环境变量、配置文件、卷，以及值永远不会被返回的 secret。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>面向 Push 的 Registry</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">使用已实现的 Docker Registry v2 上传 endpoints 推送镜像层和 manifests。</p>
+            <h3>历史和回滚</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">每个部署都保存其镜像和配置，因此回滚会同时恢复两者。紧急情况下可以立即暂停服务。</p>
           </div>
         </div>
     </section>
@@ -37,14 +37,14 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2>快速开始</h2>
-            <p>Get started with Run in seconds using the API.</p>
+            <p>使用项目 API 密钥登录，push，然后检查部署。</p>
         </div>
-        <pre><code># 查看 repository console data
-curl 'https://run.hola.cloud/api/console?repository=my-project/my-app'
+        <pre><code>docker login run.hola.cloud -u "$HOLA_API_KEY" -p "$HOLA_API_SECRET"
+docker build --push -t run.hola.cloud/&lt;project-id&gt;/my-app:latest .
 
-# 启动 repository runtime
-curl -X POST https://run.hola.cloud/api/console/start \
-  -d '{"repository":"my-project/my-app","reference":"latest"}'</code></pre>
+curl "https://run.hola.cloud/api/service?repository=&lt;project-id&gt;/my-app" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"</code></pre>
     </section>
 
     <section class="section">
@@ -71,8 +71,8 @@ curl -X POST https://run.hola.cloud/api/console/start \
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Run.</p>
+            <h2>准备好开始了吗？</h2>
+            <p>浏览文档或打开控制台，开始使用 Run 进行构建。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
                 <a class="button button-secondary" href="/docs/run/">文档中心</a>

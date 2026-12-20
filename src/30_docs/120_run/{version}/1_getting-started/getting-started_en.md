@@ -1,124 +1,87 @@
 # Getting Started
 
-Run exposes a push-oriented Docker Registry v2 subset and a Console API for repository state, starts, stops, rollbacks, environment variables, and volumes.
-
-## Authentication
-
-Registry endpoints use Docker Basic Auth credentials configured by `docker login`.
+This guide deploys a container to Run, checks its state and puts it on a host of your project. You need a project and a project API key (console, **project > API keys**):
 
 ```bash
-docker login run.hola.cloud
+export HOLA_API_KEY="your-api-key"
+export HOLA_API_SECRET="your-api-secret"
 ```
 
-## Building and Pushing an Image
+## 1. Write the application
 
-Create a simple application with a `Dockerfile`:
+Any image works as long as it listens on the internal port, 8080 by default (`PORT` is set to it):
 
-```dockerfile
-FROM alpine:latest
-COPY app.sh /app.sh
-RUN chmod +x /app.sh
-CMD ["/app.sh"]
-```
+```go
+package main
 
-Build and tag the image:
+import (
+	"log"
+	"net/http"
+)
 
-```bash
-docker build -t run.hola.cloud/my-project/my-app:v1 .
-```
-
-Push to Run:
-
-```bash
-docker push run.hola.cloud/my-project/my-app:v1
-```
-
-## Reading Console Data
-
-Query the current Console data for a repository:
-
-```bash
-curl "https://api.hola.cloud/api/console?repository=my-project/my-app"
-```
-
-## Starting a Repository
-
-Start a repository from a pushed tag or digest:
-
-```bash
-curl -X POST "https://api.hola.cloud/api/console/start" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "repository": "my-project/my-app",
-    "reference": "v1"
-  }'
-```
-
-You can also use a digest:
-
-```json
-{
-  "repository": "my-project/my-app",
-  "digest": "sha256:a1b2c3d4..."
+func main() {
+	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("Hello, World!"))
+	})
+	log.Fatal(http.ListenAndServe(":8080", nil))
 }
 ```
 
-## Stopping a Repository
+```dockerfile
+FROM golang:1.26-alpine AS build
+WORKDIR /src
+COPY go.mod main.go ./
+RUN CGO_ENABLED=0 go build -o /hello .
 
-```bash
-curl -X POST "https://api.hola.cloud/api/console/stop" \
-  -H "Content-Type: application/json" \
-  -d '{"repository": "my-project/my-app"}'
+FROM scratch
+COPY --from=build /hello /hello
+ENTRYPOINT ["/hello"]
 ```
 
-## Rolling Back
-
-Rollback uses the same repository plus `reference` or `digest` shape:
+## 2. Push the image
 
 ```bash
-curl -X POST "https://api.hola.cloud/api/console/rollback" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "repository": "my-project/my-app",
-    "reference": "v0"
-  }'
+docker login run.hola.cloud -u "$HOLA_API_KEY" -p "$HOLA_API_SECRET"
+docker build --push -t run.hola.cloud/project-123/my-app:latest .
 ```
 
-## Managing Environment Variables
+Replace `project-123` with your project id. The push creates the service `project-123/my-app` and deploys it: the new version replaces the previous one only after it accepts TCP connections on the internal port and stays healthy for a few seconds.
+
+## 3. Check the deployment
 
 ```bash
-curl -X PUT "https://api.hola.cloud/api/console/env" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "repository": "my-project/my-app",
-    "env": [
-      {"key": "LOG_LEVEL", "desired_value": "debug"},
-      {"key": "DATABASE_URL", "desired_value": "postgres://..."}
-    ]
-  }'
+curl "https://run.hola.cloud/api/service?repository=project-123/my-app" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Managing Volumes
+The newest entry of `deployments` goes from `queued` and `starting` to `running` (or `failed`, with an `error`). The container output goes to the [project logs](/docs/platform/project-logs/) with `source: run`.
+
+## 4. Change the configuration
+
+Read `desired_config` from the previous response, change it and save it whole, then deploy it:
 
 ```bash
-curl -X PUT "https://api.hola.cloud/api/console/volumes" \
+curl -X PUT "https://run.hola.cloud/api/service/config" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "repository": "my-project/my-app",
-    "volumes": [
-      {"name": "my-data", "target": "/data", "mode": "rw"}
-    ]
-  }'
+  -d '{"repository": "project-123/my-app", "config": {"internal_port": 8080, "env": {"LOG_LEVEL": "debug"}}}'
+
+curl -X POST "https://run.hola.cloud/api/service/deploy" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"repository": "project-123/my-app"}'
 ```
 
-## Complete Workflow Example
+Fields left out of `config` take their defaults. See [Service configuration](/docs/run/v1/api-reference/service-config/) for every field, secrets included.
 
-```bash
-docker login run.hola.cloud
-docker build -t run.hola.cloud/my-project/my-app:v1 .
-docker push run.hola.cloud/my-project/my-app:v1
-curl -X POST "https://api.hola.cloud/api/console/start" \
-  -H "Content-Type: application/json" \
-  -d '{"repository": "my-project/my-app", "reference": "v1"}'
-curl "https://api.hola.cloud/api/console?repository=my-project/my-app"
-```
+## 5. Serve it on a host
+
+A host of the project reaches the service through a `container` router (`{"type": "container", "config": {"service": "my-app"}}`), configured in the console or with the Projects API. See [Routing and static sites](/docs/platform/routing/).
+
+## Next steps
+
+- [API reference](/docs/run/v1/api-reference/): rollback, stop, images and volume backups.
+- [Workload identity](/docs/platform/workload-identity/): call other services from the container without API keys.

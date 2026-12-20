@@ -1,34 +1,29 @@
-# Rollback Image
+# Rollback
 
-Rolls a repository back to a pushed reference or digest.
+Deploys again a previous deployment of the service: its image digest **and** its configuration, which also becomes the desired configuration. The data of the volumes is not restored.
 
-## Request Body
+## Request
 
-Use `repository` plus either `reference` or `digest`.
-
-```json
-{
-  "repository": "my-project/my-app",
-  "reference": "v1.0.0"
-}
+```http
+POST /api/service/rollback
 ```
 
-## Example
+Take the `id` of the deployment from the `deployments` of the service (`GET /api/service`).
 
 ```bash
-curl -X POST "https://api.hola.cloud/api/console/rollback" \
+curl -X POST "https://run.hola.cloud/api/service/rollback" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "repository": "my-project/my-app",
-    "reference": "v1.0.0"
-  }'
+  -d '{"repository": "project-123/my-app", "deployment_id": "9f2c4e1ab7d34c0e8a51f6b2d9e07c13"}'
 ```
 
-Digest form:
+## Response
 
-```json
-{
-  "repository": "my-project/my-app",
-  "digest": "sha256:a1b2c3d4..."
-}
-```
+The new queued deployment, in the same format as [Deploy](/docs/run/v1/api-reference/deploy/). It replaces the active one in the same way: the active deployment keeps serving until the new one is healthy.
+
+| Code | Description |
+|------|-------------|
+| `200` | Deployment queued |
+| `404` | The service or the deployment does not exist |
+| `409` | The service is suspended |
