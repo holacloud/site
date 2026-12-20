@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/es/docs/plataforma/">Visión general de la plataforma</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a></div>
+<div class="item"><a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a></div>
+<div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
+<div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
+</div>
+<div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a></div>
+<div class="item"><a href="/es/docs/cli/comandos/">Comandos</a></div>
+<div class="item"><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a></div>
+<div class="item"><a href="/es/docs/cli/agentes-ia/">Agentes de IA y MCP</a></div>
+</div>
+<div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/es/docs/inceptiondb/v2/primeros-pasos/">Primeros pasos</a></div>
 <div class="item"><a href="/es/docs/inceptiondb/v2/manejando-colecciones/">Colecciones</a></div>
@@ -288,7 +302,7 @@
 <div class="children">
 <div class="item"><a href="/es/docs/glue2/v2/arquitectura-y-enrutamiento/">Arquitectura y Enrutamiento</a></div>
 <div class="item"><a href="/es/docs/glue2/v2/autenticacion/">Autenticación</a></div>
-<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de Claves API</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de claves API</a></div>
 <div class="item"><a href="/es/docs/glue2/v2/api-reference/">Referencia de la API de Glue2</a></div>
 <div class="children">
 <div class="item"><a href="/es/docs/glue2/v2/api-reference/backend-status/">Estado del Backend</a></div>
@@ -332,61 +346,57 @@
     <div class="breadcrumb"><a class="item" href="/es/docs/">Documentación</a><span class="arrow">→</span><a class="item selected" href="/es/docs/glue2/">Glue2</a></div>
     <div class="document">
     <h1>Glue2</h1>
-<p>Glue2 es la puerta de enlace central de API para HolaCloud. Autentica cada solicitud entrante, la enruta al servicio backend correcto y recopila registros de acceso. Todo el tráfico hacia los servicios de HolaCloud pasa a través de Glue2.</p>
+<p>Glue2 es el gateway de API central de HolaCloud. Autentica cada petición entrante una sola vez, resuelve el proyecto sobre el que actúa, la enruta al backend correcto y escribe el log de acceso del proyecto. Todo el tráfico hacia los servicios de HolaCloud y hacia los hosts de tus proyectos pasa por Glue2.</p>
 <h2 id="Autenticaci%C3%B3n">Autenticación</h2>
-<p>Glue2 soporta tres mecanismos de autenticación:</p>
+<p>Glue2 acepta tres tipos de credenciales:</p>
 <h3 id="Sesiones">Sesiones</h3>
-<p>Sesiones basadas en navegador autenticadas mediante HolaAuth. Tras el inicio de sesión, la cookie de sesión se utiliza para autenticar solicitudes posteriores.</p>
-<h3 id="Claves%20API">Claves API</h3>
-<p>Acceso máquina a máquina mediante un par de clave y secreto de API. Se envían como los encabezados HTTP <code>apikey</code> y <code>secret</code> y se validan contra las credenciales del proyecto.</p>
-<h3 id="OAuth">OAuth</h3>
-<p>La integración con OAuth 2.0 permite la autenticación a través de proveedores externos. Glue2 valida los tokens e inyecta información de identidad del usuario en las solicitudes proxy.</p>
-<h2 id="Enrutamiento%20por%20Host%20Virtual">Enrutamiento por Host Virtual</h2>
-<p>Glue2 enruta las solicitudes según el encabezado <code>Host</code>. Cada proyecto en HolaCloud obtiene un subdominio único (<code>project.hola.cloud</code>), y Glue2 mapea las solicitudes entrantes al servicio backend correspondiente para ese proyecto.</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>┌─────────────┐     ┌──────────┐     ┌──────────────┐
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>│  Cliente    │────▶│  Glue2   │────▶│  Svc Proyecto │
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>└─────────────┘     └──────────┘     └──────────────┘
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>                           │
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>                           ├────▶ InceptionDB
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>                           ├────▶ Lambda
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>                           ├────▶ KVNode
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>                           └────▶ Files / Config / etc.
-</span></span></code></pre>
-<h2 id="Encabezados%20Inyectados">Encabezados Inyectados</h2>
-<p>Cuando Glue2 reenvía una solicitud a un servicio backend, inyecta los siguientes encabezados:</p>
+<p>Sesiones del navegador de los usuarios de la consola (login con Google o GitHub). Las peticiones eligen su proyecto con la cabecera <code>X-Project: &lt;project-id&gt;</code>; Glue2 comprueba que el usuario es miembro de él.</p>
+<h3 id="Claves%20API%20del%20proyecto">Claves API del proyecto</h3>
+<p>Acceso máquina a máquina con un par de clave y secreto, enviados en las cabeceras <code>Api-Key</code> y <code>Api-Secret</code>. Cada clave pertenece a un proyecto y funciona con todos los servicios.</p>
+<h3 id="Credenciales%20de%20workload">Credenciales de workload</h3>
+<p>Tokens <code>holawl1...</code> de corta duración, enviados como <code>Authorization: Bearer</code>, que las lambdas y los contenedores usan para llamar a la plataforma como su propio proyecto. Consulta <a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a>.</p>
+<h2 id="Identidad%20firmada">Identidad firmada</h2>
+<p>Los servicios nunca ven tus credenciales. Glue2 reenvía cada petición autenticada con <code>X-Hola-Identity</code>, un token de corta duración firmado con Ed25519 que lleva el proyecto, el tipo de llamante (<code>user</code>, <code>apikey</code>, <code>workload</code>, <code>service</code>) y un id de petición. Los servicios solo confían en esa cabecera: las cabeceras de identidad que envían los clientes (<code>X-Glue-Authentication</code>, <code>X-Holacloud-*</code>) no son de confianza. Consulta <a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a>.</p>
+<h2 id="Enrutamiento">Enrutamiento</h2>
+<p>Glue2 enruta las peticiones por la cabecera <code>Host</code> y después por la ruta. Los servicios de la plataforma tienen sus propios hosts (<code>inceptiondb.hola.cloud</code>, <code>files.hola.cloud</code>...). Los hosts de cada proyecto los sirven los <strong>routers</strong> del proyecto:</p>
 <table>
 <thead>
 <tr>
-<th>Encabezado</th>
-<th>Descripción</th>
+<th>Router</th>
+<th>Sirve</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>X-Glue-Authentication</code></td>
-<td>Contexto de autenticación en JSON plano</td>
+<td><code>lambda</code></td>
+<td>Las lambdas del proyecto</td>
 </tr>
 <tr>
-<td><code>X-Holacloud-Project-Id</code></td>
-<td>El ID del proyecto extraído del host virtual</td>
+<td><code>static</code></td>
+<td>Una web estática desde un bucket del proyecto</td>
 </tr>
 <tr>
-<td><code>X-Forwarded-For</code></td>
-<td>La dirección IP original del cliente</td>
+<td><code>container</code></td>
+<td>Un servicio de Run del proyecto</td>
+</tr>
+<tr>
+<td><code>proxy</code></td>
+<td>Otro servidor HTTP</td>
 </tr>
 </tbody>
 </table>
-<p>Los servicios backend utilizan estos encabezados para autorización y aislamiento de inquilinos.</p>
-<h2 id="Registros%20de%20Acceso">Registros de Acceso</h2>
-<p>Todas las solicitudes que pasan por Glue2 se registran con:</p>
-<ul>
-<li>Marca de tiempo y duración de la solicitud</li>
-<li>IP del cliente y agente de usuario</li>
-<li>Método, ruta y código de estado de la solicitud</li>
-<li>ID del proyecto y método de autenticación</li>
-<li>Servicio backend destino y tiempo de respuesta</li>
-</ul>
-<p>Los registros se transmiten a InstantLogs para monitoreo y análisis en tiempo real.</p>
+<p>Los routers pueden compartir un host sirviendo prefijos de ruta distintos (<code>/</code>, <code>/api</code>, <code>/svc</code>); gana el prefijo más largo que coincide. Consulta <a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a>.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>┌─────────────┐     ┌──────────┐     ┌──────────────────────────┐
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>│   Client    │────▶│  Glue2   │────▶│ lambda / static /        │
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>└─────────────┘     └──────────┘     │ container / proxy router │
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>                           │         └──────────────────────────┘
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>                           ├────▶ InceptionDB
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>                           ├────▶ Lambda
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>                           ├────▶ Files
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>                           └────▶ InstantLogs / Run / etc.
+</span></span></code></pre>
+<h2 id="Logs%20de%20acceso">Logs de acceso</h2>
+<p>Cada petición a los hosts de un proyecto, y cada llamada que un proyecto hace a los servicios de la plataforma con sus credenciales, se registra con su host, método, ruta, estado, tamaño, duración, dirección del cliente, user agent e id de petición. El log va al <a href="/es/docs/plataforma/logs-del-proyecto/">logger del proyecto</a> con <code>source: glue</code>, junto a los logs de las lambdas y los contenedores que sirvieron la petición.</p>
 
 
     <div id="comments-section">
@@ -416,19 +426,19 @@
 <a href="#Sesiones">Sesiones</a>
 </div>
 <div class="index-h3">
-<a href="#Claves%20API">Claves API</a>
+<a href="#Claves%20API%20del%20proyecto">Claves API del proyecto</a>
 </div>
 <div class="index-h3">
-<a href="#OAuth">OAuth</a>
+<a href="#Credenciales%20de%20workload">Credenciales de workload</a>
 </div>
 <div class="index-h2">
-<a href="#Enrutamiento%20por%20Host%20Virtual">Enrutamiento por Host Virtual</a>
+<a href="#Identidad%20firmada">Identidad firmada</a>
 </div>
 <div class="index-h2">
-<a href="#Encabezados%20Inyectados">Encabezados Inyectados</a>
+<a href="#Enrutamiento">Enrutamiento</a>
 </div>
 <div class="index-h2">
-<a href="#Registros%20de%20Acceso">Registros de Acceso</a>
+<a href="#Logs%20de%20acceso">Logs de acceso</a>
 </div>
 </div>
 </div>

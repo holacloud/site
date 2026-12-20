@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/zh/docs/platform/">平台概览</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a></div>
+<div class="item"><a href="/zh/docs/platform/project-logs/">项目日志</a></div>
+<div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
+<div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
+</div>
+<div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
+<div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
+<div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
+<div class="item"><a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a></div>
+</div>
+<div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/inceptiondb/v2/getting-started/">快速开始</a></div>
 <div class="item"><a href="/zh/docs/inceptiondb/v2/managing-collections/">集合</a></div>
@@ -334,7 +348,12 @@
     <h1>InstantLogs</h1>
 <p>InstantLogs 提供用于原始字节摄入以及流式传输/过滤的 HTTP logger。</p>
 <h2 id="%E8%AE%A4%E8%AF%81">认证</h2>
-<p>Logger 管理使用 Glue 认证 <code>X-Glue-Authentication</code>。Logger 专用端点可以由该 logger 的 Glue owner 访问，也可以使用 logger API key 的 <code>Api-Key</code> 和 <code>Api-Secret</code> 访问。</p>
+<p>请求经由 Glue，Glue 验证凭证并转发签名身份。在任何端点上都可以使用项目 API 密钥（<code>Api-Key</code>/<code>Api-Secret</code>）或带有 <code>X-Project</code> 的会话。Logger 属于某个项目：项目的任何身份都可以读取它们并向其摄入数据，只有项目 owner 才能创建或删除 logger。每个 logger 单独的 API 密钥和 owner 仍然可用，但已被弃用：请使用项目 API 密钥。</p>
+<h2 id="%E9%A1%B9%E7%9B%AE%20Logger">项目 Logger</h2>
+<p>每个项目都有一个默认 logger：<code>logger-project-&lt;project-id&gt;</code>，按需创建且无法删除。平台会将项目的 lambda、Run 容器的日志以及 Glue 的访问日志发送到这里，并附带 <code>source</code>、<code>level</code> 和 <code>request_id</code> 等元数据。参见<a href="/zh/docs/platform/project-logs/">项目日志</a>。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#b58900">echo</span> <span style="color:#2aa198">&#34;hello&#34;</span> | curl -X POST <span style="color:#2aa198">&#34;https://instantlogs.hola.cloud/v1/ingest&#34;</span> <span style="color:#cb4b16">\
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#cb4b16"></span>  -H <span style="color:#2aa198">&#34;Api-Key: </span><span style="color:#268bd2">$HOLA_API_KEY</span><span style="color:#2aa198">&#34;</span> -H <span style="color:#2aa198">&#34;Api-Secret: </span><span style="color:#268bd2">$HOLA_API_SECRET</span><span style="color:#2aa198">&#34;</span> --data-binary @-
+</span></span></code></pre>
 <h2 id="API%20%E6%A6%82%E8%A7%88">API 概览</h2>
 <table>
 <thead>
@@ -347,18 +366,28 @@
 <tbody>
 <tr>
 <td>GET</td>
+<td><code>/v1/project/logger</code></td>
+<td>调用方项目的默认 logger，不存在时自动创建</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/ingest</code></td>
+<td>向项目 logger 追加内容，每行一个事件（<code>?source=</code>、<code>?level=</code>）</td>
+</tr>
+<tr>
+<td>GET</td>
 <td><code>/v1/loggers</code></td>
-<td>列出 Glue 用户可见的 logger</td>
+<td>项目的 logger 列表，项目 logger 排在首位</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/v1/loggers</code></td>
-<td>为 Glue 用户创建 logger</td>
+<td>在调用方的项目中创建一个手动 logger</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/v1/loggers/{id}</code></td>
-<td>获取 logger 详情，包括 owners 和 API keys</td>
+<td>获取 logger 详情，包括 owner 和 API 密钥</td>
 </tr>
 <tr>
 <td>DELETE</td>
@@ -368,37 +397,37 @@
 <tr>
 <td>POST</td>
 <td><code>/v1/loggers/{id}/ingest</code></td>
-<td>摄入请求原始字节，返回 <code>{ &#34;n&#34;: bytes }</code></td>
+<td>摄入原始请求字节，返回 <code>{ &#34;n&#34;: bytes }</code></td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/v1/loggers/{id}/filter?regex=...</code></td>
-<td>流式传输匹配 regex 的条目</td>
+<td>流式返回匹配正则表达式的条目</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/v1/loggers/{id}/events</code></td>
-<td>流式传输事件；<code>follow</code> 由 flag 是否存在启用</td>
+<td>流式返回事件；只要存在 <code>follow</code> 参数即启用跟随</td>
 </tr>
 <tr>
 <td>GET</td>
 <td><code>/v1/loggers/{id}/stats</code></td>
-<td>获取运行时统计</td>
+<td>获取运行时统计信息</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/v1/loggers/{id}/apiKeys</code></td>
-<td>创建 logger API key</td>
+<td>创建 logger API 密钥（已弃用）</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/v1/loggers/{id}/apiKeys/{apiKey}</code></td>
-<td>删除 logger API key</td>
+<td>删除 logger API 密钥（已弃用）</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/v1/ingest/events</code></td>
-<td>摄入带 <code>project_id</code> 的 logframe 事件，返回 <code>events</code> 和 <code>bytes</code></td>
+<td>仅限平台服务：按 <code>metadata.project_id</code> 路由到各项目 logger 的 logframe 事件，返回 <code>events</code> 和 <code>bytes</code></td>
 </tr>
 </tbody>
 </table>
@@ -426,6 +455,9 @@
 </div>
 <div class="index"><div class="index-h2">
 <a href="#%E8%AE%A4%E8%AF%81">认证</a>
+</div>
+<div class="index-h2">
+<a href="#%E9%A1%B9%E7%9B%AE%20Logger">项目 Logger</a>
 </div>
 <div class="index-h2">
 <a href="#API%20%E6%A6%82%E8%A7%88">API 概览</a>

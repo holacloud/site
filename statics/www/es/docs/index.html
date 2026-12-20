@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/es/docs/plataforma/">Visión general de la plataforma</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a></div>
+<div class="item"><a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a></div>
+<div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
+<div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
+</div>
+<div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a></div>
+<div class="item"><a href="/es/docs/cli/comandos/">Comandos</a></div>
+<div class="item"><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a></div>
+<div class="item"><a href="/es/docs/cli/agentes-ia/">Agentes de IA y MCP</a></div>
+</div>
+<div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/es/docs/inceptiondb/v2/primeros-pasos/">Primeros pasos</a></div>
 <div class="item"><a href="/es/docs/inceptiondb/v2/manejando-colecciones/">Colecciones</a></div>
@@ -288,7 +302,7 @@
 <div class="children">
 <div class="item"><a href="/es/docs/glue2/v2/arquitectura-y-enrutamiento/">Arquitectura y Enrutamiento</a></div>
 <div class="item"><a href="/es/docs/glue2/v2/autenticacion/">Autenticación</a></div>
-<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de Claves API</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de claves API</a></div>
 <div class="item"><a href="/es/docs/glue2/v2/api-reference/">Referencia de la API de Glue2</a></div>
 <div class="children">
 <div class="item"><a href="/es/docs/glue2/v2/api-reference/backend-status/">Estado del Backend</a></div>
@@ -334,11 +348,24 @@
     <h1>Documentación</h1>
 <p>Bienvenido a la documentación de HolaCloud. Aquí encontrarás guías y referencias de API para los servicios de la plataforma.</p>
 <h2 id="Primeros%20pasos">Primeros pasos</h2>
-<p>Si eres nuevo en HolaCloud, empieza por la <a href="/es/docs/console/">Consola</a> y las guías de cada servicio. Algunos servicios siguen evolucionando, por lo que conviene leer la referencia API junto con las notas respaldadas por la implementación actual.</p>
-<p>Cada servicio incluye su propia guía de inicio, documentación conceptual y una referencia API con detalles de endpoints, ejemplos de solicitud y códigos de error.</p>
+<p>Si eres nuevo en HolaCloud, empieza por la <a href="/es/docs/plataforma/">Visión general de la plataforma</a>: cada recurso pertenece a un proyecto, una sola API key del proyecto funciona con todos los servicios y Glue enruta los hosts de tu proyecto hacia tus lambdas, webs estáticas y contenedores. Después usa la <a href="/es/docs/cli/">CLI hola</a> para describir tu proyecto en un fichero <code>hola.yaml</code> y desplegarlo con un solo comando.</p>
+<p>Cada servicio de abajo incluye su propia guía de inicio, documentación conceptual y una referencia API con detalles de endpoints, ejemplos de solicitud y códigos de error. Algunos servicios siguen evolucionando, por lo que conviene leer la referencia API junto con las notas respaldadas por la implementación actual.</p>
+<h2 id="Plataforma">Plataforma</h2>
+<h3 id="a"><a href="/es/docs/plataforma/">Visión general de la plataforma</a></h3>
+<p>Proyectos, credenciales, la identidad firmada, los errores uniformes y los hosts de los servicios.</p>
+<h3 id="a"><a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a></h3>
+<p>Las API keys del proyecto, las sesiones, la identidad que Glue firma para cada petición y a quién pertenece cada recurso.</p>
+<h3 id="a"><a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a></h3>
+<p>El logger de cada proyecto, con los logs de las lambdas, los contenedores y el log de acceso de Glue.</p>
+<h3 id="a"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></h3>
+<p>Cómo llaman las lambdas (<code>hola.fetch</code>) y los contenedores (<code>HOLA_TOKEN_URL</code>) a la plataforma sin API keys.</p>
+<h3 id="a"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></h3>
+<p>Routers con prefijos de ruta, webs estáticas desde un bucket, routers de contenedores y la API de proyectos con API keys.</p>
+<h3 id="a"><a href="/es/docs/cli/">CLI hola</a></h3>
+<p>Proyectos como código: el manifiesto <code>hola.yaml</code>, <code>plan</code>/<code>deploy</code>, logs, una nube local con <code>hola dev</code> y un servidor MCP para agentes de IA.</p>
 <h2 id="Servicios">Servicios</h2>
 <h3 id="a"><a href="/es/docs/inceptiondb/">InceptionDB</a></h3>
-<p>Base de datos NoSQL documental. Almacena y consulta documentos JSON con esquema dinámico, colecciones e índices.</p>
+<p>Base de datos NoSQL documental. Almacena y consulta documentos JSON con esquema dinámico, colecciones e índices. Ideal para aplicaciones que necesitan modelos de datos flexibles.</p>
 <h3 id="a"><a href="/es/docs/lambda/">Lambda</a></h3>
 <p>Plataforma de ejecución de funciones. Despliega funciones JavaScript y activos estáticos detrás de endpoints HTTP.</p>
 <h3 id="a"><a href="/es/docs/files/">Files</a></h3>
@@ -346,7 +373,7 @@
 <h3 id="a"><a href="/es/docs/config/">Config</a></h3>
 <p>API de configuración. Almacena y actualiza entradas de configuración JSON por usuario.</p>
 <h3 id="a"><a href="/es/docs/logs/">InstantLogs</a></h3>
-<p>Ingesta y streaming de logs en tiempo real. Recoge logs raw o framed, filtra con expresiones regulares y transmite eventos.</p>
+<p>Ingesta y streaming de logs en tiempo real. Cada proyecto tiene su propio logger; recoge logs raw o framed, filtra con expresiones regulares y transmite eventos.</p>
 <h3 id="a"><a href="/es/docs/queues/">Tailon</a></h3>
 <p>API de colas de mensajes. Crea colas, escribe mensajes JSON y lee JSON delimitado por saltos de línea desde colas con nombre.</p>
 <h3 id="a"><a href="/es/docs/scheduler/">Scheduler</a></h3>
@@ -356,11 +383,11 @@
 <h3 id="a"><a href="/es/docs/console/">Consola</a></h3>
 <p>Superficie web de consola para servicios HolaCloud, incluidas las APIs fake actuales usadas por la UI.</p>
 <h3 id="a"><a href="/es/docs/glue2/">Glue2</a></h3>
-<p>Gateway por host y capa de unión de servicios con virtual hosts, inyección de contexto de autenticación, estado y estadísticas de tráfico.</p>
+<p>El gateway que está delante de todos los servicios: autentica cada petición una sola vez (sesiones, API keys del proyecto, credenciales de workload), firma la identidad del llamante, enruta hosts y rutas, y escribe el log de acceso de cada proyecto.</p>
 <h3 id="a"><a href="/es/docs/holamail/">Holamail</a></h3>
 <p>Servidor SMTP básico de pruebas. Acepta y registra mensajes SMTP para pruebas y desarrollo.</p>
 <h3 id="a"><a href="/es/docs/run/">Run</a></h3>
-<p>Controles de runtime de contenedores con un subconjunto Docker Registry orientado a push. Inicia, detiene y revierte runtimes de repositorio.</p>
+<p>Contenedores Docker: un push al registry del proyecto despliega, y el contenedor se sirve con un router <code>container</code>. Inicia, detiene y revierte runtimes de repositorio.</p>
 <h2 id="Referencia%20de%20API">Referencia de API</h2>
 <p>Cada servicio incluye una sección de referencia API con:</p>
 <ul>
@@ -395,6 +422,27 @@
 </div>
 <div class="index"><div class="index-h2">
 <a href="#Primeros%20pasos">Primeros pasos</a>
+</div>
+<div class="index-h2">
+<a href="#Plataforma">Plataforma</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
 </div>
 <div class="index-h2">
 <a href="#Servicios">Servicios</a>

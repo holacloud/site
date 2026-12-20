@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/docs/platform/">Platform overview</a></div>
+<div class="children">
+<div class="item"><a href="/docs/platform/identity/">Projects, API keys and identity</a></div>
+<div class="item"><a href="/docs/platform/project-logs/">Project logs</a></div>
+<div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
+<div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
+</div>
+<div class="item"><a href="/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
+<div class="item"><a href="/docs/cli/commands/">Commands</a></div>
+<div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
+<div class="item"><a href="/docs/cli/ai-agents/">AI agents and MCP</a></div>
+</div>
+<div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/docs/inceptiondb/v2/getting-started/">Getting started</a></div>
 <div class="item"><a href="/docs/inceptiondb/v2/managing-collections/">Collections</a></div>
@@ -332,61 +346,57 @@
     <div class="breadcrumb"><a class="item" href="/docs/">Documentation</a><span class="arrow">→</span><a class="item selected" href="/docs/glue2/">Glue2</a></div>
     <div class="document">
     <h1>Glue2</h1>
-<p>Glue2 is the central API gateway for HolaCloud. It authenticates every incoming request, routes it to the correct backend service, and collects access logs. All traffic to HolaCloud services passes through Glue2.</p>
+<p>Glue2 is the central API gateway for HolaCloud. It authenticates every incoming request once, resolves the project it acts on, routes it to the right backend, and writes the access log of the project. All traffic to HolaCloud services and to the hosts of your projects passes through Glue2.</p>
 <h2 id="Authentication">Authentication</h2>
-<p>Glue2 supports three authentication mechanisms:</p>
+<p>Glue2 accepts three kinds of credentials:</p>
 <h3 id="Sessions">Sessions</h3>
-<p>Browser-based sessions authenticated via HolaAuth. After login, the session cookie is used to authenticate subsequent requests.</p>
-<h3 id="API%20Keys">API Keys</h3>
-<p>Machine-to-machine access using an API key and secret pair. These are passed as the <code>apikey</code> and <code>secret</code> HTTP headers and are validated against the project&#39;s credentials.</p>
-<h3 id="OAuth">OAuth</h3>
-<p>OAuth 2.0 integration allows authentication through external providers. Glue2 validates tokens and injects user identity information into proxied requests.</p>
-<h2 id="Routing%20by%20Virtual%20Host">Routing by Virtual Host</h2>
-<p>Glue2 routes requests based on the <code>Host</code> header. Each project in HolaCloud gets a unique subdomain (<code>project.hola.cloud</code>), and Glue2 maps incoming requests to the appropriate backend service for that project.</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>┌─────────────┐     ┌──────────┐     ┌──────────────┐
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>│   Client    │────▶│  Glue2   │────▶│  Project Svc  │
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>└─────────────┘     └──────────┘     └──────────────┘
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>                           │
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>                           ├────▶ InceptionDB
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>                           ├────▶ Lambda
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>                           ├────▶ KVNode
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>                           └────▶ Files / Config / etc.
-</span></span></code></pre>
-<h2 id="Injected%20Headers">Injected Headers</h2>
-<p>When Glue2 forwards a request to a backend service, it injects the following headers:</p>
+<p>Browser sessions of the console users (login with Google or GitHub). Requests choose their project with the <code>X-Project: &lt;project-id&gt;</code> header; Glue2 checks that the user is a member of it.</p>
+<h3 id="Project%20API%20keys">Project API keys</h3>
+<p>Machine-to-machine access with a key and secret pair, sent in the <code>Api-Key</code> and <code>Api-Secret</code> headers. Each key belongs to one project and works with every service.</p>
+<h3 id="Workload%20credentials">Workload credentials</h3>
+<p>Short-lived <code>holawl1...</code> tokens, sent as <code>Authorization: Bearer</code>, that lambdas and containers use to call the platform as their own project. See <a href="/docs/platform/workload-identity/">Workload identity</a>.</p>
+<h2 id="Signed%20identity">Signed identity</h2>
+<p>Services never see your credentials. Glue2 forwards each authenticated request with <code>X-Hola-Identity</code>, a short-lived Ed25519-signed token with the project, the kind of caller (<code>user</code>, <code>apikey</code>, <code>workload</code>, <code>service</code>) and a request id. Services trust only that header: identity headers sent by clients (<code>X-Glue-Authentication</code>, <code>X-Holacloud-*</code>) are not trusted. See <a href="/docs/platform/identity/">Projects, API keys and identity</a>.</p>
+<h2 id="Routing">Routing</h2>
+<p>Glue2 routes requests by the <code>Host</code> header and then by path. The platform services have their own hosts (<code>inceptiondb.hola.cloud</code>, <code>files.hola.cloud</code>...). The hosts of each project are served by the project&#39;s <strong>routers</strong>:</p>
 <table>
 <thead>
 <tr>
-<th>Header</th>
-<th>Description</th>
+<th>Router</th>
+<th>Serves</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>X-Glue-Authentication</code></td>
-<td>Plain JSON authentication context</td>
+<td><code>lambda</code></td>
+<td>The project&#39;s lambdas</td>
 </tr>
 <tr>
-<td><code>X-Holacloud-Project-Id</code></td>
-<td>The project ID extracted from the virtual host</td>
+<td><code>static</code></td>
+<td>A static website from a bucket of the project</td>
 </tr>
 <tr>
-<td><code>X-Forwarded-For</code></td>
-<td>The original client IP address</td>
+<td><code>container</code></td>
+<td>A Run service of the project</td>
+</tr>
+<tr>
+<td><code>proxy</code></td>
+<td>Another HTTP server</td>
 </tr>
 </tbody>
 </table>
-<p>Backend services use these headers for authorization and tenant isolation.</p>
+<p>Routers can share a host by serving different path prefixes (<code>/</code>, <code>/api</code>, <code>/svc</code>); the longest matching prefix wins. See <a href="/docs/platform/routing/">Routing and static sites</a>.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>┌─────────────┐     ┌──────────┐     ┌──────────────────────────┐
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>│   Client    │────▶│  Glue2   │────▶│ lambda / static /        │
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>└─────────────┘     └──────────┘     │ container / proxy router │
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>                           │         └──────────────────────────┘
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>                           ├────▶ InceptionDB
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>                           ├────▶ Lambda
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>                           ├────▶ Files
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>                           └────▶ InstantLogs / Run / etc.
+</span></span></code></pre>
 <h2 id="Access%20Logs">Access Logs</h2>
-<p>All requests passing through Glue2 are logged with:</p>
-<ul>
-<li>Timestamp and request duration</li>
-<li>Client IP and user agent</li>
-<li>Request method, path, and status code</li>
-<li>Project ID and authentication method</li>
-<li>Backend service target and response time</li>
-</ul>
-<p>Logs are streamed to InstantLogs for real-time monitoring and analysis.</p>
+<p>Every request to a project&#39;s hosts, and every call a project makes to the platform services with its credentials, is logged with its host, method, path, status, size, duration, client address, user agent and request id. The log goes to the <a href="/docs/platform/project-logs/">project logger</a> with <code>source: glue</code>, next to the logs of the lambdas and containers that served the request.</p>
 
 
     <div id="comments-section">
@@ -416,16 +426,16 @@
 <a href="#Sessions">Sessions</a>
 </div>
 <div class="index-h3">
-<a href="#API%20Keys">API Keys</a>
+<a href="#Project%20API%20keys">Project API keys</a>
 </div>
 <div class="index-h3">
-<a href="#OAuth">OAuth</a>
+<a href="#Workload%20credentials">Workload credentials</a>
 </div>
 <div class="index-h2">
-<a href="#Routing%20by%20Virtual%20Host">Routing by Virtual Host</a>
+<a href="#Signed%20identity">Signed identity</a>
 </div>
 <div class="index-h2">
-<a href="#Injected%20Headers">Injected Headers</a>
+<a href="#Routing">Routing</a>
 </div>
 <div class="index-h2">
 <a href="#Access%20Logs">Access Logs</a>

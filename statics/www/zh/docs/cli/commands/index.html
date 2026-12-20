@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <title>命令</title>
+    <meta name="description" content="inceptiondb">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://hola.cloud/zh/docs/cli/commands/">
+    <link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/commands/">
+    <link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/comandos/">
+    <link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/commands/">
+    <link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/commands/">
+    <link rel="alternate" type="text/markdown" href="/zh/docs/cli/commands/index.md">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/blue.css" rel="stylesheet">
+    <script src="/js/marked.min.js"></script>
+    <script>
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+            document.documentElement.classList.toggle('dark', e.matches);
+        });
+    </script>
+    <script defer src="https://umami.hola.cloud/script.js" data-website-id="cbcb870c-e9a8-460a-8b38-ab2fa77a4cc2"></script>
+</head>
+<body url="commands">
+
+<div class="top-frame">
+    <div class="top">
+        <a href="/" class="logo"></a>
+        <div class="main-menu">
+            <div class="dropdown">
+                <button class="link dropdown-toggle" type="button">
+                    Products
+                    <span class="dropdown-icon" aria-hidden="true">▾</span>
+                </button>
+                <div class="dropdown-menu" role="menu">
+                    <a class="dropdown-item" href="/inceptiondb/">
+                        <span class="item-title">InceptionDB</span>
+                        <span class="item-description">Managed NoSQL document database.</span>
+                    </a>
+                    <a class="dropdown-item" href="/lambda/">
+                        <span class="item-title">Lambda</span>
+                        <span class="item-description">Serverless function execution platform.</span>
+                    </a>
+                    <a class="dropdown-item" href="/files/">
+                        <span class="item-title">Files</span>
+                        <span class="item-description">Secure object storage service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/config/">
+                        <span class="item-title">Config</span>
+                        <span class="item-description">Centralized configuration management.</span>
+                    </a>
+                    <a class="dropdown-item" href="/logs/">
+                        <span class="item-title">InstantLogs</span>
+                        <span class="item-description">Real-time log ingestion and streaming.</span>
+                    </a>
+                    <a class="dropdown-item" href="/queues/">
+                        <span class="item-title">Tailon</span>
+                        <span class="item-description">Message queue and async workload system.</span>
+                    </a>
+                    <a class="dropdown-item" href="/scheduler/">
+                        <span class="item-title">Scheduler</span>
+                        <span class="item-description">Distributed task scheduling service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/kvnode/">
+                        <span class="item-title">KVNode</span>
+                        <span class="item-description">Replicated key-value store.</span>
+                    </a>
+                    <a class="dropdown-item" href="/console/">
+                        <span class="item-title">Console</span>
+                        <span class="item-description">Web-based management console.</span>
+                    </a>
+                    <a class="dropdown-item" href="/glue2/">
+                        <span class="item-title">Glue2</span>
+                        <span class="item-description">API Gateway and authentication layer.</span>
+                    </a>
+                    <a class="dropdown-item" href="/holamail/">
+                        <span class="item-title">Holamail</span>
+                        <span class="item-description">SMTP transactional email service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/run/">
+                        <span class="item-title">Run</span>
+                        <span class="item-description">Container execution with built-in Docker registry.</span>
+                    </a>
+                </div>
+            </div>
+            
+            <a class="link" href="/zh/docs/">文档</a>
+            
+            <a class="link button-console" href="https://console.hola.cloud/">Console</a>
+        </div>
+        <div class="right">
+            <div class="languages"><a class="" href="/docs/cli/commands/">en</a><a class="" href="/es/docs/cli/comandos/">es</a><a class="selected" href="/zh/docs/cli/commands/">zh</a></div>
+            <a id="login-button" class="button button-noborder" href="https://console.hola.cloud/">Log In</a>
+            <a class="button button-action" href="https://console.hola.cloud/">Start now</a>
+        </div>
+    </div>
+</div>
+<div class="docs-layout">
+<div class="tree">
+
+
+    <div class="item"><a href="/zh/docs/platform/">平台概览</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a></div>
+<div class="item"><a href="/zh/docs/platform/project-logs/">项目日志</a></div>
+<div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
+<div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
+</div>
+<div class="item active"><a href="/zh/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
+<div class="item active selected"><a href="/zh/docs/cli/commands/">命令</a></div>
+<div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
+<div class="item"><a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a></div>
+</div>
+<div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/inceptiondb/v2/getting-started/">快速开始</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/managing-collections/">集合</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/working-with-data/">处理数据</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/querying/">查询</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/indexes/">索引</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-keys/">API key</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/">API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/create-collection/">创建集合</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/create-database/">创建数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/drop-database/">删除数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/get-database/">获取数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/list-collections/">列出集合</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/list-databases/">列出数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/update-database/">重命名数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/access-management/">API key 与所有者</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/collection-management/">集合管理</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/index-management/">索引管理</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/insert-documents/">插入文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/find-documents/">查找文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/patch-documents/">更新文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/remove-documents/">删除文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/get-document/">按 id 获取文档</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/lambda/">Lambda</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/lambda/v2/getting-started/">Lambda 入门</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/managing-functions/">管理 Lambda 函数</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/invoking-functions/">调用 Lambda 函数</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/">Lambda API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/create-lambda/">创建 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/delete-lambda/">删除 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/get-lambda/">获取 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/list-lambdas/">列出 Lambdas</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/modify-lambda/">修改 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/mux-router/">Mux Router</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda-admin/">运行 Lambda（管理）</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda-public/">运行 Lambda（公开）</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/ongoing/">列出正在运行的调用</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/me/">获取当前用户</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/files/">Files</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/files/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/files/v2/managing-buckets/">管理 Buckets</a></div>
+<div class="item"><a href="/zh/docs/files/v2/working-with-files/">使用文件</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/">Files API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/files/v2/api-reference/create-bucket/">创建 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/delete-bucket/">删除 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/delete-file/">删除文件</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/download-file/">下载文件</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/file-metadata/">文件 Headers</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/get-bucket/">获取 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/list-buckets/">列出 Buckets</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/list-files/">列出文件</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/modify-bucket/">修改 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/upload-file/">上传文件</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/config/">配置</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/config/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/config/v2/managing-configs/">管理 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/">Config API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/config/v2/api-reference/create-config/">创建 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/delete-config/">删除配置</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/get-config/">获取 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/get-user-config/">获取用户配置</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/list-configs/">列出 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/patch-config/">修补 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/update-user-config/">更新用户配置</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/version/">版本</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/logs/">InstantLogs</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/logs/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/ingesting-logs/">摄入 Logs</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/streaming-filtering/">流式传输和过滤</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/">InstantLogs API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger/">创建 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger-apikey/">Create Logger API Key</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger/">Delete Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger-apikey/">Delete Logger API Key</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/filter-logs/">过滤 Logs</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/get-logger/">Get Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/ingest-framed-events/">摄入帧事件</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/ingest-logs/">摄入 Logs</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/list-loggers/">列出 Loggers</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/logger-stats/">Logger 统计</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/stream-events/">流式传输事件</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/add-owner/">添加 Logger 所有者</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-owner/">删除 Logger 所有者</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/queues/">Tailon 队列</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/queues/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/managing-queues/">管理队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/producing-consuming/">生产和消费</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/">Tailon API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/create-queue/">创建队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/delete-queue/">删除队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/get-queue/">获取队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/list-clients/">列出客户端</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/list-queues/">列出队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/read-messages/">读取消息</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/write-messages/">写入消息</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/release/">版本发布</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/me/">我的信息</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/openapi/">OpenAPI</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/scheduler/">调度器</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/scheduler/v2/getting-started/">快速开始</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/managing-schedulers/">ManagingSchedulers</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/task-lifecycle/">任务生命周期</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/">调度器 API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/acknowledge-task/">确认任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/create-scheduler/">创建调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/delete-scheduler/">删除调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/enqueue-task/">入队任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/extend-lease/">延长Lease</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/get-scheduler/">获取调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-schedulers/">列出Schedulers</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-tasks/">列出Tasks</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/patch-scheduler/">修改调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/reschedule-task/">重新调度任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/reserve-task/">预留任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/scheduler-health/">调度器健康检查</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/task-stream/">任务流式传输</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/update-scheduler/">更新调度器</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/kvnode/">Kvnode</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/kvnode/v2/getting-started/">GettingStarted</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/collections-and-keys/">CollectionsAndKeys</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/replication/">Replication</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/">KVNode API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/create-collection/">创建集合</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-collection/">删除集合</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-key/">删除键</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/get-key/">获取键</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/health-check/">健康检查Check</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-collections/">列出Collections</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-keys/">列出Keys</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/node-metrics/">节点指标</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/node-status/">节点状态</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/readiness-check/">就绪检查Check</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/set-key/">设置键</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/livez/">存活检查</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/startupz/">启动检查</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/replicate/">复制</a></div>
+</div>
+<div class="item"><a href="/zh/docs/kvnode/v2/sdk-reference/">SDK 参考</a></div>
+</div>
+<div class="item"><a href="/zh/docs/console/">控制台</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/console/v2/getting-started/">控制台快速入门</a></div>
+<div class="item"><a href="/zh/docs/console/v2/managing-projects/">管理项目和服务</a></div>
+<div class="item"><a href="/zh/docs/console/v2/api-reference/">控制台 API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/console/v2/api-reference/fake-api/">模拟Api</a></div>
+<div class="item"><a href="/zh/docs/console/v2/api-reference/get-version/">获取版本</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/glue2/">Glue2</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/glue2/v2/architecture-routing/">架构与路由</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/authentication/">认证</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-keys/">管理 API 密钥</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/">Glue2 API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/backend-status/">后端状态</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/get-version/">获取版本</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/list-virtualhosts/">列出虚拟主机</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/openapi-spec/">OpenAPI规范</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/traffic-stats/">流量统计</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/secret/">密钥</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/holamail/">Holamail</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/holamail/v2/sending-email/">发送邮件</a></div>
+<div class="item"><a href="/zh/docs/holamail/v2/api-reference/">Holamail API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/holamail/v2/api-reference/smtp-reference/">SMTP 参考</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/run/">Run</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/run/v2/getting-started/">快速开始</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/">Run API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/run/v2/api-reference/console-data/">Console 数据</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/docker-registry/">Docker Registry</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/get-version/">获取版本</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/rollback-image/">回滚镜像</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/save-environment/">保存环境变量</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/save-volumes/">保存卷</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/start-container/">启动仓库</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/stop-container/">停止仓库</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/healthz/">健康检查</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/readyz/">就绪检查</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+</div>
+</div>
+
+
+</div>
+<div class="content">
+    <div class="breadcrumb"><a class="item" href="/zh/docs/">文档</a><span class="arrow">→</span><a class="item" href="/zh/docs/cli/">hola CLI</a><span class="arrow">→</span><a class="item selected" href="/zh/docs/cli/commands/">命令</a></div>
+    <div class="document">
+    <h1>命令</h1>
+<p>通用 flag：<code>--json</code>、<code>--env &lt;name&gt;</code>、<code>-m &lt;file&gt;</code>（默认为 <code>hola.yaml</code>）。<code>hola &lt;command&gt; -h</code> 会列出每个命令的 flag。</p>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hola init [--project n] [--env prod] [--project-id id] [--domain d] [--force]</code></td>
+<td>写入一个最小的 <code>hola.yaml</code>。未指定 <code>--project-id</code> 时，如果已保存 API 密钥，则使用该密钥所属的项目。没有 <code>--force</code> 时不会覆盖现有文件。</td>
+</tr>
+<tr>
+<td><code>hola validate</code></td>
+<td>检查清单、文件和占位符。使用 <code>--json</code> 时输出 <code>{&#34;valid&#34;,&#34;errors&#34;,&#34;warnings&#34;}</code>。</td>
+</tr>
+<tr>
+<td><code>hola login [--domain d] [--api-key k] [--api-secret-stdin]</code></td>
+<td>检查密钥并将其按域名和项目保存到 <code>~/.config/hola/credentials.json</code>（权限 0600）。不带 flag 时，如果存在终端会提示输入。</td>
+</tr>
+<tr>
+<td><code>hola logout [--domain d] [--project-id id]</code></td>
+<td>删除已保存的密钥。</td>
+</tr>
+<tr>
+<td><code>hola whoami</code></td>
+<td>平台所看到的项目和凭证类型；如果密钥不属于该环境的项目，会发出警告（退出码 3）。</td>
+</tr>
+<tr>
+<td><code>hola plan [--prune] [--skip-routers] [--verbose] [--exit-code]</code></td>
+<td>读取当前状态并显示差异。使用 <code>--exit-code</code> 时，如果有变更则以 10 退出。</td>
+</tr>
+<tr>
+<td><code>hola deploy [--prune] [--yes] [--skip-routers]</code></td>
+<td>应用计划。幂等。</td>
+</tr>
+<tr>
+<td><code>hola logs [-f] [--source lambda|run|glue] [--tail 100] [--since 10m] [--grep re] [--request-id id]</code></td>
+<td><a href="/zh/docs/platform/project-logs/">项目日志</a>。<code>--json</code> 每行输出一个 JSON 事件。</td>
+</tr>
+<tr>
+<td><code>hola pull [--dir .] [--force] [--skip-routers]</code></td>
+<td>将项目导出到 <code>hola.yaml</code>：lambda（代码和条目）、数据库、集合和索引、静态网站（配置和文件）、bucket、容器（<code>tag:</code>）以及 secret 名称。</td>
+</tr>
+<tr>
+<td><code>hola secrets set NAME [--from-env VAR]</code>、<code>list</code>、<code>unset NAME</code></td>
+<td>保存（从 stdin 或某个变量读取）、列出（已存在或缺失）或删除容器的 secret。永远不会打印值。</td>
+</tr>
+<tr>
+<td><code>hola open</code></td>
+<td>打印项目的 URL（其第一个已验证的 host）。</td>
+</tr>
+<tr>
+<td><code>hola dev [--port-base 18000] [--platform-bin dir] [--once] [--prune] [--no-watch]</code></td>
+<td><a href="/zh/docs/cli/local-cloud/">本地云</a>。</td>
+</tr>
+<tr>
+<td><code>hola dev install [--src dir] [--bin dir]</code></td>
+<td>为 <code>hola dev</code> 构建平台二进制文件。</td>
+</tr>
+<tr>
+<td><code>hola mcp</code></td>
+<td>面向 AI 智能体、基于 stdio 的 MCP 服务器（参见 <a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a>）。</td>
+</tr>
+<tr>
+<td><code>hola docs</code></td>
+<td>打印面向 AI 智能体的指南。</td>
+</tr>
+<tr>
+<td><code>hola version</code></td>
+<td>版本号。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="plan%20%E5%92%8C%20deploy">plan 和 deploy</h2>
+<p>顺序：数据库 → 集合 → 索引 → bucket → 静态文件 → 其他 bucket → lambda → secret（孤立资源）→ 容器 → router。</p>
+<p>计划操作：<code>create</code>、<code>update</code>、<code>delete</code>、<code>noop</code>、<code>orphan</code>、<code>missing</code>（没有值的 secret）和 <code>skip</code>（schedule、<code>--skip-routers</code>）。</p>
+<ul>
+<li><strong>数据库、集合、索引</strong>：不存在时创建。定义发生变化的索引会被删除并重新创建。</li>
+<li><strong>静态文件</strong>：只上传发生变化的文件。</li>
+<li><strong>Lambda</strong>：按名称创建或更新，只修补发生变化的字段。</li>
+<li><strong>Router</strong>：<code>lambda</code> 和 <code>static</code> router 归 <code>hola</code> 管理，会被替换为：位于 <code>static.path</code> 的一个 <code>static</code> router，位于各 lambda 路径字面前缀的 <code>lambda</code> router（<code>/api/patterns/{id}</code> → <code>/api/patterns</code>；没有静态网站时，则是位于 <code>/</code> 的单个 <code>lambda</code> router），以及每个设置了 <code>path</code> 的容器对应的一个 <code>container</code> router。它们使用项目的<strong>所有已验证 host</strong>，除非某个不归 <code>hola</code> 管理的 router（例如 <code>proxy</code>）已经在服务同一路径。不归 <code>hola</code> 管理的 router 保持原样。自定义域名需在控制台中添加并验证。</li>
+<li><strong>孤立资源</strong>（<code>orphan</code>）：项目中不在清单里的资源（数据库，以及受管理数据库中的集合和索引、bucket 中的文件、lambda；当存在 <code>buckets</code>/<code>containers</code> 键时，还包括 bucket 和 Run 服务；容器 secret）。只有使用 <code>--prune</code> 时才会删除它们（绝不删除含有文件的 bucket；容器会被停止）。没有终端时，删除操作还需要 <code>--yes</code>。</li>
+<li>在终端中且未指定 <code>--yes</code> 时，如果有变更，<code>deploy</code> 会请求确认。</li>
+</ul>
+<p>如果平台在 Projects API 中不接受 API 密钥，<code>plan</code> 和 <code>deploy</code> 会以 <code>routers_unavailable</code> 失败；<code>--skip-routers</code> 会部署其他所有内容而不触碰 router。</p>
+<h2 id="pull">pull</h2>
+<ul>
+<li>将 id 替换为占位符（<code>${db.main}</code>、<code>${bucket.site}</code>），从而导出的代码可以部署到其他环境。如果本地文件的代码在填入占位符后与平台上的代码一致，则保持原样。</li>
+<li>容器：<code>tag:</code> 为已部署的 tag，以及 <code>port</code>、<code>cpu</code>、<code>memory</code>、<code>path</code>（来自其 router）和 <code>env</code>。Secret 只导出名称。</li>
+<li>如果已存在 <code>hola.yaml</code>，它会<strong>添加</strong>缺失的内容（保留注释和顺序）；不同之处会作为冲突报告，只有使用 <code>--force</code> 时才会覆盖。没有 <code>--force</code> 时它永远不会覆盖本地文件（存在冲突时退出码为 1）。</li>
+</ul>
+<h2 id="secrets">secrets</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola secrets <span style="color:#b58900">set</span> API_TOKEN                 <span style="color:#586e75"># 从 stdin 读取值（在终端中不回显）</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#b58900">printf</span> %s <span style="color:#2aa198">&#34;</span><span style="color:#268bd2">$TOKEN</span><span style="color:#2aa198">&#34;</span> | hola secrets <span style="color:#b58900">set</span> API_TOKEN
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola secrets <span style="color:#b58900">set</span> API_TOKEN --from-env TOKEN
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola secrets list                          <span style="color:#586e75"># 按容器显示已存在或缺失</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>hola secrets <span style="color:#b58900">unset</span> API_TOKEN
+</span></span></code></pre>
+<p><code>hola secrets set</code> 会将 secret 保存到清单中的每个容器（如果服务尚不存在则会创建）。值永远不会出现在输出中。</p>
+<h2 id="%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F">环境变量</h2>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HOLA_API_KEY</code>, <code>HOLA_API_SECRET</code></td>
+<td>项目 API 密钥；优先级高于 <code>credentials.json</code>，并且永远不会写入磁盘。</td>
+</tr>
+<tr>
+<td><code>HOLA_ENV</code></td>
+<td>默认环境。</td>
+</tr>
+<tr>
+<td><code>HOLA_DOMAIN</code></td>
+<td>平台域名（覆盖清单中的域名；用于本地测试）。</td>
+</tr>
+<tr>
+<td><code>HOLA_PLATFORM_SCHEME</code></td>
+<td><code>https</code>（默认）或 <code>http</code>。</td>
+</tr>
+<tr>
+<td><code>HOLA_PLATFORM_PORT</code></td>
+<td>Glue 的端口（默认：无）。</td>
+</tr>
+<tr>
+<td><code>HOLA_CONFIG_DIR</code></td>
+<td>配置目录（默认为 <code>$XDG_CONFIG_HOME/hola</code> 或 <code>~/.config/hola</code>）。</td>
+</tr>
+<tr>
+<td><code>HOLA_DOCKER</code></td>
+<td>用于 <code>build</code>/<code>image</code> 的 Docker 二进制文件（默认为 <code>docker</code>）。</td>
+</tr>
+<tr>
+<td><code>HOLA_DEV_BIN</code></td>
+<td><code>hola dev</code> 的平台二进制文件目录（也是 <code>hola dev install</code> 的目标目录）。</td>
+</tr>
+<tr>
+<td><code>HOLA_SRC</code></td>
+<td>供 <code>hola dev install</code> 使用的平台 repository 检出目录。</td>
+</tr>
+</tbody>
+</table>
+<p>CLI 通过 Glue 以 <code>&lt;service&gt;.&lt;domain&gt;</code>（<code>projects</code>、<code>lambda</code>、<code>inceptiondb</code>、<code>files</code>、<code>instantlogs</code> 和 <code>run</code>）调用各服务，使用 <code>Api-Key</code>/<code>Api-Secret</code> 标头；对于 registry <code>run.&lt;domain&gt;/v2</code>，则将同一个密钥用作 HTTP Basic 凭证。</p>
+<h2 id="%E9%80%80%E5%87%BA%E7%A0%81%E5%92%8C%E9%94%99%E8%AF%AF">退出码和错误</h2>
+<p>错误格式为 <code>{&#34;code&#34;, &#34;message&#34;, &#34;hint&#34;}</code>：使用 <code>--json</code> 时输出到 stdout，否则输出到 stderr；当错误来自平台时，还会附带 <code>status</code>、<code>service</code> 和 <code>request</code>。中途失败的 <code>deploy --json</code> 会返回 <code>{&#34;ok&#34;: false, &#34;applied&#34;: [...], &#34;error&#34;: {...}}</code>。</p>
+<table>
+<thead>
+<tr>
+<th>代码</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>成功</td>
+</tr>
+<tr>
+<td>1</td>
+<td>平台错误或意外错误（<code>routers_unavailable</code>、<code>pull</code> 冲突……）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>用法错误或清单无效（<code>usage</code>、<code>invalid_manifest</code>、<code>invalid_template</code>、<code>unknown_env</code>、<code>missing_secrets</code>、<code>unknown_secret</code>、<code>no_containers</code>）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>凭证问题（<code>missing_credentials</code>、<code>unauthenticated</code>、<code>forbidden</code>、<code>project_mismatch</code>）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>需要确认（<code>confirmation_required</code>：添加 <code>--yes</code>）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>平台无响应（<code>network_error</code>、<code>dns_error</code>）</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>plan --exit-code</code> 存在待应用的变更</td>
+</tr>
+</tbody>
+</table>
+
+
+    <div id="comments-section">
+    <h2>评论</h2>
+    <div id="comments-list"></div>
+    <form id="comment-form" class="comment-form">
+        <div id="reply-info" class="reply-info" style="display:none">
+            <span id="reply-label">回复给</span>
+            <span id="reply-author" class="reply-author"></span>
+            <button type="button" id="cancel-reply" class="cancel-reply">取消</button>
+        </div>
+        <h3 id="form-title">发表评论</h3>
+        <div class="comment-form-row">
+            <input type="text" name="author" id="comment-author" placeholder="您的姓名" required>
+            <input type="email" name="email" id="comment-email" placeholder="邮箱（选填）">
+        </div>
+        <textarea name="content" id="comment-content" placeholder="写评论（支持 Markdown）..." required></textarea>
+        <button type="submit" id="comment-submit">提交</button>
+        <p id="comment-status" class="comment-status"></p>
+    </form>
+</div>
+</div>
+<div class="index"><div class="index-h2">
+<a href="#plan%20%E5%92%8C%20deploy">plan 和 deploy</a>
+</div>
+<div class="index-h2">
+<a href="#pull">pull</a>
+</div>
+<div class="index-h2">
+<a href="#secrets">secrets</a>
+</div>
+<div class="index-h2">
+<a href="#%E7%8E%AF%E5%A2%83%E5%8F%98%E9%87%8F">环境变量</a>
+</div>
+<div class="index-h2">
+<a href="#%E9%80%80%E5%87%BA%E7%A0%81%E5%92%8C%E9%94%99%E8%AF%AF">退出码和错误</a>
+</div>
+</div>
+</div>
+</div>
+<style>
+#comments-section {
+    margin: 3rem 0 0;
+}
+#comments-section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.comment {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-header {
+    margin-bottom: 0.25rem;
+}
+.comment-author {
+    font-weight: 600;
+    color: var(--text);
+}
+.comment-date {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+}
+.comment-content {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+.comment-content p {
+    margin: 0 0 0.5rem;
+}
+.comment-content p:last-child {
+    margin-bottom: 0;
+}
+.comment-content pre {
+    background: var(--bg-code);
+    color: #e2e8f0;
+    padding: 0.75rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    margin: 0.5rem 0;
+}
+.comment-content code {
+    background: var(--code-inline-bg);
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+.comment-content pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+.comment-reply {
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.comment-reply:hover {
+    background: var(--accent);
+    color: #fff;
+}
+.comment-form {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-alt);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-form h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.comment-form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+.comment-form-row input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-content {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-submit {
+    padding: 0.5rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+#comment-submit:hover {
+    filter: brightness(0.85);
+}
+#comment-submit:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+}
+.comment-status {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+.comment-status.error {
+    color: #dc2626;
+}
+.reply-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+.reply-author {
+    font-weight: 600;
+    color: var(--accent);
+}
+.cancel-reply {
+    margin-left: auto;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.cancel-reply:hover {
+    background: var(--border);
+}
+</style>
+<script>
+(function() {
+    function getPageID() {
+        var el = document.querySelector('[data-page-id]');
+        if (el) return el.getAttribute('data-page-id');
+        var url = window.location.pathname || '/';
+        var lang = document.documentElement.lang || 'en';
+        return url.replace(/\/$/, '') + '|' + lang;
+    }
+    var pageID = getPageID();
+    var list = document.getElementById('comments-list');
+    var form = document.getElementById('comment-form');
+    var authorInput = document.getElementById('comment-author');
+    var emailInput = document.getElementById('comment-email');
+    var contentInput = document.getElementById('comment-content');
+    var submitBtn = document.getElementById('comment-submit');
+    var statusEl = document.getElementById('comment-status');
+    var cancelReplyBtn = document.getElementById('cancel-reply');
+    var replyInfo = document.getElementById('reply-info');
+    var replyAuthor = document.getElementById('reply-author');
+    var formTitle = document.getElementById('form-title');
+    var currentParentID = '';
+
+    marked.setOptions({
+        gfm: true,
+        breaks: true,
+        pedantic: false
+    });
+    var renderer = new marked.Renderer();
+    renderer.link = function(t) {
+        var href = t.href;
+        if (href && href.toLowerCase().startsWith('javascript:')) href = '#';
+        return '<a href="' + href + '" rel="nofollow">' + t.text + '</a>';
+    };
+    marked.setOptions({ renderer: renderer });
+
+    function renderMarkdown(text) {
+        return marked.parse(text);
+    }
+
+    function buildTree(comments) {
+        var map = {};
+        var roots = [];
+        comments.forEach(function(c) { map[c.id] = c; c.children = []; });
+        comments.forEach(function(c) {
+            if (c.parent_id && map[c.parent_id]) {
+                map[c.parent_id].children.push(c);
+            } else {
+                roots.push(c);
+            }
+        });
+        return roots;
+    }
+
+    function renderComment(c, depth) {
+        var margin = Math.min(depth * 24, 96);
+        var date = new Date(c.created_at).toLocaleDateString();
+        var content = renderMarkdown(c.content);
+        var html = '<div class="comment" style="margin-left:' + margin + 'px">';
+        html += '<div class="comment-header">';
+        html += '<span class="comment-author">' + escapeHTML(c.author) + '</span>';
+        html += '<span class="comment-date">' + date + '</span>';
+        html += '</div>';
+        html += '<div class="comment-content">' + content + '</div>';
+        html += '<button class="comment-reply" data-id="' + escapeHTML(c.id) + '" data-author="' + escapeHTML(c.author) + '">' + getText('reply') + '</button>';
+        html += '</div>';
+        if (c.children) {
+            c.children.forEach(function(child) { html += renderComment(child, depth + 1); });
+        }
+        return html;
+    }
+
+    function loadComments() {
+        fetch('/api/comments?page_id=' + encodeURIComponent(pageID))
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (!data.comments || data.comments.length === 0) {
+                    list.innerHTML = '<p class="comments-empty">' + getText('noComments') + '</p>';
+                    return;
+                }
+                var roots = buildTree(data.comments);
+                var html = '';
+                roots.forEach(function(c) { html += renderComment(c, 0); });
+                list.innerHTML = html;
+                attachReplyHandlers();
+            })
+            .catch(function() {
+                list.innerHTML = '<p class="comment-status error">' + getText('loadError') + '</p>';
+            });
+    }
+
+    function attachReplyHandlers() {
+        document.querySelectorAll('.comment-reply').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                currentParentID = btn.getAttribute('data-id');
+                var author = btn.getAttribute('data-author');
+                replyAuthor.textContent = author;
+                replyInfo.style.display = 'flex';
+                formTitle.textContent = getText('replyTitle');
+                contentInput.focus();
+                contentInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    }
+
+    function getText(key) {
+        var lang = document.documentElement.lang;
+        var texts = {
+            es: { noComments: 'No hay comentarios aún. Sé el primero en comentar.', loadError: 'Error al cargar comentarios.', sending: 'Enviando...', success: 'Comentario enviado con éxito.', error: 'Error al enviar el comentario.', submit: 'Enviar', reply: 'Responder', replyTitle: 'Responder', cancel: 'Cancelar' },
+            zh: { noComments: '还没有评论。成为第一个评论者。', loadError: '加载评论时出错。', sending: '发送中...', success: '评论发送成功。', error: '发送评论时出错。', submit: '提交', reply: '回复', replyTitle: '回复', cancel: '取消' },
+            en: { noComments: 'No comments yet. Be the first to comment.', loadError: 'Error loading comments.', sending: 'Sending...', success: 'Comment submitted successfully.', error: 'Error submitting comment.', submit: 'Submit', reply: 'Reply', replyTitle: 'Reply', cancel: 'Cancel' }
+        };
+        return (texts[lang] || texts['en'])[key];
+    }
+
+    function escapeHTML(str) {
+        var d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+    }
+
+    cancelReplyBtn.addEventListener('click', function() {
+        currentParentID = '';
+        replyInfo.style.display = 'none';
+        formTitle.textContent = getText('submit');
+    });
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = getText('sending');
+        statusEl.textContent = '';
+        statusEl.className = 'comment-status';
+        var body = {
+            page_id: pageID,
+            author: authorInput.value.trim(),
+            email: emailInput.value.trim(),
+            content: contentInput.value.trim()
+        };
+        if (currentParentID) {
+            body.parent_id = currentParentID;
+        }
+        fetch('/api/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        })
+        .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
+        .then(function() {
+            statusEl.textContent = getText('success');
+            statusEl.className = 'comment-status success';
+            authorInput.value = '';
+            emailInput.value = '';
+            contentInput.value = '';
+            currentParentID = '';
+            replyInfo.style.display = 'none';
+            formTitle.textContent = getText('submit');
+            loadComments();
+        })
+        .catch(function() {
+            statusEl.textContent = getText('error');
+            statusEl.className = 'comment-status error';
+        })
+        .finally(function() {
+            submitBtn.disabled = false;
+            submitBtn.textContent = getText('submit');
+        });
+    });
+    loadComments();
+})();
+</script>
+<div class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">hola.cloud</div>
+            
+            <p>企业级云软件，服务受监管与高速增长的团队。</p>
+            
+        </div>
+        <div class="footer-columns">
+            <div class="footer-column">
+                
+                <h4>解决方案</h4>
+                <ul>
+                    <li><a href="#start-now">平台总览</a></li>
+                    <li><a href="#solutions">行业方案</a></li>
+                    <li><a href="#partnership">合作模式</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>资源中心</h4>
+                <ul>
+                    <li><a href="/docs/">文档中心</a></li>
+                    <li><a href="https://console.hola.cloud/">客户控制台</a></li>
+                    <li><a href="mailto:contact@hola.cloud">支持服务</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="mailto:contact@hola.cloud">contact@hola.cloud</a></li>
+                    <li><a href="tel:+34910000000">+34 910 000 000</a></li>
+                    <li><a href="https://www.linkedin.com/company/hola-cloud" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+    <div class="footer-meta">
+        <span>© 2025 hola.cloud</span>
+        <span class="footer-meta-divider" aria-hidden="true">•</span>
+        
+        <span>保留所有权利。</span>
+        
+    </div>
+</div>
+<script>
+
+    
+    function isElementInViewport (el) {
+
+        
+        
+        
+        
+
+        var rect     = el.getBoundingClientRect(),
+            vWidth   = window.innerWidth || doc.documentElement.clientWidth,
+            vHeight  = window.innerHeight || doc.documentElement.clientHeight,
+            efp      = function (x, y) { return document.elementFromPoint(x, y) };
+
+        
+        if (rect.right < 0 || rect.bottom < 0
+            || rect.left > vWidth || rect.top > vHeight)
+            return false;
+
+        
+        return (
+            el.contains(efp(rect.left,  rect.top))
+            ||  el.contains(efp(rect.right, rect.top))
+            ||  el.contains(efp(rect.right, rect.bottom))
+            ||  el.contains(efp(rect.left,  rect.bottom))
+        );
+    }
+
+    function highlightIndex() {
+        let v = false;
+        document.querySelectorAll('.index a').forEach(a => {
+            const el = document.getElementById(a.getAttribute('href').slice(1));
+
+            if (!v && isElementInViewport(el)) {
+                a.classList.add('active');
+                v = true;
+            } else {
+                a.classList.remove('active');
+            }
+        });
+    }
+
+    document.addEventListener('scroll', highlightIndex, true);
+    document.addEventListener('load', highlightIndex, true);
+
+    (function () {
+        const storageKey = 'hola-docs-http-language';
+        const fallback = 'curl';
+
+        function setHttpLanguage(lang) {
+            document.querySelectorAll('[data-http-request]').forEach(request => {
+                request.querySelectorAll('[data-http-lang]').forEach(tab => {
+                    const active = tab.dataset.httpLang === lang;
+                    tab.classList.toggle('active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                request.querySelectorAll('[data-http-panel]').forEach(panel => {
+                    panel.classList.toggle('active', panel.dataset.httpPanel === lang);
+                });
+            });
+        }
+
+        let selected = localStorage.getItem(storageKey) || fallback;
+        setHttpLanguage(selected);
+
+        document.addEventListener('click', event => {
+            const tab = event.target.closest('[data-http-lang]');
+            if (!tab) return;
+
+            selected = tab.dataset.httpLang;
+            localStorage.setItem(storageKey, selected);
+            setHttpLanguage(selected);
+        });
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('[data-http-copy]');
+            if (!button) return;
+
+            const request = button.closest('[data-http-request]');
+            const code = request && request.querySelector('.http-request-panel.active code');
+            if (!code) return;
+
+            navigator.clipboard.writeText(code.textContent).then(() => {
+                button.classList.add('copied');
+                const label = button.querySelector('span');
+                if (label) label.textContent = 'Copied';
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    if (label) label.textContent = 'Copy';
+                }, 1200);
+            });
+        });
+    })();
+</script>
+</body>
+</html>

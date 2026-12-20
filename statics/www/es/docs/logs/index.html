@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/es/docs/plataforma/">Visión general de la plataforma</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a></div>
+<div class="item"><a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a></div>
+<div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
+<div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
+</div>
+<div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a></div>
+<div class="item"><a href="/es/docs/cli/comandos/">Comandos</a></div>
+<div class="item"><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a></div>
+<div class="item"><a href="/es/docs/cli/agentes-ia/">Agentes de IA y MCP</a></div>
+</div>
+<div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/es/docs/inceptiondb/v2/primeros-pasos/">Primeros pasos</a></div>
 <div class="item"><a href="/es/docs/inceptiondb/v2/manejando-colecciones/">Colecciones</a></div>
@@ -288,7 +302,7 @@
 <div class="children">
 <div class="item"><a href="/es/docs/glue2/v2/arquitectura-y-enrutamiento/">Arquitectura y Enrutamiento</a></div>
 <div class="item"><a href="/es/docs/glue2/v2/autenticacion/">Autenticación</a></div>
-<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de Claves API</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de claves API</a></div>
 <div class="item"><a href="/es/docs/glue2/v2/api-reference/">Referencia de la API de Glue2</a></div>
 <div class="children">
 <div class="item"><a href="/es/docs/glue2/v2/api-reference/backend-status/">Estado del Backend</a></div>
@@ -334,7 +348,12 @@
     <h1>InstantLogs</h1>
 <p>InstantLogs proporciona loggers HTTP para ingesta de bytes crudos y streaming/filtrado.</p>
 <h2 id="Autenticaci%C3%B3n">Autenticación</h2>
-<p>La gestión de loggers usa autenticación Glue con <code>X-Glue-Authentication</code>. Los endpoints específicos de un logger pueden usarse con un propietario Glue del logger o con una API key del logger usando <code>Api-Key</code> y <code>Api-Secret</code>.</p>
+<p>Las peticiones llegan a través de Glue, que verifica la credencial y reenvía una identidad firmada. Usa una API key del proyecto (<code>Api-Key</code>/<code>Api-Secret</code>) o una sesión con <code>X-Project</code> en cualquier endpoint. Los loggers pertenecen a un proyecto: cualquier identidad del proyecto puede leerlos e ingerir en ellos, y solo los owners del proyecto pueden crear o borrar loggers. Las API keys y los owners de cada logger siguen funcionando pero están obsoletos: usa las API keys del proyecto.</p>
+<h2 id="Logger%20del%20proyecto">Logger del proyecto</h2>
+<p>Cada proyecto tiene un logger por defecto, <code>logger-project-&lt;project-id&gt;</code>, que se crea bajo demanda y no se puede borrar. La plataforma envía ahí los logs de las lambdas del proyecto, de sus contenedores de Run y el log de acceso de Glue, con metadatos como <code>source</code>, <code>level</code> y <code>request_id</code>. Consulta <a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a>.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#b58900">echo</span> <span style="color:#2aa198">&#34;hello&#34;</span> | curl -X POST <span style="color:#2aa198">&#34;https://instantlogs.hola.cloud/v1/ingest&#34;</span> <span style="color:#cb4b16">\
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#cb4b16"></span>  -H <span style="color:#2aa198">&#34;Api-Key: </span><span style="color:#268bd2">$HOLA_API_KEY</span><span style="color:#2aa198">&#34;</span> -H <span style="color:#2aa198">&#34;Api-Secret: </span><span style="color:#268bd2">$HOLA_API_SECRET</span><span style="color:#2aa198">&#34;</span> --data-binary @-
+</span></span></code></pre>
 <h2 id="Resumen%20de%20API">Resumen de API</h2>
 <table>
 <thead>
@@ -347,13 +366,23 @@
 <tbody>
 <tr>
 <td>GET</td>
+<td><code>/v1/project/logger</code></td>
+<td>El logger por defecto del proyecto del llamante, creado si no existe</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/ingest</code></td>
+<td>Añadir al logger del proyecto, un evento por línea (<code>?source=</code>, <code>?level=</code>)</td>
+</tr>
+<tr>
+<td>GET</td>
 <td><code>/v1/loggers</code></td>
-<td>Listar loggers visibles para el usuario Glue</td>
+<td>Los loggers del proyecto, primero el logger del proyecto</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/v1/loggers</code></td>
-<td>Crear un logger para el usuario Glue</td>
+<td>Crear un logger manual en el proyecto del llamante</td>
 </tr>
 <tr>
 <td>GET</td>
@@ -388,17 +417,17 @@
 <tr>
 <td>POST</td>
 <td><code>/v1/loggers/{id}/apiKeys</code></td>
-<td>Crear una API key del logger</td>
+<td>Crear una API key del logger (obsoleto)</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/v1/loggers/{id}/apiKeys/{apiKey}</code></td>
-<td>Eliminar una API key del logger</td>
+<td>Eliminar una API key del logger (obsoleto)</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/v1/ingest/events</code></td>
-<td>Ingerir eventos logframe con <code>project_id</code>, devuelve <code>events</code> y <code>bytes</code></td>
+<td>Solo para servicios de la plataforma: eventos logframe enrutados por <code>metadata.project_id</code> al logger de cada proyecto, devuelve <code>events</code> y <code>bytes</code></td>
 </tr>
 </tbody>
 </table>
@@ -426,6 +455,9 @@
 </div>
 <div class="index"><div class="index-h2">
 <a href="#Autenticaci%C3%B3n">Autenticación</a>
+</div>
+<div class="index-h2">
+<a href="#Logger%20del%20proyecto">Logger del proyecto</a>
 </div>
 <div class="index-h2">
 <a href="#Resumen%20de%20API">Resumen de API</a>

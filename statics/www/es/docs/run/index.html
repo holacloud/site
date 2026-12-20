@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/es/docs/plataforma/">Visión general de la plataforma</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a></div>
+<div class="item"><a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a></div>
+<div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
+<div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
+</div>
+<div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a></div>
+<div class="item"><a href="/es/docs/cli/comandos/">Comandos</a></div>
+<div class="item"><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a></div>
+<div class="item"><a href="/es/docs/cli/agentes-ia/">Agentes de IA y MCP</a></div>
+</div>
+<div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/es/docs/inceptiondb/v2/primeros-pasos/">Primeros pasos</a></div>
 <div class="item"><a href="/es/docs/inceptiondb/v2/manejando-colecciones/">Colecciones</a></div>
@@ -288,7 +302,7 @@
 <div class="children">
 <div class="item"><a href="/es/docs/glue2/v2/arquitectura-y-enrutamiento/">Arquitectura y Enrutamiento</a></div>
 <div class="item"><a href="/es/docs/glue2/v2/autenticacion/">Autenticación</a></div>
-<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de Claves API</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de claves API</a></div>
 <div class="item"><a href="/es/docs/glue2/v2/api-reference/">Referencia de la API de Glue2</a></div>
 <div class="children">
 <div class="item"><a href="/es/docs/glue2/v2/api-reference/backend-status/">Estado del Backend</a></div>
@@ -332,34 +346,44 @@
     <div class="breadcrumb"><a class="item" href="/es/docs/">Documentación</a><span class="arrow">→</span><a class="item selected" href="/es/docs/run/">Run</a></div>
     <div class="document">
     <h1>Run</h1>
-<p>Run es el servicio de imágenes de contenedor y control de Console de HolaCloud. Expone un subconjunto orientado a push de Docker Registry v2 y una API pequeña de Console para inspeccionar repositorios y cambiar configuración de ejecución.</p>
-<h2 id="Funcionalidades">Funcionalidades</h2>
-<h3 id="Subconjunto%20Registry%20v2%20orientado%20a%20push">Subconjunto Registry v2 orientado a push</h3>
-<p>Run soporta los endpoints necesarios para subir blobs y manifiestos bajo <code>/v2</code>. No es una implementación completa de Docker Registry ni debe documentarse como registry general de pull.</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>docker login run.hola.cloud
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>docker build -t run.hola.cloud/my-project/my-app:latest .
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>docker push run.hola.cloud/my-project/my-app:latest
-</span></span></code></pre>
-<h3 id="API%20de%20Console">API de Console</h3>
-<p>La API de Console trabaja con repositorios y referencias o digests de imagen:</p>
-<ul>
-<li><code>GET /version</code></li>
-<li><code>GET /api/console?repository=</code></li>
-<li><code>POST /api/console/start</code></li>
-<li><code>POST /api/console/stop</code></li>
-<li><code>POST /api/console/rollback</code></li>
-<li><code>PUT /api/console/env</code></li>
-<li><code>PUT /api/console/volumes</code></li>
-</ul>
-<p>No existe <code>/v1/run/deploy</code>, <code>/api/console/run</code>, API de push/exec ni flujo con <code>container_id</code>.</p>
+<p>Run es el servicio de contenedores de HolaCloud. Tu servicio es un repositorio Docker del registry del proyecto: un push completo de cualquier tag lo despliega en producción. La versión anterior sigue atendiendo hasta que la nueva acepta conexiones TCP en su puerto interno y se mantiene sana durante la ventana de estabilidad; si falla, la versión anterior se mantiene.</p>
 <h2 id="Primeros%20pasos">Primeros pasos</h2>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>docker login run.hola.cloud
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>docker build -t run.hola.cloud/my-project/my-app:latest .
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>docker push run.hola.cloud/my-project/my-app:latest
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>curl -X POST <span style="color:#2aa198">&#34;https://api.hola.cloud/api/console/start&#34;</span> <span style="color:#cb4b16">\
-</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span><span style="color:#cb4b16"></span>  -H <span style="color:#2aa198">&#34;Content-Type: application/json&#34;</span> <span style="color:#cb4b16">\
-</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span><span style="color:#cb4b16"></span>  -d <span style="color:#2aa198">&#39;{&#34;repository&#34;: &#34;my-project/my-app&#34;, &#34;reference&#34;: &#34;latest&#34;}&#39;</span>
+<ol>
+<li>Autentícate en el registry con una API key del proyecto:</li>
+</ol>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>docker login run.hola.cloud -u <span style="color:#2aa198">&#34;</span><span style="color:#268bd2">$HOLA_API_KEY</span><span style="color:#2aa198">&#34;</span> -p <span style="color:#2aa198">&#34;</span><span style="color:#268bd2">$HOLA_API_SECRET</span><span style="color:#2aa198">&#34;</span>
 </span></span></code></pre>
+<ol start="2">
+<li>Construye y sube tu imagen con un solo comando:</li>
+</ol>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>docker build --push -t run.hola.cloud/&lt;project-id&gt;/my-app:latest .
+</span></span></code></pre>
+<p>El primer segmento del repositorio es el project id: el push crea el servicio <code>&lt;project-id&gt;/my-app</code> en ese proyecto y lo despliega. Glue valida la API key, y el registry solo le deja hacer push y pull de <code>&lt;project-id&gt;/...</code>. La imagen y sus layers se conservan hasta que las borres en la consola.</p>
+<p>Por defecto el contenedor debe escuchar en el puerto 8080 (<code>PORT</code> se define con el puerto interno).</p>
+<h2 id="Proyectos%20y%20enrutado">Proyectos y enrutado</h2>
+<ul>
+<li>Los servicios pertenecen al proyecto de su repositorio. Un proyecto puede tener varios servicios (<code>&lt;project-id&gt;/api</code>, <code>&lt;project-id&gt;/web</code>).</li>
+<li>Los hosts del proyecto llegan a un servicio a través de un router <code>container</code> de Glue (<code>{&#34;type&#34;: &#34;container&#34;, &#34;paths&#34;: [&#34;/svc&#34;], &#34;config&#34;: {&#34;service&#34;: &#34;my-app&#34;}}</code>), así que varios servicios pueden compartir un host por ruta. Consulta <a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a>.</li>
+<li>El stdout y el stderr del contenedor van a los <a href="/es/docs/plataforma/logs-del-proyecto/">logs del proyecto</a> con <code>source: run</code>.</li>
+<li>Cada contenedor recibe <code>HOLA_PROJECT_ID</code>, <code>HOLA_DEPLOYMENT_ID</code>, <code>HOLA_SERVICE</code>, <code>HOLA_DOMAIN</code>, <code>HOLA_API_URL</code> y, cuando está activado, <code>HOLA_TOKEN_URL</code> y <code>HOLA_METADATA_SECRET</code> para obtener credenciales de workload y llamar a la plataforma sin API keys. Consulta <a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a>.</li>
+</ul>
+<h2 id="Configuraci%C3%B3n">Configuración</h2>
+<p>En la consola, cada servicio tiene:</p>
+<ul>
+<li><strong>Puerto interno</strong> (8080 por defecto) y la <strong>comprobación de disponibilidad</strong>: antes de la promoción, el candidato debe aceptar TCP en el puerto interno y responder a una petición HTTP válida en <code>/</code>.</li>
+<li><strong>Recursos</strong>: CPU, memoria, cuota de imágenes; tiempos de espera TCP, de estabilidad y de drenaje.</li>
+<li><strong>Variables de entorno</strong>, <strong>ficheros de configuración</strong> (montados en solo lectura) y <strong>volúmenes</strong>.</li>
+<li><strong>Secretos</strong>: variables de entorno cuyos valores la API nunca devuelve (solo sus nombres); se inyectan al crear el contenedor.</li>
+<li><strong>Imágenes</strong>: se conservan indefinidamente y se borran a mano (las imágenes que usa un despliegue no se pueden borrar).</li>
+</ul>
+<p>Cada ajuste compara el valor <strong>aplicado</strong> (versión activa) con el <strong>deseado</strong>; <strong>Deploy changes</strong> los aplica, y también el siguiente push.</p>
+<h2 id="Operaciones">Operaciones</h2>
+<ul>
+<li><strong>Historial</strong>: cada despliegue guarda su digest y una copia de su configuración, así que un <strong>rollback</strong> restaura ambos (nunca los datos de los volúmenes).</li>
+<li><strong>Emergencia</strong>: <strong>Suspend now</strong> quita las rutas, detiene los contenedores y bloquea los push hasta <strong>Reactivate</strong>.</li>
+<li>El estado del despliegue se muestra en la consola: aceptado no es lo mismo que disponible.</li>
+</ul>
+<p>La <a href="/es/docs/cli/">CLI hola</a> construye, sube, configura y enruta los contenedores declarados en <code>hola.yaml</code>, con los secretos guardados mediante <code>hola secrets set</code>.</p>
 
 
     <div id="comments-section">
@@ -383,16 +407,16 @@
 </div>
 </div>
 <div class="index"><div class="index-h2">
-<a href="#Funcionalidades">Funcionalidades</a>
-</div>
-<div class="index-h3">
-<a href="#Subconjunto%20Registry%20v2%20orientado%20a%20push">Subconjunto Registry v2 orientado a push</a>
-</div>
-<div class="index-h3">
-<a href="#API%20de%20Console">API de Console</a>
+<a href="#Primeros%20pasos">Primeros pasos</a>
 </div>
 <div class="index-h2">
-<a href="#Primeros%20pasos">Primeros pasos</a>
+<a href="#Proyectos%20y%20enrutado">Proyectos y enrutado</a>
+</div>
+<div class="index-h2">
+<a href="#Configuraci%C3%B3n">Configuración</a>
+</div>
+<div class="index-h2">
+<a href="#Operaciones">Operaciones</a>
 </div>
 </div>
 </div>

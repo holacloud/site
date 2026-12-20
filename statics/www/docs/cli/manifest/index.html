@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>The hola.yaml manifest</title>
+    <meta name="description" content="inceptiondb">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://hola.cloud/docs/cli/manifest/">
+    <link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/manifest/">
+    <link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/manifiesto/">
+    <link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/manifest/">
+    <link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/manifest/">
+    <link rel="alternate" type="text/markdown" href="/docs/cli/manifest/index.md">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/blue.css" rel="stylesheet">
+    <script src="/js/marked.min.js"></script>
+    <script>
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+            document.documentElement.classList.toggle('dark', e.matches);
+        });
+    </script>
+    <script defer src="https://umami.hola.cloud/script.js" data-website-id="cbcb870c-e9a8-460a-8b38-ab2fa77a4cc2"></script>
+</head>
+<body url="manifest">
+
+<div class="top-frame">
+    <div class="top">
+        <a href="/" class="logo"></a>
+        <div class="main-menu">
+            <div class="dropdown">
+                <button class="link dropdown-toggle" type="button">
+                    Products
+                    <span class="dropdown-icon" aria-hidden="true">▾</span>
+                </button>
+                <div class="dropdown-menu" role="menu">
+                    <a class="dropdown-item" href="/inceptiondb/">
+                        <span class="item-title">InceptionDB</span>
+                        <span class="item-description">Managed NoSQL document database.</span>
+                    </a>
+                    <a class="dropdown-item" href="/lambda/">
+                        <span class="item-title">Lambda</span>
+                        <span class="item-description">Serverless function execution platform.</span>
+                    </a>
+                    <a class="dropdown-item" href="/files/">
+                        <span class="item-title">Files</span>
+                        <span class="item-description">Secure object storage service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/config/">
+                        <span class="item-title">Config</span>
+                        <span class="item-description">Centralized configuration management.</span>
+                    </a>
+                    <a class="dropdown-item" href="/logs/">
+                        <span class="item-title">InstantLogs</span>
+                        <span class="item-description">Real-time log ingestion and streaming.</span>
+                    </a>
+                    <a class="dropdown-item" href="/queues/">
+                        <span class="item-title">Tailon</span>
+                        <span class="item-description">Message queue and async workload system.</span>
+                    </a>
+                    <a class="dropdown-item" href="/scheduler/">
+                        <span class="item-title">Scheduler</span>
+                        <span class="item-description">Distributed task scheduling service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/kvnode/">
+                        <span class="item-title">KVNode</span>
+                        <span class="item-description">Replicated key-value store.</span>
+                    </a>
+                    <a class="dropdown-item" href="/console/">
+                        <span class="item-title">Console</span>
+                        <span class="item-description">Web-based management console.</span>
+                    </a>
+                    <a class="dropdown-item" href="/glue2/">
+                        <span class="item-title">Glue2</span>
+                        <span class="item-description">API Gateway and authentication layer.</span>
+                    </a>
+                    <a class="dropdown-item" href="/holamail/">
+                        <span class="item-title">Holamail</span>
+                        <span class="item-description">SMTP transactional email service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/run/">
+                        <span class="item-title">Run</span>
+                        <span class="item-description">Container execution with built-in Docker registry.</span>
+                    </a>
+                </div>
+            </div>
+            
+            <a class="link" href="/docs/">Documentation</a>
+            
+            <a class="link button-console" href="https://console.hola.cloud/">Console</a>
+        </div>
+        <div class="right">
+            <div class="languages"><a class="selected" href="/docs/cli/manifest/">en</a><a class="" href="/es/docs/cli/manifiesto/">es</a><a class="" href="/zh/docs/cli/manifest/">zh</a></div>
+            <a id="login-button" class="button button-noborder" href="https://console.hola.cloud/">Log In</a>
+            <a class="button button-action" href="https://console.hola.cloud/">Start now</a>
+        </div>
+    </div>
+</div>
+<div class="docs-layout">
+<div class="tree">
+
+
+    <div class="item"><a href="/docs/platform/">Platform overview</a></div>
+<div class="children">
+<div class="item"><a href="/docs/platform/identity/">Projects, API keys and identity</a></div>
+<div class="item"><a href="/docs/platform/project-logs/">Project logs</a></div>
+<div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
+<div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
+</div>
+<div class="item active"><a href="/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item active selected"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
+<div class="item"><a href="/docs/cli/commands/">Commands</a></div>
+<div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
+<div class="item"><a href="/docs/cli/ai-agents/">AI agents and MCP</a></div>
+</div>
+<div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
+<div class="children">
+<div class="item"><a href="/docs/inceptiondb/v2/getting-started/">Getting started</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/managing-collections/">Collections</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/working-with-data/">Working with data</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/querying/">Querying</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/indexes/">Indexes</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-keys/">API keys</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/">API reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/create-collection/">Create a collection</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/create-database/">Create a database</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/drop-database/">Delete a database</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/get-database/">Get a database</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/list-collections/">List collections</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/list-databases/">List databases</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/update-database/">Rename a database</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/access-management/">API keys and owners</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/collection-management/">Collection management</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/index-management/">Index management</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/insert-documents/">Insert documents</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/find-documents/">Find documents</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/patch-documents/">Update documents</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/remove-documents/">Delete documents</a></div>
+<div class="item"><a href="/docs/inceptiondb/v2/api-reference/get-document/">Get a document by id</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/lambda/">Lambda</a></div>
+<div class="children">
+<div class="item"><a href="/docs/lambda/v2/getting-started/">Getting Started with Lambda</a></div>
+<div class="item"><a href="/docs/lambda/v2/managing-functions/">Managing Lambda Functions</a></div>
+<div class="item"><a href="/docs/lambda/v2/invoking-functions/">Invoking Lambda Functions</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/">Lambda API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/lambda/v2/api-reference/create-lambda/">Create Lambda</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/delete-lambda/">Delete Lambda</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/get-lambda/">Get Lambda</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/list-lambdas/">List Lambdas</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/modify-lambda/">Modify Lambda</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/mux-router/">Mux Router</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/run-lambda-admin/">Run Lambda (Admin)</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/run-lambda-public/">Run Lambda (Public)</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/ongoing/">List Ongoing Invocations</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/me/">Get Current User</a></div>
+<div class="item"><a href="/docs/lambda/v2/api-reference/openapi/">OpenAPI Specification</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/files/">Files</a></div>
+<div class="children">
+<div class="item"><a href="/docs/files/v2/getting-started/">Getting Started</a></div>
+<div class="item"><a href="/docs/files/v2/managing-buckets/">Managing Buckets</a></div>
+<div class="item"><a href="/docs/files/v2/working-with-files/">Working With Files</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/">Files API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/files/v2/api-reference/create-bucket/">Create Bucket</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/delete-bucket/">Delete Bucket</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/delete-file/">Delete File</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/download-file/">Download File</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/file-metadata/">File Headers</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/get-bucket/">Get Bucket</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/list-buckets/">List Buckets</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/list-files/">List Files</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/modify-bucket/">Modify Bucket</a></div>
+<div class="item"><a href="/docs/files/v2/api-reference/upload-file/">Upload File</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/config/">Config</a></div>
+<div class="children">
+<div class="item"><a href="/docs/config/v2/getting-started/">Getting Started</a></div>
+<div class="item"><a href="/docs/config/v2/managing-configs/">Managing Configs</a></div>
+<div class="item"><a href="/docs/config/v2/api-reference/">Config API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/config/v2/api-reference/create-config/">Create Config</a></div>
+<div class="item"><a href="/docs/config/v2/api-reference/delete-config/">Delete Config</a></div>
+<div class="item"><a href="/docs/config/v2/api-reference/get-config/">Get Config</a></div>
+<div class="item"><a href="/docs/config/v2/api-reference/get-user-config/">Get User Config</a></div>
+<div class="item"><a href="/docs/config/v2/api-reference/list-configs/">List Configs</a></div>
+<div class="item"><a href="/docs/config/v2/api-reference/patch-config/">Patch Config</a></div>
+<div class="item"><a href="/docs/config/v2/api-reference/update-user-config/">Update User Config</a></div>
+<div class="item"><a href="/docs/config/v2/api-reference/openapi/">OpenAPI Specification</a></div>
+<div class="item"><a href="/docs/config/v2/api-reference/version/">Version</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/logs/">InstantLogs</a></div>
+<div class="children">
+<div class="item"><a href="/docs/logs/v2/getting-started/">Getting Started</a></div>
+<div class="item"><a href="/docs/logs/v2/ingesting-logs/">Ingesting Logs</a></div>
+<div class="item"><a href="/docs/logs/v2/streaming-filtering/">Streaming and Filtering</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/">InstantLogs API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/logs/v2/api-reference/create-logger/">Create Logger</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/create-logger-apikey/">Create Logger API Key</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/delete-logger/">Delete Logger</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/delete-logger-apikey/">Delete Logger API Key</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/filter-logs/">Filter Logs</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/get-logger/">Get Logger</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/ingest-framed-events/">Ingest Framed Events</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/ingest-logs/">Ingest Logs</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/list-loggers/">List Loggers</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/logger-stats/">Logger Stats</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/stream-events/">Stream Events</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/add-owner/">Add Logger Owner</a></div>
+<div class="item"><a href="/docs/logs/v2/api-reference/delete-owner/">Delete Logger Owner</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/queues/">Tailon Queues</a></div>
+<div class="children">
+<div class="item"><a href="/docs/queues/v2/getting-started/">Getting Started</a></div>
+<div class="item"><a href="/docs/queues/v2/managing-queues/">Managing Queues</a></div>
+<div class="item"><a href="/docs/queues/v2/producing-consuming/">Producing and Consuming</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/">Tailon API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/queues/v2/api-reference/create-queue/">Create Queue</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/delete-queue/">Delete Queue</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/get-queue/">Get Queue</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/list-clients/">List Clients</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/list-queues/">List Queues</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/read-messages/">Read Messages</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/write-messages/">Write Messages</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/release/">Release</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/me/">Me</a></div>
+<div class="item"><a href="/docs/queues/v2/api-reference/openapi/">OpenAPI</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/scheduler/">Scheduler</a></div>
+<div class="children">
+<div class="item"><a href="/docs/scheduler/v2/getting-started/">Getting Started</a></div>
+<div class="item"><a href="/docs/scheduler/v2/managing-schedulers/">Managing Schedulers</a></div>
+<div class="item"><a href="/docs/scheduler/v2/task-lifecycle/">Task Lifecycle</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/">Scheduler API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/scheduler/v2/api-reference/acknowledge-task/">Acknowledge Task</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/create-scheduler/">Create Scheduler</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/delete-scheduler/">Delete Scheduler</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/enqueue-task/">Enqueue Task</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/extend-lease/">Extend Lease</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/get-scheduler/">Get Scheduler</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/list-schedulers/">List Schedulers</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/list-tasks/">List Tasks</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/patch-scheduler/">Patch Scheduler</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/reschedule-task/">Reschedule Task</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/reserve-task/">Reserve Task</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/scheduler-health/">Scheduler Health</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/task-stream/">Task Stream</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/update-scheduler/">Update Scheduler</a></div>
+<div class="item"><a href="/docs/scheduler/v2/api-reference/openapi/">OpenAPI Specification</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/kvnode/">Kvnode</a></div>
+<div class="children">
+<div class="item"><a href="/docs/kvnode/v2/getting-started/">Getting Started</a></div>
+<div class="item"><a href="/docs/kvnode/v2/collections-and-keys/">Collections And Keys</a></div>
+<div class="item"><a href="/docs/kvnode/v2/replication/">Replication</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/">KVNode API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/kvnode/v2/api-reference/create-collection/">Create Collection</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/delete-collection/">Delete Collection</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/delete-key/">Delete Key</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/get-key/">Get Key</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/health-check/">Health Check</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/list-collections/">List Collections</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/list-keys/">List Keys</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/node-metrics/">Node Metrics</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/node-status/">Node Status</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/readiness-check/">Readiness Check</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/set-key/">Set Key</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/livez/">Live Check</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/startupz/">Startup Check</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/openapi/">OpenAPI Specification</a></div>
+<div class="item"><a href="/docs/kvnode/v2/api-reference/replicate/">Replicate</a></div>
+</div>
+<div class="item"><a href="/docs/kvnode/v2/sdk-reference/">SDK Reference</a></div>
+</div>
+<div class="item"><a href="/docs/console/">Console</a></div>
+<div class="children">
+<div class="item"><a href="/docs/console/v2/getting-started/">Getting Started with the Console</a></div>
+<div class="item"><a href="/docs/console/v2/managing-projects/">Managing Projects and Services</a></div>
+<div class="item"><a href="/docs/console/v2/api-reference/">Console API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/console/v2/api-reference/fake-api/">Fake API</a></div>
+<div class="item"><a href="/docs/console/v2/api-reference/get-version/">Get Version</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/glue2/">Glue2</a></div>
+<div class="children">
+<div class="item"><a href="/docs/glue2/v2/architecture-routing/">Architecture & Routing</a></div>
+<div class="item"><a href="/docs/glue2/v2/authentication/">Authentication</a></div>
+<div class="item"><a href="/docs/glue2/v2/api-keys/">Managing API Keys</a></div>
+<div class="item"><a href="/docs/glue2/v2/api-reference/">Glue2 API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/glue2/v2/api-reference/backend-status/">Backend Status</a></div>
+<div class="item"><a href="/docs/glue2/v2/api-reference/get-version/">Get Version</a></div>
+<div class="item"><a href="/docs/glue2/v2/api-reference/list-virtualhosts/">List Virtualhosts</a></div>
+<div class="item"><a href="/docs/glue2/v2/api-reference/openapi-spec/">Openapi Spec</a></div>
+<div class="item"><a href="/docs/glue2/v2/api-reference/traffic-stats/">Traffic Stats</a></div>
+<div class="item"><a href="/docs/glue2/v2/api-reference/secret/">Secret</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/holamail/">Holamail</a></div>
+<div class="children">
+<div class="item"><a href="/docs/holamail/v2/sending-email/">Sending Email</a></div>
+<div class="item"><a href="/docs/holamail/v2/api-reference/">Holamail API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/holamail/v2/api-reference/smtp-reference/">SMTP Reference</a></div>
+</div>
+</div>
+<div class="item"><a href="/docs/run/">Run</a></div>
+<div class="children">
+<div class="item"><a href="/docs/run/v2/getting-started/">Getting Started</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/">Run API Reference</a></div>
+<div class="children">
+<div class="item"><a href="/docs/run/v2/api-reference/console-data/">Console Data</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/docker-registry/">Docker Registry</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/get-version/">Get Version</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/rollback-image/">Rollback Image</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/save-environment/">Save Environment</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/save-volumes/">Save Volumes</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/start-container/">Start Repository</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/stop-container/">Stop Repository</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/healthz/">Health Check</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/readyz/">Readiness Check</a></div>
+<div class="item"><a href="/docs/run/v2/api-reference/openapi/">OpenAPI Specification</a></div>
+</div>
+</div>
+
+
+</div>
+<div class="content">
+    <div class="breadcrumb"><a class="item" href="/docs/">Documentation</a><span class="arrow">→</span><a class="item" href="/docs/cli/">hola CLI</a><span class="arrow">→</span><a class="item selected" href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
+    <div class="document">
+    <h1>The hola.yaml manifest</h1>
+<p><code>hola.yaml</code>, at the root of your application&#39;s repository, describes everything the project needs. <code>hola deploy</code> makes an environment match it.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span><span style="color:#268bd2">project</span>: secuenciador                 <span style="color:#586e75"># logical name (required)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span><span style="color:#268bd2">environments</span>:                         <span style="color:#586e75"># at least one</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  <span style="color:#268bd2">staging</span>: { <span style="color:#268bd2">project_id</span>: project-... }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  <span style="color:#268bd2">prod</span>:    { <span style="color:#268bd2">project_id: project-... } # domain</span>: hola.cloud by default
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span><span style="color:#268bd2">static</span>:                               <span style="color:#586e75"># static website served from a bucket</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>  <span style="color:#268bd2">dir</span>: public/                        <span style="color:#586e75"># local directory (required)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>  <span style="color:#268bd2">path</span>: /                             <span style="color:#586e75"># where it is served (default /)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  <span style="color:#268bd2">spa: false                          # true</span>: unknown paths serve the index
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>  <span style="color:#268bd2">bucket</span>: site                        <span style="color:#586e75"># bucket name (created if missing; default site)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L12"><a style="outline: none; text-decoration:none; color:inherit" href="#L12">12</a></span><span>  <span style="color:#268bd2">index</span>: index.html                   <span style="color:#586e75"># index document (default index.html)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L13"><a style="outline: none; text-decoration:none; color:inherit" href="#L13">13</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L14"><a style="outline: none; text-decoration:none; color:inherit" href="#L14">14</a></span><span><span style="color:#268bd2">lambdas</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L15"><a style="outline: none; text-decoration:none; color:inherit" href="#L15">15</a></span><span>  - { <span style="color:#268bd2">name: save, method: POST, path: /api/patterns, file</span>: api/save.js }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L16"><a style="outline: none; text-decoration:none; color:inherit" href="#L16">16</a></span><span>  - { <span style="color:#268bd2">name: load, method: GET, path</span>: <span style="color:#2aa198">&#34;/api/patterns/{id}&#34;</span><span style="color:#268bd2">, file</span>: api/load.js }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L17"><a style="outline: none; text-decoration:none; color:inherit" href="#L17">17</a></span><span>  <span style="color:#586e75"># language: javascript (default) | static-html | static-css | static-js</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L18"><a style="outline: none; text-decoration:none; color:inherit" href="#L18">18</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L19"><a style="outline: none; text-decoration:none; color:inherit" href="#L19">19</a></span><span><span style="color:#268bd2">databases</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L20"><a style="outline: none; text-decoration:none; color:inherit" href="#L20">20</a></span><span>  <span style="color:#268bd2">main</span>:                               <span style="color:#586e75"># database name</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L21"><a style="outline: none; text-decoration:none; color:inherit" href="#L21">21</a></span><span>    <span style="color:#268bd2">collections</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L22"><a style="outline: none; text-decoration:none; color:inherit" href="#L22">22</a></span><span>      <span style="color:#268bd2">patterns</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L23"><a style="outline: none; text-decoration:none; color:inherit" href="#L23">23</a></span><span>        <span style="color:#268bd2">indexes</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L24"><a style="outline: none; text-decoration:none; color:inherit" href="#L24">24</a></span><span>          - { <span style="color:#268bd2">name: by-id, field: id, type: map }       # map (default) | fts</span>: field
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L25"><a style="outline: none; text-decoration:none; color:inherit" href="#L25">25</a></span><span>          - { <span style="color:#268bd2">name: by-date, type: btree, fields: [created_at], unique: false, sparse</span>: <span style="color:#cb4b16">false</span> }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L26"><a style="outline: none; text-decoration:none; color:inherit" href="#L26">26</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L27"><a style="outline: none; text-decoration:none; color:inherit" href="#L27">27</a></span><span><span style="color:#268bd2">buckets</span>: [uploads]                    <span style="color:#586e75"># buckets besides the one of static</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L28"><a style="outline: none; text-decoration:none; color:inherit" href="#L28">28</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L29"><a style="outline: none; text-decoration:none; color:inherit" href="#L29">29</a></span><span><span style="color:#268bd2">config</span>:                               <span style="color:#586e75"># NON secret configuration, versioned in git</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L30"><a style="outline: none; text-decoration:none; color:inherit" href="#L30">30</a></span><span>  <span style="color:#268bd2">GREETING</span>: hola
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L31"><a style="outline: none; text-decoration:none; color:inherit" href="#L31">31</a></span><span>  <span style="color:#268bd2">MODE</span>: prod
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L32"><a style="outline: none; text-decoration:none; color:inherit" href="#L32">32</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L33"><a style="outline: none; text-decoration:none; color:inherit" href="#L33">33</a></span><span><span style="color:#268bd2">secrets: [API_TOKEN]                  # names only</span>: hola secrets set API_TOKEN
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L34"><a style="outline: none; text-decoration:none; color:inherit" href="#L34">34</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L35"><a style="outline: none; text-decoration:none; color:inherit" href="#L35">35</a></span><span><span style="color:#268bd2">containers</span>:                           <span style="color:#586e75"># Run services (Docker)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L36"><a style="outline: none; text-decoration:none; color:inherit" href="#L36">36</a></span><span>  - <span style="color:#268bd2">name</span>: api                         <span style="color:#586e75"># repository &lt;project-id&gt;/api of the Run registry</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L37"><a style="outline: none; text-decoration:none; color:inherit" href="#L37">37</a></span><span>    <span style="color:#268bd2">build</span>: svc/                       <span style="color:#586e75"># docker build of this directory...</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L38"><a style="outline: none; text-decoration:none; color:inherit" href="#L38">38</a></span><span>    <span style="color:#586e75"># image: nginx:1.27               # ...or a Docker image...</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L39"><a style="outline: none; text-decoration:none; color:inherit" href="#L39">39</a></span><span>    <span style="color:#586e75"># tag: v3                         # ...or a tag already in the project registry</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L40"><a style="outline: none; text-decoration:none; color:inherit" href="#L40">40</a></span><span>    <span style="color:#268bd2">port</span>: <span style="color:#2aa198">8080</span>                        <span style="color:#586e75"># internal port (default 8080)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L41"><a style="outline: none; text-decoration:none; color:inherit" href="#L41">41</a></span><span>    <span style="color:#268bd2">path</span>: /svc                        <span style="color:#586e75"># Glue container router (optional)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L42"><a style="outline: none; text-decoration:none; color:inherit" href="#L42">42</a></span><span>    <span style="color:#268bd2">env</span>: { <span style="color:#268bd2">MODE</span>: dev }                <span style="color:#586e75"># added to config (and overrides it)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L43"><a style="outline: none; text-decoration:none; color:inherit" href="#L43">43</a></span><span>    <span style="color:#268bd2">cpu</span>: <span style="color:#2aa198">0.5</span>                          <span style="color:#586e75"># default 0.5</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L44"><a style="outline: none; text-decoration:none; color:inherit" href="#L44">44</a></span><span>    <span style="color:#268bd2">memory</span>: 512Mi                     <span style="color:#586e75"># default 512Mi (Ki/Mi/Gi, K/M/G or bytes)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L45"><a style="outline: none; text-decoration:none; color:inherit" href="#L45">45</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L46"><a style="outline: none; text-decoration:none; color:inherit" href="#L46">46</a></span><span><span style="color:#268bd2">schedules</span>:                            <span style="color:#586e75"># ONLY validated (the platform has no cron yet)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L47"><a style="outline: none; text-decoration:none; color:inherit" href="#L47">47</a></span><span>  - { <span style="color:#268bd2">name: nightly, cron</span>: <span style="color:#2aa198">&#34;0 3 * * *&#34;</span><span style="color:#268bd2">, call</span>: <span style="color:#2aa198">&#34;lambda:save&#34;</span> <span style="color:#268bd2">}   # or http</span>: /path
+</span></span></code></pre>
+<p>Notes:</p>
+<ul>
+<li>Quote paths with <code>{...}</code> inside inline maps: <code>path: &#34;/api/patterns/{id}&#34;</code> (YAML syntax).</li>
+<li>Relative paths (<code>file</code>, <code>static.dir</code>, <code>build</code>) start at the directory of <code>hola.yaml</code>.</li>
+<li><strong>Unknown keys</strong>: at the top level they are a <em>warning</em>, so manifests with future sections still work with an older CLI; inside a known section they are an <em>error</em> with the line number (typos such as <code>methd</code>).</li>
+<li>Resources are identified by name: a database by its key, a collection, an index, a bucket by <code>static.bucket</code> or <code>buckets</code>, a lambda by <code>name</code> and a container by <code>name</code> (the Run service <code>&lt;project-id&gt;/&lt;name&gt;</code>).</li>
+<li>Lambdas must not live under the static path: with <code>static.path: /</code>, put them under a prefix such as <code>/api/</code>.</li>
+</ul>
+<h2 id="Environments">Environments</h2>
+<p>Each environment is a separate project (<code>project_id</code>) and, optionally, another installation of the platform (<code>domain</code>, <code>hola.cloud</code> by default). The environment of a command is <code>--env &lt;name&gt;</code>, else <code>HOLA_ENV</code>, else the only one of the manifest. <code>dev</code>, when the manifest does not declare it, is the local cloud of <a href="/docs/cli/local-cloud/">hola dev</a>.</p>
+<p>The API key in use must belong to the environment&#39;s project: otherwise the command fails with <code>project_mismatch</code>, so a wrong key never deploys to another project.</p>
+<h2 id="Static%20website">Static website</h2>
+<p><code>static</code> uploads <code>dir</code> to a bucket of the project and serves it with a <code>static</code> router at <code>path</code> (see <a href="/docs/platform/routing/">Routing and static sites</a>). Only the files that changed are uploaded (size and SHA-256). The content type comes from the extension. Files whose name starts with <code>.</code> are not published, except <code>.well-known</code>.</p>
+<h2 id="Lambdas">Lambdas</h2>
+<p>Each lambda has a <code>name</code>, a <code>method</code>, a <code>path</code>, a <code>file</code> and optionally a <code>language</code>. They are created or updated by name. <code>hola</code> routes the literal prefix of each lambda path to the project&#39;s lambdas (<code>/api/patterns/{id}</code> → <code>/api/patterns</code>).</p>
+<h3 id="Placeholders%20in%20lambda%20code">Placeholders in lambda code</h3>
+<p>At deploy time, the code of each lambda is filled in with the ids of the environment:</p>
+<table>
+<thead>
+<tr>
+<th>Placeholder</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>${db.&lt;name&gt;}</code></td>
+<td>Id of the database <code>&lt;name&gt;</code> in the environment</td>
+</tr>
+<tr>
+<td><code>${bucket.&lt;name&gt;}</code></td>
+<td>Id of the bucket <code>&lt;name&gt;</code> (<code>static.bucket</code> or <code>buckets</code>)</td>
+</tr>
+<tr>
+<td><code>${env}</code></td>
+<td>Name of the environment</td>
+</tr>
+<tr>
+<td><code>${config.&lt;KEY&gt;}</code></td>
+<td>Value of <code>KEY</code> in <code>config</code> (not secret)</td>
+</tr>
+</tbody>
+</table>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> DB <span style="color:#719e07">=</span> <span style="color:#2aa198">&#34;${db.main}&#34;</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola.fetch(<span style="color:#2aa198">&#34;inceptiondb&#34;</span>, <span style="color:#2aa198">&#34;/v1/databases/&#34;</span> <span style="color:#719e07">+</span> DB <span style="color:#719e07">+</span> <span style="color:#2aa198">&#34;/collections/patterns:insert&#34;</span>, {...});
+</span></span></code></pre>
+<p>Only those namespaces are placeholders: JavaScript template literals (<code>`${name}`</code>) are left alone, but <code>`${config.x}`</code> is a placeholder (write <code>$${config.x}</code> if it is JavaScript). An unknown name (<code>${db.other}</code>) is an error of <code>hola validate</code>. To write the literal text <code>${db.main}</code>, use <code>$${db.main}</code>.</p>
+<h2 id="Databases">Databases</h2>
+<p>Databases, collections and indexes are created when missing. An index whose definition changes is deleted and created again. Index types: <code>map</code> (one <code>field</code>, the default), <code>btree</code> (<code>fields</code>, <code>unique</code>, <code>sparse</code>) and <code>fts</code> (word search on one <code>field</code>).</p>
+<h2 id="Buckets">Buckets</h2>
+<p><code>buckets: [uploads, ...]</code> creates Files buckets besides the one of <code>static</code> (<code>${bucket.uploads}</code> gives its id in lambda code). With the <code>buckets</code> key present (even <code>buckets: []</code>), the project&#39;s other buckets are orphans. <code>--prune</code> only deletes the empty ones: a bucket with files stays an orphan (<code>no_prune: true</code> in the plan) and has to be emptied in the console. Without the <code>buckets</code> key, buckets other than the one of <code>static</code> are not touched.</p>
+<h2 id="Configuration%20and%20secrets">Configuration and secrets</h2>
+<ul>
+<li><code>config: {KEY: value}</code> are <strong>non secret</strong> values, versioned in git. They reach every container as environment variables (the container&#39;s <code>env</code> overrides them) and the lambdas as <code>${config.KEY}</code> placeholders. Lambdas have no environment variables: the value is written into the code at deploy time, so it must never be a secret.</li>
+<li><code>secrets: [NAME]</code> declares <strong>only the names</strong>. The values are never in <code>hola.yaml</code>, in the plan or in any output; they are stored on the platform with <code>hola secrets set NAME</code> (see <a href="/docs/cli/commands/">Commands</a>). Run keeps them per container and injects them as environment variables in the next deployment.</li>
+<li>The plan shows each secret as <code>noop</code> (present) or <code>missing</code>; <code>hola deploy</code> refuses to deploy a container that lacks a secret (<code>missing_secrets</code>) and changes nothing. Changing a secret redeploys the container.</li>
+<li>Secrets are for containers only: lambdas have no secrets. Valid names have letters, digits and <code>_</code>; <code>HOLA_*</code> is reserved (Run sets those), and a name cannot be both in <code>config</code>/<code>env</code> and in <code>secrets</code>.</li>
+</ul>
+<h2 id="Containers">Containers</h2>
+<p>Each container is a Run service, the repository <code>&lt;project-id&gt;/&lt;name&gt;</code> of its registry. Its image comes from <strong>one</strong> of:</p>
+<ul>
+<li><code>build: dir/</code>: a local <code>docker build</code> of the directory (with its <code>Dockerfile</code>). The tag is <code>build-&lt;hash&gt;</code> of the context, so without changes there is no build and no upload.</li>
+<li><code>image: ref</code>: a Docker image (pulled if it is not local). The tag is <code>img-&lt;hash of the reference&gt;</code>: a mutable tag (<code>latest</code>) whose content changes is <strong>not</strong> detected; use versions or digests.</li>
+<li><code>tag: v3</code>: a tag already in the project registry (no Docker needed). It is what <code>hola pull</code> writes, and it is how you go back to a previous version.</li>
+</ul>
+<p>On deploy, <code>hola</code> stores the configuration (<code>port</code>, <code>cpu</code>, <code>memory</code>, <code>env</code> = <code>config</code> + <code>env</code>; other Run settings such as volumes are kept) and, when the tag changes, uploads the image to <code>run.hola.cloud</code> with the project API key, without <code>docker push</code> or <code>docker login</code>. Then it waits until the deployment is running, or fails with <code>deploy_failed</code> (<code>hola logs --source run</code> shows the container output). Uploading needs Docker 25 or later.</p>
+<p>With <code>path</code>, the container is served at that path with a <code>container</code> router (see <a href="/docs/platform/routing/">Routing</a>). Without <code>path</code> it is not routed, for example a worker. Container paths must differ from the static path and from the lambda prefixes.</p>
+<p>With the <code>containers</code> key present (even <code>[]</code>), the project&#39;s other Run services are orphans. Run has no API to delete services, so <code>--prune</code> <strong>stops</strong> them and removes their container routers. A stopped container of the manifest is resumed on the next deploy.</p>
+<h2 id="Schedules%20%28validation%20only%29">Schedules (validation only)</h2>
+<p><code>schedules: [{name, cron, call: lambda:&lt;name&gt; | http: &lt;path&gt;}]</code> is validated (5-field cron or <code>@daily</code>..., the lambda must exist) but <strong>not deployed</strong>: the platform has no recurring tasks yet. The plan shows each schedule as <code>skip</code>.</p>
+<h2 id="Examples">Examples</h2>
+<p>The <code>examples/</code> directory of the <code>hola</code> repository (coming soon) has three complete projects:</p>
+<ul>
+<li><code>secuenciador</code>: a static page, two lambdas (<code>POST /api/patterns</code>, <code>GET /api/patterns/{id}</code>) and a database with an index; the lambdas receive the database id with <code>${db.main}</code>.</li>
+<li><code>calculadora</code>: a static page and one lambda (<code>POST /api/calc</code>).</li>
+<li><code>tablon</code>: a static page, a lambda that reads <code>config</code> and <code>${bucket.tablon-adjuntos}</code>, an extra bucket and a Go container (<code>build: notas/</code>, at <code>/notas</code>) with <code>config</code>, <code>env</code> and the secret <code>ADMIN_TOKEN</code>.</li>
+</ul>
+
+
+    <div id="comments-section">
+    <h2>Comments</h2>
+    <div id="comments-list"></div>
+    <form id="comment-form" class="comment-form">
+        <div id="reply-info" class="reply-info" style="display:none">
+            <span id="reply-label">Replying to</span>
+            <span id="reply-author" class="reply-author"></span>
+            <button type="button" id="cancel-reply" class="cancel-reply">Cancel</button>
+        </div>
+        <h3 id="form-title">Leave a comment</h3>
+        <div class="comment-form-row">
+            <input type="text" name="author" id="comment-author" placeholder="Your name" required>
+            <input type="email" name="email" id="comment-email" placeholder="Your email (optional)">
+        </div>
+        <textarea name="content" id="comment-content" placeholder="Write a comment (Markdown supported)..." required></textarea>
+        <button type="submit" id="comment-submit">Submit</button>
+        <p id="comment-status" class="comment-status"></p>
+    </form>
+</div>
+</div>
+<div class="index"><div class="index-h2">
+<a href="#Environments">Environments</a>
+</div>
+<div class="index-h2">
+<a href="#Static%20website">Static website</a>
+</div>
+<div class="index-h2">
+<a href="#Lambdas">Lambdas</a>
+</div>
+<div class="index-h3">
+<a href="#Placeholders%20in%20lambda%20code">Placeholders in lambda code</a>
+</div>
+<div class="index-h2">
+<a href="#Databases">Databases</a>
+</div>
+<div class="index-h2">
+<a href="#Buckets">Buckets</a>
+</div>
+<div class="index-h2">
+<a href="#Configuration%20and%20secrets">Configuration and secrets</a>
+</div>
+<div class="index-h2">
+<a href="#Containers">Containers</a>
+</div>
+<div class="index-h2">
+<a href="#Schedules%20%28validation%20only%29">Schedules (validation only)</a>
+</div>
+<div class="index-h2">
+<a href="#Examples">Examples</a>
+</div>
+</div>
+</div>
+</div>
+<style>
+#comments-section {
+    margin: 3rem 0 0;
+}
+#comments-section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.comment {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-header {
+    margin-bottom: 0.25rem;
+}
+.comment-author {
+    font-weight: 600;
+    color: var(--text);
+}
+.comment-date {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+}
+.comment-content {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+.comment-content p {
+    margin: 0 0 0.5rem;
+}
+.comment-content p:last-child {
+    margin-bottom: 0;
+}
+.comment-content pre {
+    background: var(--bg-code);
+    color: #e2e8f0;
+    padding: 0.75rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    margin: 0.5rem 0;
+}
+.comment-content code {
+    background: var(--code-inline-bg);
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+.comment-content pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+.comment-reply {
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.comment-reply:hover {
+    background: var(--accent);
+    color: #fff;
+}
+.comment-form {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-alt);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-form h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.comment-form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+.comment-form-row input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-content {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-submit {
+    padding: 0.5rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+#comment-submit:hover {
+    filter: brightness(0.85);
+}
+#comment-submit:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+}
+.comment-status {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+.comment-status.error {
+    color: #dc2626;
+}
+.reply-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+.reply-author {
+    font-weight: 600;
+    color: var(--accent);
+}
+.cancel-reply {
+    margin-left: auto;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.cancel-reply:hover {
+    background: var(--border);
+}
+</style>
+<script>
+(function() {
+    function getPageID() {
+        var el = document.querySelector('[data-page-id]');
+        if (el) return el.getAttribute('data-page-id');
+        var url = window.location.pathname || '/';
+        var lang = document.documentElement.lang || 'en';
+        return url.replace(/\/$/, '') + '|' + lang;
+    }
+    var pageID = getPageID();
+    var list = document.getElementById('comments-list');
+    var form = document.getElementById('comment-form');
+    var authorInput = document.getElementById('comment-author');
+    var emailInput = document.getElementById('comment-email');
+    var contentInput = document.getElementById('comment-content');
+    var submitBtn = document.getElementById('comment-submit');
+    var statusEl = document.getElementById('comment-status');
+    var cancelReplyBtn = document.getElementById('cancel-reply');
+    var replyInfo = document.getElementById('reply-info');
+    var replyAuthor = document.getElementById('reply-author');
+    var formTitle = document.getElementById('form-title');
+    var currentParentID = '';
+
+    marked.setOptions({
+        gfm: true,
+        breaks: true,
+        pedantic: false
+    });
+    var renderer = new marked.Renderer();
+    renderer.link = function(t) {
+        var href = t.href;
+        if (href && href.toLowerCase().startsWith('javascript:')) href = '#';
+        return '<a href="' + href + '" rel="nofollow">' + t.text + '</a>';
+    };
+    marked.setOptions({ renderer: renderer });
+
+    function renderMarkdown(text) {
+        return marked.parse(text);
+    }
+
+    function buildTree(comments) {
+        var map = {};
+        var roots = [];
+        comments.forEach(function(c) { map[c.id] = c; c.children = []; });
+        comments.forEach(function(c) {
+            if (c.parent_id && map[c.parent_id]) {
+                map[c.parent_id].children.push(c);
+            } else {
+                roots.push(c);
+            }
+        });
+        return roots;
+    }
+
+    function renderComment(c, depth) {
+        var margin = Math.min(depth * 24, 96);
+        var date = new Date(c.created_at).toLocaleDateString();
+        var content = renderMarkdown(c.content);
+        var html = '<div class="comment" style="margin-left:' + margin + 'px">';
+        html += '<div class="comment-header">';
+        html += '<span class="comment-author">' + escapeHTML(c.author) + '</span>';
+        html += '<span class="comment-date">' + date + '</span>';
+        html += '</div>';
+        html += '<div class="comment-content">' + content + '</div>';
+        html += '<button class="comment-reply" data-id="' + escapeHTML(c.id) + '" data-author="' + escapeHTML(c.author) + '">' + getText('reply') + '</button>';
+        html += '</div>';
+        if (c.children) {
+            c.children.forEach(function(child) { html += renderComment(child, depth + 1); });
+        }
+        return html;
+    }
+
+    function loadComments() {
+        fetch('/api/comments?page_id=' + encodeURIComponent(pageID))
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (!data.comments || data.comments.length === 0) {
+                    list.innerHTML = '<p class="comments-empty">' + getText('noComments') + '</p>';
+                    return;
+                }
+                var roots = buildTree(data.comments);
+                var html = '';
+                roots.forEach(function(c) { html += renderComment(c, 0); });
+                list.innerHTML = html;
+                attachReplyHandlers();
+            })
+            .catch(function() {
+                list.innerHTML = '<p class="comment-status error">' + getText('loadError') + '</p>';
+            });
+    }
+
+    function attachReplyHandlers() {
+        document.querySelectorAll('.comment-reply').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                currentParentID = btn.getAttribute('data-id');
+                var author = btn.getAttribute('data-author');
+                replyAuthor.textContent = author;
+                replyInfo.style.display = 'flex';
+                formTitle.textContent = getText('replyTitle');
+                contentInput.focus();
+                contentInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    }
+
+    function getText(key) {
+        var lang = document.documentElement.lang;
+        var texts = {
+            es: { noComments: 'No hay comentarios aún. Sé el primero en comentar.', loadError: 'Error al cargar comentarios.', sending: 'Enviando...', success: 'Comentario enviado con éxito.', error: 'Error al enviar el comentario.', submit: 'Enviar', reply: 'Responder', replyTitle: 'Responder', cancel: 'Cancelar' },
+            zh: { noComments: '还没有评论。成为第一个评论者。', loadError: '加载评论时出错。', sending: '发送中...', success: '评论发送成功。', error: '发送评论时出错。', submit: '提交', reply: '回复', replyTitle: '回复', cancel: '取消' },
+            en: { noComments: 'No comments yet. Be the first to comment.', loadError: 'Error loading comments.', sending: 'Sending...', success: 'Comment submitted successfully.', error: 'Error submitting comment.', submit: 'Submit', reply: 'Reply', replyTitle: 'Reply', cancel: 'Cancel' }
+        };
+        return (texts[lang] || texts['en'])[key];
+    }
+
+    function escapeHTML(str) {
+        var d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+    }
+
+    cancelReplyBtn.addEventListener('click', function() {
+        currentParentID = '';
+        replyInfo.style.display = 'none';
+        formTitle.textContent = getText('submit');
+    });
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = getText('sending');
+        statusEl.textContent = '';
+        statusEl.className = 'comment-status';
+        var body = {
+            page_id: pageID,
+            author: authorInput.value.trim(),
+            email: emailInput.value.trim(),
+            content: contentInput.value.trim()
+        };
+        if (currentParentID) {
+            body.parent_id = currentParentID;
+        }
+        fetch('/api/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        })
+        .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
+        .then(function() {
+            statusEl.textContent = getText('success');
+            statusEl.className = 'comment-status success';
+            authorInput.value = '';
+            emailInput.value = '';
+            contentInput.value = '';
+            currentParentID = '';
+            replyInfo.style.display = 'none';
+            formTitle.textContent = getText('submit');
+            loadComments();
+        })
+        .catch(function() {
+            statusEl.textContent = getText('error');
+            statusEl.className = 'comment-status error';
+        })
+        .finally(function() {
+            submitBtn.disabled = false;
+            submitBtn.textContent = getText('submit');
+        });
+    });
+    loadComments();
+})();
+</script>
+<div class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">hola.cloud</div>
+            
+            <p>Enterprise cloud software built for regulated and high-growth teams.</p>
+            
+        </div>
+        <div class="footer-columns">
+            <div class="footer-column">
+                
+                <h4>Solutions</h4>
+                <ul>
+                    <li><a href="#start-now">Platform overview</a></li>
+                    <li><a href="#solutions">Industry solutions</a></li>
+                    <li><a href="#partnership">Partnership model</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="/docs/">Documentation</a></li>
+                    <li><a href="https://console.hola.cloud/">Customer console</a></li>
+                    <li><a href="mailto:contact@hola.cloud">Support center</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:contact@hola.cloud">contact@hola.cloud</a></li>
+                    <li><a href="tel:+34910000000">+34 910 000 000</a></li>
+                    <li><a href="https://www.linkedin.com/company/hola-cloud" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+    <div class="footer-meta">
+        <span>© 2025 hola.cloud</span>
+        <span class="footer-meta-divider" aria-hidden="true">•</span>
+        
+        <span>All rights reserved.</span>
+        
+    </div>
+</div>
+<script>
+
+    
+    function isElementInViewport (el) {
+
+        
+        
+        
+        
+
+        var rect     = el.getBoundingClientRect(),
+            vWidth   = window.innerWidth || doc.documentElement.clientWidth,
+            vHeight  = window.innerHeight || doc.documentElement.clientHeight,
+            efp      = function (x, y) { return document.elementFromPoint(x, y) };
+
+        
+        if (rect.right < 0 || rect.bottom < 0
+            || rect.left > vWidth || rect.top > vHeight)
+            return false;
+
+        
+        return (
+            el.contains(efp(rect.left,  rect.top))
+            ||  el.contains(efp(rect.right, rect.top))
+            ||  el.contains(efp(rect.right, rect.bottom))
+            ||  el.contains(efp(rect.left,  rect.bottom))
+        );
+    }
+
+    function highlightIndex() {
+        let v = false;
+        document.querySelectorAll('.index a').forEach(a => {
+            const el = document.getElementById(a.getAttribute('href').slice(1));
+
+            if (!v && isElementInViewport(el)) {
+                a.classList.add('active');
+                v = true;
+            } else {
+                a.classList.remove('active');
+            }
+        });
+    }
+
+    document.addEventListener('scroll', highlightIndex, true);
+    document.addEventListener('load', highlightIndex, true);
+
+    (function () {
+        const storageKey = 'hola-docs-http-language';
+        const fallback = 'curl';
+
+        function setHttpLanguage(lang) {
+            document.querySelectorAll('[data-http-request]').forEach(request => {
+                request.querySelectorAll('[data-http-lang]').forEach(tab => {
+                    const active = tab.dataset.httpLang === lang;
+                    tab.classList.toggle('active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                request.querySelectorAll('[data-http-panel]').forEach(panel => {
+                    panel.classList.toggle('active', panel.dataset.httpPanel === lang);
+                });
+            });
+        }
+
+        let selected = localStorage.getItem(storageKey) || fallback;
+        setHttpLanguage(selected);
+
+        document.addEventListener('click', event => {
+            const tab = event.target.closest('[data-http-lang]');
+            if (!tab) return;
+
+            selected = tab.dataset.httpLang;
+            localStorage.setItem(storageKey, selected);
+            setHttpLanguage(selected);
+        });
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('[data-http-copy]');
+            if (!button) return;
+
+            const request = button.closest('[data-http-request]');
+            const code = request && request.querySelector('.http-request-panel.active code');
+            if (!code) return;
+
+            navigator.clipboard.writeText(code.textContent).then(() => {
+                button.classList.add('copied');
+                const label = button.querySelector('span');
+                if (label) label.textContent = 'Copied';
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    if (label) label.textContent = 'Copy';
+                }, 1200);
+            });
+        });
+    })();
+</script>
+</body>
+</html>

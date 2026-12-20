@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/docs/platform/">Platform overview</a></div>
+<div class="children">
+<div class="item"><a href="/docs/platform/identity/">Projects, API keys and identity</a></div>
+<div class="item"><a href="/docs/platform/project-logs/">Project logs</a></div>
+<div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
+<div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
+</div>
+<div class="item"><a href="/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
+<div class="item"><a href="/docs/cli/commands/">Commands</a></div>
+<div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
+<div class="item"><a href="/docs/cli/ai-agents/">AI agents and MCP</a></div>
+</div>
+<div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/docs/inceptiondb/v2/getting-started/">Getting started</a></div>
 <div class="item"><a href="/docs/inceptiondb/v2/managing-collections/">Collections</a></div>
@@ -334,7 +348,12 @@
     <h1>InstantLogs</h1>
 <p>InstantLogs provides HTTP loggers for raw byte ingestion and streaming/filtering.</p>
 <h2 id="Authentication">Authentication</h2>
-<p>Logger management uses Glue authentication with <code>X-Glue-Authentication</code>. Logger-specific endpoints can be accessed by a Glue owner of the logger or by a logger API key using <code>Api-Key</code> and <code>Api-Secret</code>.</p>
+<p>Requests come through Glue, which verifies the credential and forwards a signed identity. Use a project API key (<code>Api-Key</code>/<code>Api-Secret</code>) or a session with <code>X-Project</code> on any endpoint. Loggers belong to a project: any identity of the project can read them and ingest into them, and only project owners can create or delete loggers. Per-logger API keys and owners still work but are deprecated: use project API keys.</p>
+<h2 id="Project%20Logger">Project Logger</h2>
+<p>Every project has a default logger, <code>logger-project-&lt;project-id&gt;</code>, created on demand and impossible to delete. The platform sends there the logs of the project&#39;s lambdas, its Run containers and Glue&#39;s access log, with metadata such as <code>source</code>, <code>level</code> and <code>request_id</code>. See <a href="/docs/platform/project-logs/">Project logs</a>.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#b58900">echo</span> <span style="color:#2aa198">&#34;hello&#34;</span> | curl -X POST <span style="color:#2aa198">&#34;https://instantlogs.hola.cloud/v1/ingest&#34;</span> <span style="color:#cb4b16">\
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#cb4b16"></span>  -H <span style="color:#2aa198">&#34;Api-Key: </span><span style="color:#268bd2">$HOLA_API_KEY</span><span style="color:#2aa198">&#34;</span> -H <span style="color:#2aa198">&#34;Api-Secret: </span><span style="color:#268bd2">$HOLA_API_SECRET</span><span style="color:#2aa198">&#34;</span> --data-binary @-
+</span></span></code></pre>
 <h2 id="API%20Overview">API Overview</h2>
 <table>
 <thead>
@@ -347,13 +366,23 @@
 <tbody>
 <tr>
 <td>GET</td>
+<td><code>/v1/project/logger</code></td>
+<td>The caller project&#39;s default logger, created if missing</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/v1/ingest</code></td>
+<td>Append to the project logger, one event per line (<code>?source=</code>, <code>?level=</code>)</td>
+</tr>
+<tr>
+<td>GET</td>
 <td><code>/v1/loggers</code></td>
-<td>List loggers visible to the Glue user</td>
+<td>The project&#39;s loggers, the project logger first</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/v1/loggers</code></td>
-<td>Create a logger for the Glue user</td>
+<td>Create a manual logger in the caller&#39;s project</td>
 </tr>
 <tr>
 <td>GET</td>
@@ -388,17 +417,17 @@
 <tr>
 <td>POST</td>
 <td><code>/v1/loggers/{id}/apiKeys</code></td>
-<td>Create a logger API key</td>
+<td>Create a logger API key (deprecated)</td>
 </tr>
 <tr>
 <td>DELETE</td>
 <td><code>/v1/loggers/{id}/apiKeys/{apiKey}</code></td>
-<td>Delete a logger API key</td>
+<td>Delete a logger API key (deprecated)</td>
 </tr>
 <tr>
 <td>POST</td>
 <td><code>/v1/ingest/events</code></td>
-<td>Ingest logframe events with <code>project_id</code>, returns <code>events</code> and <code>bytes</code></td>
+<td>Platform services only: logframe events routed by <code>metadata.project_id</code> to each project logger, returns <code>events</code> and <code>bytes</code></td>
 </tr>
 </tbody>
 </table>
@@ -426,6 +455,9 @@
 </div>
 <div class="index"><div class="index-h2">
 <a href="#Authentication">Authentication</a>
+</div>
+<div class="index-h2">
+<a href="#Project%20Logger">Project Logger</a>
 </div>
 <div class="index-h2">
 <a href="#API%20Overview">API Overview</a>

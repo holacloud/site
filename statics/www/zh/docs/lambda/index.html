@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/zh/docs/platform/">平台概览</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a></div>
+<div class="item"><a href="/zh/docs/platform/project-logs/">项目日志</a></div>
+<div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
+<div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
+</div>
+<div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
+<div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
+<div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
+<div class="item"><a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a></div>
+</div>
+<div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/inceptiondb/v2/getting-started/">快速开始</a></div>
 <div class="item"><a href="/zh/docs/inceptiondb/v2/managing-collections/">集合</a></div>
@@ -332,14 +346,14 @@
     <div class="breadcrumb"><a class="item" href="/zh/docs/">文档</a><span class="arrow">→</span><a class="item selected" href="/zh/docs/lambda/">Lambda</a></div>
     <div class="document">
     <h1>Lambda</h1>
-<p>HolaCloud Lambda 用于发布在 HolaCloud 内运行的小型 HTTP 处理器。一个 lambda 会保存源码、路由元数据、所有者和项目关联，并通过 Lambda API 或公开运行路由返回响应。</p>
+<p>HolaCloud Lambda 用于发布在 HolaCloud 内运行的小型 HTTP 处理器。一个 lambda 属于某个项目，并保存其源码和路由元数据。项目的 host 通过 <code>lambda</code> router 提供它，也可以通过位于 <code>lambda.hola.cloud</code> 的 Lambda API 进行管理。</p>
 <h2 id="%E4%B8%BB%E8%A6%81%E5%8A%9F%E8%83%BD">主要功能</h2>
 <h3 id="%E6%94%AF%E6%8C%81%E7%9A%84%E8%AF%AD%E8%A8%80">支持的语言</h3>
 <p>Lambda 接受这些 <code>language</code> 值：<code>javascript</code>、<code>static-html</code>、<code>static-css</code> 和 <code>static-js</code>。</p>
 <h3 id="HTTP%20%E8%B7%AF%E7%94%B1">HTTP 路由</h3>
-<p>每个 lambda 可以保存 <code>method</code> 和 <code>path</code>。这些字段用于描述 lambda 如何通过 mux router 或应用路由层访问。</p>
+<p>每个 lambda 可以保存 <code>method</code> 和 <code>path</code>。这些字段用于描述 lambda 如何通过 mux router 或你的应用路由层访问。</p>
 <h3 id="%E5%85%AC%E5%BC%80%E5%92%8C%E7%AE%A1%E7%90%86%E8%B0%83%E7%94%A8">公开和管理调用</h3>
-<p>使用经过认证的管理端点创建、查看、更新、删除和运行 lambdas。当 lambda 需要被 webhook、浏览器或其他外部客户端调用时，使用公开运行路由和 mux 路由。</p>
+<p>使用经过认证的管理端点创建、查看、更新、删除和运行 lambda。当 lambda 需要被 webhook、浏览器或其他外部客户端调用时，使用公开的 run 和 mux 端点。</p>
 <h2 id="%E4%BD%BF%E7%94%A8%E5%9C%BA%E6%99%AF">使用场景</h2>
 <ul>
 <li><strong>HTTP API</strong>：构建由 HolaCloud 服务支持的小型请求处理器。</li>
@@ -349,6 +363,24 @@
 </ul>
 <h2 id="Lambda%20%E5%AD%97%E6%AE%B5">Lambda 字段</h2>
 <p>Lambda 记录使用这些字段：<code>id</code>、<code>created_timestamp</code>、<code>owner</code>、<code>project_id</code>、<code>name</code>、<code>language</code>、<code>code</code>、<code>method</code> 和 <code>path</code>。</p>
+<h2 id="%E9%A1%B9%E7%9B%AE%E5%92%8C%E6%9D%83%E9%99%90">项目和权限</h2>
+<p>Lambda 属于创建它的身份所在的项目（<code>project_id</code>）。项目的任何身份（成员的会话或项目 API 密钥）都可以读取和运行它；创建、修改和删除 lambda 需要 owner 角色（目前每个成员都是 owner）。在项目功能出现之前创建的 lambda 只对其 <code>owner</code> 可用，且需使用用户会话。参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。</p>
+<h2 id="Runtime">Runtime</h2>
+<p>JavaScript lambda 使用 runtime 提供的函数读取请求并写入响应：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> input <span style="color:#719e07">=</span> JSON.parse(body() <span style="color:#719e07">||</span> <span style="color:#2aa198">&#34;{}&#34;</span>);          <span style="color:#586e75">// 请求体
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#586e75"></span><span style="color:#268bd2">var</span> id <span style="color:#719e07">=</span> param(<span style="color:#2aa198">&#34;id&#34;</span>);                             <span style="color:#586e75">// 路径参数 {id}
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span><span style="color:#586e75"></span><span style="color:#268bd2">var</span> who <span style="color:#719e07">=</span> auth();                                 <span style="color:#586e75">// 已验证的调用方，或 null
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span><span style="color:#586e75"></span>console.log(<span style="color:#2aa198">&#34;request &#34;</span> <span style="color:#719e07">+</span> requestId());            <span style="color:#586e75">// 写入项目日志
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span><span style="color:#586e75"></span>setHeader(<span style="color:#2aa198">&#34;Content-Type&#34;</span>, <span style="color:#2aa198">&#34;application/json&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>writeStatus(<span style="color:#2aa198">201</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>write(JSON.stringify({ ok<span style="color:#719e07">:</span> <span style="color:#cb4b16">true</span>, id<span style="color:#719e07">:</span> id, user<span style="color:#719e07">:</span> who <span style="color:#719e07">&amp;&amp;</span> who.user <span style="color:#719e07">&amp;&amp;</span> who.user.id }));
+</span></span></code></pre>
+<ul>
+<li><code>auth()</code> 返回由 Glue 验证的身份（<code>user</code>、<code>kind</code>、<code>subject</code>、<code>project</code>、<code>roles</code>、<code>request_id</code>……），或 <code>null</code>。</li>
+<li><code>console.log/info/warn/error/debug</code>、未捕获的异常、超时和编译错误会以 <code>source: lambda</code> 写入<a href="/zh/docs/platform/project-logs/">项目日志</a>。</li>
+<li><code>hola.fetch(service, path, options)</code> 以 lambda 所属项目的身份调用平台服务（InceptionDB、Files……），无需 API 密钥；<code>hola.url(service)</code> 和 <code>hola.token()</code> 分别提供 URL 和凭证。参见 <a href="/zh/docs/platform/workload-identity/">Workload 身份</a>。</li>
+</ul>
+<p>若要将 lambda 与静态网站、数据库和路由一起部署，请使用 <a href="/zh/docs/cli/">hola CLI</a>。</p>
 
 
     <div id="comments-section">
@@ -388,6 +420,12 @@
 </div>
 <div class="index-h2">
 <a href="#Lambda%20%E5%AD%97%E6%AE%B5">Lambda 字段</a>
+</div>
+<div class="index-h2">
+<a href="#%E9%A1%B9%E7%9B%AE%E5%92%8C%E6%9D%83%E9%99%90">项目和权限</a>
+</div>
+<div class="index-h2">
+<a href="#Runtime">Runtime</a>
 </div>
 </div>
 </div>

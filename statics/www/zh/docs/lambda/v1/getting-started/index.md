@@ -88,5 +88,5 @@ curl "https://api.hola.cloud/ongoing"
 
 ## 下一步
 
-- 在 [管理 Lambda 函数](../2_managing-functions/managing-functions_zh.md) 中学习如何更新代码和路由字段。
-- 在 [调用 Lambda 函数](../3_invoking-functions/invoking-functions_zh.md) 中了解公开运行路由、mux 路由、`/me` 和 `/openapi`。
+- 在 [管理 Lambda 函数](../managing-functions/) 中学习如何更新代码和路由字段。
+- 在 [调用 Lambda 函数](../invoking-functions/) 中了解公开运行路由、mux 路由、`/me` 和 `/openapi`。

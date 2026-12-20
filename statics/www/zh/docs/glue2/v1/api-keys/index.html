@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/zh/docs/platform/">平台概览</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a></div>
+<div class="item"><a href="/zh/docs/platform/project-logs/">项目日志</a></div>
+<div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
+<div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
+</div>
+<div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
+<div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
+<div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
+<div class="item"><a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a></div>
+</div>
+<div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/inceptiondb/v1/getting-started/">快速开始</a></div>
 <div class="item"><a href="/zh/docs/inceptiondb/v1/managing-collections/">集合</a></div>
@@ -332,23 +346,31 @@
     
     <div class="document">
     <h1>管理 API 密钥</h1>
-<p>API 密钥用于机器到机器认证。每个请求使用 <code>Api-Key</code> 和 <code>Api-Secret</code> 标头；secret 只在创建或轮换时显示，并以哈希形式存储。</p>
-<h2 id="%E7%9C%9F%E5%AE%9E%20API">真实 API</h2>
-<p>API 密钥由 serviceprojects API 的 <code>/v0/apikeys</code> 管理，不在 <code>/projects/{id}/apikeys</code> 下管理。项目创建和项目管理 API 当前不在本页范围内。</p>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X POST &#34;https://api.hola.cloud/v0/apikeys&#34; \
-  -H &#34;X-Glue-Authentication: {\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34; \
+<p>项目 API 密钥是与 HolaCloud 服务进行机器对机器认证的主要方式。每个密钥由一个公共标识符（Api-Key）和一个 secret（Api-Secret）组成。secret 以哈希形式存储，创建后无法检索。每个密钥恰好属于一个项目，并适用于所有平台服务。</p>
+<h2 id="%E5%88%9B%E5%BB%BA%20API%20%E5%AF%86%E9%92%A5">创建 API 密钥</h2>
+<h3 id="%E9%80%9A%E8%BF%87%E6%8E%A7%E5%88%B6%E5%8F%B0">通过控制台</h3>
+<ol>
+<li>登录 <a href="https://console.hola.cloud">https://console.hola.cloud</a>。</li>
+<li>打开项目并进入 <strong>API keys</strong>。</li>
+<li>点击 <strong>Create API Key</strong>。</li>
+<li>立即复制 Api-Key 和 Api-Secret——secret 只显示一次。</li>
+</ol>
+<h3 id="%E9%80%9A%E8%BF%87%20Projects%20API">通过 Projects API</h3>
+<p>API 密钥由位于 <code>projects.hola.cloud</code> 的 Projects API 管理，需要使用控制台会话（API 密钥不能管理 API 密钥：<code>403 ApiKeyNotAllowed</code>）。scopes 必须恰好指定一个项目，并且该项目归你所有：</p>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X POST &#34;https://projects.hola.cloud/v0/apikeys&#34; \
+  -H &#34;Cookie: YOUR_SESSION_COOKIE&#34; \
   -H &#34;Content-Type: application/json&#34; \
   -d &#39;{
     &#34;name&#34;: &#34;CI/CD Key&#34;,
     &#34;scopes&#34;: [
       {
         &#34;projects&#34;: [&#34;project-123&#34;],
-        &#34;host_rules&#34;: {&#34;my-project.hola.cloud&#34;: &#34;{}&#34;}
+        &#34;host_rules&#34;: {&#34;*&#34;: &#34;{}&#34;}
       }
     ]
   }&#39;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>POST /v0/apikeys HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-1234&#34;}}
+Host: projects.hola.cloud
+Cookie: YOUR_SESSION_COOKIE
 Content-Type: application/json
 
 {
@@ -356,7 +378,7 @@ Content-Type: application/json
     &#34;scopes&#34;: [
       {
         &#34;projects&#34;: [&#34;project-123&#34;],
-        &#34;host_rules&#34;: {&#34;my-project.hola.cloud&#34;: &#34;{}&#34;}
+        &#34;host_rules&#34;: {&#34;*&#34;: &#34;{}&#34;}
       }
     ]
   }</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
@@ -371,18 +393,18 @@ import (
 )
 
 func main() {
-	payload := map[string]any{&#34;name&#34;: &#34;CI/CD Key&#34;, &#34;scopes&#34;: []any{map[string]any{&#34;host_rules&#34;: map[string]any{&#34;my-project.hola.cloud&#34;: &#34;{}&#34;}, &#34;projects&#34;: []any{&#34;project-123&#34;}}}}
+	payload := map[string]any{&#34;name&#34;: &#34;CI/CD Key&#34;, &#34;scopes&#34;: []any{map[string]any{&#34;host_rules&#34;: map[string]any{&#34;*&#34;: &#34;{}&#34;}, &#34;projects&#34;: []any{&#34;project-123&#34;}}}}
 	bodyBytes, err := json.Marshal(payload)
 	if err != nil {
 		panic(err)
 	}
 	body := string(bodyBytes)
 
-	req, err := http.NewRequest(&#34;POST&#34;, &#34;https://api.hola.cloud/v0/apikeys&#34;, strings.NewReader(body))
+	req, err := http.NewRequest(&#34;POST&#34;, &#34;https://projects.hola.cloud/v0/apikeys&#34;, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;)
+	req.Header.Set(&#34;Cookie&#34;, &#34;YOUR_SESSION_COOKIE&#34;)
 	req.Header.Set(&#34;Content-Type&#34;, &#34;application/json&#34;)
 
 	resp, err := http.DefaultClient.Do(req)
@@ -401,18 +423,18 @@ func main() {
 </code></pre></div><div class="http-request-panel" data-http-panel="php" role="tabpanel"><pre><code>&lt;?php
 // PHP 8+ with the curl extension. Save as example.php and run: php example.php
 
-$payload = [&#39;name&#39; =&gt; &#39;CI/CD Key&#39;, &#39;scopes&#39; =&gt; [[&#39;host_rules&#39; =&gt; [&#39;my-project.hola.cloud&#39; =&gt; &#39;{}&#39;], &#39;projects&#39; =&gt; [&#39;project-123&#39;]]]];
+$payload = [&#39;name&#39; =&gt; &#39;CI/CD Key&#39;, &#39;scopes&#39; =&gt; [[&#39;host_rules&#39; =&gt; [&#39;*&#39; =&gt; &#39;{}&#39;], &#39;projects&#39; =&gt; [&#39;project-123&#39;]]]];
 $body = json_encode($payload);
 
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://api.hola.cloud/v0/apikeys&#39;,
+    CURLOPT_URL =&gt; &#39;https://projects.hola.cloud/v0/apikeys&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;POST&#39;,
     CURLOPT_POSTFIELDS =&gt; $body,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-1234&#34;}}&#39;,
+        &#39;Cookie: YOUR_SESSION_COOKIE&#39;,
         &#39;Content-Type: application/json&#39;,
     ],
 ]);
@@ -427,15 +449,15 @@ curl_close($ch);
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;,
+    &#34;Cookie&#34;: &#34;YOUR_SESSION_COOKIE&#34;,
     &#34;Content-Type&#34;: &#34;application/json&#34;,
 }
 
-payload = {&#34;name&#34;: &#34;CI/CD Key&#34;, &#34;scopes&#34;: [{&#34;host_rules&#34;: {&#34;my-project.hola.cloud&#34;: &#34;{}&#34;}, &#34;projects&#34;: [&#34;project-123&#34;]}]}
+payload = {&#34;name&#34;: &#34;CI/CD Key&#34;, &#34;scopes&#34;: [{&#34;host_rules&#34;: {&#34;*&#34;: &#34;{}&#34;}, &#34;projects&#34;: [&#34;project-123&#34;]}]}
 
 response = requests.request(
     &#34;POST&#34;,
-    &#34;https://api.hola.cloud/v0/apikeys&#34;,
+    &#34;https://projects.hola.cloud/v0/apikeys&#34;,
     headers=headers,
     json=payload
 )
@@ -443,12 +465,12 @@ response = requests.request(
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const payload = {&#34;name&#34;: &#34;CI/CD Key&#34;, &#34;scopes&#34;: [{&#34;host_rules&#34;: {&#34;my-project.hola.cloud&#34;: &#34;{}&#34;}, &#34;projects&#34;: [&#34;project-123&#34;]}]};
+const payload = {&#34;name&#34;: &#34;CI/CD Key&#34;, &#34;scopes&#34;: [{&#34;host_rules&#34;: {&#34;*&#34;: &#34;{}&#34;}, &#34;projects&#34;: [&#34;project-123&#34;]}]};
 
-const response = await fetch(&#34;https://api.hola.cloud/v0/apikeys&#34;, {
+const response = await fetch(&#34;https://projects.hola.cloud/v0/apikeys&#34;, {
   method: &#34;POST&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;,
+    &#34;Cookie&#34;: &#34;YOUR_SESSION_COOKIE&#34;,
     &#34;Content-Type&#34;: &#34;application/json&#34;
   },
   body: JSON.stringify(payload)
@@ -456,12 +478,12 @@ const response = await fetch(&#34;https://api.hola.cloud/v0/apikeys&#34;, {
 
 console.log(response.status);
 console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const payload = {&#34;name&#34;: &#34;CI/CD Key&#34;, &#34;scopes&#34;: [{&#34;host_rules&#34;: {&#34;my-project.hola.cloud&#34;: &#34;{}&#34;}, &#34;projects&#34;: [&#34;project-123&#34;]}]};
+</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const payload = {&#34;name&#34;: &#34;CI/CD Key&#34;, &#34;scopes&#34;: [{&#34;host_rules&#34;: {&#34;*&#34;: &#34;{}&#34;}, &#34;projects&#34;: [&#34;project-123&#34;]}]};
 
-const response = await fetch(&#34;https://api.hola.cloud/v0/apikeys&#34;, {
+const response = await fetch(&#34;https://projects.hola.cloud/v0/apikeys&#34;, {
   method: &#34;POST&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;,
+    &#34;Cookie&#34;: &#34;YOUR_SESSION_COOKIE&#34;,
     &#34;Content-Type&#34;: &#34;application/json&#34;
   },
   body: JSON.stringify(payload)
@@ -483,16 +505,16 @@ public class Main {
     &#34;scopes&#34;: [
       {
         &#34;projects&#34;: [&#34;project-123&#34;],
-        &#34;host_rules&#34;: {&#34;my-project.hola.cloud&#34;: &#34;{}&#34;}
+        &#34;host_rules&#34;: {&#34;*&#34;: &#34;{}&#34;}
       }
     ]
   }
 &#34;&#34;&#34;;
 
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://api.hola.cloud/v0/apikeys&#34;))
+            .uri(URI.create(&#34;https://projects.hola.cloud/v0/apikeys&#34;))
             .method(&#34;POST&#34;, HttpRequest.BodyPublishers.ofString(body))
-            .header(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;)
+            .header(&#34;Cookie&#34;, &#34;YOUR_SESSION_COOKIE&#34;)
             .header(&#34;Content-Type&#34;, &#34;application/json&#34;)
             .build();
 
@@ -501,35 +523,45 @@ public class Main {
         System.out.println(response.body());
     }
 }</code></pre></div></div>
-<h2 id="%E4%BD%9C%E7%94%A8%E5%9F%9F">作用域</h2>
-<p>当前模型使用 <code>projects</code> 和 <code>host_rules</code>。</p>
+<p>预期响应：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span>{
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>  <span style="color:#268bd2">&#34;id&#34;</span>: <span style="color:#2aa198">&#34;apikey-...&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span>  <span style="color:#268bd2">&#34;name&#34;</span>: <span style="color:#2aa198">&#34;CI/CD Key&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  <span style="color:#268bd2">&#34;key&#34;</span>: <span style="color:#2aa198">&#34;a1b2c3d4-e5f6-7890-abcd-ef1234567890&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  <span style="color:#268bd2">&#34;secret&#34;</span>: <span style="color:#2aa198">&#34;f0e1d2c3-b4a5-6789-0fed-cba987654321&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>  <span style="color:#268bd2">&#34;secret_id&#34;</span>: <span style="color:#2aa198">&#34;apisecret-...&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  <span style="color:#268bd2">&#34;secrets&#34;</span>: [...],
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>  <span style="color:#268bd2">&#34;owner_id&#34;</span>: <span style="color:#2aa198">&#34;user-1234&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>  <span style="color:#268bd2">&#34;scopes&#34;</span>: [{<span style="color:#268bd2">&#34;projects&#34;</span>: [<span style="color:#2aa198">&#34;project-123&#34;</span>], <span style="color:#268bd2">&#34;host_rules&#34;</span>: {<span style="color:#268bd2">&#34;*&#34;</span>: <span style="color:#2aa198">&#34;{}&#34;</span>}}],
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  <span style="color:#268bd2">&#34;create_timestamp&#34;</span>: <span style="color:#2aa198">1766224800000000000</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>}
+</span></span></code></pre>
 <table>
 <thead>
 <tr>
-<th>作用域</th>
-<th>字段</th>
-<th>示例</th>
+<th>错误</th>
+<th>原因</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>项目</td>
-<td><code>projects</code></td>
-<td><code>[&#34;project-123&#34;]</code></td>
+<td><code>400 ProjectRequired</code></td>
+<td>scopes 没有恰好指定一个项目</td>
 </tr>
 <tr>
-<td>Host 规则</td>
-<td><code>host_rules</code></td>
-<td><code>{&#34;my-project.hola.cloud&#34;: &#34;{}&#34;}</code></td>
+<td><code>403 Forbidden</code></td>
+<td>该项目不属于已认证的用户</td>
 </tr>
 </tbody>
 </table>
-<p>路径和 HTTP 方法作用域不属于当前模型。</p>
-<h2 id="%E5%88%97%E5%87%BA%E5%AF%86%E9%92%A5">列出密钥</h2>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/v0/apikeys&#34; \
-  -H &#34;X-Glue-Authentication: {\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v0/apikeys HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-1234&#34;}}
+<h2 id="%E4%BD%BF%E7%94%A8%20API%20%E5%AF%86%E9%92%A5">使用 API 密钥</h2>
+<p>向任意平台 host 发送 Api-Key 和 Api-Secret 标头：</p>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://files.hola.cloud/v1/buckets&#34; \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v1/buckets HTTP/1.1
+Host: files.hola.cloud
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
 </code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
@@ -537,14 +569,16 @@ import (
 	&#34;fmt&#34;
 	&#34;io&#34;
 	&#34;net/http&#34;
+	&#34;os&#34;
 )
 
 func main() {
-	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://api.hola.cloud/v0/apikeys&#34;, nil)
+	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://files.hola.cloud/v1/buckets&#34;, nil)
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;)
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -565,11 +599,12 @@ func main() {
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://api.hola.cloud/v0/apikeys&#39;,
+    CURLOPT_URL =&gt; &#39;https://files.hola.cloud/v1/buckets&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-1234&#34;}}&#39;,
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
     ],
 ]);
 
@@ -580,34 +615,28 @@ if ($response === false) {
 echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
 curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;,
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
 }
 
 response = requests.request(
     &#34;GET&#34;,
-    &#34;https://api.hola.cloud/v0/apikeys&#34;,
+    &#34;https://files.hola.cloud/v1/buckets&#34;,
     headers=headers
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const response = await fetch(&#34;https://api.hola.cloud/v0/apikeys&#34;, {
+const response = await fetch(&#34;https://files.hola.cloud/v1/buckets&#34;, {
   method: &#34;GET&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;
-  }
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://api.hola.cloud/v0/apikeys&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET
   }
 });
 
@@ -622,9 +651,10 @@ import java.net.http.HttpResponse;
 public class Main {
     public static void main(String[] args) throws Exception {
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://api.hola.cloud/v0/apikeys&#34;))
+            .uri(URI.create(&#34;https://files.hola.cloud/v1/buckets&#34;))
             .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
-            .header(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;)
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -632,11 +662,12 @@ public class Main {
         System.out.println(response.body());
     }
 }</code></pre></div></div>
-<h2 id="%E6%92%A4%E9%94%80%E5%AF%86%E9%92%A5">撤销密钥</h2>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X DELETE &#34;https://api.hola.cloud/v0/apikeys/a1b2c3d4-e5f6-7890-abcd-ef1234567890&#34; \
-  -H &#34;X-Glue-Authentication: {\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>DELETE /v0/apikeys/a1b2c3d4-e5f6-7890-abcd-ef1234567890 HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-1234&#34;}}
+<p><code>hola</code> CLI 从 <code>HOLA_API_KEY</code> 和 <code>HOLA_API_SECRET</code> 读取它们，或通过 <code>hola login</code> 保存它们。</p>
+<h2 id="%E5%88%97%E5%87%BA%20API%20%E5%AF%86%E9%92%A5">列出 API 密钥</h2>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://projects.hola.cloud/v0/apikeys&#34; \
+  -H &#34;Cookie: YOUR_SESSION_COOKIE&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v0/apikeys HTTP/1.1
+Host: projects.hola.cloud
+Cookie: YOUR_SESSION_COOKIE
 </code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
@@ -647,11 +678,11 @@ import (
 )
 
 func main() {
-	req, err := http.NewRequest(&#34;DELETE&#34;, &#34;https://api.hola.cloud/v0/apikeys/a1b2c3d4-e5f6-7890-abcd-ef1234567890&#34;, nil)
+	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://projects.hola.cloud/v0/apikeys&#34;, nil)
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;)
+	req.Header.Set(&#34;Cookie&#34;, &#34;YOUR_SESSION_COOKIE&#34;)
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -672,11 +703,11 @@ func main() {
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://api.hola.cloud/v0/apikeys/a1b2c3d4-e5f6-7890-abcd-ef1234567890&#39;,
+    CURLOPT_URL =&gt; &#39;https://projects.hola.cloud/v0/apikeys&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
-    CURLOPT_CUSTOMREQUEST =&gt; &#39;DELETE&#39;,
+    CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-1234&#34;}}&#39;,
+        &#39;Cookie: YOUR_SESSION_COOKIE&#39;,
     ],
 ]);
 
@@ -690,31 +721,31 @@ curl_close($ch);
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;,
+    &#34;Cookie&#34;: &#34;YOUR_SESSION_COOKIE&#34;,
 }
 
 response = requests.request(
-    &#34;DELETE&#34;,
-    &#34;https://api.hola.cloud/v0/apikeys/a1b2c3d4-e5f6-7890-abcd-ef1234567890&#34;,
+    &#34;GET&#34;,
+    &#34;https://projects.hola.cloud/v0/apikeys&#34;,
     headers=headers
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const response = await fetch(&#34;https://api.hola.cloud/v0/apikeys/a1b2c3d4-e5f6-7890-abcd-ef1234567890&#34;, {
-  method: &#34;DELETE&#34;,
+const response = await fetch(&#34;https://projects.hola.cloud/v0/apikeys&#34;, {
+  method: &#34;GET&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;
+    &#34;Cookie&#34;: &#34;YOUR_SESSION_COOKIE&#34;
   }
 });
 
 console.log(response.status);
 console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://api.hola.cloud/v0/apikeys/a1b2c3d4-e5f6-7890-abcd-ef1234567890&#34;, {
-  method: &#34;DELETE&#34;,
+</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://projects.hola.cloud/v0/apikeys&#34;, {
+  method: &#34;GET&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;
+    &#34;Cookie&#34;: &#34;YOUR_SESSION_COOKIE&#34;
   }
 });
 
@@ -729,9 +760,9 @@ import java.net.http.HttpResponse;
 public class Main {
     public static void main(String[] args) throws Exception {
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://api.hola.cloud/v0/apikeys/a1b2c3d4-e5f6-7890-abcd-ef1234567890&#34;))
-            .method(&#34;DELETE&#34;, HttpRequest.BodyPublishers.noBody())
-            .header(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-1234\&#34;}}&#34;)
+            .uri(URI.create(&#34;https://projects.hola.cloud/v0/apikeys&#34;))
+            .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
+            .header(&#34;Cookie&#34;, &#34;YOUR_SESSION_COOKIE&#34;)
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -739,13 +770,145 @@ public class Main {
         System.out.println(response.body());
     }
 }</code></pre></div></div>
-<h2 id="Glue2%20%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81">Glue2 如何验证</h2>
+<p>响应是你的密钥列表。列表中永远不会返回 secret——它们只在创建时显示一次。</p>
+<h2 id="%E8%BD%AE%E6%8D%A2%20secret">轮换 secret</h2>
+<p>一个密钥可以拥有多个 secret，因此你可以在不停机的情况下进行轮换：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75"># Step 1: Create a new secret for the key</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl -X POST <span style="color:#2aa198">&#34;https://projects.hola.cloud/v0/apikeys/APIKEY_ID/secrets&#34;</span> <span style="color:#cb4b16">\
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span><span style="color:#cb4b16"></span>  -H <span style="color:#2aa198">&#34;Cookie: YOUR_SESSION_COOKIE&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span><span style="color:#586e75"># Step 2: Update your applications with the new Api-Secret</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span><span style="color:#586e75"># Step 3: Delete the old secret</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>curl -X DELETE <span style="color:#2aa198">&#34;https://projects.hola.cloud/v0/apikeys/APIKEY_ID/secrets/OLD_SECRET_ID&#34;</span> <span style="color:#cb4b16">\
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9">9</a></span><span><span style="color:#cb4b16"></span>  -H <span style="color:#2aa198">&#34;Cookie: YOUR_SESSION_COOKIE&#34;</span>
+</span></span></code></pre>
+<p>从未使用过的 secret 可以随时删除。已使用过的 secret 只有在更新的 secret 被使用之后才能删除，因此你不会把尚未切换到新 secret 的应用拒之门外。</p>
+<h2 id="%E6%92%A4%E9%94%80%20API%20%E5%AF%86%E9%92%A5">撤销 API 密钥</h2>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X DELETE &#34;https://projects.hola.cloud/v0/apikeys/APIKEY_ID&#34; \
+  -H &#34;Cookie: YOUR_SESSION_COOKIE&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>DELETE /v0/apikeys/APIKEY_ID HTTP/1.1
+Host: projects.hola.cloud
+Cookie: YOUR_SESSION_COOKIE
+</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
+package main
+
+import (
+	&#34;fmt&#34;
+	&#34;io&#34;
+	&#34;net/http&#34;
+)
+
+func main() {
+	req, err := http.NewRequest(&#34;DELETE&#34;, &#34;https://projects.hola.cloud/v0/apikeys/APIKEY_ID&#34;, nil)
+	if err != nil {
+		panic(err)
+	}
+	req.Header.Set(&#34;Cookie&#34;, &#34;YOUR_SESSION_COOKIE&#34;)
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	responseBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(resp.Status)
+	fmt.Println(string(responseBody))
+}
+</code></pre></div><div class="http-request-panel" data-http-panel="php" role="tabpanel"><pre><code>&lt;?php
+// PHP 8+ with the curl extension. Save as example.php and run: php example.php
+
+$ch = curl_init();
+
+curl_setopt_array($ch, [
+    CURLOPT_URL =&gt; &#39;https://projects.hola.cloud/v0/apikeys/APIKEY_ID&#39;,
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_CUSTOMREQUEST =&gt; &#39;DELETE&#39;,
+    CURLOPT_HTTPHEADER =&gt; [
+        &#39;Cookie: YOUR_SESSION_COOKIE&#39;,
+    ],
+]);
+
+$response = curl_exec($ch);
+if ($response === false) {
+    throw new Exception(curl_error($ch));
+}
+echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
+curl_close($ch);
+</code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import requests
+
+headers = {
+    &#34;Cookie&#34;: &#34;YOUR_SESSION_COOKIE&#34;,
+}
+
+response = requests.request(
+    &#34;DELETE&#34;,
+    &#34;https://projects.hola.cloud/v0/apikeys/APIKEY_ID&#34;,
+    headers=headers
+)
+
+print(response.status_code)
+print(response.text)
+</code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
+const response = await fetch(&#34;https://projects.hola.cloud/v0/apikeys/APIKEY_ID&#34;, {
+  method: &#34;DELETE&#34;,
+  headers: {
+    &#34;Cookie&#34;: &#34;YOUR_SESSION_COOKIE&#34;
+  }
+});
+
+console.log(response.status);
+console.log(await response.text());
+</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://projects.hola.cloud/v0/apikeys/APIKEY_ID&#34;, {
+  method: &#34;DELETE&#34;,
+  headers: {
+    &#34;Cookie&#34;: &#34;YOUR_SESSION_COOKIE&#34;
+  }
+});
+
+console.log(response.status);
+console.log(await response.text());
+</code></pre></div><div class="http-request-panel" data-http-panel="java" role="tabpanel"><pre><code>// Java 17+, standard library only. Save as Main.java and run: java Main.java
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        var request = HttpRequest.newBuilder()
+            .uri(URI.create(&#34;https://projects.hola.cloud/v0/apikeys/APIKEY_ID&#34;))
+            .method(&#34;DELETE&#34;, HttpRequest.BodyPublishers.noBody())
+            .header(&#34;Cookie&#34;, &#34;YOUR_SESSION_COOKIE&#34;)
+            .build();
+
+        var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}</code></pre></div></div>
+<p>密钥及其所有 secret 都会被删除。之后使用它的任何请求都会收到 <code>401 Unauthorized</code>。</p>
+<h2 id="%E6%9C%8D%E5%8A%A1%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81%E5%AF%86%E9%92%A5">服务如何验证密钥</h2>
+<p>后端服务不验证 API 密钥。由 Glue2 在每个请求中验证一次：</p>
 <ol>
-<li>Glue2 提取 <code>Api-Key</code> 和 <code>Api-Secret</code>。</li>
-<li>查找密钥并将 secret 与存储的哈希比较。</li>
-<li>验证 <code>projects</code> 和 <code>host_rules</code>。</li>
-<li>如果有效，将 <code>X-Glue-Authentication</code> 作为 JSON 注入并转发请求。</li>
+<li>Glue2 读取 <code>Api-Key</code> 和 <code>Api-Secret</code> 标头（对于 Run registry，则读取 HTTP Basic 凭证）。</li>
+<li>它查找该密钥，并将 secret 与存储的哈希进行比较。</li>
+<li>它解析出该密钥所属的项目。</li>
+<li>它携带签名的 <code>X-Hola-Identity</code>（类型为 <code>apikey</code>，项目为该密钥所属项目）转发请求。</li>
+<li>如果凭证无效，它返回 <code>401 Unauthorized</code>。</li>
 </ol>
+<p>服务验证签名身份，并作用于其项目。参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。</p>
+<h2 id="%E5%AE%89%E5%85%A8%E5%BB%BA%E8%AE%AE">安全建议</h2>
+<ul>
+<li><strong>像对待密码一样对待 Api-Secret</strong>：切勿将其写入日志、提交到版本控制系统或通过不安全的渠道分享。</li>
+<li><strong>每个应用和环境使用一个密钥</strong>：撤销其中一个不会影响其他密钥。</li>
+<li><strong>定期轮换 secret</strong>：创建新的 secret，将你的应用切换到新 secret，然后删除旧 secret。</li>
+<li><strong>定期审计密钥</strong>：删除未使用的密钥以减少攻击面。</li>
+</ul>
 
 
     <div id="comments-section">
@@ -769,19 +932,31 @@ public class Main {
 </div>
 </div>
 <div class="index"><div class="index-h2">
-<a href="#%E7%9C%9F%E5%AE%9E%20API">真实 API</a>
+<a href="#%E5%88%9B%E5%BB%BA%20API%20%E5%AF%86%E9%92%A5">创建 API 密钥</a>
+</div>
+<div class="index-h3">
+<a href="#%E9%80%9A%E8%BF%87%E6%8E%A7%E5%88%B6%E5%8F%B0">通过控制台</a>
+</div>
+<div class="index-h3">
+<a href="#%E9%80%9A%E8%BF%87%20Projects%20API">通过 Projects API</a>
 </div>
 <div class="index-h2">
-<a href="#%E4%BD%9C%E7%94%A8%E5%9F%9F">作用域</a>
+<a href="#%E4%BD%BF%E7%94%A8%20API%20%E5%AF%86%E9%92%A5">使用 API 密钥</a>
 </div>
 <div class="index-h2">
-<a href="#%E5%88%97%E5%87%BA%E5%AF%86%E9%92%A5">列出密钥</a>
+<a href="#%E5%88%97%E5%87%BA%20API%20%E5%AF%86%E9%92%A5">列出 API 密钥</a>
 </div>
 <div class="index-h2">
-<a href="#%E6%92%A4%E9%94%80%E5%AF%86%E9%92%A5">撤销密钥</a>
+<a href="#%E8%BD%AE%E6%8D%A2%20secret">轮换 secret</a>
 </div>
 <div class="index-h2">
-<a href="#Glue2%20%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81">Glue2 如何验证</a>
+<a href="#%E6%92%A4%E9%94%80%20API%20%E5%AF%86%E9%92%A5">撤销 API 密钥</a>
+</div>
+<div class="index-h2">
+<a href="#%E6%9C%8D%E5%8A%A1%E5%A6%82%E4%BD%95%E9%AA%8C%E8%AF%81%E5%AF%86%E9%92%A5">服务如何验证密钥</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%AE%89%E5%85%A8%E5%BB%BA%E8%AE%AE">安全建议</a>
 </div>
 </div>
 </div>

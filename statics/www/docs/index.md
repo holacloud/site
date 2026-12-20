@@ -4,9 +4,29 @@ Welcome to the HolaCloud documentation. Here you will find guides and API refere
 
 ## Getting Started
 
-If you are new to HolaCloud, start with the [Console](/docs/console/) and the individual service guides. Some services are still evolving, so the API reference should be read together with the current implementation-backed notes.
+If you are new to HolaCloud, start with the [Platform overview](/docs/platform/): every resource belongs to a project, one project API key works with every service, and Glue routes the hosts of your project to your lambdas, static sites and containers. Then use the [hola CLI](/docs/cli/) to describe your project in a `hola.yaml` file and deploy it with one command.
 
-Each service below has its own getting-started guide, conceptual documentation, and API reference with endpoint details, request examples, and error codes.
+Each service below has its own getting-started guide, conceptual documentation, and API reference with endpoint details, request examples, and error codes. Some services are still evolving, so the API reference should be read together with the current implementation-backed notes.
+
+## Platform
+
+### [Platform overview](/docs/platform/)
+Projects, credentials, the signed identity, uniform errors and the hosts of the services.
+
+### [Projects, API keys and identity](/docs/platform/identity/)
+Project API keys, sessions, the identity that Glue signs for every request, and who owns each resource.
+
+### [Project logs](/docs/platform/project-logs/)
+The logger of every project, with the logs of lambdas, containers and Glue's access log.
+
+### [Workload identity](/docs/platform/workload-identity/)
+How lambdas (`hola.fetch`) and containers (`HOLA_TOKEN_URL`) call the platform without API keys.
+
+### [Routing and static sites](/docs/platform/routing/)
+Routers with path prefixes, static websites from a bucket, container routers and the Projects API with API keys.
+
+### [hola CLI](/docs/cli/)
+Projects as code: the `hola.yaml` manifest, `plan`/`deploy`, logs, a local cloud with `hola dev` and an MCP server for AI agents.
 
 ## Services
 
@@ -23,7 +43,7 @@ File storage API. Upload, download, list, inspect, and delete files organized in
 Configuration API. Store and update user-scoped JSON configuration entries.
 
 ### [InstantLogs](/docs/logs/)
-Real-time log ingestion and streaming. Collect raw or framed logs, filter with regular expressions, and stream events.
+Real-time log ingestion and streaming. Every project has its own logger; collect raw or framed logs, filter with regular expressions, and stream events.
 
 ### [Tailon](/docs/queues/)
 Message queue API. Create queues, write JSON messages, and read newline-delimited JSON from named queues.
@@ -38,13 +58,13 @@ Key-value API with collections, keys, node status, metrics, and root/replica syn
 Web-based console surface for HolaCloud services, including the current fake API endpoints used by the UI.
 
 ### [Glue2](/docs/glue2/)
-Host-based gateway and service glue layer with virtual hosts, authentication context injection, status, and traffic stats.
+The gateway in front of every service: authenticates each request once (sessions, project API keys, workload credentials), signs the caller identity, routes hosts and paths, and writes the access log of each project.
 
 ### [Holamail](/docs/holamail/)
 Basic SMTP test server. Accepts and logs SMTP messages for testing and development.
 
 ### [Run](/docs/run/)
-Container runtime controls with a built-in push-oriented Docker registry subset. Start, stop, and roll back repository runtimes.
+Docker containers: a push to the project registry deploys, and the container is served by a `container` router. Start, stop, and roll back repository runtimes.
 
 ## API Reference
 

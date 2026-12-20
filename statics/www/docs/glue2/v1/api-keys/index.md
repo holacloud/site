@@ -1,32 +1,30 @@
 <h1>Managing API Keys</h1>
 
-API keys are the primary method for machine-to-machine authentication with HolaCloud services. Each key consists of a UUID-based public identifier (Api-Key) and a UUID-based secret (Api-Secret). The secret is hashed with bcrypt and cannot be retrieved after creation.
+Project API keys are the primary method for machine-to-machine authentication with HolaCloud services. Each key consists of a public identifier (Api-Key) and a secret (Api-Secret). The secret is stored hashed and cannot be retrieved after creation. Every key belongs to exactly one project and works with every platform service.
 
 ## Creating an API Key
 
 ### Through the Console
 
 1. Log in to [https://console.hola.cloud](https://console.hola.cloud).
-2. Navigate to **Settings > API Keys**.
+2. Open the project and go to **API keys**.
 3. Click **Create API Key**.
-4. Optionally set key scopes (projects and host rules).
-5. Click **Create**.
-6. Copy the Api-Key and Api-Secret immediately — the secret is shown only once.
+4. Copy the Api-Key and Api-Secret immediately — the secret is shown only once.
 
-### Through the Serviceprojects API
+### Through the Projects API
 
-API keys are managed by the serviceprojects API. Project creation is outside the current Glue2 API key documentation.
+API keys are managed by the Projects API at `projects.hola.cloud`, with a console session (API keys cannot manage API keys: `403 ApiKeyNotAllowed`). The scopes must name exactly one project, one you own:
 
 ```bash
-curl -X POST "https://api.hola.cloud/v0/apikeys" \
-  -H "X-Glue-Authentication: {\"user\":{\"id\":\"user-1234\"}}" \
+curl -X POST "https://projects.hola.cloud/v0/apikeys" \
+  -H "Cookie: YOUR_SESSION_COOKIE" \
   -H "Content-Type: application/json" \
   -d '{
     "name": "CI/CD Key",
     "scopes": [
       {
         "projects": ["project-123"],
-        "host_rules": {"my-project.hola.cloud": "{}"}
+        "host_rules": {"*": "{}"}
       }
     ]
   }'
@@ -36,109 +34,86 @@ Expected response:
 
 ```json
 {
+  "id": "apikey-...",
+  "name": "CI/CD Key",
   "key": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
   "secret": "f0e1d2c3-b4a5-6789-0fed-cba987654321",
-  "name": "CI/CD Key",
-  "scopes": [
-    {
-      "projects": ["project-123"],
-      "host_rules": {"my-project.hola.cloud": "{}"}
-    }
-  ]
+  "secret_id": "apisecret-...",
+  "secrets": [...],
+  "owner_id": "user-1234",
+  "scopes": [{"projects": ["project-123"], "host_rules": {"*": "{}"}}],
+  "create_timestamp": 1766224800000000000
 }
 ```
 
-## Key Structure
-
-- **Api-Key**: UUID v4, acts as the public identifier for the key. Sent in the `Api-Key` header.
-- **Api-Secret**: UUID v4, acts as the secret. Sent in the `Api-Secret` header. Stored as a bcrypt hash — HolaCloud cannot recover it if lost.
-
-## Scoping
-
-API keys can be restricted to:
-
-| Scope | Field | Example |
-|-------|-------|---------|
-| Projects | `projects` | `["project-123"]` |
-| Host rules | `host_rules` | `{"my-project.hola.cloud": "{}"}` |
-
-Path and HTTP method scopes are not part of the current API key model.
+| Error | Cause |
+|---|---|
+| `400 ProjectRequired` | The scopes do not name exactly one project |
+| `403 Forbidden` | The project does not belong to the authenticated user |
 
 ## Using an API Key
 
-Once you have an Api-Key and Api-Secret, include them in all requests:
+Send the Api-Key and Api-Secret headers to any platform host:
 
 ```bash
-curl "https://my-project.hola.cloud/api/v0/lambdas" \
-  -H "Api-Key: a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "Api-Secret: f0e1d2c3-b4a5-6789-0fed-cba987654321"
+curl "https://files.hola.cloud/v1/buckets" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
+
+The `hola` CLI reads them from `HOLA_API_KEY` and `HOLA_API_SECRET`, or stores them with `hola login`.
 
 ## Listing API Keys
 
 ```bash
-curl "https://api.hola.cloud/v0/apikeys" \
-  -H "X-Glue-Authentication: {\"user\":{\"id\":\"user-1234\"}}"
+curl "https://projects.hola.cloud/v0/apikeys" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
 ```
 
-```json
-{
-  "api_keys": [
-    {
-      "key": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-      "name": "CI/CD Key",
-      "scopes": [{ "projects": ["project-123"], "host_rules": {"my-project.hola.cloud": "{}"} }]
-    }
-  ]
-}
+The response is the list of your keys. Secrets are never returned in listings — they are only shown once, at creation.
+
+## Rotating a Secret
+
+A key can have several secrets, so you can rotate without downtime:
+
+```bash
+# Step 1: Create a new secret for the key
+curl -X POST "https://projects.hola.cloud/v0/apikeys/APIKEY_ID/secrets" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
+
+# Step 2: Update your applications with the new Api-Secret
+
+# Step 3: Delete the old secret
+curl -X DELETE "https://projects.hola.cloud/v0/apikeys/APIKEY_ID/secrets/OLD_SECRET_ID" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
 ```
 
-Note: The `api_secret` is never returned in listing responses — it is only shown once at creation.
+A secret that was never used can be deleted at any time. A used secret can only be deleted once a newer secret has been used, so you cannot lock out an application that has not moved to the new secret yet.
 
 ## Revoking an API Key
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v0/apikeys/a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "X-Glue-Authentication: {\"user\":{\"id\":\"user-1234\"}}"
+curl -X DELETE "https://projects.hola.cloud/v0/apikeys/APIKEY_ID" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
 ```
 
-A successful revocation returns `200 OK`. The key is immediately invalidated. Any subsequent requests using it will receive `401 Unauthorized`.
-
-## Rotating an API Key
-
-To rotate a key, create a new key pair with the same scopes, update your applications to use the new key, then revoke the old key.
-
-```bash
-# Step 1: Create a new key
-curl -X POST "https://api.hola.cloud/v0/apikeys" \
-  -H "X-Glue-Authentication: {\"user\":{\"id\":\"user-1234\"}}" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Rotated key","scopes":[{"projects":["project-123"],"host_rules":{"my-project.hola.cloud":"{}"}}]}'
-
-# Step 2: Update your application with the new Api-Key and Api-Secret
-
-# Step 3: Delete the old key
-curl -X DELETE "https://api.hola.cloud/v0/apikeys/OLD_API_KEY" \
-  -H "X-Glue-Authentication: {\"user\":{\"id\":\"user-1234\"}}"
-```
+The key and all its secrets are deleted. Any subsequent requests using it will receive `401 Unauthorized`.
 
 ## How Services Validate Keys
 
-Backend services do not validate API keys directly. Instead, Glue2 performs validation using the `glueauth` package:
+Backend services do not validate API keys. Glue2 does it, once per request:
 
-1. Glue2 extracts the `Api-Key` and `Api-Secret` headers from the request.
-2. It looks up the key record by the Api-Key UUID in InceptionDB.
-3. It compares the provided Api-Secret against the stored bcrypt hash.
-4. It verifies that the request matches the key's project and host rules.
-5. If valid, it injects the JSON `X-Glue-Authentication` header and forwards the request.
-6. If invalid, it returns `401 Unauthorized` with an error message.
+1. Glue2 reads the `Api-Key` and `Api-Secret` headers (or the HTTP Basic credentials for the Run registry).
+2. It looks up the key and compares the secret with the stored hash.
+3. It resolves the key's project.
+4. It forwards the request with a signed `X-Hola-Identity` (kind `apikey`, the key's project).
+5. If the credentials are invalid, it returns `401 Unauthorized`.
 
-The backend service trusts the `X-Glue-Authentication` header and uses it for authorization decisions. It never needs to validate the original API key itself.
+The service verifies the signed identity and acts on its project. See [Projects, API keys and identity](/docs/platform/identity/).
 
 ## Security Recommendations
 
 - **Treat Api-Secret like a password**: Never log it, commit it to version control, or share it in insecure channels.
-- **Use short-lived keys**: Consider rotating keys every 90 days.
-- **Scope restrictively**: Start with the narrowest scopes and expand only as needed.
-- **Monitor usage**: Use the `/v0/stats` endpoint to monitor API key usage patterns.
+- **One key per application and environment**: revoking one does not break the others.
+- **Rotate secrets regularly**: create a new secret, move your applications to it, then delete the old one.
 - **Audit keys regularly**: Delete unused keys to reduce the attack surface.

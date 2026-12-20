@@ -73,6 +73,246 @@
     <lastmod>2026-12-20</lastmod>
   </url>
   <url>
+    <loc>https://hola.cloud/docs/platform/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/plataforma/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/platform/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/docs/platform/identity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/identity/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/identidad/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/identity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/identity/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/plataforma/identidad/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/identity/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/identidad/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/identity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/identity/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/platform/identity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/identity/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/identidad/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/identity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/identity/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/docs/platform/project-logs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/project-logs/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/logs-del-proyecto/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/project-logs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/project-logs/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/plataforma/logs-del-proyecto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/project-logs/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/logs-del-proyecto/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/project-logs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/project-logs/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/platform/project-logs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/project-logs/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/logs-del-proyecto/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/project-logs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/project-logs/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/docs/platform/workload-identity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/workload-identity/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/identidad-de-workloads/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/workload-identity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/workload-identity/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/plataforma/identidad-de-workloads/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/workload-identity/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/identidad-de-workloads/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/workload-identity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/workload-identity/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/platform/workload-identity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/workload-identity/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/identidad-de-workloads/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/workload-identity/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/workload-identity/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/docs/platform/routing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/routing/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/enrutado/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/routing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/routing/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/plataforma/enrutado/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/routing/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/enrutado/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/routing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/routing/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/platform/routing/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/routing/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/enrutado/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/routing/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/routing/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/docs/cli/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/cli/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/cli/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/docs/cli/manifest/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/manifest/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/manifiesto/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/manifest/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/manifest/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/cli/manifiesto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/manifest/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/manifiesto/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/manifest/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/manifest/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/cli/manifest/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/manifest/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/manifiesto/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/manifest/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/manifest/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/docs/cli/commands/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/commands/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/comandos/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/commands/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/commands/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/cli/comandos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/commands/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/comandos/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/commands/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/commands/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/cli/commands/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/commands/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/comandos/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/commands/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/commands/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/docs/cli/local-cloud/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/local-cloud/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/nube-local/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/local-cloud/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/local-cloud/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/cli/nube-local/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/local-cloud/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/nube-local/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/local-cloud/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/local-cloud/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/cli/local-cloud/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/local-cloud/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/nube-local/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/local-cloud/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/local-cloud/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/docs/cli/ai-agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/agentes-ia/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/ai-agents/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/es/docs/cli/agentes-ia/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/agentes-ia/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/ai-agents/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://hola.cloud/zh/docs/cli/ai-agents/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/agentes-ia/" />
+    <xhtml:link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/ai-agents/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/ai-agents/" />
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
     <loc>https://hola.cloud/docs/inceptiondb/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://hola.cloud/docs/inceptiondb/" />
     <xhtml:link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/inceptiondb/" />

@@ -88,5 +88,5 @@ curl "https://api.hola.cloud/ongoing"
 
 ## Siguientes Pasos
 
-- Aprende a actualizar código y campos de ruta en [Manejando Funciones Lambda](../2_managing-functions/manejando-funciones_es.md).
-- Explora rutas públicas de ejecución, mux, `/me` y `/openapi` en [Invocando Funciones Lambda](../3_invoking-functions/invocando-funciones_es.md).
+- Aprende a actualizar código y campos de ruta en [Manejando Funciones Lambda](../manejando-funciones/).
+- Explora rutas públicas de ejecución, mux, `/me` y `/openapi` en [Invocando Funciones Lambda](../invocando-funciones/).

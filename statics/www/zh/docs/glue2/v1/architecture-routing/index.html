@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/zh/docs/platform/">平台概览</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a></div>
+<div class="item"><a href="/zh/docs/platform/project-logs/">项目日志</a></div>
+<div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
+<div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
+</div>
+<div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
+<div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
+<div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
+<div class="item"><a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a></div>
+</div>
+<div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/inceptiondb/v1/getting-started/">快速开始</a></div>
 <div class="item"><a href="/zh/docs/inceptiondb/v1/managing-collections/">集合</a></div>
@@ -333,10 +347,9 @@
     <div class="document">
     <h1>架构与路由</h1>
 <p>Glue2 是位于所有 HolaCloud 服务前面的中央反向代理。所有传入流量——无论是来自浏览器用户、API 客户端还是内部服务——在到达目的地之前都经过 Glue2。</p>
-<p><img src="img/glue2-architecture.png" alt="Glue2 架构图"/></p>
 <h2 id="%E5%8F%8D%E5%90%91%E4%BB%A3%E7%90%86">反向代理</h2>
-<p>Glue2 作为第 7 层反向代理运行。它终止 TLS 连接，检查每个请求，验证调用者身份，然后将请求转发到相应的后端服务。没有外部流量直接到达 HolaCloud 服务；Glue2 是唯一的入口点。</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>客户端 ──▶ Glue2（身份验证检查）──▶ 后端服务
+<p>Glue2 作为第 7 层反向代理运行。它终止 TLS 连接，检查每个请求，验证调用方身份，然后将请求转发到相应的后端服务。没有外部流量直接到达 HolaCloud 服务；Glue2 是唯一的入口点。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>Client ──▶ Glue2 (auth check) ──▶ Backend Service
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>              │
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>              ├──▶ InceptionDB
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>              ├──▶ Lambda
@@ -347,51 +360,58 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9">9</a></span><span>              └──▶ Logs
 </span></span></code></pre>
 <h2 id="%E5%9F%BA%E4%BA%8E%E8%99%9A%E6%8B%9F%E4%B8%BB%E6%9C%BA%E7%9A%84%E8%B7%AF%E7%94%B1">基于虚拟主机的路由</h2>
-<p>Glue2 根据 <code>Host</code> 标头路由请求。每个 HolaCloud 项目被分配一个唯一的子域名（<code>&lt;项目&gt;.hola.cloud</code>），Glue2 将该子域名映射到项目的后端服务。</p>
-<p>内置平台服务使用保留子域名：</p>
+<p>Glue2 根据 <code>Host</code> 标头路由请求。平台服务使用保留的 host：</p>
 <table>
 <thead>
 <tr>
-<th>主机</th>
+<th>Host</th>
 <th>服务</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>inceptiondb.hola.cloud</code></td>
-<td>InceptionDB</td>
-</tr>
-<tr>
-<td><code>api.hola.cloud</code></td>
-<td>公共 API（Lambda、Files、Config 等）</td>
-</tr>
-<tr>
 <td><code>console.hola.cloud</code></td>
 <td>HolaCloud 控制台</td>
 </tr>
 <tr>
-<td><code>auth.hola.cloud</code></td>
-<td>身份验证 / 会话服务</td>
+<td><code>projects.hola.cloud</code></td>
+<td>Projects API（项目、API 密钥、host、router）</td>
 </tr>
 <tr>
-<td><code>logs.hola.cloud</code></td>
+<td><code>inceptiondb.hola.cloud</code></td>
+<td>InceptionDB</td>
+</tr>
+<tr>
+<td><code>lambda.hola.cloud</code></td>
+<td>Lambda 管理 API</td>
+</tr>
+<tr>
+<td><code>files.hola.cloud</code></td>
+<td>Files</td>
+</tr>
+<tr>
+<td><code>instantlogs.hola.cloud</code></td>
 <td>InstantLogs</td>
+</tr>
+<tr>
+<td><code>run.hola.cloud</code></td>
+<td>Run registry 和控制台</td>
 </tr>
 </tbody>
 </table>
-<p>当请求到达 <code>my-project.hola.cloud</code> 时，Glue2 查找具有该别名的项目，解析其主后端服务，并转发请求。</p>
+<p>其他所有 host 都属于某个项目：项目创建时获得的子域名，或为其验证过的自定义域名。每个项目 host 由该项目的 router（<code>lambda</code>、<code>static</code>、<code>container</code> 或 <code>proxy</code>）提供服务，router 可以按路径前缀拆分一个 host。参见<a href="/zh/docs/platform/routing/">路由和静态网站</a>。</p>
 <h2 id="%E4%BB%A3%E7%90%86%E6%B5%81%E7%A8%8B">代理流程</h2>
 <ol>
-<li>客户端向 <code>&lt;项目&gt;.hola.cloud</code> 发送 HTTP 请求。</li>
+<li>客户端向平台 host 或某个项目的 host 发送 HTTP 请求。</li>
 <li>Glue2 终止 TLS 连接并读取 <code>Host</code> 标头。</li>
-<li>Glue2 检查身份验证（会话 cookie、API 密钥或 OAuth 令牌）。如果端点需要身份验证而未提供，则请求被拒绝并返回 <code>401 Unauthorized</code>。</li>
-<li>Glue2 将虚拟主机解析为项目 ID 和后端服务目标。</li>
-<li>Glue2 将身份验证和项目标头注入请求。</li>
+<li>Glue2 对调用方进行身份验证（会话 Cookie、项目 API 密钥或 workload 凭证），并解析出请求所作用的项目。无效的凭证会被拒绝，返回 <code>401</code>。</li>
+<li>对于项目 host，Glue2 按最长匹配路径前缀选择 router。</li>
+<li>Glue2 移除客户端发送的身份标头，并添加其签名身份。</li>
 <li>请求被转发到后端服务。</li>
-<li>后端响应被流式传回客户端，Glue2 记录事务。</li>
+<li>后端响应以流的方式返回给客户端，Glue2 写入项目的访问日志。</li>
 </ol>
-<h2 id="%E6%B3%A8%E5%85%A5%E7%9A%84%E6%A0%87%E5%A4%B4">注入的标头</h2>
-<p>转发到后端时，Glue2 注入：</p>
+<h2 id="%E8%BD%AC%E5%8F%91%E7%9A%84%E6%A0%87%E5%A4%B4">转发的标头</h2>
+<p>转发到后端时，Glue2 会设置：</p>
 <table>
 <thead>
 <tr>
@@ -401,16 +421,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>X-Glue-Authentication</code></td>
-<td>纯 JSON 身份验证上下文</td>
+<td><code>X-Hola-Identity</code></td>
+<td>使用 Ed25519 签名的调用方身份：项目、类型（<code>user</code>、<code>apikey</code>、<code>workload</code>、<code>service</code>）、用户、角色和请求 ID。有效期 60 秒，且仅对所指向的 host 有效</td>
+</tr>
+<tr>
+<td><code>X-Request-Id</code></td>
+<td>请求 ID，也会出现在身份和访问日志中</td>
 </tr>
 <tr>
 <td><code>X-Holacloud-Project-Id</code></td>
-<td>从虚拟主机派生的项目 UUID</td>
+<td>拥有该路由的项目（Glue2 始终会设置它；客户端发送的值会被移除）</td>
 </tr>
 <tr>
-<td><code>X-Holacloud-Tenant-Project-Id</code></td>
-<td>用于多租户隔离的租户范围项目 ID</td>
+<td><code>X-Holacloud-Service</code></td>
+<td>对于 <code>container</code> router，处理该请求的 Run 服务</td>
 </tr>
 <tr>
 <td><code>X-Forwarded-For</code></td>
@@ -422,16 +446,12 @@
 </tr>
 </tbody>
 </table>
-<p>后端服务使用这些标头识别调用者并执行授权。<code>X-Glue-Authentication</code> 是纯 JSON。</p>
+<p>服务使用 Glue2 的公钥（<code>https://glue2.hola.cloud/.well-known/hola-identity-keys</code>）验证 <code>X-Hola-Identity</code>，不信任任何其他身份标头。Workload 凭证的 <code>Authorization</code> 标头永远不会被转发。参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。</p>
 <h2 id="V0%20%E7%AE%A1%E7%90%86%E7%AB%AF%E7%82%B9">V0 管理端点</h2>
-<p>Glue2 在 <code>/v0/</code> 下公开一组管理端点：</p>
+<p>Glue2 在 <code>/v0/</code> 下公开了一组管理端点：</p>
 <h3 id="%E5%88%97%E5%87%BA%E8%99%9A%E6%8B%9F%E4%B8%BB%E6%9C%BA">列出虚拟主机</h3>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/v0/virtualhosts&#34; \
-  -H &#34;Api-Key: 您的_API_KEY&#34; \
-  -H &#34;Api-Secret: 您的_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v0/virtualhosts HTTP/1.1
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/v0/virtualhosts&#34; \</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v0/virtualhosts HTTP/1.1
 Host: api.hola.cloud
-Api-Key: 您的_API_KEY
-Api-Secret: 您的_API_SECRET
 </code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
@@ -446,8 +466,6 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;Api-Key&#34;, &#34;您的_API_KEY&#34;)
-	req.Header.Set(&#34;Api-Secret&#34;, &#34;您的_API_SECRET&#34;)
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -471,10 +489,6 @@ curl_setopt_array($ch, [
     CURLOPT_URL =&gt; &#39;https://api.hola.cloud/v0/virtualhosts&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
-    CURLOPT_HTTPHEADER =&gt; [
-        &#39;Api-Key: 您的_API_KEY&#39;,
-        &#39;Api-Secret: 您的_API_SECRET&#39;,
-    ],
 ]);
 
 $response = curl_exec($ch);
@@ -486,36 +500,22 @@ curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
 import requests
 
-headers = {
-    &#34;Api-Key&#34;: &#34;您的_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;您的_API_SECRET&#34;,
-}
-
 response = requests.request(
     &#34;GET&#34;,
-    &#34;https://api.hola.cloud/v0/virtualhosts&#34;,
-    headers=headers
+    &#34;https://api.hola.cloud/v0/virtualhosts&#34;
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
 const response = await fetch(&#34;https://api.hola.cloud/v0/virtualhosts&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;Api-Key&#34;: &#34;您的_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;您的_API_SECRET&#34;
-  }
+  method: &#34;GET&#34;
 });
 
 console.log(response.status);
 console.log(await response.text());
 </code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://api.hola.cloud/v0/virtualhosts&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;Api-Key&#34;: &#34;您的_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;您的_API_SECRET&#34;
-  }
+  method: &#34;GET&#34;
 });
 
 console.log(response.status);
@@ -531,8 +531,6 @@ public class Main {
         var request = HttpRequest.newBuilder()
             .uri(URI.create(&#34;https://api.hola.cloud/v0/virtualhosts&#34;))
             .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
-            .header(&#34;Api-Key&#34;, &#34;您的_API_KEY&#34;)
-            .header(&#34;Api-Secret&#34;, &#34;您的_API_SECRET&#34;)
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -543,12 +541,8 @@ public class Main {
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>[<span style="color:#2aa198">&#34;my-project.hola.cloud&#34;</span>, <span style="color:#2aa198">&#34;api.my-project.hola.cloud&#34;</span>]
 </span></span></code></pre>
 <h3 id="%E6%B5%81%E9%87%8F%E7%BB%9F%E8%AE%A1">流量统计</h3>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/v0/stats&#34; \
-  -H &#34;Api-Key: 您的_API_KEY&#34; \
-  -H &#34;Api-Secret: 您的_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v0/stats HTTP/1.1
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/v0/stats&#34; \</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v0/stats HTTP/1.1
 Host: api.hola.cloud
-Api-Key: 您的_API_KEY
-Api-Secret: 您的_API_SECRET
 </code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
@@ -563,8 +557,6 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;Api-Key&#34;, &#34;您的_API_KEY&#34;)
-	req.Header.Set(&#34;Api-Secret&#34;, &#34;您的_API_SECRET&#34;)
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -588,10 +580,6 @@ curl_setopt_array($ch, [
     CURLOPT_URL =&gt; &#39;https://api.hola.cloud/v0/stats&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
-    CURLOPT_HTTPHEADER =&gt; [
-        &#39;Api-Key: 您的_API_KEY&#39;,
-        &#39;Api-Secret: 您的_API_SECRET&#39;,
-    ],
 ]);
 
 $response = curl_exec($ch);
@@ -603,36 +591,22 @@ curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
 import requests
 
-headers = {
-    &#34;Api-Key&#34;: &#34;您的_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;您的_API_SECRET&#34;,
-}
-
 response = requests.request(
     &#34;GET&#34;,
-    &#34;https://api.hola.cloud/v0/stats&#34;,
-    headers=headers
+    &#34;https://api.hola.cloud/v0/stats&#34;
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
 const response = await fetch(&#34;https://api.hola.cloud/v0/stats&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;Api-Key&#34;: &#34;您的_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;您的_API_SECRET&#34;
-  }
+  method: &#34;GET&#34;
 });
 
 console.log(response.status);
 console.log(await response.text());
 </code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://api.hola.cloud/v0/stats&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;Api-Key&#34;: &#34;您的_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;您的_API_SECRET&#34;
-  }
+  method: &#34;GET&#34;
 });
 
 console.log(response.status);
@@ -648,8 +622,6 @@ public class Main {
         var request = HttpRequest.newBuilder()
             .uri(URI.create(&#34;https://api.hola.cloud/v0/stats&#34;))
             .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
-            .header(&#34;Api-Key&#34;, &#34;您的_API_KEY&#34;)
-            .header(&#34;Api-Secret&#34;, &#34;您的_API_SECRET&#34;)
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -658,12 +630,8 @@ public class Main {
     }
 }</code></pre></div></div>
 <h3 id="%E5%90%8E%E7%AB%AF%E5%81%A5%E5%BA%B7%E7%8A%B6%E6%80%81">后端健康状态</h3>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/v0/status&#34; \
-  -H &#34;Api-Key: 您的_API_KEY&#34; \
-  -H &#34;Api-Secret: 您的_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v0/status HTTP/1.1
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/v0/status&#34; \</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v0/status HTTP/1.1
 Host: api.hola.cloud
-Api-Key: 您的_API_KEY
-Api-Secret: 您的_API_SECRET
 </code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
@@ -678,8 +646,6 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;Api-Key&#34;, &#34;您的_API_KEY&#34;)
-	req.Header.Set(&#34;Api-Secret&#34;, &#34;您的_API_SECRET&#34;)
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -703,10 +669,6 @@ curl_setopt_array($ch, [
     CURLOPT_URL =&gt; &#39;https://api.hola.cloud/v0/status&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
-    CURLOPT_HTTPHEADER =&gt; [
-        &#39;Api-Key: 您的_API_KEY&#39;,
-        &#39;Api-Secret: 您的_API_SECRET&#39;,
-    ],
 ]);
 
 $response = curl_exec($ch);
@@ -718,36 +680,22 @@ curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
 import requests
 
-headers = {
-    &#34;Api-Key&#34;: &#34;您的_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;您的_API_SECRET&#34;,
-}
-
 response = requests.request(
     &#34;GET&#34;,
-    &#34;https://api.hola.cloud/v0/status&#34;,
-    headers=headers
+    &#34;https://api.hola.cloud/v0/status&#34;
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
 const response = await fetch(&#34;https://api.hola.cloud/v0/status&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;Api-Key&#34;: &#34;您的_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;您的_API_SECRET&#34;
-  }
+  method: &#34;GET&#34;
 });
 
 console.log(response.status);
 console.log(await response.text());
 </code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://api.hola.cloud/v0/status&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;Api-Key&#34;: &#34;您的_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;您的_API_SECRET&#34;
-  }
+  method: &#34;GET&#34;
 });
 
 console.log(response.status);
@@ -763,8 +711,6 @@ public class Main {
         var request = HttpRequest.newBuilder()
             .uri(URI.create(&#34;https://api.hola.cloud/v0/status&#34;))
             .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
-            .header(&#34;Api-Key&#34;, &#34;您的_API_KEY&#34;)
-            .header(&#34;Api-Secret&#34;, &#34;您的_API_SECRET&#34;)
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -772,20 +718,20 @@ public class Main {
         System.out.println(response.body());
     }
 }</code></pre></div></div>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  <span style="color:#268bd2">&#34;backends&#34;</span>: [
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>    {
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>      <span style="color:#268bd2">&#34;name&#34;</span>: <span style="color:#2aa198">&#34;inceptiondb&#34;</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>      <span style="color:#268bd2">&#34;status&#34;</span>: <span style="color:#2aa198">&#34;healthy&#34;</span>,
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>      <span style="color:#268bd2">&#34;latency_ms&#34;</span>: <span style="color:#2aa198">12</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>    }
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>  ]
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9">9</a></span><span>}
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>[
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>    <span style="color:#268bd2">&#34;id&#34;</span>: <span style="color:#2aa198">&#34;project-123&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>    <span style="color:#268bd2">&#34;name&#34;</span>: <span style="color:#2aa198">&#34;My Project&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>    <span style="color:#268bd2">&#34;host&#34;</span>: <span style="color:#2aa198">&#34;my-project.hola.cloud&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>    <span style="color:#268bd2">&#34;status&#34;</span>: <span style="color:#2aa198">200</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>    <span style="color:#268bd2">&#34;statusText&#34;</span>: <span style="color:#2aa198">&#34;200 OK&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>  }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9">9</a></span><span>]
 </span></span></code></pre>
-<h2 id="%E4%B8%8B%E4%B8%80%E6%AD%A5">下一步</h2>
+<h2 id="%E5%90%8E%E7%BB%AD%E6%AD%A5%E9%AA%A4">后续步骤</h2>
 <ul>
-<li>了解身份验证机制，请参阅<a href="../2_authentication/authentication_zh.md">认证</a>。</li>
-<li>了解如何管理 API 密钥，请参阅<a href="../3_api-keys/api-keys_zh.md">管理API密钥</a>。</li>
+<li>在<a href="/zh/docs/glue2/v1/authentication/">身份验证</a>中了解身份验证机制。</li>
+<li>在<a href="/zh/docs/glue2/v1/api-keys/">管理 API 密钥</a>中了解如何管理 API 密钥。</li>
 </ul>
 
 
@@ -819,7 +765,7 @@ public class Main {
 <a href="#%E4%BB%A3%E7%90%86%E6%B5%81%E7%A8%8B">代理流程</a>
 </div>
 <div class="index-h2">
-<a href="#%E6%B3%A8%E5%85%A5%E7%9A%84%E6%A0%87%E5%A4%B4">注入的标头</a>
+<a href="#%E8%BD%AC%E5%8F%91%E7%9A%84%E6%A0%87%E5%A4%B4">转发的标头</a>
 </div>
 <div class="index-h2">
 <a href="#V0%20%E7%AE%A1%E7%90%86%E7%AB%AF%E7%82%B9">V0 管理端点</a>
@@ -834,7 +780,7 @@ public class Main {
 <a href="#%E5%90%8E%E7%AB%AF%E5%81%A5%E5%BA%B7%E7%8A%B6%E6%80%81">后端健康状态</a>
 </div>
 <div class="index-h2">
-<a href="#%E4%B8%8B%E4%B8%80%E6%AD%A5">下一步</a>
+<a href="#%E5%90%8E%E7%BB%AD%E6%AD%A5%E9%AA%A4">后续步骤</a>
 </div>
 </div>
 </div>

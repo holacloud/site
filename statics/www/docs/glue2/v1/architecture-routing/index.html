@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/docs/platform/">Platform overview</a></div>
+<div class="children">
+<div class="item"><a href="/docs/platform/identity/">Projects, API keys and identity</a></div>
+<div class="item"><a href="/docs/platform/project-logs/">Project logs</a></div>
+<div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
+<div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
+</div>
+<div class="item"><a href="/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
+<div class="item"><a href="/docs/cli/commands/">Commands</a></div>
+<div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
+<div class="item"><a href="/docs/cli/ai-agents/">AI agents and MCP</a></div>
+</div>
+<div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/docs/inceptiondb/v1/getting-started/">Getting started</a></div>
 <div class="item"><a href="/docs/inceptiondb/v1/managing-collections/">Collections</a></div>
@@ -333,7 +347,6 @@
     <div class="document">
     <h1>Architecture &amp; Routing</h1>
 <p>Glue2 is the central reverse proxy that sits in front of every HolaCloud service. All incoming traffic — whether from browser users, API clients, or internal services — passes through Glue2 before reaching its destination.</p>
-<p><img src="img/glue2-architecture.png" alt="Glue2 Architecture"/></p>
 <h2 id="Reverse%20Proxy">Reverse Proxy</h2>
 <p>Glue2 operates as a Layer-7 reverse proxy. It terminates TLS, inspects each request, authenticates the caller, and then forwards the request to the appropriate backend service. No external traffic reaches HolaCloud services directly; Glue2 is the single entry point.</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>Client ──▶ Glue2 (auth check) ──▶ Backend Service
@@ -347,8 +360,7 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9">9</a></span><span>              └──▶ Logs
 </span></span></code></pre>
 <h2 id="Virtual%20Host%20Routing">Virtual Host Routing</h2>
-<p>Glue2 routes requests based on the <code>Host</code> header. Each HolaCloud project is assigned a unique subdomain (<code>&lt;project&gt;.hola.cloud</code>), and Glue2 maps that subdomain to the project&#39;s backend service.</p>
-<p>Built-in platform services use reserved subdomains:</p>
+<p>Glue2 routes requests based on the <code>Host</code> header. The platform services have reserved hosts:</p>
 <table>
 <thead>
 <tr>
@@ -358,40 +370,48 @@
 </thead>
 <tbody>
 <tr>
-<td><code>inceptiondb.hola.cloud</code></td>
-<td>InceptionDB</td>
-</tr>
-<tr>
-<td><code>api.hola.cloud</code></td>
-<td>Public API (Lambda, Files, Config, etc.)</td>
-</tr>
-<tr>
 <td><code>console.hola.cloud</code></td>
 <td>HolaCloud Console</td>
 </tr>
 <tr>
-<td><code>auth.hola.cloud</code></td>
-<td>Authentication / Session service</td>
+<td><code>projects.hola.cloud</code></td>
+<td>Projects API (projects, API keys, hosts, routers)</td>
 </tr>
 <tr>
-<td><code>logs.hola.cloud</code></td>
+<td><code>inceptiondb.hola.cloud</code></td>
+<td>InceptionDB</td>
+</tr>
+<tr>
+<td><code>lambda.hola.cloud</code></td>
+<td>Lambda management API</td>
+</tr>
+<tr>
+<td><code>files.hola.cloud</code></td>
+<td>Files</td>
+</tr>
+<tr>
+<td><code>instantlogs.hola.cloud</code></td>
 <td>InstantLogs</td>
+</tr>
+<tr>
+<td><code>run.hola.cloud</code></td>
+<td>Run registry and console</td>
 </tr>
 </tbody>
 </table>
-<p>When a request arrives for <code>my-project.hola.cloud</code>, Glue2 looks up the project with that slug, resolves its primary backend service, and forwards the request.</p>
+<p>Every other host belongs to a project: the subdomain the project receives when it is created, or a custom domain verified for it. Each project host is served by the project&#39;s routers (<code>lambda</code>, <code>static</code>, <code>container</code> or <code>proxy</code>), which can split a host by path prefix. See <a href="/docs/platform/routing/">Routing and static sites</a>.</p>
 <h2 id="The%20Proxy%20Flow">The Proxy Flow</h2>
 <ol>
-<li>Client sends an HTTP request to <code>&lt;project&gt;.hola.cloud</code>.</li>
+<li>Client sends an HTTP request to a platform host or to a host of a project.</li>
 <li>Glue2 terminates the TLS connection and reads the <code>Host</code> header.</li>
-<li>Glue2 checks authentication (session cookie, API key, or OAuth token). If the endpoint requires auth and none is provided, the request is rejected with <code>401 Unauthorized</code>.</li>
-<li>Glue2 resolves the virtual host to a project ID and backend service target.</li>
-<li>Glue2 injects authentication and project headers into the request.</li>
+<li>Glue2 authenticates the caller (session cookie, project API key or workload credential) and resolves the project the request acts on. An invalid credential is rejected with <code>401</code>.</li>
+<li>For a project host, Glue2 picks the router by the longest matching path prefix.</li>
+<li>Glue2 removes the identity headers sent by the client and adds its signed identity.</li>
 <li>The request is forwarded to the backend service.</li>
-<li>The backend response is streamed back to the client, and Glue2 logs the transaction.</li>
+<li>The backend response is streamed back to the client, and Glue2 writes the access log of the project.</li>
 </ol>
-<h2 id="Injected%20Headers">Injected Headers</h2>
-<p>When forwarding to a backend, Glue2 injects:</p>
+<h2 id="Forwarded%20Headers">Forwarded Headers</h2>
+<p>When forwarding to a backend, Glue2 sets:</p>
 <table>
 <thead>
 <tr>
@@ -401,16 +421,20 @@
 </thead>
 <tbody>
 <tr>
-<td><code>X-Glue-Authentication</code></td>
-<td>Plain JSON authentication context</td>
+<td><code>X-Hola-Identity</code></td>
+<td>Ed25519-signed identity of the caller: project, kind (<code>user</code>, <code>apikey</code>, <code>workload</code>, <code>service</code>), user, roles and request id. Valid for 60 seconds, for the addressed host only</td>
+</tr>
+<tr>
+<td><code>X-Request-Id</code></td>
+<td>Request id, also in the identity and in the access log</td>
 </tr>
 <tr>
 <td><code>X-Holacloud-Project-Id</code></td>
-<td>The UUID of the project derived from the virtual host</td>
+<td>The project that owns the route (Glue2 always sets it; client values are removed)</td>
 </tr>
 <tr>
-<td><code>X-Holacloud-Tenant-Project-Id</code></td>
-<td>Tenant-scoped project ID for multi-tenant isolation</td>
+<td><code>X-Holacloud-Service</code></td>
+<td>For <code>container</code> routers, the Run service to serve the request</td>
 </tr>
 <tr>
 <td><code>X-Forwarded-For</code></td>
@@ -422,7 +446,7 @@
 </tr>
 </tbody>
 </table>
-<p>Backend services use these headers to identify the caller and enforce authorization. <code>X-Glue-Authentication</code> is plain JSON.</p>
+<p>Services verify <code>X-Hola-Identity</code> with Glue2&#39;s public keys (<code>https://glue2.hola.cloud/.well-known/hola-identity-keys</code>) and trust no other identity header. The <code>Authorization</code> header of workload credentials is never forwarded. See <a href="/docs/platform/identity/">Projects, API keys and identity</a>.</p>
 <h2 id="V0%20Admin%20Endpoints">V0 Admin Endpoints</h2>
 <p>Glue2 exposes a set of admin endpoints under <code>/v0/</code>:</p>
 <h3 id="List%20Virtual%20Hosts">List Virtual Hosts</h3>
@@ -706,8 +730,8 @@ public class Main {
 </span></span></code></pre>
 <h2 id="Next%20Steps">Next Steps</h2>
 <ul>
-<li>Learn about authentication mechanisms in <a href="../2_authentication/authentication_en.md">Authentication</a>.</li>
-<li>Learn how to manage API keys in <a href="../3_api-keys/api-keys_en.md">Managing API Keys</a>.</li>
+<li>Learn about authentication mechanisms in <a href="/docs/glue2/v1/authentication/">Authentication</a>.</li>
+<li>Learn how to manage API keys in <a href="/docs/glue2/v1/api-keys/">Managing API Keys</a>.</li>
 </ul>
 
 
@@ -741,7 +765,7 @@ public class Main {
 <a href="#The%20Proxy%20Flow">The Proxy Flow</a>
 </div>
 <div class="index-h2">
-<a href="#Injected%20Headers">Injected Headers</a>
+<a href="#Forwarded%20Headers">Forwarded Headers</a>
 </div>
 <div class="index-h2">
 <a href="#V0%20Admin%20Endpoints">V0 Admin Endpoints</a>

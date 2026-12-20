@@ -143,5 +143,5 @@ Expected response:
 
 ## Next Steps
 
-- Learn how to manage schedulers, including updates and monitoring, in [Managing Schedulers](../2_managing-schedulers/managing-schedulers_en.md).
-- Dive deeper into the task lifecycle — including lease extension, reschedule, and SSE streaming — in [Task Lifecycle](../3_task-lifecycle/task-lifecycle_en.md).
+- Learn how to manage schedulers, including updates and monitoring, in [Managing Schedulers](../managing-schedulers/).
+- Dive deeper into the task lifecycle — including lease extension, reschedule, and SSE streaming — in [Task Lifecycle](../task-lifecycle/).

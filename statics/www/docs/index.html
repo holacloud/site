@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/docs/platform/">Platform overview</a></div>
+<div class="children">
+<div class="item"><a href="/docs/platform/identity/">Projects, API keys and identity</a></div>
+<div class="item"><a href="/docs/platform/project-logs/">Project logs</a></div>
+<div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
+<div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
+</div>
+<div class="item"><a href="/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
+<div class="item"><a href="/docs/cli/commands/">Commands</a></div>
+<div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
+<div class="item"><a href="/docs/cli/ai-agents/">AI agents and MCP</a></div>
+</div>
+<div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/docs/inceptiondb/v2/getting-started/">Getting started</a></div>
 <div class="item"><a href="/docs/inceptiondb/v2/managing-collections/">Collections</a></div>
@@ -334,8 +348,21 @@
     <h1>Documentation</h1>
 <p>Welcome to the HolaCloud documentation. Here you will find guides and API references for the services in the platform.</p>
 <h2 id="Getting%20Started">Getting Started</h2>
-<p>If you are new to HolaCloud, start with the <a href="/docs/console/">Console</a> and the individual service guides. Some services are still evolving, so the API reference should be read together with the current implementation-backed notes.</p>
-<p>Each service below has its own getting-started guide, conceptual documentation, and API reference with endpoint details, request examples, and error codes.</p>
+<p>If you are new to HolaCloud, start with the <a href="/docs/platform/">Platform overview</a>: every resource belongs to a project, one project API key works with every service, and Glue routes the hosts of your project to your lambdas, static sites and containers. Then use the <a href="/docs/cli/">hola CLI</a> to describe your project in a <code>hola.yaml</code> file and deploy it with one command.</p>
+<p>Each service below has its own getting-started guide, conceptual documentation, and API reference with endpoint details, request examples, and error codes. Some services are still evolving, so the API reference should be read together with the current implementation-backed notes.</p>
+<h2 id="Platform">Platform</h2>
+<h3 id="a"><a href="/docs/platform/">Platform overview</a></h3>
+<p>Projects, credentials, the signed identity, uniform errors and the hosts of the services.</p>
+<h3 id="a"><a href="/docs/platform/identity/">Projects, API keys and identity</a></h3>
+<p>Project API keys, sessions, the identity that Glue signs for every request, and who owns each resource.</p>
+<h3 id="a"><a href="/docs/platform/project-logs/">Project logs</a></h3>
+<p>The logger of every project, with the logs of lambdas, containers and Glue&#39;s access log.</p>
+<h3 id="a"><a href="/docs/platform/workload-identity/">Workload identity</a></h3>
+<p>How lambdas (<code>hola.fetch</code>) and containers (<code>HOLA_TOKEN_URL</code>) call the platform without API keys.</p>
+<h3 id="a"><a href="/docs/platform/routing/">Routing and static sites</a></h3>
+<p>Routers with path prefixes, static websites from a bucket, container routers and the Projects API with API keys.</p>
+<h3 id="a"><a href="/docs/cli/">hola CLI</a></h3>
+<p>Projects as code: the <code>hola.yaml</code> manifest, <code>plan</code>/<code>deploy</code>, logs, a local cloud with <code>hola dev</code> and an MCP server for AI agents.</p>
 <h2 id="Services">Services</h2>
 <h3 id="a"><a href="/docs/inceptiondb/">InceptionDB</a></h3>
 <p>NoSQL document database. Store and query JSON documents with dynamic schema, collections, and indexes. Ideal for applications that need flexible data models.</p>
@@ -346,7 +373,7 @@
 <h3 id="a"><a href="/docs/config/">Config</a></h3>
 <p>Configuration API. Store and update user-scoped JSON configuration entries.</p>
 <h3 id="a"><a href="/docs/logs/">InstantLogs</a></h3>
-<p>Real-time log ingestion and streaming. Collect raw or framed logs, filter with regular expressions, and stream events.</p>
+<p>Real-time log ingestion and streaming. Every project has its own logger; collect raw or framed logs, filter with regular expressions, and stream events.</p>
 <h3 id="a"><a href="/docs/queues/">Tailon</a></h3>
 <p>Message queue API. Create queues, write JSON messages, and read newline-delimited JSON from named queues.</p>
 <h3 id="a"><a href="/docs/scheduler/">Scheduler</a></h3>
@@ -356,11 +383,11 @@
 <h3 id="a"><a href="/docs/console/">Console</a></h3>
 <p>Web-based console surface for HolaCloud services, including the current fake API endpoints used by the UI.</p>
 <h3 id="a"><a href="/docs/glue2/">Glue2</a></h3>
-<p>Host-based gateway and service glue layer with virtual hosts, authentication context injection, status, and traffic stats.</p>
+<p>The gateway in front of every service: authenticates each request once (sessions, project API keys, workload credentials), signs the caller identity, routes hosts and paths, and writes the access log of each project.</p>
 <h3 id="a"><a href="/docs/holamail/">Holamail</a></h3>
 <p>Basic SMTP test server. Accepts and logs SMTP messages for testing and development.</p>
 <h3 id="a"><a href="/docs/run/">Run</a></h3>
-<p>Container runtime controls with a built-in push-oriented Docker registry subset. Start, stop, and roll back repository runtimes.</p>
+<p>Docker containers: a push to the project registry deploys, and the container is served by a <code>container</code> router. Start, stop, and roll back repository runtimes.</p>
 <h2 id="API%20Reference">API Reference</h2>
 <p>Each service includes an API reference section with:</p>
 <ul>
@@ -395,6 +422,27 @@
 </div>
 <div class="index"><div class="index-h2">
 <a href="#Getting%20Started">Getting Started</a>
+</div>
+<div class="index-h2">
+<a href="#Platform">Platform</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
+</div>
+<div class="index-h3">
+<a href="#a">a</a>
 </div>
 <div class="index-h2">
 <a href="#Services">Services</a>

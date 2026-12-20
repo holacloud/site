@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/docs/platform/">Platform overview</a></div>
+<div class="children">
+<div class="item"><a href="/docs/platform/identity/">Projects, API keys and identity</a></div>
+<div class="item"><a href="/docs/platform/project-logs/">Project logs</a></div>
+<div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
+<div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
+</div>
+<div class="item"><a href="/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
+<div class="item"><a href="/docs/cli/commands/">Commands</a></div>
+<div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
+<div class="item"><a href="/docs/cli/ai-agents/">AI agents and MCP</a></div>
+</div>
+<div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/docs/inceptiondb/v2/getting-started/">Getting started</a></div>
 <div class="item"><a href="/docs/inceptiondb/v2/managing-collections/">Collections</a></div>
@@ -332,7 +346,7 @@
     <div class="breadcrumb"><a class="item" href="/docs/">Documentation</a><span class="arrow">→</span><a class="item selected" href="/docs/lambda/">Lambda</a></div>
     <div class="document">
     <h1>Lambda</h1>
-<p>HolaCloud Lambda lets you publish small HTTP handlers that run inside HolaCloud. A lambda stores its source code, route metadata, owner, and project association, then responds through the Lambda API or public run routes.</p>
+<p>HolaCloud Lambda lets you publish small HTTP handlers that run inside HolaCloud. A lambda belongs to a project and stores its source code and route metadata. The project&#39;s hosts serve it through <code>lambda</code> routers, and it can be managed through the Lambda API at <code>lambda.hola.cloud</code>.</p>
 <h2 id="Key%20Features">Key Features</h2>
 <h3 id="Supported%20Languages">Supported Languages</h3>
 <p>Lambda accepts these <code>language</code> values: <code>javascript</code>, <code>static-html</code>, <code>static-css</code>, and <code>static-js</code>.</p>
@@ -349,6 +363,24 @@
 </ul>
 <h2 id="Lambda%20Fields">Lambda Fields</h2>
 <p>Lambda records use these fields: <code>id</code>, <code>created_timestamp</code>, <code>owner</code>, <code>project_id</code>, <code>name</code>, <code>language</code>, <code>code</code>, <code>method</code>, and <code>path</code>.</p>
+<h2 id="Projects%20and%20Permissions">Projects and Permissions</h2>
+<p>A lambda belongs to the project of the identity that created it (<code>project_id</code>). Any identity of the project (a member&#39;s session or a project API key) can read and run it; creating, modifying and deleting lambdas needs the owner role (today every member is an owner). Lambdas created before projects are only available to their <code>owner</code>, with a user session. See <a href="/docs/platform/identity/">Projects, API keys and identity</a>.</p>
+<h2 id="Runtime">Runtime</h2>
+<p>A JavaScript lambda reads the request and writes the response with functions of the runtime:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> input <span style="color:#719e07">=</span> JSON.parse(body() <span style="color:#719e07">||</span> <span style="color:#2aa198">&#34;{}&#34;</span>);          <span style="color:#586e75">// request body
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#586e75"></span><span style="color:#268bd2">var</span> id <span style="color:#719e07">=</span> param(<span style="color:#2aa198">&#34;id&#34;</span>);                             <span style="color:#586e75">// path parameter {id}
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span><span style="color:#586e75"></span><span style="color:#268bd2">var</span> who <span style="color:#719e07">=</span> auth();                                 <span style="color:#586e75">// verified caller, or null
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span><span style="color:#586e75"></span>console.log(<span style="color:#2aa198">&#34;request &#34;</span> <span style="color:#719e07">+</span> requestId());            <span style="color:#586e75">// goes to the project logs
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span><span style="color:#586e75"></span>setHeader(<span style="color:#2aa198">&#34;Content-Type&#34;</span>, <span style="color:#2aa198">&#34;application/json&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>writeStatus(<span style="color:#2aa198">201</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>write(JSON.stringify({ ok<span style="color:#719e07">:</span> <span style="color:#cb4b16">true</span>, id<span style="color:#719e07">:</span> id, user<span style="color:#719e07">:</span> who <span style="color:#719e07">&amp;&amp;</span> who.user <span style="color:#719e07">&amp;&amp;</span> who.user.id }));
+</span></span></code></pre>
+<ul>
+<li><code>auth()</code> returns the identity verified by Glue (<code>user</code>, <code>kind</code>, <code>subject</code>, <code>project</code>, <code>roles</code>, <code>request_id</code>...) or <code>null</code>.</li>
+<li><code>console.log/info/warn/error/debug</code>, uncaught exceptions, timeouts and compilation errors go to the <a href="/docs/platform/project-logs/">project logs</a> with <code>source: lambda</code>.</li>
+<li><code>hola.fetch(service, path, options)</code> calls the platform services (InceptionDB, Files...) as the lambda&#39;s project, without API keys; <code>hola.url(service)</code> and <code>hola.token()</code> give the URL and the credential. See <a href="/docs/platform/workload-identity/">Workload identity</a>.</li>
+</ul>
+<p>To deploy lambdas together with a static website, databases and routes, use the <a href="/docs/cli/">hola CLI</a>.</p>
 
 
     <div id="comments-section">
@@ -388,6 +420,12 @@
 </div>
 <div class="index-h2">
 <a href="#Lambda%20Fields">Lambda Fields</a>
+</div>
+<div class="index-h2">
+<a href="#Projects%20and%20Permissions">Projects and Permissions</a>
+</div>
+<div class="index-h2">
+<a href="#Runtime">Runtime</a>
 </div>
 </div>
 </div>

@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/docs/platform/">Platform overview</a></div>
+<div class="children">
+<div class="item"><a href="/docs/platform/identity/">Projects, API keys and identity</a></div>
+<div class="item"><a href="/docs/platform/project-logs/">Project logs</a></div>
+<div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
+<div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
+</div>
+<div class="item"><a href="/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/docs/cli/manifest/">The hola.yaml manifest</a></div>
+<div class="item"><a href="/docs/cli/commands/">Commands</a></div>
+<div class="item"><a href="/docs/cli/local-cloud/">Local cloud: hola dev</a></div>
+<div class="item"><a href="/docs/cli/ai-agents/">AI agents and MCP</a></div>
+</div>
+<div class="item"><a href="/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/docs/inceptiondb/v2/getting-started/">Getting started</a></div>
 <div class="item"><a href="/docs/inceptiondb/v2/managing-collections/">Collections</a></div>
@@ -332,191 +346,16 @@
     
     <div class="document">
     <h1>Authentication</h1>
-<p>Glue2 supports three authentication mechanisms: <strong>API Keys</strong>, <strong>Sessions</strong>, and <strong>OAuth 2.0</strong>. Each endpoint can be configured to require authentication (<code>Require</code>) or make it optional (<code>Optional</code>). Unauthenticated requests to <code>Require</code> endpoints receive a <code>401 Unauthorized</code> response.</p>
-<h2 id="API%20Keys">API Keys</h2>
-<p>API keys provide machine-to-machine authentication. Each key is a two-part credential consisting of an <strong>Api-Key</strong> (public identifier) and an <strong>Api-Secret</strong> (private secret). The secret is stored as a bcrypt hash and cannot be retrieved after creation.</p>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X POST &#34;https://api.hola.cloud/api/v0/lambdas&#34; \
-  -H &#34;Api-Key: YOUR_API_KEY&#34; \
-  -H &#34;Api-Secret: YOUR_API_SECRET&#34; \
-  -H &#34;Content-Type: application/json&#34; \
-  -d &#39;{&#34;name&#34;: &#34;my-function&#34;, &#34;runtime&#34;: &#34;js&#34;, &#34;code&#34;: &#34;...&#34;}&#39;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>POST /api/v0/lambdas HTTP/1.1
-Host: api.hola.cloud
-Api-Key: YOUR_API_KEY
-Api-Secret: YOUR_API_SECRET
-Content-Type: application/json
-
-{&#34;name&#34;: &#34;my-function&#34;, &#34;runtime&#34;: &#34;js&#34;, &#34;code&#34;: &#34;...&#34;}</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
-package main
-
-import (
-	&#34;fmt&#34;
-	&#34;io&#34;
-	&#34;net/http&#34;
-	&#34;encoding/json&#34;
-	&#34;strings&#34;
-)
-
-func main() {
-	payload := map[string]any{&#34;code&#34;: &#34;...&#34;, &#34;name&#34;: &#34;my-function&#34;, &#34;runtime&#34;: &#34;js&#34;}
-	bodyBytes, err := json.Marshal(payload)
-	if err != nil {
-		panic(err)
-	}
-	body := string(bodyBytes)
-
-	req, err := http.NewRequest(&#34;POST&#34;, &#34;https://api.hola.cloud/api/v0/lambdas&#34;, strings.NewReader(body))
-	if err != nil {
-		panic(err)
-	}
-	req.Header.Set(&#34;Api-Key&#34;, &#34;YOUR_API_KEY&#34;)
-	req.Header.Set(&#34;Api-Secret&#34;, &#34;YOUR_API_SECRET&#34;)
-	req.Header.Set(&#34;Content-Type&#34;, &#34;application/json&#34;)
-
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-
-	responseBody, err := io.ReadAll(resp.Body)
-	if err != nil {
-		panic(err)
-	}
-	fmt.Println(resp.Status)
-	fmt.Println(string(responseBody))
-}
-</code></pre></div><div class="http-request-panel" data-http-panel="php" role="tabpanel"><pre><code>&lt;?php
-// PHP 8+ with the curl extension. Save as example.php and run: php example.php
-
-$payload = [&#39;code&#39; =&gt; &#39;...&#39;, &#39;name&#39; =&gt; &#39;my-function&#39;, &#39;runtime&#39; =&gt; &#39;js&#39;];
-$body = json_encode($payload);
-
-$ch = curl_init();
-
-curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://api.hola.cloud/api/v0/lambdas&#39;,
-    CURLOPT_RETURNTRANSFER =&gt; true,
-    CURLOPT_CUSTOMREQUEST =&gt; &#39;POST&#39;,
-    CURLOPT_POSTFIELDS =&gt; $body,
-    CURLOPT_HTTPHEADER =&gt; [
-        &#39;Api-Key: YOUR_API_KEY&#39;,
-        &#39;Api-Secret: YOUR_API_SECRET&#39;,
-        &#39;Content-Type: application/json&#39;,
-    ],
-]);
-
-$response = curl_exec($ch);
-if ($response === false) {
-    throw new Exception(curl_error($ch));
-}
-echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
-curl_close($ch);
-</code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
-import requests
-
-headers = {
-    &#34;Api-Key&#34;: &#34;YOUR_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;YOUR_API_SECRET&#34;,
-    &#34;Content-Type&#34;: &#34;application/json&#34;,
-}
-
-payload = {&#34;code&#34;: &#34;...&#34;, &#34;name&#34;: &#34;my-function&#34;, &#34;runtime&#34;: &#34;js&#34;}
-
-response = requests.request(
-    &#34;POST&#34;,
-    &#34;https://api.hola.cloud/api/v0/lambdas&#34;,
-    headers=headers,
-    json=payload
-)
-
-print(response.status_code)
-print(response.text)
-</code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const payload = {&#34;code&#34;: &#34;...&#34;, &#34;name&#34;: &#34;my-function&#34;, &#34;runtime&#34;: &#34;js&#34;};
-
-const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas&#34;, {
-  method: &#34;POST&#34;,
-  headers: {
-    &#34;Api-Key&#34;: &#34;YOUR_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;YOUR_API_SECRET&#34;,
-    &#34;Content-Type&#34;: &#34;application/json&#34;
-  },
-  body: JSON.stringify(payload)
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const payload = {&#34;code&#34;: &#34;...&#34;, &#34;name&#34;: &#34;my-function&#34;, &#34;runtime&#34;: &#34;js&#34;};
-
-const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas&#34;, {
-  method: &#34;POST&#34;,
-  headers: {
-    &#34;Api-Key&#34;: &#34;YOUR_API_KEY&#34;,
-    &#34;Api-Secret&#34;: &#34;YOUR_API_SECRET&#34;,
-    &#34;Content-Type&#34;: &#34;application/json&#34;
-  },
-  body: JSON.stringify(payload)
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="java" role="tabpanel"><pre><code>// Java 17+, standard library only. Save as Main.java and run: java Main.java
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-
-public class Main {
-    public static void main(String[] args) throws Exception {
-        var body = &#34;&#34;&#34;
-{&#34;name&#34;: &#34;my-function&#34;, &#34;runtime&#34;: &#34;js&#34;, &#34;code&#34;: &#34;...&#34;}
-&#34;&#34;&#34;;
-
-        var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://api.hola.cloud/api/v0/lambdas&#34;))
-            .method(&#34;POST&#34;, HttpRequest.BodyPublishers.ofString(body))
-            .header(&#34;Api-Key&#34;, &#34;YOUR_API_KEY&#34;)
-            .header(&#34;Api-Secret&#34;, &#34;YOUR_API_SECRET&#34;)
-            .header(&#34;Content-Type&#34;, &#34;application/json&#34;)
-            .build();
-
-        var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-        System.out.println(response.statusCode());
-        System.out.println(response.body());
-    }
-}</code></pre></div></div>
-<p>API keys can be scoped to specific projects and host rules:</p>
-<ul>
-<li><strong>Projects</strong>: Key is valid only for the configured project scope.</li>
-<li><strong>Host rules</strong>: Restrict to configured virtual hosts and optional host metadata.</li>
-</ul>
-<p>Path and HTTP method scopes are not part of the current API key model.</p>
-<h3 id="Optional%20vs%20Required%20Auth">Optional vs Required Auth</h3>
-<ul>
-<li><strong>Require</strong>: The endpoint rejects unauthenticated requests with <code>401</code>.</li>
-<li><strong>Optional</strong>: The endpoint accepts both authenticated and anonymous requests. Authenticated requests receive injected headers; anonymous requests pass through without them.</li>
-</ul>
-<p>When a valid API key is provided, Glue2 injects the <code>X-Glue-Authentication</code> header into the proxied request as JSON, allowing the backend to identify the caller.</p>
-<h2 id="Sessions">Sessions</h2>
-<p>Session-based authentication is used by browser users of the HolaCloud Console. When a user logs in through <code>auth.hola.cloud</code>, the authentication service creates a session stored in InceptionDB. The session ID is returned as an HTTP-only, Secure, SameSite cookie.</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75"># Sessions are managed automatically by the browser.</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#586e75"># For API access, use API keys or OAuth tokens instead.</span>
-</span></span></code></pre>
-<p>Session cookies are automatically attached to requests to HolaCloud subdomains. Glue2 reads the cookie, looks up the session in InceptionDB, and validates it before forwarding the request.</p>
-<h2 id="OAuth%202.0%20%2F%20Google%20Auth">OAuth 2.0 / Google Auth</h2>
-<p>Console users can authenticate via Google OAuth 2.0. The flow works as follows:</p>
-<ol>
-<li>User clicks &#34;Sign in with Google&#34; on the Console login page.</li>
-<li>Browser redirects to Google&#39;s authorization endpoint.</li>
-<li>User grants permission and Google redirects back with an authorization code.</li>
-<li>The Console exchanges the code for an access token and ID token.</li>
-<li>The ID token is sent to Glue2, which validates it and creates a session.</li>
-</ol>
-<p>OAuth bearer tokens can be used directly for API calls:</p>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://api.hola.cloud/api/v0/lambdas&#34; \
-  -H &#34;Authorization: Bearer YOUR_OAUTH_TOKEN&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /api/v0/lambdas HTTP/1.1
-Host: api.hola.cloud
-Authorization: Bearer YOUR_OAUTH_TOKEN
+<p>Glue2 authenticates every request once, before it reaches any service. It supports three kinds of credentials: <strong>project API keys</strong>, <strong>sessions</strong> and <strong>workload credentials</strong>. The result is a signed identity that the services verify; they never see the credentials themselves.</p>
+<h2 id="Project%20API%20Keys">Project API Keys</h2>
+<p>API keys provide machine-to-machine authentication. Each key is a two-part credential consisting of an <strong>Api-Key</strong> (public identifier) and an <strong>Api-Secret</strong> (private secret). The secret is stored hashed and cannot be retrieved after creation.</p>
+<p>Every API key belongs to exactly one project and acts only on it. The same key works with every platform service:</p>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://lambda.hola.cloud/api/v0/lambdas&#34; \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /api/v0/lambdas HTTP/1.1
+Host: lambda.hola.cloud
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
 </code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
@@ -524,14 +363,16 @@ import (
 	&#34;fmt&#34;
 	&#34;io&#34;
 	&#34;net/http&#34;
+	&#34;os&#34;
 )
 
 func main() {
-	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://api.hola.cloud/api/v0/lambdas&#34;, nil)
+	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://lambda.hola.cloud/api/v0/lambdas&#34;, nil)
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;Authorization&#34;, &#34;Bearer YOUR_OAUTH_TOKEN&#34;)
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -552,11 +393,12 @@ func main() {
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://api.hola.cloud/api/v0/lambdas&#39;,
+    CURLOPT_URL =&gt; &#39;https://lambda.hola.cloud/api/v0/lambdas&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;Authorization: Bearer YOUR_OAUTH_TOKEN&#39;,
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
     ],
 ]);
 
@@ -567,34 +409,28 @@ if ($response === false) {
 echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
 curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
 import requests
 
 headers = {
-    &#34;Authorization&#34;: &#34;Bearer YOUR_OAUTH_TOKEN&#34;,
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
 }
 
 response = requests.request(
     &#34;GET&#34;,
-    &#34;https://api.hola.cloud/api/v0/lambdas&#34;,
+    &#34;https://lambda.hola.cloud/api/v0/lambdas&#34;,
     headers=headers
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas&#34;, {
+const response = await fetch(&#34;https://lambda.hola.cloud/api/v0/lambdas&#34;, {
   method: &#34;GET&#34;,
   headers: {
-    &#34;Authorization&#34;: &#34;Bearer YOUR_OAUTH_TOKEN&#34;
-  }
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const response = await fetch(&#34;https://api.hola.cloud/api/v0/lambdas&#34;, {
-  method: &#34;GET&#34;,
-  headers: {
-    &#34;Authorization&#34;: &#34;Bearer YOUR_OAUTH_TOKEN&#34;
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET
   }
 });
 
@@ -609,9 +445,10 @@ import java.net.http.HttpResponse;
 public class Main {
     public static void main(String[] args) throws Exception {
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://api.hola.cloud/api/v0/lambdas&#34;))
+            .uri(URI.create(&#34;https://lambda.hola.cloud/api/v0/lambdas&#34;))
             .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
-            .header(&#34;Authorization&#34;, &#34;Bearer YOUR_OAUTH_TOKEN&#34;)
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -619,33 +456,55 @@ public class Main {
         System.out.println(response.body());
     }
 }</code></pre></div></div>
+<p>The Run registry accepts the same key as HTTP Basic credentials (<code>docker login run.hola.cloud -u &lt;api key&gt; -p &lt;api secret&gt;</code>).</p>
+<p>On the Projects API, an API key can only read its own project and replace its routers; every other operation needs a session (<code>403 ApiKeyNotAllowed</code>).</p>
+<h2 id="Sessions">Sessions</h2>
+<p>Session-based authentication is used by browser users of the HolaCloud Console. Users log in with Google or GitHub through <code>auth.hola.cloud</code>, and the session is kept in an HTTP-only, Secure cookie for the HolaCloud subdomains.</p>
+<p>A user can be an owner of several projects, so a request made with a session chooses its project with the <code>X-Project: &lt;project-id&gt;</code> header. Glue2 checks that the user is a member of the project; a request with several <code>X-Project</code> headers is refused with <code>400</code>. Without <code>X-Project</code> the request has no project, and services that need one answer <code>403 project_required</code>.</p>
+<h2 id="Workload%20Credentials">Workload Credentials</h2>
+<p>Code running on HolaCloud (lambdas and Run containers) receives short-lived credentials of its own project and sends them as a bearer token:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>Authorization: Bearer holawl1....
+</span></span></code></pre>
+<p>They are valid for 15 minutes by default, act only on their own project, and are never forwarded to the backend. An invalid or expired credential gets <code>401</code>, and a credential sent any other way (without the <code>Bearer</code> scheme, as a password, in <code>Api-Key</code>/<code>Api-Secret</code>) is refused with <code>401</code>. See <a href="/docs/platform/workload-identity/">Workload identity</a>.</p>
+<h2 id="Optional%20vs%20Required%20Auth">Optional vs Required Auth</h2>
+<p>Glue2 resolves the credential and forwards the request; each service decides what needs authentication:</p>
+<ul>
+<li>Anonymous requests pass through without identity. Services answer <code>401 unauthenticated</code> on the endpoints that need one.</li>
+<li>Requests with an invalid credential are rejected with <code>401</code>.</li>
+<li>On the hosts of a project, API keys and workload credentials are taken only when API keys are enabled in the project.</li>
+</ul>
+<h2 id="The%20Signed%20Identity">The Signed Identity</h2>
+<p>After authenticating, Glue2 removes the identity headers sent by the client and adds <code>X-Hola-Identity</code>: an Ed25519-signed token, valid for 60 seconds and only for the host the request was addressed to, with the project, the kind of caller (<code>user</code>, <code>apikey</code>, <code>workload</code>, <code>service</code>), the user and a request id. Services verify it with Glue2&#39;s public keys and trust nothing else. See <a href="/docs/platform/identity/">Projects, API keys and identity</a>.</p>
+<p>Errors use the same JSON shape in every service:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{<span style="color:#268bd2">&#34;error&#34;</span>: {<span style="color:#268bd2">&#34;code&#34;</span>: <span style="color:#2aa198">&#34;unauthenticated&#34;</span>, <span style="color:#268bd2">&#34;message&#34;</span>: <span style="color:#2aa198">&#34;...&#34;</span>, <span style="color:#268bd2">&#34;hint&#34;</span>: <span style="color:#2aa198">&#34;...&#34;</span>, <span style="color:#268bd2">&#34;docs_url&#34;</span>: <span style="color:#2aa198">&#34;...&#34;</span>}}
+</span></span></code></pre>
 <h2 id="Auth%20Flow%20Summary">Auth Flow Summary</h2>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>Method       Credentials              Typical Use        Scope
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>────────────────────────────────────────────────────────────────
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>API Key     Api-Key + Api-Secret     Machine-to-machine  Project/Host rules
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>Session     Cookie (http-only)       Browser users       User identity
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>OAuth 2.0   Bearer token             Console / SSO       Google identity
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>Method        Credentials                    Typical Use            Scope
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>──────────────────────────────────────────────────────────────────────────────
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>API Key       Api-Key + Api-Secret           Scripts, CI, hola CLI  One project
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>Session       Cookie (http-only) + X-Project Browser users          The user&#39;s projects
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>Workload      Authorization: Bearer holawl1  Lambdas, containers    Their own project
 </span></span></code></pre>
 <h2 id="Managing%20API%20Keys%20Through%20the%20Console">Managing API Keys Through the Console</h2>
-<p>API keys are managed in the HolaCloud Console under <strong>Settings &gt; API Keys</strong>. From there you can:</p>
+<p>API keys are managed in the HolaCloud Console, in <strong>project &gt; API keys</strong>. From there you can:</p>
 <ul>
 <li>Create new key pairs (Api-Key + Api-Secret)</li>
-<li>View existing keys (secret is shown once at creation)</li>
+<li>View existing keys (the secret is shown once, at creation)</li>
 <li>Revoke keys</li>
-<li>Set key scopes</li>
 </ul>
 <h2 id="Security%20Best%20Practices">Security Best Practices</h2>
 <ul>
-<li><strong>Rotate keys regularly</strong>: Generate new keys and update your applications periodically.</li>
-<li><strong>Least privilege</strong>: Scope each key to the minimum set of projects and host rules required.</li>
+<li><strong>One project per environment</strong>: staging and production are separate projects with separate keys, so a staging key can never touch production.</li>
+<li><strong>Rotate keys regularly</strong>: Generate new secrets and update your applications periodically.</li>
+<li><strong>Prefer workload credentials</strong>: Code running on HolaCloud should use <code>hola.fetch</code> or <code>HOLA_TOKEN_URL</code> instead of API keys.</li>
 <li><strong>HTTPS only</strong>: Always use <code>https://</code> — never send credentials over plain HTTP.</li>
 <li><strong>Store secrets securely</strong>: Use environment variables or a secrets manager. Never hardcode secrets in source code.</li>
 <li><strong>Revoke compromised keys immediately</strong>: Use the Console or API to revoke keys if they are exposed.</li>
 </ul>
 <h2 id="Next%20Steps">Next Steps</h2>
 <ul>
-<li>Learn how to create and manage API keys in <a href="../3_api-keys/api-keys_en.md">Managing API Keys</a>.</li>
-<li>Review architecture and routing in <a href="../1_architecture-routing/architecture-routing_en.md">Architecture &amp; Routing</a>.</li>
+<li>Learn how to create and manage API keys in <a href="/docs/glue2/v1/api-keys/">Managing API Keys</a>.</li>
+<li>Review architecture and routing in <a href="/docs/glue2/v1/architecture-routing/">Architecture &amp; Routing</a>.</li>
 </ul>
 
 
@@ -670,16 +529,19 @@ public class Main {
 </div>
 </div>
 <div class="index"><div class="index-h2">
-<a href="#API%20Keys">API Keys</a>
-</div>
-<div class="index-h3">
-<a href="#Optional%20vs%20Required%20Auth">Optional vs Required Auth</a>
+<a href="#Project%20API%20Keys">Project API Keys</a>
 </div>
 <div class="index-h2">
 <a href="#Sessions">Sessions</a>
 </div>
 <div class="index-h2">
-<a href="#OAuth%202.0%20%2F%20Google%20Auth">OAuth 2.0 / Google Auth</a>
+<a href="#Workload%20Credentials">Workload Credentials</a>
+</div>
+<div class="index-h2">
+<a href="#Optional%20vs%20Required%20Auth">Optional vs Required Auth</a>
+</div>
+<div class="index-h2">
+<a href="#The%20Signed%20Identity">The Signed Identity</a>
 </div>
 <div class="index-h2">
 <a href="#Auth%20Flow%20Summary">Auth Flow Summary</a>

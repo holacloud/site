@@ -101,7 +101,21 @@
 <div class="tree">
 
 
-    <div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
+    <div class="item"><a href="/zh/docs/platform/">平台概览</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a></div>
+<div class="item"><a href="/zh/docs/platform/project-logs/">项目日志</a></div>
+<div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
+<div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
+</div>
+<div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
+<div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
+<div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
+<div class="item"><a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a></div>
+</div>
+<div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
 <div class="children">
 <div class="item"><a href="/zh/docs/inceptiondb/v2/getting-started/">快速开始</a></div>
 <div class="item"><a href="/zh/docs/inceptiondb/v2/managing-collections/">集合</a></div>
@@ -332,29 +346,141 @@
     <div class="breadcrumb"><a class="item" href="/zh/docs/">文档</a><span class="arrow">→</span><a class="item selected" href="/zh/docs/files/">Files</a></div>
     <div class="document">
     <h1>Files</h1>
-<p>HolaCloud Files 提供 REST API，用 bucket 保存文件。文件路径位于 <code>/files/</code> 之后，列表接口使用 <code>/list/</code> 之后的路径作为前缀过滤。</p>
+<p>HolaCloud Files 提供用于在 bucket 中存储文件的 REST API。Bucket 用于对文件分组，每个文件通过 <code>/files/</code> 之后的路径寻址，或通过 <code>/list/</code> 之后的前缀进行过滤。</p>
 <h2 id="%E8%AE%A4%E8%AF%81">认证</h2>
-<p>所有 <code>/v1</code> endpoint 都需要 <code>X-Glue-Authentication</code> header：</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}
-</span></span></code></pre>
+<p>请求经由 Glue，Glue 验证凭证并转发签名身份。在每个 <code>/v1</code> 端点上使用项目 API 密钥：</p>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://files.hola.cloud/v1/buckets&#34; \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v1/buckets HTTP/1.1
+Host: files.hola.cloud
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
+</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
+package main
+
+import (
+	&#34;fmt&#34;
+	&#34;io&#34;
+	&#34;net/http&#34;
+	&#34;os&#34;
+)
+
+func main() {
+	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://files.hola.cloud/v1/buckets&#34;, nil)
+	if err != nil {
+		panic(err)
+	}
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
+
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer resp.Body.Close()
+
+	responseBody, err := io.ReadAll(resp.Body)
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(resp.Status)
+	fmt.Println(string(responseBody))
+}
+</code></pre></div><div class="http-request-panel" data-http-panel="php" role="tabpanel"><pre><code>&lt;?php
+// PHP 8+ with the curl extension. Save as example.php and run: php example.php
+
+$ch = curl_init();
+
+curl_setopt_array($ch, [
+    CURLOPT_URL =&gt; &#39;https://files.hola.cloud/v1/buckets&#39;,
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
+    CURLOPT_HTTPHEADER =&gt; [
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
+    ],
+]);
+
+$response = curl_exec($ch);
+if ($response === false) {
+    throw new Exception(curl_error($ch));
+}
+echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
+curl_close($ch);
+</code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
+import requests
+
+headers = {
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
+}
+
+response = requests.request(
+    &#34;GET&#34;,
+    &#34;https://files.hola.cloud/v1/buckets&#34;,
+    headers=headers
+)
+
+print(response.status_code)
+print(response.text)
+</code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
+const response = await fetch(&#34;https://files.hola.cloud/v1/buckets&#34;, {
+  method: &#34;GET&#34;,
+  headers: {
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET
+  }
+});
+
+console.log(response.status);
+console.log(await response.text());
+</code></pre></div><div class="http-request-panel" data-http-panel="java" role="tabpanel"><pre><code>// Java 17+, standard library only. Save as Main.java and run: java Main.java
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+    public static void main(String[] args) throws Exception {
+        var request = HttpRequest.newBuilder()
+            .uri(URI.create(&#34;https://files.hola.cloud/v1/buckets&#34;))
+            .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
+            .build();
+
+        var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.statusCode());
+        System.out.println(response.body());
+    }
+}</code></pre></div></div>
+<p>Bucket 属于调用方的项目（<code>project_id</code>），文件属于其 bucket 所在的项目。项目的每个成员都可以读取它们，owner 可以修改它们。在项目功能出现之前创建的 bucket 仍然对其 <code>owners</code> 中的用户可用，需使用会话。参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。</p>
+<h2 id="%E4%B8%8A%E4%BC%A0%E3%80%81%E4%B8%8B%E8%BD%BD%E5%92%8C%E7%BD%91%E7%AB%99">上传、下载和网站</h2>
+<ul>
+<li>上传与现有文件同名的文件会替换其内容。</li>
+<li>存储的 <code>mime_type</code> 首先按扩展名（<code>.html</code>、<code>.js</code>、<code>.css</code>、<code>.svg</code>、<code>.json</code>、<code>.wasm</code>……）确定，其次按客户端发送的 <code>Content-Type</code>，最后按文件的前几个字节。</li>
+<li>对文件的 <code>GET</code> 和 <code>HEAD</code> 会返回 <code>Content-Type</code>、<code>Content-Length</code>、<code>ETag</code> 和 <code>Last-Modified</code>，并支持 <code>If-None-Match</code>/<code>If-Modified-Since</code>（<code>304</code>）和 <code>Range</code>（<code>206</code>）。</li>
+<li>从 <code>files.hola.cloud</code> 下载的内容带有 <code>Content-Security-Policy: sandbox</code>：上传的 HTML 页面无法在那里运行脚本。若要从 bucket 发布网站，请在你自己的 host 上通过 Glue 的 <code>static</code> router 提供服务。参见<a href="/zh/docs/platform/routing/">路由和静态网站</a>。</li>
+</ul>
 <h2 id="%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B">数据模型</h2>
-<p>Bucket 字段：<code>id</code>, <code>project_id</code>, <code>created_timestamp</code>, <code>owners</code>, <code>name</code>, <code>description</code>。</p>
-<p>File 字段：<code>id</code>, <code>uuid</code>, <code>created_timestamp</code>, <code>updated_timestamp</code>, <code>owners</code>, <code>status</code>, <code>size</code>, <code>name</code>, <code>bucket</code>, <code>hash_md5</code>, <code>hash_sha256</code>, <code>mime_type</code>。</p>
+<p>Bucket 对象使用这些字段：<code>id</code>、<code>project_id</code>、<code>created_timestamp</code>、<code>owners</code>、<code>name</code> 和 <code>description</code>。</p>
+<p>文件对象使用这些字段：<code>id</code>、<code>uuid</code>、<code>created_timestamp</code>、<code>updated_timestamp</code>、<code>owners</code>、<code>status</code>、<code>size</code>、<code>name</code>、<code>bucket</code>、<code>hash_md5</code>、<code>hash_sha256</code> 和 <code>mime_type</code>。</p>
 <h2 id="API%20%E5%8F%82%E8%80%83">API 参考</h2>
-<p>所有 endpoint 使用 base URL <code>https://api.hola.cloud</code>。</p>
+<p>所有端点都位于基础 URL <code>https://files.hola.cloud</code> 下。</p>
 <table>
 <thead>
 <tr>
 <th>方法</th>
 <th>路径</th>
-<th>说明</th>
+<th>描述</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
 <td><code>/v1/buckets</code></td>
-<td>列出认证用户的 buckets</td>
+<td>列出调用方项目的 bucket</td>
 </tr>
 <tr>
 <td>POST</td>
@@ -379,7 +505,7 @@
 <tr>
 <td>GET</td>
 <td><code>/v1/buckets/{bucket_id}/list/*</code></td>
-<td>列出文件，可按前缀过滤</td>
+<td>列出 bucket 中的文件，可选择按前缀过滤</td>
 </tr>
 <tr>
 <td>PUT</td>
@@ -389,7 +515,7 @@
 <tr>
 <td>GET</td>
 <td><code>/v1/buckets/{bucket_id}/files/*</code></td>
-<td>下载文件，或使用 <code>?metadata</code> 返回 JSON metadata</td>
+<td>下载文件，或使用 <code>?metadata</code> 返回 JSON 元数据</td>
 </tr>
 <tr>
 <td>DELETE</td>
@@ -399,7 +525,7 @@
 <tr>
 <td>HEAD</td>
 <td><code>/v1/buckets/{bucket_id}/files/*</code></td>
-<td>返回文件 headers</td>
+<td>返回文件标头</td>
 </tr>
 </tbody>
 </table>
@@ -427,6 +553,9 @@
 </div>
 <div class="index"><div class="index-h2">
 <a href="#%E8%AE%A4%E8%AF%81">认证</a>
+</div>
+<div class="index-h2">
+<a href="#%E4%B8%8A%E4%BC%A0%E3%80%81%E4%B8%8B%E8%BD%BD%E5%92%8C%E7%BD%91%E7%AB%99">上传、下载和网站</a>
 </div>
 <div class="index-h2">
 <a href="#%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8B">数据模型</a>

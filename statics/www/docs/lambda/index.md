@@ -1,6 +1,6 @@
 <h1>Lambda</h1>
 
-HolaCloud Lambda lets you publish small HTTP handlers that run inside HolaCloud. A lambda stores its source code, route metadata, owner, and project association, then responds through the Lambda API or public run routes.
+HolaCloud Lambda lets you publish small HTTP handlers that run inside HolaCloud. A lambda belongs to a project and stores its source code and route metadata. The project's hosts serve it through `lambda` routers, and it can be managed through the Lambda API at `lambda.hola.cloud`.
 
 ## Key Features
 
@@ -23,3 +23,28 @@ Use authenticated admin endpoints to create, inspect, update, delete, and run la
 ## Lambda Fields
 
 Lambda records use these fields: `id`, `created_timestamp`, `owner`, `project_id`, `name`, `language`, `code`, `method`, and `path`.
+
+## Projects and Permissions
+
+A lambda belongs to the project of the identity that created it (`project_id`). Any identity of the project (a member's session or a project API key) can read and run it; creating, modifying and deleting lambdas needs the owner role (today every member is an owner). Lambdas created before projects are only available to their `owner`, with a user session. See [Projects, API keys and identity](/docs/platform/identity/).
+
+## Runtime
+
+A JavaScript lambda reads the request and writes the response with functions of the runtime:
+
+```javascript
+var input = JSON.parse(body() || "{}");          // request body
+var id = param("id");                             // path parameter {id}
+var who = auth();                                 // verified caller, or null
+console.log("request " + requestId());            // goes to the project logs
+setHeader("Content-Type", "application/json");
+writeStatus(201);
+write(JSON.stringify({ ok: true, id: id, user: who && who.user && who.user.id }));
+```
+
+- `auth()` returns the identity verified by Glue (`user`, `kind`, `subject`, `project`, `roles`, `request_id`...) or `null`.
+- `console.log/info/warn/error/debug`, uncaught exceptions, timeouts and compilation errors go to the [project logs](/docs/platform/project-logs/) with `source: lambda`.
+- `hola.fetch(service, path, options)` calls the platform services (InceptionDB, Files...) as the lambda's project, without API keys; `hola.url(service)` and `hola.token()` give the URL and the credential. See [Workload identity](/docs/platform/workload-identity/).
+
+To deploy lambdas together with a static website, databases and routes, use the [hola CLI](/docs/cli/).
+
