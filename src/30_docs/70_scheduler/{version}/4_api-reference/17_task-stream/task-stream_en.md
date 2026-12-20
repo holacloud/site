@@ -1,41 +1,28 @@
-# Task Stream
+# Task stream
 
-Streams task snapshots using Server-Sent Events (SSE).
+`GET /schedulers/{scheduler-id}/tasks/stream`
 
-## Authentication
+A [Server-Sent Events](https://developer.mozilla.org/docs/Web/API/Server-sent_events) stream of the tasks of a scheduler. Requires a project credential (see [Authentication](/docs/scheduler/v1/api-reference/)).
 
-This endpoint is public. No authentication required.
+It accepts the same query parameters as [List tasks](/docs/scheduler/v1/api-reference/list-tasks/) (pages, `label`, `search`).
 
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| id | string | The unique identifier of the scheduler |
-
-## Example Request
+## Example
 
 ```bash
-curl -N "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/stream"
+curl -N "https://scheduler.hola.cloud/schedulers/jobs/tasks/stream" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: text/event-stream
-Cache-Control: no-cache
-Connection: keep-alive
-```
+The response has `Content-Type: text/event-stream`. The first `snapshot` event is sent right away; the scheduler checks every second and sends a new one only when something changed. A `: keep-alive` comment is sent every 15 seconds.
 
 ```
 event: snapshot
-data: {"scheduler_id":"sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890","generated_at":"2025-06-21T12:00:01Z","scheduled":[{"id":"task-x1y2z3","future":"2025-06-21T12:01:01Z","labels":["priority:high"]}],"inflight":[],"scheduled_meta":{"page":1,"per_page":25,"total":1,"total_pages":1},"inflight_meta":{"page":1,"per_page":25,"total":0,"total_pages":0},"health":{"status":"ok","ready":true,"scheduled":1,"inflight":0,"scheduler_id":"sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"}}
+data: {"scheduler_id":"jobs","generated_at":"2026-12-20T10:05:00Z","scheduled":[{"id":"email-42","future":"2026-12-20T10:10:00Z","payload":{"to":"user@example.com"},"labels":["email"]}],"inflight":[],"scheduled_meta":{"page":1,"per_page":25,"total":1,"total_pages":1},"inflight_meta":{"page":1,"per_page":25,"total":0,"total_pages":0},"health":{"status":"ok","ready":true,"scheduled":1,"inflight":0,"scheduler_id":"jobs"}}
 ```
 
-## Error Codes
+The `data` fields are those of the task list plus `scheduler_id`, `generated_at` and `health` (whose counts are those of the returned page).
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 400 | validation_error | Invalid pagination or filters |
-| 404 | not_found | Scheduler not found |
-| 500 | internal_error | Internal server error |
+## Errors
+
+Errors are returned before the stream starts, as in [List tasks](/docs/scheduler/v1/api-reference/list-tasks/): `400 validation_error`, `404 not_found`.

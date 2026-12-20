@@ -4,7 +4,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">⏰ Scheduler</div>
         <h1>Cola de tareas diferidas con leases</h1>
-        <p>Scheduler gestiona tareas diferidas, reserva con leases, ack de tareas y snapshots por HTTP.</p>
+        <p>Encola tareas para más tarde, deja que tus workers las reserven con un lease y confírmalas cuando terminen. Cada proyecto tiene sus propios schedulers.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Comenzar</a>
             <a class="button button-secondary" href="/docs/scheduler/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
@@ -17,18 +17,18 @@
         <div class="section-header">
             <div class="section-kicker">Scheduler</div>
             <h2>Funcionalidades</h2>
-            <p>Crea namespaces de scheduler, encola tareas diferidas, reserva trabajo, extiende leases y confirma finalización.</p>
+            <p>Crea schedulers en tu proyecto, encola tareas diferidas, reserva trabajo, extiende leases y confirma su finalización.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>Tareas diferidas</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Encola payloads JSON con IDs explícitos y duraciones estilo Go como <code>30s</code> o <code>5m</code>.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Encola payloads JSON con tus propios ids de tarea, para una hora RFC 3339 o tras una duración como <code>30s</code> o <code>5m</code>.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>Workers con leases</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Reserva tareas por una ventana de trabajo, extiende leases y luego confirma o reprograma tareas.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Reserva una tarea durante una ventana de trabajo, extiende el lease y luego confírmala o reprográmala. Las tareas cuyo lease caduca se entregan de nuevo.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>Stream de snapshots</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Observa tareas programadas y en curso mediante respuestas snapshot y snapshots SSE.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Observa las tareas programadas y en curso con listas paginadas, filtros por etiqueta y un stream de Server-Sent Events.</p>
           </div>
         </div>
     </section>
@@ -37,12 +37,17 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2>Inicio rápido</h2>
-            <p>Get started with Scheduler in seconds using the API.</p>
+            <p>Crea un scheduler y encola una tarea con una API key del proyecto.</p>
         </div>
         <pre><code>curl -X POST https://scheduler.hola.cloud/schedulers \
-  -d '{"id":"jobs","display_name":"Background jobs"}' \
-  && curl -X POST https://scheduler.hola.cloud/schedulers/jobs/tasks \
-  -d '{"id":"task-001","delay":"60s","payload":{"job":"backup"},"labels":["kind:backup"]}'</code></pre>
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"id":"jobs","display_name":"Background jobs"}'
+
+curl -X POST https://scheduler.hola.cloud/schedulers/jobs/tasks \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"id":"backup-1","delay":"60s","payload":{"job":"backup"}}'</code></pre>
     </section>
 
     <section class="section">
@@ -52,25 +57,25 @@
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Orquestación de microservicios</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Emails y avisos diferidos</h3>
+            <p style="margin: 0; line-height: 1.6;">Envía un recordatorio diez minutos después de un registro, o un seguimiento mañana a las 9:00.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Automatización de pipelines</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Reintentos con espera</h3>
+            <p style="margin: 0; line-height: 1.6;">Reprograma un trabajo fallido unos minutos más tarde en lugar de reintentarlo en bucle.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Arquitecturas basadas en eventos</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Grupos de workers</h3>
+            <p style="margin: 0; line-height: 1.6;">Varios workers reservan tareas del mismo scheduler; el lease mantiene cada tarea con un solo worker a la vez.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Desarrollo de APIs backend</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Timeouts y caducidades</h3>
+            <p style="margin: 0; line-height: 1.6;">Encola una comprobación para cuando algo debería haber ocurrido y cancélala si ocurrió.</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Scheduler.</p>
+            <h2>¿Listo para empezar?</h2>
+            <p>Lee la documentación o abre la consola para empezar a construir con Scheduler.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Consola</a>
                 <a class="button button-secondary" href="/docs/scheduler/">Documentación</a>

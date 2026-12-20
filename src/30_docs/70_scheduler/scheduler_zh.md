@@ -1,36 +1,32 @@
-# 调度器
+# Scheduler
 
-调度器是 HolaCloud 生态系统中的内存延迟任务队列。它提供基于时间的任务入队、基于租约的工作者预留，以及通过 Server-Sent Events (SSE) 推送的快照监控。它用于短生命周期的延迟任务，不提供周期调度、自动重投递或共享持久化能力。
+Scheduler 是一个带 lease 的延迟任务队列。你为任务指定一个 JSON payload 和一个时间（`future` 或 `delay`）并将其入队；到达该时间后，worker 在一个工作窗口内预留该任务、处理它并确认完成。如果 worker 没有按时确认，任务会回到队列中，由其他 worker 接手。
 
-## 主要特性
+API 通过 Glue 在 `https://scheduler.hola.cloud` 提供服务，每次调用都需要项目凭证：
 
-### 内存任务存储
-任务保存在内存中，实现快速调度和分发。该服务针对高吞吐量、低延迟的工作负载进行了优化，适用于任务在计划时间后不久即被处理的情况。
+```bash
+curl "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
-### 基于时间的调度
-每个任务都包含一个`future`（或`delay`）字段，控制任务何时变为可用。任务在计划时间到达前处于休眠状态，之后对工作者可见。
+## 概念
 
-### 基于租约的预留
-当工作者预留一个任务时，该任务进入由`worktime`定义的租约期。如果工作者在租约期内完成并确认任务，任务将被移除。如果租约到期，任务将重新变为可用，供其他工作者预留。这保证了至少一次处理，无需人工干预。
+- **Scheduler**：一个具名队列（`jobs`、`emails`……）。Scheduler 属于凭证所在的项目：每个项目都有自己的命名空间，因此两个项目可以各自拥有一个 `jobs` scheduler，并且永远看不到对方的任务。每个项目还有一个 `default` scheduler，在首次使用时创建，且不能删除。
+- **任务**：一个 `id`（在其 scheduler 内唯一）、一个可选的 JSON `payload`、最多 16 个 `labels`，以及任务变为可用的时间。
+- **Lease**：预留任务会使其在 `worktime` 期间处于 *进行中*（in flight）状态。通过确认（`DELETE`）来完成任务；如果需要更多时间可以延长 lease；如果让 lease 过期，任务会被再次投递（至少一次）。
 
-### SSE流
-`/schedulers/{id}/tasks/stream`端点提供任务事件的实时SSE流。工作者和监控面板可以订阅以接收新任务、完成任务和租约到期事件。
+## 限制
 
-### 标签与过滤
-任务可以在入队时使用任意`labels`（键值对）进行注释。列表操作支持按标签过滤，便于按项目、优先级或工作者组检查任务。
+- Scheduler 和任务都保存在**内存**中：服务重启会丢失它们。请将 Scheduler 用于可以重新入队的短期延迟工作，而不是持久存储。
+- 没有周期性（cron）任务：每个任务在每个 lease 中只投递一次。如需重复执行，请入队新任务或重新调度它。
+- Scheduler 不会调用你的代码：由你的 worker 轮询 `POST /schedulers/{id}/tasks/reserve`。
 
-## 使用场景
+## 本节内容
 
-### Cron替代
-安排一次性延迟任务。每次入队调用都会创建一个任务，并在指定时间变为可用。
+- [入门](/zh/docs/scheduler/v1/getting-started/)：创建 scheduler，入队、预留并确认一个任务。
+- [管理 scheduler](/zh/docs/scheduler/v1/managing-schedulers/)：列出、更新和删除 scheduler。
+- [任务生命周期](/zh/docs/scheduler/v1/task-lifecycle/)：状态、lease、重新调度和 SSE 流。
+- [API 参考](/zh/docs/scheduler/v1/api-reference/)：所有端点。
 
-### 延迟任务处理
-入队带有延迟的作业——例如，在用户注册24小时后发送提醒邮件。调度器会保留任务直到指定时间。
-
-### 工作者协调
-多个工作者可以从同一个调度器预留和处理任务。租约机制确保在正常情况下每个任务只处理一次，如果工作者失败则自动重试。
-
-### 重试队列
-当任务失败时，使用增加的延迟重新调度它。调度器的`reschedule`端点使实现指数退避变得简单。
-
-HolaCloud的调度器是一个轻量级、对开发者友好的传统任务调度器替代方案，专为云原生应用而构建。
+认证方式与其他所有服务相同：参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。

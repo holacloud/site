@@ -1,52 +1,48 @@
-# 创建调度器
+# 创建 scheduler
 
-创建一个新的调度器。
+`POST /schedulers`
 
-## 身份验证
-
-需要身份验证。通过 `X-API-Key` 或 `Authorization: Bearer` 头部传递 API 密钥。
+在凭证所在的项目中创建一个 scheduler。需要 owner 角色（参见[认证](/zh/docs/scheduler/v1/api-reference/)）。
 
 ## 请求体
 
-```json
-{
-  "display_name": "my-scheduler"
-}
-```
+| 字段 | 类型 | 说明 |
+|-------|------|-------------|
+| `id` | string | 必填。最多 64 个字母、数字、`-` 或 `_`。在项目内唯一 |
+| `display_name` | string | 可选，最多 128 个字符 |
+| `description` | string | 可选，最多 512 个字符 |
 
-## 请求示例
+## 示例
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "display_name": "my-scheduler"
-  }'
+  -d '{"id": "jobs", "display_name": "Background jobs"}'
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 202 Accepted
-Content-Type: application/json
-```
+响应 `201 Created`：
 
 ```json
 {
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "my-scheduler",
-  "ready": true,
-  "scheduled": 0,
-  "inflight": 0,
-  "created_at": "2025-06-21T10:00:00Z"
+  "scheduler": {
+    "id": "jobs",
+    "project_id": "project-123",
+    "ready": true,
+    "scheduled": 0,
+    "inflight": 0,
+    "display_name": "Background jobs",
+    "created_at": "2026-12-20T10:00:00Z",
+    "updated_at": "2026-12-20T10:00:00Z"
+  }
 }
 ```
 
-## 错误代码
+## 错误
 
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 400 | validation_error | 缺少或无效的 display_name |
-| 401 | unauthorized | 缺少或无效的 API 密钥 |
-| 500 | internal_error | 服务器内部错误 |
+| 状态码 | Code | 含义 |
+|--------|------|---------|
+| 400 | `invalid_json` | 请求体不是有效的 JSON |
+| 400 | `validation_error` | `id` 缺失或无效，或某个文本字段过长 |
+| 409 | `conflict` | 项目中已存在具有该 id 的 scheduler |

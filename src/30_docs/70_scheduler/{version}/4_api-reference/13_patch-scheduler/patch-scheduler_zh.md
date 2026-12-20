@@ -1,60 +1,50 @@
-# 修改调度器
+# 更新 scheduler（PATCH）
 
-部分更新调度器的配置。
+`PATCH /schedulers/{scheduler-id}`
 
-## 身份验证
-
-需要身份验证。通过 `X-API-Key` 或 `Authorization: Bearer` 头部传递 API 密钥。
-
-## 路径参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| id | string | 调度器的唯一标识符 |
+修改 scheduler 的显示名称或描述。未发送的字段保持不变；空字符串会清空字段。id 不能修改。需要 owner 角色（参见[认证](/zh/docs/scheduler/v1/api-reference/)）。[`PUT`](/zh/docs/scheduler/v1/api-reference/update-scheduler/) 的作用完全相同。
 
 ## 请求体
 
-```json
-{
-  "display_name": "updated-scheduler-name"
-}
-```
+| 字段 | 类型 | 说明 |
+|-------|------|-------------|
+| `display_name` | string | 可选，最多 128 个字符 |
+| `description` | string | 可选，最多 512 个字符 |
 
-## 请求示例
+至少发送其中一个。
+
+## 示例
 
 ```bash
-curl -X PATCH "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X PATCH "https://scheduler.hola.cloud/schedulers/jobs" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "display_name": "updated-scheduler-name"
-  }'
+  -d '{"description": "Nightly and hourly jobs"}'
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
 {
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "updated-scheduler-name",
-  "ready": true,
-  "scheduled": 5,
-  "inflight": 0,
-  "created_at": "2025-06-20T10:00:00Z",
-  "updated_at": "2025-06-21T09:15:00Z"
+  "scheduler": {
+    "id": "jobs",
+    "project_id": "project-123",
+    "ready": true,
+    "scheduled": 4,
+    "inflight": 1,
+    "display_name": "Background jobs",
+    "description": "Nightly and hourly jobs",
+    "created_at": "2026-12-20T10:00:00Z",
+    "updated_at": "2026-12-20T10:30:00Z"
+  }
 }
 ```
 
-## 错误代码
+## 错误
 
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 400 | validation_error | 请求体无效 |
-| 401 | unauthorized | 缺少或无效的 API 密钥 |
-| 404 | not_found | 未找到调度器 |
-| 500 | internal_error | 服务器内部错误 |
+| 状态码 | Code | 含义 |
+|--------|------|---------|
+| 400 | `invalid_json` | 请求体不是有效的 JSON |
+| 400 | `validation_error` | 未发送任何字段，或某个字段过长 |
+| 404 | `not_found` | scheduler 不存在 |

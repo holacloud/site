@@ -1,70 +1,38 @@
-# Encolar Tarea
+# Encolar tarea
 
-Encola una nueva tarea para ejecutarse en un horario programado.
+`POST /schedulers/{scheduler-id}/tasks`
 
-## Autenticación
+Añade una tarea que queda disponible a una hora dada. Requiere el rol owner (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Requiere autenticación. Pasa tu clave API mediante el encabezado `X-API-Key` o `Authorization: Bearer`.
-
-## Parámetros de Ruta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
-
-## Cuerpo de la Solicitud
+## Cuerpo
 
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
-| id | string | ID de tarea requerido |
-| future | string | Marca de tiempo ISO 8601 para la disponibilidad |
-| delay | string | Duración Go desde ahora, como `60s` o `5m` (alternativa a future) |
-| payload | object | Carga útil JSON arbitraria para el trabajador |
-| labels | array de strings | Etiquetas opcionales para filtrado |
+| `id` | string | Obligatorio. Único en el scheduler mientras la tarea exista |
+| `future` | string | Hora RFC 3339 a la que la tarea queda disponible |
+| `delay` | string | Duración de Go desde ahora, como `30s`, `5m` o `1h30m` |
+| `payload` | cualquier JSON | Opcional. Se devuelve tal cual cuando se reserva la tarea |
+| `labels` | string[] | Opcional. Hasta 16 etiquetas de hasta 64 caracteres; los duplicados se eliminan |
 
-```json
-{
-  "payload": {
-    "type": "enviar_correo",
-    "to": "usuario@example.com",
-    "template": "bienvenida"
-  },
-  "delay": "60s",
-  "labels": ["proyecto:incorporacion", "prioridad:alta"]
-}
-```
+Envía exactamente uno de `future` y `delay`.
 
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks" \
-  -H "X-API-Key: TU_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "payload": {
-      "type": "enviar_correo",
-      "to": "usuario@example.com",
-      "template": "bienvenida"
-    },
-    "delay": "60s",
-    "labels": ["proyecto:incorporacion", "prioridad:alta"]
-  }'
+  -d '{"id": "email-42", "delay": "10m", "payload": {"to": "user@example.com"}, "labels": ["email"]}'
 ```
 
-## Ejemplo de Respuesta
+Respuesta: `202 Accepted` con el cuerpo vacío.
 
-```http
-HTTP/1.1 202 Accepted
-```
+## Errores
 
-El cuerpo de la respuesta está vacío.
-
-## Códigos de Error
-
-| Estado | Código | Descripción |
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 400 | invalid_json | JSON inválido |
-| 400 | validation_error | Falta id, future/delay inválido o labels inválidas |
-| 401 | unauthorized | Clave API faltante o inválida |
-| 409 | task_already_exists | La tarea ya existe |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `invalid_json` | El cuerpo no es JSON válido |
+| 400 | `validation_error` | Falta el `id`, se envían los dos o ninguno de `future` y `delay`, hora o duración no válida, demasiadas etiquetas o demasiado largas |
+| 404 | `not_found` | El scheduler no existe |
+| 409 | `task_already_exists` | Ya hay una tarea con ese id programada o en curso |

@@ -1,36 +1,32 @@
 # Scheduler
 
-El Scheduler es una cola de tareas retrasadas en memoria que forma parte del ecosistema HolaCloud. Proporciona encolado por tiempo, reservas con lease para trabajadores y monitoreo por snapshots mediante Server-Sent Events (SSE). Está diseñado para trabajo retrasado de corta vida, sin programacion recurrente, reentrega automatica ni persistencia compartida.
+Scheduler es una cola de tareas diferidas con leases. Encolas una tarea con un payload JSON y una hora (`future` o `delay`); cuando llega esa hora, un worker reserva la tarea durante una ventana de trabajo, la procesa y la confirma. Si el worker no la confirma a tiempo, la tarea vuelve a la cola y otro worker puede tomarla.
 
-## Características Clave
+La API se sirve en `https://scheduler.hola.cloud`, a través de Glue, y cada llamada necesita una credencial de un proyecto:
 
-### Almacenamiento de Tareas en Memoria
-Las tareas se mantienen en memoria para una programación y despacho rápidos. El servicio está optimizado para cargas de trabajo de alto rendimiento y baja latencia donde las tareas se procesan poco después de su hora programada.
+```bash
+curl "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
-### Programación Basada en Tiempo
-Cada tarea tiene un campo `future` (o `delay`) que controla cuándo estará disponible. Las tareas permanecen inactivas hasta que llega su hora programada, momento en el cual se vuelven visibles para los trabajadores.
+## Conceptos
 
-### Reserva por Concesión
-Cuando un trabajador reserva una tarea, la tarea entra en un período de concesión definido por `worktime`. Si el trabajador completa y confirma la tarea dentro de la concesión, se elimina. Si la concesión expira, la tarea vuelve a estar disponible para que otro trabajador la reserve. Esto garantiza procesamiento al menos una vez sin intervención manual.
+- **Scheduler**: una cola con nombre (`jobs`, `emails`...). Los schedulers pertenecen al proyecto de la credencial: cada proyecto tiene su propio espacio de nombres, así que dos proyectos pueden tener cada uno un scheduler `jobs` sin ver nunca las tareas del otro. Cada proyecto tiene además un scheduler `default`, que se crea en el primer uso y no se puede borrar.
+- **Tarea**: un `id` (único en su scheduler), un `payload` JSON opcional, hasta 16 `labels` y la hora a la que queda disponible.
+- **Lease**: reservar una tarea la pasa a *en curso* durante `worktime`. Confírmala (`DELETE`) para terminarla, extiende el lease si necesitas más tiempo, o deja que caduque y la tarea se entregará de nuevo (al menos una vez).
 
-### Streaming SSE
-El endpoint `/schedulers/{id}/tasks/stream` ofrece un flujo SSE en tiempo real de eventos de tareas. Los trabajadores y paneles de monitoreo pueden suscribirse para recibir nuevas tareas, finalizaciones y expiraciones de concesión a medida que ocurren.
+## Límites
 
-### Etiquetado y Filtrado
-Las tareas pueden anotarse con `labels` arbitrarios (pares clave-valor) al encolarse. Las operaciones de listado admiten filtrado por etiquetas, lo que facilita la inspección de tareas por proyecto, prioridad o grupo de trabajadores.
+- Los schedulers y las tareas se guardan **en memoria**: si el servicio se reinicia, se pierden. Usa Scheduler para trabajo diferido de corta duración que puedas volver a encolar, no como almacenamiento duradero.
+- No hay tareas recurrentes (cron): cada tarea se entrega una vez por lease. Para repetir un trabajo, encola una tarea nueva o reprográmala.
+- Scheduler no llama a tu código: tus workers consultan `POST /schedulers/{id}/tasks/reserve`.
 
-## Casos de Uso
+## En esta sección
 
-### Reemplazo de Cron
-Programa trabajo retrasado de una sola ejecución. Cada llamada de encolado crea una tarea que estará disponible en el momento especificado.
+- [Primeros pasos](/es/docs/scheduler/v1/primeros-pasos/): crea un scheduler, encola, reserva y confirma una tarea.
+- [Administrando schedulers](/es/docs/scheduler/v1/administrando-schedulers/): lista, actualiza y borra schedulers.
+- [Ciclo de vida de las tareas](/es/docs/scheduler/v1/ciclo-de-vida-tareas/): estados, leases, reprogramación y el stream SSE.
+- [Referencia de la API](/es/docs/scheduler/v1/api-reference/): todos los endpoints.
 
-### Procesamiento de Trabajos Retrasados
-Encola trabajos con un retraso — por ejemplo, enviar un correo de recordatorio 24 horas después de que un usuario se registre. El Scheduler retiene la tarea hasta que llegue su momento.
-
-### Trabajadores Distribuidos
-Múltiples trabajadores pueden reservar y procesar tareas del mismo scheduler. El lease evita el procesamiento concurrente mientras está activo; si expira, la tarea vuelve a estar disponible.
-
-### Colas de Reintento
-Cuando una tarea falla, se puede reprogramar con un retraso mayor. El endpoint de `reschedule` del Scheduler facilita la implementación de retroceso exponencial.
-
-El Scheduler de HolaCloud es una alternativa ligera y fácil de usar a los programadores de trabajos tradicionales, construida para aplicaciones nativas en la nube.
+La autenticación es la misma que en todos los servicios: consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).

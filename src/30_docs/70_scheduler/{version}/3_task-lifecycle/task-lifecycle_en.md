@@ -1,238 +1,110 @@
-# Task Lifecycle
+# Task lifecycle
 
-This document details the complete lifecycle of a task: enqueuing, listing, reserving, extending leases, acknowledging, rescheduling, and SSE snapshots.
+A task is *scheduled* until its time comes, *in flight* while a worker holds its lease, and disappears when it is acknowledged.
 
-## Task States
+```
+enqueue ──▶ scheduled ──(time comes, reserve)──▶ in flight ──(DELETE)──▶ done
+               ▲                                     │
+               └──────────(lease expires)────────────┘
+```
 
-A task moves through the following states:
+The examples use the `jobs` scheduler and a project API key; see [Projects, API keys and identity](/docs/platform/identity/).
 
-- **pending** — Waiting for its scheduled time. Not yet visible to workers.
-- **available** — Scheduled time has elapsed; ready for reservation.
-- **reserved** — Held by a worker under a lease.
-- **completed** — Acknowledged and removed by the worker.
-
-If a lease expires without acknowledgement, the task returns to **available**.
-
-## Enqueuing a Task
-
-Create a new task with an id, payload, future time (or delay), and optional labels:
+## Enqueue
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "id": "task-001",
-    "payload": {
-      "action": "generate_report",
-      "report_id": "rpt-5678"
-    },
-    "future": "2025-06-22T00:00:00Z",
-    "labels": ["team:analytics", "env:production"]
-  }'
+  -d '{"id": "report-7", "future": "2026-12-21T08:00:00Z", "payload": {"report": 7}, "labels": ["reports"]}'
 ```
 
-```http
-POST /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: YOUR_API_KEY
-Content-Type: application/json
+- `id` (required): unique in the scheduler while the task exists; a duplicate gets `409 task_already_exists`.
+- `future` (RFC 3339 time) or `delay` (Go duration such as `90s`, `5m`, `2h`): exactly one of them.
+- `payload` (optional): any JSON value, returned as is.
+- `labels` (optional): up to 16 strings of up to 64 characters.
 
-{
-  "id": "task-001",
-  "payload": {
-    "action": "generate_report",
-    "report_id": "rpt-5678"
-  },
-  "future": "2025-06-22T00:00:00Z",
-  "labels": ["team:analytics", "env:production"]
-}
-```
+Response: `202 Accepted`, empty body.
 
-Alternatively, use `delay` as a Go duration string instead of `future`:
-
-```json
-{
-  "payload": { "action": "send_reminder" },
-  "delay": "1h",
-  "labels": ["type:email"]
-}
-```
-
-Expected response: HTTP `202 Accepted` with an empty body.
-
-## Listing Tasks with Pagination
-
-List tasks with optional pagination and label filtering:
+## Reserve
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks?scheduled_page=1&scheduled_per_page=20"
-```
-
-```http
-GET /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks?scheduled_page=1&scheduled_per_page=20 HTTP/1.1
-Host: api.hola.cloud
-```
-
-Expected response:
-
-```json
-{
-  "scheduled": [
-    {
-      "id": "task-001",
-      "future": "2025-06-22T00:00:00Z",
-      "labels": ["team:analytics"]
-    }
-  ],
-  "inflight": [
-    {
-      "id": "task-002",
-      "lease_expires_at": "2025-06-21T12:01:00Z",
-      "labels": ["team:analytics"]
-    }
-  ],
-  "scheduled_meta": { "page": 1, "per_page": 20, "total": 1, "total_pages": 1 },
-  "inflight_meta": { "page": 1, "per_page": 25, "total": 1, "total_pages": 1 }
-}
-```
-
-## Reserving a Task
-
-A worker reserves an available task by specifying `worktime` as a Go duration string:
-
-```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/reserve" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/reserve" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "worktime": "60s"
-  }'
+  -d '{"worktime": "2m"}'
 ```
 
-```http
-POST /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/reserve HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: YOUR_API_KEY
-Content-Type: application/json
-
-{
-  "worktime": "60s"
-}
-```
-
-Expected response:
+The earliest available task moves to in flight with a lease of `worktime`. If none is available, the request waits up to `worktime` and then answers `204 No Content`, so a worker can call it in a loop.
 
 ```json
-{
-  "id": "task-002",
-  "payload": { "action": "send_reminder" },
-  "lease_expires_at": "2025-06-21T12:01:00Z",
-  "labels": ["type:email"]
-}
+{"id": "report-7", "payload": {"report": 7}, "lease_expires_at": "2026-12-21T08:02:00Z", "labels": ["reports"]}
 ```
 
-If no task is available, the endpoint returns HTTP `204 No Content`.
-
-## Extending a Lease
-
-If the worker needs more time, extend the lease before it expires:
+## Extend the lease
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-002/extend" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/report-7/extend" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "extension": "30s"
-  }'
+  -d '{"extension": "1m"}'
 ```
 
-```http
-POST /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-002/extend HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: YOUR_API_KEY
-Content-Type: application/json
+The extension is added to the current expiry. Response: `{"lease_expires_at": "2026-12-21T08:03:00Z"}`. A task that is not in flight (never reserved, or its lease already expired) answers `404 task_not_found`.
 
-{
-  "extension": "30s"
-}
-```
-
-Expected response:
-
-```json
-{
-  "lease_expires_at": "2025-06-21T12:01:30Z"
-}
-```
-
-## Acknowledging (Deleting) a Task
-
-After successful processing, acknowledge the task to remove it:
+## Acknowledge or cancel
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-002" \
-  -H "X-API-Key: YOUR_API_KEY"
+curl -X DELETE "https://scheduler.hola.cloud/schedulers/jobs/tasks/report-7" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-```http
-DELETE /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-002 HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: YOUR_API_KEY
-```
+Response `204 No Content`. The same call removes a task that is still scheduled, so it also cancels pending tasks.
 
-Expected response: HTTP `204 No Content`.
+## Reschedule
 
-## Rescheduling a Task
-
-Reschedule the task with a new delay or future time:
+Move a scheduled task to another time without deleting it:
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-002/reschedule" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/report-7/reschedule" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "delay": "5m"
-  }'
+  -d '{"delay": "15m"}'
 ```
 
-```http
-POST /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-002/reschedule HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: YOUR_API_KEY
-Content-Type: application/json
+Send `future` or `delay`. Response `204 No Content`. A task in flight cannot be rescheduled (`409 task_in_flight`).
 
-{
-  "delay": "5m"
-}
-```
-
-Expected response:
-
-```json
-{
-  "id": "task-002",
-  "future": "2025-06-21T12:06:00Z"
-}
-```
-
-## SSE Stream for Snapshots
-
-Subscribe to task snapshots via Server-Sent Events:
+## List and filter
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/stream"
+curl "https://scheduler.hola.cloud/schedulers/jobs/tasks?label=reports&scheduled_per_page=50" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-The stream emits events in SSE format:
+The response has two paginated lists, `scheduled` and `inflight`, each with its own page parameters (`scheduled_page`, `scheduled_per_page`, `inflight_page`, `inflight_per_page`; 25 per page by default, 100 at most). `label` keeps tasks with that label; `search` matches the id, labels or payload. See [List tasks](/docs/scheduler/v1/api-reference/list-tasks/).
+
+## Stream snapshots
+
+```bash
+curl -N "https://scheduler.hola.cloud/schedulers/jobs/tasks/stream" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
+
+A Server-Sent Events stream: a `snapshot` event right away and then every time the tasks change (checked every second), plus a keep-alive comment every 15 seconds. It accepts the same query parameters as the task list.
 
 ```
 event: snapshot
-data: {"scheduler_id":"sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890","generated_at":"2025-06-21T12:00:01Z","scheduled":[{"id":"task-003","future":"2025-06-21T12:01:00Z","labels":["type:image"]}],"inflight":[],"scheduled_meta":{"page":1,"per_page":25,"total":1,"total_pages":1},"inflight_meta":{"page":1,"per_page":25,"total":0,"total_pages":0},"health":{"status":"ok","ready":true,"scheduled":1,"inflight":0,"scheduler_id":"sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"}}
+data: {"scheduler_id":"jobs","generated_at":"2026-12-21T07:59:00Z","scheduled":[{"id":"report-7","future":"2026-12-21T08:00:00Z","payload":{"report":7},"labels":["reports"]}],"inflight":[],"scheduled_meta":{"page":1,"per_page":25,"total":1,"total_pages":1},"inflight_meta":{"page":1,"per_page":25,"total":0,"total_pages":0},"health":{"status":"ok","ready":true,"scheduled":1,"inflight":0,"scheduler_id":"jobs"}}
 ```
 
-| Event | Description |
-|-------|-------------|
-| `snapshot` | Current scheduled and inflight task lists |
+## Delivery guarantees
 
-SSE is useful for monitoring current queue state without polling.
+- At least once: a task whose lease expires is delivered again, so make your workers idempotent or extend the lease while they work.
+- Tasks live in memory. If the service restarts, scheduled and in-flight tasks are lost.

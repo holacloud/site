@@ -1,67 +1,44 @@
-# Reserve Task
+# Reserve task
 
-Reserves one available task for processing. The task enters a lease period defined by `worktime`.
+`POST /schedulers/{scheduler-id}/tasks/reserve`
 
-## Authentication
+Takes the earliest available task and leases it to the caller for `worktime`. If no task is available, the request waits up to `worktime` for one. Requires the owner role (see [Authentication](/docs/scheduler/v1/api-reference/)).
 
-Requires authentication. Pass your API key via `X-API-Key` or `Authorization: Bearer` header.
-
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| id | string | The unique identifier of the scheduler |
-
-## Request Body
+## Body
 
 | Field | Type | Description |
 |-------|------|-------------|
-| worktime | string | Lease duration as a Go duration string, such as `30s` or `2m` |
+| `worktime` | string | Required. Positive Go duration, such as `30s` or `2m`: the lease, and the longest wait |
 
-```json
-{
-  "worktime": "30s"
-}
-```
-
-## Example Request
+## Example
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/reserve" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/reserve" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "worktime": "30s"
-  }'
+  -d '{"worktime": "30s"}'
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`:
 
 ```json
 {
-  "id": "task-x1y2z3",
-  "payload": {
-    "type": "send_email",
-    "to": "user@example.com",
-    "template": "welcome"
-  },
-  "lease_expires_at": "2025-06-21T12:02:01Z",
-  "labels": ["project:onboarding", "priority:high"]
+  "id": "email-42",
+  "payload": {"to": "user@example.com"},
+  "lease_expires_at": "2026-12-20T10:10:30Z",
+  "labels": ["email"]
 }
 ```
 
-If no task is available before the work window ends, the endpoint returns `204 No Content` with an empty body.
+If no task becomes available within `worktime`, the response is `204 No Content` with an empty body.
 
-## Error Codes
+Acknowledge the task with [`DELETE`](/docs/scheduler/v1/api-reference/acknowledge-task/) before `lease_expires_at`, or [extend the lease](/docs/scheduler/v1/api-reference/extend-lease/). Otherwise it goes back to the queue.
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 400 | invalid_json | Invalid JSON payload |
-| 400 | validation_error | Missing, invalid, or non-positive worktime |
-| 401 | unauthorized | Missing or invalid API key |
-| 500 | internal_error | Internal server error |
+## Errors
+
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `invalid_json` | The body is not valid JSON |
+| 400 | `validation_error` | Missing, invalid or non-positive `worktime` |
+| 404 | `not_found` | The scheduler does not exist |

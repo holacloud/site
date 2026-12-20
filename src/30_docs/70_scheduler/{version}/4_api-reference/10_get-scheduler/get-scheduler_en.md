@@ -1,45 +1,39 @@
-# Get Scheduler
+# Get scheduler
 
-Returns details of a specific scheduler.
+`GET /schedulers/{scheduler-id}`
 
-## Authentication
+Returns a scheduler of the project with its current task counts. Requires a project credential (see [Authentication](/docs/scheduler/v1/api-reference/)).
 
-This endpoint is public. No authentication required.
-
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| id | string | The unique identifier of the scheduler |
-
-## Example Request
+## Example
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+curl "https://scheduler.hola.cloud/schedulers/jobs" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`:
 
 ```json
 {
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "my-scheduler",
-  "ready": true,
-  "scheduled": 5,
-  "inflight": 0,
-  "created_at": "2025-06-20T10:00:00Z",
-  "updated_at": "2025-06-21T08:30:00Z"
+  "scheduler": {
+    "id": "jobs",
+    "project_id": "project-123",
+    "ready": true,
+    "scheduled": 4,
+    "inflight": 1,
+    "display_name": "Background jobs",
+    "created_at": "2026-12-20T10:00:00Z",
+    "updated_at": "2026-12-20T10:00:00Z"
+  }
 }
 ```
 
-## Error Codes
+`GET /schedulers/default` always works: the default scheduler is created on first use.
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 404 | not_found | Scheduler not found |
-| 500 | internal_error | Internal server error |
+## Errors
+
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `validation_error` | Invalid scheduler id |
+| 404 | `not_found` | The project has no scheduler with that id |
