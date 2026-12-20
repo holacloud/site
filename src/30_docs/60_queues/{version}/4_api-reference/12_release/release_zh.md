@@ -1,11 +1,11 @@
-# 版本发布
+# Release
 
-返回服务器发布版本。
+`GET /release` 以 JSON 字符串返回服务的版本号。它是公开的。
 
 ```bash
-curl "https://api.hola.cloud/release"
+curl "https://queues.hola.cloud/release"
 ```
 
 ```json
-"v1.0.0"
+"v0.0.3"
 ```

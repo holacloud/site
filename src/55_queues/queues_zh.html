@@ -2,12 +2,12 @@
     radial-gradient(circle at top left, rgba(6, 182, 212, 0.30), transparent 55%),
     #0f172a;">
     <div class="hero-inner">
-        <div class="hero-eyebrow">📨 Tailon</div>
-        <h1>消息队列与异步工作负载系统</h1>
-        <p>Tailon 是轻量级 JSON 消息队列 API，支持创建队列、写入、读取和查看简单统计。</p>
+        <div class="hero-eyebrow">📨 队列</div>
+        <h1>简单的 HTTP 消息队列</h1>
+        <p>队列（Tailon）是一个轻量级的内存 JSON 消息队列：通过 HTTP 创建队列、写入消息并读取它们。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
-            <a class="button button-secondary" href="/docs/queues/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
+            <a class="button button-secondary" href="/zh/docs/queues/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
         </div>
     </div>
 </section>
@@ -15,65 +15,71 @@
 <div class="landing">
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Tailon</div>
+            <div class="section-kicker">队列</div>
             <h2>核心功能</h2>
-            <p>当你需要简单的 HTTP JSON 消息队列时，可以使用 Tailon。</p>
+            <p>当你的服务之间需要一个简单的 HTTP 队列时，可以使用它。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>命名队列</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">按名称创建队列，并查看当前长度、读取次数和写入次数。</p>
+            <h3>按项目隔离的队列</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">每个项目都有自己的命名队列空间，可查看队列长度、读取数和写入数。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>JSON 写入</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 <code>:write</code> endpoint 将 JSON payload 直接写入队列。</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">在一次请求中向 <code>:write</code> 端点写入一条或多条 JSON 消息。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>阻塞读取</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">从 <code>:read</code> endpoint 读取换行分隔的 JSON 消息。</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;"><code>:read</code> 端点会等待消息，并以换行分隔的 JSON 流式返回；每条消息只投递给一个读取者。</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">快速开始</div>
             <h2>快速开始</h2>
-            <p>使用 API 在几秒内开始使用 Tailon。</p>
+            <p>使用项目 API 密钥创建队列、写入一条消息并读取它。</p>
         </div>
-        <pre><code>curl -X POST https://queues.hola.cloud/v1/queues \
-  -d '{"name":"orders"}' \
-  && curl -X POST https://queues.hola.cloud/v1/queues/orders:write \
-  -d '{"message":"order-12345"}'</code></pre>
+        <pre><code>curl -X POST "https://queues.hola.cloud/v1/queues" \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" \
+  -d '{"name": "jobs"}'
+
+curl -X POST "https://queues.hola.cloud/v1/queues/jobs:write" \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" \
+  --data-binary '{"task": "resize", "id": 1}'
+
+curl "https://queues.hola.cloud/v1/queues/jobs:read" -H "Limit: 1" \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET"</code></pre>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">使用场景</div>
             <h2>常见用例</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">微服务编排</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">后台任务</h3>
+            <p style="margin: 0; line-height: 1.6;">由 Web 请求将任务入队，再由 worker 容器处理。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">数据管道自动化</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">服务解耦</h3>
+            <p style="margin: 0; line-height: 1.6;">生产者和消费者只需共享一个队列名称，使用普通 HTTP 通信。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">事件驱动架构</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Lambda 与容器</h3>
+            <p style="margin: 0; line-height: 1.6;">在 HolaCloud 上运行的代码使用其 workload 凭证，无需管理密钥。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">后端 API 开发</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">原型开发</h3>
+            <p style="margin: 0; line-height: 1.6;">一个请求即可得到一个队列，无需安装或配置消息代理。</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Tailon.</p>
+            <h2>准备好开始了吗？</h2>
+            <p>浏览文档，或打开控制台创建项目 API 密钥。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
-                <a class="button button-secondary" href="/docs/queues/">文档中心</a>
+                <a class="button button-secondary" href="/zh/docs/queues/">文档中心</a>
             </div>
         </div>
     </section>
