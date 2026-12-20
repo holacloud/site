@@ -3,8 +3,8 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">⚙️ Config</div>
-        <h1>Centralized configuration management</h1>
-        <p>Config stores user-scoped JSON configuration entries and exposes v0 and v1 HTTP APIs.</p>
+        <h1>Configuration for your projects</h1>
+        <p>Config stores the settings of each project as JSON entries, and the preferences of each user.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Get started</a>
             <a class="button button-secondary" href="/docs/config/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentation</a>
@@ -17,18 +17,18 @@
         <div class="section-header">
             <div class="section-kicker">Config</div>
             <h2>Key features</h2>
-            <p>Read and update configuration maps without adding a custom configuration service to your app.</p>
+            <p>Keep settings out of your code and read them with the credentials you already have.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>User config</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Use <code>GET /v1/config</code> and <code>PATCH /v1/config</code> for authenticated user configuration.</p>
+            <h3>Project configs</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;"><code>/v0/configs</code> documents belong to a project: read them with a project API key, a session or a workload credential.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Entries map</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Store configuration as JSON entries, including strings, numbers, booleans, and nested objects.</p>
+            <h3>Named entries</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Each entry has a <code>value</code> and a <code>description</code>, so a config documents itself.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Legacy v0 configs</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Manage v0 config documents with <code>id</code> and <code>entries</code> fields when needed.</p>
+            <h3>User preferences</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;"><code>/v1/config</code> keeps one JSON object per user, read and merged with the user's session.</p>
           </div>
         </div>
     </section>
@@ -37,11 +37,13 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2>Quick start</h2>
-            <p>Get started with Config in seconds using the API.</p>
+            <p>Create a project config with a project API key.</p>
         </div>
-        <pre><code>curl -X PATCH https://config.hola.cloud/v1/config \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
-  -d '{"database.url":"postgres://prod:5432/db","feature.enabled":true}'</code></pre>
+        <pre><code>curl -X POST https://config.hola.cloud/v0/configs \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"entries":{"database.host":{"value":"db.example.com"}}}'</code></pre>
     </section>
 
     <section class="section">
@@ -51,17 +53,17 @@
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Microservices orchestration</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Settings per environment</h3>
+            <p style="margin: 0; line-height: 1.6;">Use one project per environment: the same code reads the configs of its own project.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Data pipeline automation</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Settings for lambdas</h3>
+            <p style="margin: 0; line-height: 1.6;">Lambdas and containers read the configs of their project with their workload credential, without API keys.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Event-driven architectures</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Configs from CI</h3>
+            <p style="margin: 0; line-height: 1.6;">Create and replace configs from CI with a project API key.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">API backend development</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">UI preferences</h3>
+            <p style="margin: 0; line-height: 1.6;">Store per-user settings, such as a theme, with the user's session.</p>
           </div>
         </div>
     </section>
@@ -69,7 +71,7 @@
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
             <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Config.</p>
+            <p>Explore the documentation or open the console to start using Config.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Console</a>
                 <a class="button button-secondary" href="/docs/config/">Documentation</a>

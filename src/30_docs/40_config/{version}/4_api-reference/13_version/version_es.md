@@ -1,9 +1,17 @@
 # Versión
 
-Obtén la versión actual del servicio Config.
+`GET /version` devuelve la versión del servicio en ejecución.
+
+## Autenticación
+
+Ninguna.
+
+## Petición
 
 ```bash
-curl "https://api.hola.cloud/version"
+curl "https://config.hola.cloud/version"
 ```
 
-Respuesta: `200 OK` con la cadena de versión.
+## Respuesta
+
+`200` con la versión en texto plano.

@@ -1,9 +1,17 @@
-# OpenAPI Specification
+# OpenAPI specification
 
-Get the OpenAPI specification for the Config service.
+`GET /openapi.json` returns the OpenAPI specification of the service, generated from its routes.
+
+## Authentication
+
+None.
+
+## Request
 
 ```bash
-curl "https://api.hola.cloud/openapi.json"
+curl "https://config.hola.cloud/openapi.json"
 ```
 
-Response: `200 OK` with the full OpenAPI spec as JSON.
+## Response
+
+`200` with the specification as JSON.

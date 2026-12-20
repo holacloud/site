@@ -1,42 +1,65 @@
 # Config
 
-Config expone una API JSON pequeña para configuración dentro del ecosistema Hola.Cloud. Almacena entradas de configuración y permite que usuarios autenticados lean o actualicen su configuración de ejecución.
+Config guarda dos tipos de documentos JSON en `https://config.hola.cloud`:
 
-## Beneficios Clave
+- **Configs del proyecto** (`/v0/configs`): documentos de entradas con nombre que pertenecen a un proyecto, para los ajustes de tus aplicaciones. Usa un proyecto por entorno, y cada entorno lee sus propias configs.
+- **Preferencias de usuario** (`/v1/config`): un objeto JSON libre por usuario, como los ajustes de una interfaz. Solo una sesión de usuario puede leerlo o cambiarlo.
 
-### Configuración por Entradas
-La API v0 almacena una configuración como un Thing con `id` y `entries`. La API de usuario v1 devuelve la configuración del usuario actual como un mapa `entries`.
+## Credenciales
 
-### Basado en JSON
-Todas las configuraciones se almacenan como documentos JSON, lo que facilita su lectura, escritura e integración con cualquier lenguaje de programación o herramienta. Los esquemas son flexibles, permitiendo almacenar cualquier estructura JSON válida.
+| API | Credenciales | Permisos |
+|---|---|---|
+| `/v0/configs` | API key del proyecto, sesión de la consola con `X-Project`, credencial de workload | Cualquier identidad del proyecto lee; crear, modificar y borrar requiere el rol owner (`403 forbidden`). Sin proyecto: `403 project_required`. |
+| `/v1/config` | Solo la sesión de la consola, con o sin `X-Project` | El documento del usuario de la sesión, el mismo en todos los proyectos. Las API keys y las credenciales de workload reciben `403 user_required`. |
 
-### Actualizaciones Simples
-Las actualizaciones reemplazan o parchean los datos de entrada aceptados por la API.
+```bash
+curl "https://config.hola.cloud/v0/configs" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
-### Fácil Integración
-Config se integra sin problemas con otros servicios de Hola.Cloud como InceptionDB, Lambda e InstantLogs. Centralizar las configuraciones entre servicios reduce el trabajo repetitivo y mantiene tu infraestructura consistente.
+Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
 
-### Acceso Seguro
-El servicio expone dos superficies API. La API v0 (`/v0/configs`) gestiona Things de configuración. La API de usuario v1 (`/v1/config`) requiere `X-Glue-Authentication` y lee o actualiza la configuración de ejecución del usuario autenticado.
+## Configs del proyecto
 
-## Resumen de la API
+Una config tiene un `id` generado, el `project_id` de la credencial que la creó y `entries`: un mapa de un nombre a `value` (un string), `description` e `isSecret`.
 
-| Método | Ruta | Descripción | Autenticación |
-|--------|------|-------------|---------------|
-| GET | `/v0/configs` | Listar todas las configuraciones (admin) | Pública |
-| POST | `/v0/configs` | Crear una nueva configuración (admin) | Pública |
-| GET | `/v0/configs/{id}` | Obtener una configuración por ID (admin) | Pública |
-| DELETE | `/v0/configs/{id}` | Eliminar una configuración (admin) | Pública |
-| PATCH | `/v0/configs/{id}` | Actualización parcial de una configuración (admin) | Pública |
-| GET | `/v1/config` | Obtener el mapa `entries` de configuración del usuario actual | Auth Glue |
-| PATCH | `/v1/config` | Actualizar el mapa `entries` de configuración del usuario actual | Auth Glue |
+```json
+{
+  "id": "3f8a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c",
+  "project_id": "project-123",
+  "entries": {
+    "database.host": {"description": "Primary database", "value": "db.example.com", "isSecret": false},
+    "feature.newCheckout": {"description": "Enable the new checkout", "value": "true", "isSecret": false}
+  }
+}
+```
 
-URL base: `https://api.hola.cloud`
+- `isSecret` solo se guarda con la entrada: el valor se devuelve tal cual a cualquier identidad del proyecto.
+- Las entradas de una config no se pueden cambiar: `PATCH` solo acepta `name` y `description`, que no forman parte de la config. Para cambiar un valor, crea una config nueva y borra la antigua.
+- Las configs de otros proyectos responden `404`.
 
-## Mejores Casos de Uso
+## Preferencias de usuario
 
-### Configuración de Ejecución
-Obtén la configuración del usuario autenticado desde `/v1/config` al iniciar o durante la ejecución.
+`GET /v1/config` devuelve el objeto del usuario de la sesión (`{}` la primera vez); `PATCH /v1/config` fusiona un objeto JSON en él.
 
-### Feature Flags
-Almacena banderas de funcionalidad como entradas de configuración y actualízalas en tiempo de ejecución sin cambios de código.
+```bash
+curl "https://config.hola.cloud/v1/config" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
+```
+
+## API
+
+| Método | Ruta | Descripción |
+|--------|------|-------------|
+| GET | `/v0/configs` | [Lista las configs del proyecto](/es/docs/config/v1/api-reference/list-configs/) |
+| POST | `/v0/configs` | [Crea una config](/es/docs/config/v1/api-reference/create-config/) |
+| GET | `/v0/configs/{config_id}` | [Obtiene una config](/es/docs/config/v1/api-reference/get-config/) |
+| PATCH | `/v0/configs/{config_id}` | [Parchea una config](/es/docs/config/v1/api-reference/patch-config/): no cambia `entries` |
+| DELETE | `/v0/configs/{config_id}` | [Borra una config](/es/docs/config/v1/api-reference/delete-config/) |
+| GET | `/v1/config` | [Obtiene las preferencias del usuario](/es/docs/config/v1/api-reference/get-user-config/) |
+| PATCH | `/v1/config` | [Fusiona en las preferencias del usuario](/es/docs/config/v1/api-reference/update-user-config/) |
+| GET | `/openapi.json` | [Especificación OpenAPI](/es/docs/config/v1/api-reference/openapi/), sin credenciales |
+| GET | `/version` | [Versión del servicio](/es/docs/config/v1/api-reference/version/), sin credenciales |
+
+Empieza por [Primeros pasos](/es/docs/config/v1/primeros-pasos/) o ve a la [referencia de la API](/es/docs/config/v1/api-reference/).

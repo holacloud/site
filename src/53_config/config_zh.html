@@ -3,11 +3,11 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">⚙️ Config</div>
-        <h1>集中化配置管理</h1>
-        <p>Config 存储用户级 JSON 配置条目，并暴露 v0 和 v1 HTTP API。</p>
+        <h1>为你的项目提供配置</h1>
+        <p>Config 将每个项目的设置存储为 JSON 条目，并存储每个用户的偏好设置。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
-            <a class="button button-secondary" href="/docs/config/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
+            <a class="button button-secondary" href="/zh/docs/config/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
         </div>
     </div>
 </section>
@@ -17,62 +17,64 @@
         <div class="section-header">
             <div class="section-kicker">Config</div>
             <h2>核心功能</h2>
-            <p>读取和更新配置 map，而无需为应用额外构建配置服务。</p>
+            <p>把设置从代码中分离出来，并使用你已有的凭证读取它们。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>用户配置</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">使用 <code>GET /v1/config</code> 和 <code>PATCH /v1/config</code> 管理认证用户的配置。</p>
+            <h3>项目配置</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;"><code>/v0/configs</code> 文档属于某个项目：可使用项目 API 密钥、会话或 workload 凭证读取。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Entries Map</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">将配置存储为 JSON entries，包括字符串、数字、布尔值和嵌套对象。</p>
+            <h3>命名条目</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">每个条目都有 <code>value</code> 和 <code>description</code>，因此配置本身就带有说明。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Legacy v0 配置</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">需要时可管理带有 <code>id</code> 和 <code>entries</code> 字段的 v0 配置文档。</p>
+            <h3>用户偏好</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;"><code>/v1/config</code> 为每个用户保存一个 JSON 对象，使用该用户的会话读取和合并。</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">快速开始</div>
             <h2>快速开始</h2>
-            <p>使用 API 在几秒内开始使用 Config。</p>
+            <p>使用项目 API 密钥创建项目配置。</p>
         </div>
-        <pre><code>curl -X PATCH https://config.hola.cloud/v1/config \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
-  -d '{"database.url":"postgres://prod:5432/db","feature.enabled":true}'</code></pre>
+        <pre><code>curl -X POST https://config.hola.cloud/v0/configs \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"entries":{"database.host":{"value":"db.example.com"}}}'</code></pre>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">用例</div>
             <h2>常见用例</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">微服务编排</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">按环境划分的设置</h3>
+            <p style="margin: 0; line-height: 1.6;">每个环境使用一个项目：同一份代码读取其自身项目的配置。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">数据管道自动化</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">供 lambda 使用的设置</h3>
+            <p style="margin: 0; line-height: 1.6;">lambda 和容器使用其 workload 凭证读取所在项目的配置，无需 API 密钥。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">事件驱动架构</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">从 CI 管理配置</h3>
+            <p style="margin: 0; line-height: 1.6;">在 CI 中使用项目 API 密钥创建和替换配置。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">后端 API 开发</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">界面偏好</h3>
+            <p style="margin: 0; line-height: 1.6;">使用用户的会话保存每个用户的设置，例如主题。</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Config.</p>
+            <h2>准备好开始了吗？</h2>
+            <p>浏览文档，或打开控制台开始使用 Config。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
-                <a class="button button-secondary" href="/docs/config/">文档中心</a>
+                <a class="button button-secondary" href="/zh/docs/config/">文档中心</a>
             </div>
         </div>
     </section>
