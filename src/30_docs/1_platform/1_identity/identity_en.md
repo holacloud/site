@@ -77,6 +77,7 @@ Your own code receives the verified identity too:
 | Config | `v0` configs (`v1` holds per-user preferences) |
 | Scheduler | Schedulers: each project has its own namespace |
 | Queues | Queues: each project has its own namespace, so two projects can both have a `jobs` queue |
+| KVNode | Collections: each project has its own namespace |
 
 The rules are the same everywhere:
 

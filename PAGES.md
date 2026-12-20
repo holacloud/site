@@ -64,7 +64,24 @@ Written from the READMEs of the F1-F4 branches: glue2 `feat/f4-routes` (`service
 | Routing and static sites | `src/30_docs/1_platform/4_routing/` | yes | new | yes | F4: router `paths`, `static`, `container`, Projects API with API keys. |
 | hola CLI | `src/30_docs/2_cli/**` | yes | new | yes | F4: manifest, commands, `hola dev`, MCP. Repository not published yet: install marked as coming soon. |
 | Glue2 overview, architecture, authentication, API keys | `src/30_docs/100_glue2/...` | yes | yes | yes | Signed identity instead of `X-Glue-Authentication`; API keys on `projects.hola.cloud` with a session. The V0 admin endpoints and the API reference were not re-audited. |
-| Lambda, InstantLogs, Files, Run overviews | `src/30_docs/{20_lambda,50_logs,30_files,120_run}/*_*.md` | yes | yes | yes | Project ownership, runtime, project logger, static websites; Run overview rewritten (the `/api/console` API no longer exists). The getting-started guides and API references of these services still use `X-Glue-Authentication`, `api.hola.cloud` and (Lambda) an invented runtime: pending. |
+| Lambda, InstantLogs, Files, Run overviews | `src/30_docs/{20_lambda,50_logs,30_files,120_run}/*_*.md` | yes | yes | yes | Project ownership, runtime, project logger, static websites; Run overview rewritten (the `/api/console` API no longer exists). Guides and API references: see the next section. |
+
+## Service guides and API references (2026-12-20, branch `docs/refs-fix`)
+
+Rewritten from the routes registered in each service's code (not from old docs or READMEs): `https://<service>.hola.cloud`, project API keys (`Api-Key`/`Api-Secret`), no `X-Glue-Authentication` or `api.hola.cloud`. EN/ES/ZH share byte-identical code blocks.
+
+| Service | Code read (branch) | Notes |
+|---|---|---|
+| Lambda | lambdas `feat/ui-kit` (= `feat/f2-workload-token`): `api/0_build.go`, `api/0_run.go`, `api/0_hola.go` | New JavaScript runtime page (the real globals; the `export default` runtime was invented). `/run/{id}` needs a project identity (the "public run" page is now Run Lambda); lambdas are served by `lambda` routers on project hosts. |
+| Files | files `feat/f4-static`: `api/api.go` | Removed the PATCH bucket page (empty handler). List with `/list/<prefix>`. |
+| Config | config `feat/f1-project-identity`: `api/api.go` | v0 project configs (entries with string values), v1 per-user preferences (user sessions only). |
+| InstantLogs | instantlogs-saas `feat/f1-project-identity`: `api/0_build.go`; instantlogs `main` | New archive page; framed-events ingest removed (platform services only); logger API keys and owners marked deprecated. |
+| Queues | tailon `fix/e2e-findings`: `api/api.go` | Per-project namespace; DELETE is a stub (documented as not implemented); in memory. |
+| Scheduler | scheduler `feat/f1-project-identity`: `api/http.go`, `api/auth.go` | Every endpoint needs a project identity; per-project namespace with a `default` scheduler. |
+| KVNode | kvnode `fix/e2e-findings` (`feat/f1-project-identity` + 405/404 fix; `feat/f5-stale-snapshots` has no project support) | Removed replication, SDK, metrics, status, probe, openapi and replicate pages: operator endpoints are only listed. |
+| Run | run `feat/f4-service-routing`: `api/api.go`, `platform/http.go` | `/api/console/*` replaced by the real `/api/service*` API (services, config, secrets, deploy, rollback, stop/resume, images, volume backups) and the `/v2` registry subset. |
+| Glue2 | glue2 `feat/f4-routes`: `serviceglue/api.go` | `glue2.hola.cloud`: public `/version`, `/.well-known/hola-identity-keys`, `/openapi.json`; `/v1/usage`; `/v0/*` admin only. Removed the `/v0/secret` test endpoint page. |
+| Console | console `feat/ui-kit`: `api/api.go` | Screenshot at `/img/console.png`; current UI; the fake API is local-dev mock data. |
 
 ## Audit Sources
 
