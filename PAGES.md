@@ -13,7 +13,8 @@ Status columns:
 |---|---|---:|---:|---:|---|
 | Home | `src/home_en.html` | yes | yes | partial | Removed unsupported SLA/support/regions/compliance/AI claims in EN/ES and false metrics in ZH. |
 | Pricing | `src/20_pricing/pricing_en.html` | yes | yes | yes | EN/ES now state pricing is not published yet; no ZH source exists. |
-| Docs index | `src/30_docs/docs_en.md` | yes | yes | yes | Service descriptions aligned with audited behavior in EN/ES/ZH. |
+| Docs index | `src/30_docs/docs_en.md` | yes | yes | yes | Service descriptions aligned with audited behavior in EN/ES/ZH. 2026-12-20: Platform and hola CLI sections; Glue2, Run and InstantLogs descriptions updated. |
+| llms.txt | `src/llms.txt` | yes | yes | n/a | 2026-12-20: index for AI agents, links to the `index.md` (markdown) version of the key pages. |
 
 ## Service Landings
 
@@ -49,6 +50,21 @@ Status columns:
 | Glue2 | `src/30_docs/100_glue2/**/*_en.md` | yes | yes | yes | Corrected gateway diagnostics, auth headers, stats/status shapes, and API key scope docs. |
 | HolaMail | `src/30_docs/110_holamail/**/*_en.md` | yes | yes | yes | Corrected to basic SMTP listener; removed HTTP API/STARTTLS/AUTH/templates/tracking claims. |
 | Run | `src/30_docs/120_run/**/*_en.md` | yes | yes | yes | Corrected console API payloads and push-oriented registry subset; removed invented run/container endpoints. |
+
+## Platform and CLI (2026-12-20)
+
+Written from the READMEs of the F1-F4 branches: glue2 `feat/f4-routes` (`serviceglue/README.md`, `serviceprojects/README.md` and code, `holaidentity/README.md`), lambdas `feat/f2-workload-token`, run `feat/f4-service-routing` (`README.md`, `gateway/README.md`), instantlogs-saas `feat/f1-project-identity`, files `feat/f4-static`, hola `main` (`README.md`, `AGENTS.md`).
+
+| Page | Source Group | Audited | Fixed EN | Synced ES/ZH | Notes |
+|---|---|---:|---:|---:|---|
+| Platform overview | `src/30_docs/1_platform/platform_*.md` | yes | new | yes | Projects, credentials, service hosts, uniform errors. |
+| Projects, API keys and identity | `src/30_docs/1_platform/1_identity/` | yes | new | yes | F1: project API keys, sessions + `X-Project`, `X-Hola-Identity`, ownership per service, legacy resources. |
+| Project logs | `src/30_docs/1_platform/2_project-logs/` | yes | new | yes | F2: `logger-project-<id>`, lambda/run/glue events and metadata, `/v1/ingest`. |
+| Workload identity | `src/30_docs/1_platform/3_workload-identity/` | yes | new | yes | F2: `holawl1`, `hola.url/token/fetch`, container `HOLA_*` and `HOLA_TOKEN_URL`. |
+| Routing and static sites | `src/30_docs/1_platform/4_routing/` | yes | new | yes | F4: router `paths`, `static`, `container`, Projects API with API keys. |
+| hola CLI | `src/30_docs/2_cli/**` | yes | new | yes | F4: manifest, commands, `hola dev`, MCP. Repository not published yet: install marked as coming soon. |
+| Glue2 overview, architecture, authentication, API keys | `src/30_docs/100_glue2/...` | yes | yes | yes | Signed identity instead of `X-Glue-Authentication`; API keys on `projects.hola.cloud` with a session. The V0 admin endpoints and the API reference were not re-audited. |
+| Lambda, InstantLogs, Files, Run overviews | `src/30_docs/{20_lambda,50_logs,30_files,120_run}/*_*.md` | yes | yes | yes | Project ownership, runtime, project logger, static websites; Run overview rewritten (the `/api/console` API no longer exists). The getting-started guides and API references of these services still use `X-Glue-Authentication`, `api.hola.cloud` and (Lambda) an invented runtime: pending. |
 
 ## Audit Sources
 
