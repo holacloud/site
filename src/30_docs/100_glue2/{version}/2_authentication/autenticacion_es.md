@@ -1,89 +1,85 @@
 <h1>Autenticación</h1>
 
-Glue2 soporta tres mecanismos de autenticación: **Claves API**, **Sesiones** y **OAuth 2.0**. Cada endpoint puede configurarse para requerir autenticación (`Require`) o hacerla opcional (`Optional`). Las solicitudes no autenticadas a endpoints `Require` reciben una respuesta `401 Unauthorized`.
+Glue2 autentica cada petición una sola vez, antes de que llegue a ningún servicio. Admite tres tipos de credenciales: **claves API del proyecto**, **sesiones** y **credenciales de workload**. El resultado es una identidad firmada que verifican los servicios; nunca ven las credenciales en sí.
 
-## Claves API
+## Claves API del proyecto
 
-Las claves API proporcionan autenticación máquina a máquina. Cada clave consta de dos partes: un **Api-Key** (identificador público) y un **Api-Secret** (secreto privado). El secreto se almacena como un hash bcrypt y no se puede recuperar después de la creación.
+Las claves API proporcionan autenticación máquina a máquina. Cada clave es una credencial de dos partes formada por un **Api-Key** (identificador público) y un **Api-Secret** (secreto privado). El secreto se guarda hasheado y no se puede recuperar después de crearlo.
+
+Cada clave API pertenece exactamente a un proyecto y solo actúa sobre él. La misma clave funciona con todos los servicios de la plataforma:
 
 ```bash
-curl -X POST "https://api.hola.cloud/api/v0/lambdas" \
-  -H "Api-Key: TU_API_KEY" \
-  -H "Api-Secret: TU_API_SECRET" \
-  -H "Content-Type: application/json" \
-  -d '{"name": "mi-funcion", "runtime": "js", "code": "..."}'
+curl "https://lambda.hola.cloud/api/v0/lambdas" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-Las claves API pueden limitarse por proyecto y reglas de host:
+El registry de Run acepta la misma clave como credenciales HTTP Basic (`docker login run.hola.cloud -u <api key> -p <api secret>`).
 
-- **Proyectos**: La clave solo es válida para el proyecto configurado.
-- **Reglas de host**: Restringen hosts virtuales y metadatos opcionales por host.
-
-Los ámbitos de ruta y método HTTP no forman parte del modelo actual.
-
-### Autenticación Opcional vs Requerida
-
-- **Require**: El endpoint rechaza solicitudes no autenticadas con `401`.
-- **Optional**: El endpoint acepta tanto solicitudes autenticadas como anónimas. Las solicitudes autenticadas reciben encabezados inyectados; las anónimas pasan sin ellos.
-
-Cuando se proporciona una clave API válida, Glue2 inyecta el encabezado `X-Glue-Authentication` como JSON en la solicitud proxy.
+En la API de proyectos, una clave API solo puede leer su propio proyecto y sustituir sus routers; cualquier otra operación necesita una sesión (`403 ApiKeyNotAllowed`).
 
 ## Sesiones
 
-La autenticación basada en sesiones es utilizada por los usuarios del navegador en la Consola de HolaCloud. Cuando un usuario inicia sesión a través de `auth.hola.cloud`, el servicio de autenticación crea una sesión almacenada en InceptionDB. El ID de sesión se devuelve como una cookie HTTP-only, Secure y SameSite.
+La autenticación por sesión la usan los usuarios de la Consola de HolaCloud desde el navegador. Los usuarios inician sesión con Google o GitHub a través de `auth.hola.cloud`, y la sesión se guarda en una cookie HTTP-only y Secure para los subdominios de HolaCloud.
 
-```bash
-# Las sesiones son gestionadas automáticamente por el navegador.
-# Para acceso por API, usa claves API o tokens OAuth.
+Un usuario puede ser owner de varios proyectos, así que una petición hecha con una sesión elige su proyecto con la cabecera `X-Project: <project-id>`. Glue2 comprueba que el usuario es miembro del proyecto; una petición con varias cabeceras `X-Project` se rechaza con `400`. Sin `X-Project` la petición no tiene proyecto, y los servicios que lo necesitan responden `403 project_required`.
+
+## Credenciales de workload
+
+El código que se ejecuta en HolaCloud (lambdas y contenedores de Run) recibe credenciales de corta duración de su propio proyecto y las envía como bearer token:
+
+```http
+Authorization: Bearer holawl1....
 ```
 
-Las cookies de sesión se adjuntan automáticamente a las solicitudes a los subdominios de HolaCloud. Glue2 lee la cookie, busca la sesión en InceptionDB y la valida antes de reenviar la solicitud.
+Son válidas durante 15 minutos por defecto, solo actúan sobre su propio proyecto y nunca se reenvían al backend. Una credencial inválida o caducada recibe `401`, y una credencial enviada de cualquier otra forma (sin el esquema `Bearer`, como contraseña, en `Api-Key`/`Api-Secret`) se rechaza con `401`. Consulta [Identidad de workloads](/es/docs/plataforma/identidad-de-workloads/).
 
-## OAuth 2.0 / Google Auth
+## Autenticación opcional vs requerida
 
-Los usuarios de la Consola pueden autenticarse mediante Google OAuth 2.0. El flujo funciona de la siguiente manera:
+Glue2 resuelve la credencial y reenvía la petición; cada servicio decide qué necesita autenticación:
 
-1. El usuario hace clic en "Iniciar sesión con Google" en la página de inicio de sesión de la Consola.
-2. El navegador redirige al endpoint de autorización de Google.
-3. El usuario concede permiso y Google redirige de vuelta con un código de autorización.
-4. La Consola intercambia el código por un token de acceso y un token ID.
-5. El token ID se envía a Glue2, que lo valida y crea una sesión.
+- Las peticiones anónimas pasan sin identidad. Los servicios responden `401 unauthenticated` en los endpoints que la necesitan.
+- Las peticiones con una credencial inválida se rechazan con `401`.
+- En los hosts de un proyecto, las claves API y las credenciales de workload solo se aceptan cuando las claves API están activadas en el proyecto.
 
-Los tokens OAuth también pueden usarse directamente para llamadas API:
+## La identidad firmada
 
-```bash
-curl "https://api.hola.cloud/api/v0/lambdas" \
-  -H "Authorization: Bearer TU_TOKEN_OAUTH"
+Después de autenticar, Glue2 elimina las cabeceras de identidad enviadas por el cliente y añade `X-Hola-Identity`: un token firmado con Ed25519, válido durante 60 segundos y solo para el host al que iba dirigida la petición, con el proyecto, el tipo de llamante (`user`, `apikey`, `workload`, `service`), el usuario y un id de petición. Los servicios lo verifican con las claves públicas de Glue2 y no confían en nada más. Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
+
+Los errores tienen la misma forma JSON en todos los servicios:
+
+```json
+{"error": {"code": "unauthenticated", "message": "...", "hint": "...", "docs_url": "..."}}
 ```
 
-## Resumen del Flujo de Autenticación
+## Resumen del flujo de autenticación
 
 ```
-Método        Credenciales              Uso típico           Ámbito
-───────────────────────────────────────────────────────────────────────
-Clave API    Api-Key + Api-Secret     Máquina a máquina     Proyecto/Reglas de host
-Sesión       Cookie (http-only)       Usuarios de navegador Identidad de usuario
-OAuth 2.0    Token Bearer             Consola / SSO         Identidad de Google
+Method        Credentials                    Typical Use            Scope
+──────────────────────────────────────────────────────────────────────────────
+API Key       Api-Key + Api-Secret           Scripts, CI, hola CLI  One project
+Session       Cookie (http-only) + X-Project Browser users          The user's projects
+Workload      Authorization: Bearer holawl1  Lambdas, containers    Their own project
 ```
 
-## Gestión de Claves API a Través de la Consola
+## Gestión de claves API desde la Consola
 
-Las claves API se gestionan en la Consola de HolaCloud en **Configuración > Claves API**. Desde allí puedes:
+Las claves API se gestionan en la Consola de HolaCloud, en **proyecto > API keys**. Desde allí puedes:
 
 - Crear nuevos pares de claves (Api-Key + Api-Secret)
-- Ver claves existentes (el secreto se muestra solo una vez al crearlo)
+- Ver las claves existentes (el secreto se muestra una sola vez, al crearlo)
 - Revocar claves
-- Establecer ámbitos de clave
 
-## Mejores Prácticas de Seguridad
+## Buenas prácticas de seguridad
 
-- **Rota las claves regularmente**: Genera nuevas claves y actualiza tus aplicaciones periódicamente.
-- **Mínimo privilegio**: Limita cada clave al conjunto mínimo de proyectos y reglas de host necesarios.
-- **Solo HTTPS**: Usa siempre `https://` — nunca envíes credenciales por HTTP plano.
-- **Almacena secretos de forma segura**: Usa variables de entorno o un gestor de secretos. Nunca hardcodees secretos en el código fuente.
-- **Revoca claves comprometidas inmediatamente**: Usa la Consola o la API para revocar claves si se exponen.
+- **Un proyecto por entorno**: staging y producción son proyectos distintos con claves distintas, así que una clave de staging nunca puede tocar producción.
+- **Rota las claves con regularidad**: genera nuevos secretos y actualiza tus aplicaciones periódicamente.
+- **Prefiere las credenciales de workload**: el código que se ejecuta en HolaCloud debería usar `hola.fetch` o `HOLA_TOKEN_URL` en lugar de claves API.
+- **Solo HTTPS**: usa siempre `https://`; nunca envíes credenciales por HTTP plano.
+- **Guarda los secretos de forma segura**: usa variables de entorno o un gestor de secretos. Nunca escribas secretos directamente en el código fuente.
+- **Revoca de inmediato las claves comprometidas**: usa la Consola o la API para revocar las claves si se exponen.
 
-## Siguientes Pasos
+## Siguientes pasos
 
-- Aprende a crear y gestionar claves API en [Gestión de Claves API](../3_api-keys/gestionando-claves-api_es.md).
-- Revisa la arquitectura y el enrutamiento en [Arquitectura y Enrutamiento](../1_architecture-routing/arquitectura-y-enrutamiento_es.md).
+- Aprende a crear y gestionar claves API en [Gestión de claves API](/es/docs/glue2/v1/gestionando-claves-api/).
+- Revisa la arquitectura y el enrutamiento en [Arquitectura y Enrutamiento](/es/docs/glue2/v1/arquitectura-y-enrutamiento/).

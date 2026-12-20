@@ -1,55 +1,48 @@
 # Glue2
 
-Glue2 es la puerta de enlace central de API para HolaCloud. Autentica cada solicitud entrante, la enruta al servicio backend correcto y recopila registros de acceso. Todo el tráfico hacia los servicios de HolaCloud pasa a través de Glue2.
+Glue2 es el gateway de API central de HolaCloud. Autentica cada petición entrante una sola vez, resuelve el proyecto sobre el que actúa, la enruta al backend correcto y escribe el log de acceso del proyecto. Todo el tráfico hacia los servicios de HolaCloud y hacia los hosts de tus proyectos pasa por Glue2.
 
 ## Autenticación
 
-Glue2 soporta tres mecanismos de autenticación:
+Glue2 acepta tres tipos de credenciales:
 
 ### Sesiones
-Sesiones basadas en navegador autenticadas mediante HolaAuth. Tras el inicio de sesión, la cookie de sesión se utiliza para autenticar solicitudes posteriores.
+Sesiones del navegador de los usuarios de la consola (login con Google o GitHub). Las peticiones eligen su proyecto con la cabecera `X-Project: <project-id>`; Glue2 comprueba que el usuario es miembro de él.
 
-### Claves API
-Acceso máquina a máquina mediante un par de clave y secreto de API. Se envían como los encabezados HTTP `apikey` y `secret` y se validan contra las credenciales del proyecto.
+### Claves API del proyecto
+Acceso máquina a máquina con un par de clave y secreto, enviados en las cabeceras `Api-Key` y `Api-Secret`. Cada clave pertenece a un proyecto y funciona con todos los servicios.
 
-### OAuth
-La integración con OAuth 2.0 permite la autenticación a través de proveedores externos. Glue2 valida los tokens e inyecta información de identidad del usuario en las solicitudes proxy.
+### Credenciales de workload
+Tokens `holawl1...` de corta duración, enviados como `Authorization: Bearer`, que las lambdas y los contenedores usan para llamar a la plataforma como su propio proyecto. Consulta [Identidad de workloads](/es/docs/plataforma/identidad-de-workloads/).
 
-## Enrutamiento por Host Virtual
+## Identidad firmada
 
-Glue2 enruta las solicitudes según el encabezado `Host`. Cada proyecto en HolaCloud obtiene un subdominio único (`project.hola.cloud`), y Glue2 mapea las solicitudes entrantes al servicio backend correspondiente para ese proyecto.
+Los servicios nunca ven tus credenciales. Glue2 reenvía cada petición autenticada con `X-Hola-Identity`, un token de corta duración firmado con Ed25519 que lleva el proyecto, el tipo de llamante (`user`, `apikey`, `workload`, `service`) y un id de petición. Los servicios solo confían en esa cabecera: las cabeceras de identidad que envían los clientes (`X-Glue-Authentication`, `X-Holacloud-*`) no son de confianza. Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
+
+## Enrutamiento
+
+Glue2 enruta las peticiones por la cabecera `Host` y después por la ruta. Los servicios de la plataforma tienen sus propios hosts (`inceptiondb.hola.cloud`, `files.hola.cloud`...). Los hosts de cada proyecto los sirven los **routers** del proyecto:
+
+| Router | Sirve |
+|---|---|
+| `lambda` | Las lambdas del proyecto |
+| `static` | Una web estática desde un bucket del proyecto |
+| `container` | Un servicio de Run del proyecto |
+| `proxy` | Otro servidor HTTP |
+
+Los routers pueden compartir un host sirviendo prefijos de ruta distintos (`/`, `/api`, `/svc`); gana el prefijo más largo que coincide. Consulta [Enrutado y webs estáticas](/es/docs/plataforma/enrutado/).
 
 ```
-┌─────────────┐     ┌──────────┐     ┌──────────────┐
-│  Cliente    │────▶│  Glue2   │────▶│  Svc Proyecto │
-└─────────────┘     └──────────┘     └──────────────┘
-                           │
+┌─────────────┐     ┌──────────┐     ┌──────────────────────────┐
+│   Client    │────▶│  Glue2   │────▶│ lambda / static /        │
+└─────────────┘     └──────────┘     │ container / proxy router │
+                           │         └──────────────────────────┘
                            ├────▶ InceptionDB
                            ├────▶ Lambda
-                           ├────▶ KVNode
-                           └────▶ Files / Config / etc.
+                           ├────▶ Files
+                           └────▶ InstantLogs / Run / etc.
 ```
 
-## Encabezados Inyectados
+## Logs de acceso
 
-Cuando Glue2 reenvía una solicitud a un servicio backend, inyecta los siguientes encabezados:
-
-| Encabezado | Descripción |
-|------------|-------------|
-| `X-Glue-Authentication` | Contexto de autenticación en JSON plano |
-| `X-Holacloud-Project-Id` | El ID del proyecto extraído del host virtual |
-| `X-Forwarded-For` | La dirección IP original del cliente |
-
-Los servicios backend utilizan estos encabezados para autorización y aislamiento de inquilinos.
-
-## Registros de Acceso
-
-Todas las solicitudes que pasan por Glue2 se registran con:
-
-- Marca de tiempo y duración de la solicitud
-- IP del cliente y agente de usuario
-- Método, ruta y código de estado de la solicitud
-- ID del proyecto y método de autenticación
-- Servicio backend destino y tiempo de respuesta
-
-Los registros se transmiten a InstantLogs para monitoreo y análisis en tiempo real.
+Cada petición a los hosts de un proyecto, y cada llamada que un proyecto hace a los servicios de la plataforma con sus credenciales, se registra con su host, método, ruta, estado, tamaño, duración, dirección del cliente, user agent e id de petición. El log va al [logger del proyecto](/es/docs/plataforma/logs-del-proyecto/) con `source: glue`, junto a los logs de las lambdas y los contenedores que sirvieron la petición.
