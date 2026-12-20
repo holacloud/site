@@ -1,0 +1,57 @@
+# 列出 Lambdas
+
+列出属于已认证账户的 lambdas。
+
+## 认证
+
+需要 `X-Glue-Authentication`。
+
+## HTTP 请求
+
+```http
+GET /api/v0/lambdas HTTP/1.1
+Host: api.hola.cloud
+X-Glue-Authentication: YOUR_TOKEN
+```
+
+## 示例
+
+```bash
+curl -X GET "https://api.hola.cloud/api/v0/lambdas" \
+  -H "X-Glue-Authentication: YOUR_TOKEN"
+```
+
+## 响应
+
+```json
+[
+  {
+    "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
+    "created_timestamp": 1751378400,
+    "owner": "user_123",
+    "project_id": "project_456",
+    "name": "hello-world",
+    "language": "javascript",
+    "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })",
+    "method": "GET",
+    "path": "/hello-world"
+  },
+  {
+    "id": "a2b3c4d5-e6f7-8901-bcde-f12345678901",
+    "created_timestamp": 1750408200,
+    "owner": "user_123",
+    "project_id": "project_456",
+    "name": "site-style",
+    "language": "static-css",
+    "code": "body { color: #111; }",
+    "method": "GET",
+    "path": "/site.css"
+  }
+]
+```
+
+## 错误码
+
+| 代码 | 描述 |
+|------|------|
+| 401 | 认证缺失或无效 |

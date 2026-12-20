@@ -6,7 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     {{ if .canonicalUrl }}<link rel="canonical" href="{{ .canonicalUrl }}">
     {{ range .hreflangLinks }}<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .URL }}">
-    {{ end }}{{ end }}<link href="/css/style.css" rel="stylesheet">
+    {{ end }}{{ end }}{{ if .markdownUrl }}<link rel="alternate" type="text/markdown" href="{{ .markdownUrl }}">
+    {{ end }}<link href="/css/style.css" rel="stylesheet">
     <link href="/css/blue.css" rel="stylesheet">
     <script src="/js/marked.min.js"></script>
     <script>
