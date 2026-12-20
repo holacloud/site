@@ -1,51 +1,52 @@
+# Obtener Logger
 
-# Get Logger
-
-Obtiene los detalles de un logger específico por su ID.
-
-## Autenticación
-
-Requiere credenciales de gestión:
-
-- `Api-Key` — Tu clave API
-- `Api-Secret` — Tu secreto de API
-
-## Parámetros de Ruta
-
-| Parámetro | Descripción |
-|-----------|-------------|
-| `id` | El identificador único del logger |
-
-## Solicitud
+`GET /v1/loggers/{id}` devuelve un logger del proyecto del llamante. También funciona con un logger bloqueado por la plataforma, para ver `banned`.
 
 ```bash
-curl "https://api.hola.cloud/v1/loggers/logger_xyz789" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET"
-```
-
-```http
-GET /v1/loggers/logger_xyz789 HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
+curl "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Respuesta
 
 ```json
 {
-  "id": "logger_xyz789",
-  "name": "my-app-logger",
-  "secret": "lgs_abc123def456",
-  "created_at": "2025-06-20T14:22:00Z"
+  "id": "logger-5f0c2b9e-8f3a-4c41-9d0e-2a7b6c1d3e4f",
+  "name": "app",
+  "creation_date": "2026-12-20T10:00:00Z",
+  "owners": ["user-123"],
+  "api_keys": [],
+  "usage": {
+    "bytes_sent": 11,
+    "bytes_received": 17,
+    "bytes_filtered": 17,
+    "num_ingests": 1,
+    "num_filters": 1
+  },
+  "project_id": "project-123",
+  "kind": "manual",
+  "archive_limit": 1073741824,
+  "archive": {
+    "bytes": 0,
+    "limit": 1073741824,
+    "blocks": 0
+  }
 }
 ```
 
-## Códigos de Error
+| Campo | Descripción |
+|-------|-------------|
+| `kind` | `project` (el logger del proyecto) o `manual` |
+| `usage` | Bytes y peticiones desde que se creó el logger |
+| `archive_limit` | Bytes de archivo que se guardan en disco |
+| `archive` | Archivo en uso: bytes y número de bloques |
+| `banned` | Solo aparece si la plataforma bloqueó el logger: `date`, `reason`, `by` |
+| `owners`, `api_keys` | Acceso por logger, obsoleto |
 
-| Código | Descripción |
-|--------|-------------|
-| 401 | Credenciales de API faltantes o inválidas |
-| 403 | Las credenciales no tienen acceso a este logger |
-| 404 | Logger no encontrado |
+## Errores
+
+| Estado | Cuándo |
+|--------|--------|
+| 401 | Sin credenciales |
+| 403 | El logger pertenece a otro proyecto |

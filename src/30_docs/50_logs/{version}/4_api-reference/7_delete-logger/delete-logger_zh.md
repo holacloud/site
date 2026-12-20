@@ -1,44 +1,20 @@
+# 删除 Logger
 
-# Delete Logger
-
-永久删除日志记录器及其所有关联的日志条目。
-
-## 认证
-
-需要管理凭据：
-
-- `Api-Key` — 您的 API 密钥
-- `Api-Secret` — 您的 API 密钥密码
-
-## 路径参数
-
-| 参数 | 描述 |
-|------|-------------|
-| `id` | 日志记录器的唯一标识符 |
-
-## 请求
+`DELETE /v1/loggers/{id}` 删除一个 manual logger 及其日志和归档。需要 owner 角色。项目 logger 无法删除。
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/loggers/logger_xyz789" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET"
-```
-
-```http
-DELETE /v1/loggers/logger_xyz789 HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
+curl -X DELETE "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## 响应
 
-HTTP `204 无内容`。
+`200 OK`，返回被删除的 logger（字段与[获取 Logger](/zh/docs/logs/v1/api-reference/get-logger/) 相同）。
 
-## 错误代码
+## 错误
 
-| 代码 | 描述 |
-|------|------|
-| 401 | 缺少或无效的 API 凭据 |
-| 403 | API 凭据无权访问此日志记录器 |
-| 404 | 日志记录器未找到 |
+| 状态码 | 何时 |
+|--------|------|
+| 401 | 没有凭证 |
+| 403 | logger 属于其他项目、调用方不是 owner，或者它是项目 logger |
