@@ -1,32 +1,24 @@
 # Console
 
-The Console is the web-based management UI for HolaCloud. It provides a unified interface for managing all HolaCloud services — databases, functions, files, configuration, and more.
+The Console is the web interface of HolaCloud, at [https://console.hola.cloud](https://console.hola.cloud). It brings together the interfaces of the services of a project in one place: databases, lambdas, configuration, files and the project itself, with the live logs of the project underneath.
 
-![Console Dashboard](img/console.png)
+![Console Dashboard](/img/console.png)
 
 ## Features
 
-### Dashboard
-Monitor the overall health of your project at a glance. The dashboard shows service status and key metrics for each active service.
+### Projects
+After signing in with Google or GitHub, you see your projects and can create new ones. Everything you open afterwards acts on the selected project: the console sends the project with every request (`X-Project`).
 
-### Database Management
-Browse, query, and manage InceptionDB databases directly from the browser. Create collections, inspect documents, and run ad-hoc queries without leaving the Console.
+### Resources of the project
+The side panel lists the InceptionDB databases (with their collections), the Files buckets and the lambdas of the project. Each one opens in its own tab.
 
-### Lambda Management
-View, create, edit, and invoke Lambda functions. The Console includes a built-in code editor and invocation log viewer for debugging serverless functions.
+### Service tabs
+Fixed tabs embed the interface of each service for the selected project: **InceptionDB**, **Lambdas**, **Config**, **Files** and **Projects API**. The last one manages the project: hosts and domains, routers, owners and API keys.
 
-### File Browser
-Upload, download, and organize files in the Files service. The browser supports directory navigation, file preview, and bulk operations.
+### Live logs
+The bottom panel streams the [project logs](/docs/platform/project-logs/) from InstantLogs: the output of lambdas and containers and the access log of Glue.
 
-### Config Editor
-Manage application configuration through a structured editor. Edit individual keys, import/export configuration as JSON, and track changes over time.
+## Next steps
 
-### Log Viewer
-Stream and search logs from InstantLogs in real time. Filter by severity, service, or time range to quickly pinpoint issues.
-
-### Project Settings
-Configure project-wide settings exposed by the current Console UI.
-
-## Availability
-
-The Console is accessible at your project's HolaCloud dashboard URL after authentication. Detailed setup and usage instructions are available within the application itself.
+- [Getting started](/docs/console/v1/getting-started/)
+- [Managing projects](/docs/console/v1/managing-projects/)

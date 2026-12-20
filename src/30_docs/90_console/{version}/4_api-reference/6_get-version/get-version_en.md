@@ -1,33 +1,19 @@
 # Get Version
 
-Returns the current version of the Console service.
-
-## Description
-
-This endpoint returns the configured Console version as plain text. It requires no authentication.
-
-## Authentication
-
-None. This endpoint is public.
+Returns the version of the Console as plain text. It needs no credentials.
 
 ## Request
 
-No request body required.
-
-## Example
+```http
+GET /version
+```
 
 ```bash
-curl -X GET "https://api.hola.cloud/version"
+curl "https://console.hola.cloud/version"
 ```
 
 ## Response
 
 ```text
-1.0.0
+v1.8.0
 ```
-
-## Error Codes
-
-| Code | Description |
-|------|-------------|
-| 200 | Version information returned successfully |

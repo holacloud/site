@@ -1,64 +1,51 @@
-# API Falsa
+# Fake API
 
-Endpoints fijos que proporcionan datos simulados para la Consola durante el desarrollo y el modo de demostración.
+Respuestas simuladas fijas que permiten ejecutar la Consola sin los servicios reales. La interfaz solo las usa cuando se abre en `localhost` (`make run` en el repositorio de la consola, `http://localhost:8080`); en cualquier otro sitio llama a las APIs reales.
 
-## Descripción
+No necesitan credenciales y siempre devuelven los mismos datos: no están conectadas a tus proyectos.
 
-La Consola expone solo las rutas fake API listadas abajo. Las rutas no listadas no forman parte de la fake API de la Consola.
+## Rutas
 
-## Sub-rutas
+| Método | Ruta | Sustituye a |
+|--------|------|----------|
+| `GET` | `/fakeapi/authapi/auth/me` | El usuario con la sesión iniciada |
+| `GET` | `/fakeapi/projectsapi/v0/projects` | `GET https://projects.hola.cloud/v0/projects` |
+| `GET` | `/fakeapi/projectsapi/v0/projects/{projectid}` | `GET https://projects.hola.cloud/v0/projects/{projectid}` |
+| `GET` | `/fakeapi/inceptionapi/v1/databases` | `GET https://inceptiondb.hola.cloud/v1/databases` |
+| `GET` | `/fakeapi/inceptionapi/v1/databases/{databaseid}/collections` | `GET https://inceptiondb.hola.cloud/v1/databases/{databaseid}/collections` |
+| `GET` | `/fakeapi/lambdasapi/api/v0/lambdas` | `GET https://lambda.hola.cloud/api/v0/lambdas` |
+| `GET` | `/fakeapi/filesapi/v1/buckets` | `GET https://files.hola.cloud/v1/buckets` |
 
-| Método | Ruta | Descripción |
-|--------|------|-------------|
-| `GET` | `/fakeapi/authapi/auth/me` | Devuelve el usuario simulado actual |
-| `GET` | `/fakeapi/inceptionapi/v1/databases` | Lista bases de datos simuladas |
-| `GET` | `/fakeapi/inceptionapi/v1/databases/{databaseid}/collections` | Lista colecciones simuladas |
-| `GET` | `/fakeapi/lambdasapi/api/v0/lambdas` | Lista lambdas simuladas |
-| `GET` | `/fakeapi/projectsapi/v0/projects` | Lista proyectos simulados |
-| `GET` | `/fakeapi/projectsapi/v0/projects/{projectid}` | Devuelve un proyecto simulado |
-| `GET` | `/fakeapi/filesapi/v1/buckets` | Lista buckets simulados |
-
-## Autenticación
-
-Ninguna. Estos endpoints simulados no requieren autenticación.
+Cualquier otra ruta bajo `/fakeapi/` responde `404`.
 
 ## Ejemplo
 
 ```bash
-curl -X GET "https://api.hola.cloud/fakeapi/authapi/auth/me"
+curl "https://console.hola.cloud/fakeapi/authapi/auth/me"
 ```
 
 ```json
 {
   "email": "fulanez@gmail.com",
   "id": "user-1234",
-  "nick": "fulanez"
+  "nick": "fulanez",
+  "picture": "https://lh3.googleusercontent.com/a-/ACNPEu8h8e8wfcL1Hsk4JbFsROFXIBNIllOFLLPnWEDWV2s=s96-c"
 }
 ```
 
 ```bash
-curl -X GET "https://api.hola.cloud/fakeapi/projectsapi/v0/projects"
+curl "https://console.hola.cloud/fakeapi/lambdasapi/api/v0/lambdas"
 ```
 
 ```json
 [
-  { "id": "project-00000000-0000-0000-0000-000000000001", "name": "Hello" }
+  {
+    "id": "a663e1f1-e5cb-4fc2-b846-53f2cc7574c9",
+    "method": "GET",
+    "name": "Index",
+    "path": "/"
+  }
 ]
 ```
 
-```bash
-curl -X GET "https://api.hola.cloud/fakeapi/lambdasapi/api/v0/lambdas"
-```
-
-```json
-[
-  { "id": "a663e1f1-e5cb-4fc2-b846-53f2cc7574c9", "method": "GET", "name": "Index", "path": "/" }
-]
-```
-
-## Códigos de Error
-
-| Código | Descripción |
-|--------|-------------|
-| 200 | Datos simulados devueltos correctamente |
-| 404 | Ruta bajo `/fakeapi/` no reconocida |
+La respuesta real tiene más elementos; el ejemplo muestra el primero.
