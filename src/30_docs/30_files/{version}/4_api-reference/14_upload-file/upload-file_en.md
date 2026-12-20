@@ -1,30 +1,26 @@
-# Upload File
+# Upload file
 
-Upload a file to a bucket. The file path is specified after `/files/`.
+`PUT /v1/buckets/{bucket_id}/files/{name}` stores the body of the request as the content of the file. Uploading a name that already exists replaces its contents and keeps its `id` and `created_timestamp`.
 
 ## Authentication
 
-Requires `X-Glue-Authentication`.
+Owner of the project. See [Authentication](/docs/files/v1/api-reference/).
 
-## Path Parameters
+## Path parameters
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `bucket_id` | string | The bucket ID |
-| `*` | string | File path |
+| Parameter | Description |
+|-----------|-------------|
+| `bucket_id` | Bucket id |
+| `name` | File name, the rest of the path; can contain `/` |
 
-## Request Headers
-
-| Header | Required | Description |
-|--------|----------|-------------|
-| `Content-Type` | no | Initial MIME type. The stored value may be detected from content. |
+The body is the raw content, not a multipart form. `mime_type` is chosen by the extension of `name`, then by the request's `Content-Type` (except `application/octet-stream`, `application/x-www-form-urlencoded` and `multipart/form-data`), then by the first bytes of the content.
 
 ## Request
 
 ```bash
-curl -X PUT "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/images/logo.png" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
-  -H "Content-Type: image/png" \
+curl -X PUT "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000/files/img/logo.png" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   --data-binary @logo.png
 ```
 
@@ -32,24 +28,27 @@ curl -X PUT "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-44
 
 ```json
 {
-  "id": "file-9f0b7b3c-1d2e-4a5f-8b9c-0123456789ab",
-  "uuid": "9f0b7b3c-1d2e-4a5f-8b9c-0123456789ab",
-  "created_timestamp": 1782045660000000000,
-  "updated_timestamp": 1782045660000000000,
+  "id": "file-2c7e5a1b-8d4f-4e3a-9b6c-5d8e7f9a0b1c",
+  "uuid": "2c7e5a1b-8d4f-4e3a-9b6c-5d8e7f9a0b1c",
+  "project_id": "project-123",
+  "created_timestamp": 1782045720000000000,
+  "updated_timestamp": 1782045720000000000,
   "owners": ["user-123"],
   "status": "available",
   "size": 24576,
-  "name": "images/logo.png",
+  "name": "img/logo.png",
   "bucket": "bucket-550e8400-e29b-41d4-a716-446655440000",
-  "hash_md5": "example-md5",
-  "hash_sha256": "example-sha256",
+  "hash_md5": "3f2a9c0d7b1e4f6a8c5d2e9b0a7f1c34",
+  "hash_sha256": "9b1d4e7a2c5f8e0b3a6d9c2f5e8b1a4d7c0f3e6b9a2d5c8f1e4b7a0d3c6f9e2b",
   "mime_type": "image/png"
 }
 ```
 
-## Error Codes
+## Errors
 
 | Status | Description |
 |--------|-------------|
-| 401 | Missing or invalid `X-Glue-Authentication` |
-| 500 | Persistence or filesystem error |
+| 401 | `unauthenticated`: no valid credential |
+| 403 | `forbidden`: not an owner of the project |
+| 404 | `NotFound`: the bucket does not exist or belongs to another project |
+| 500 | Storage error |
