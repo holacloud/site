@@ -59,7 +59,7 @@ Written from the READMEs of the F1-F4 branches: glue2 `feat/f4-routes` (`service
 |---|---|---:|---:|---:|---|
 | Platform overview | `src/30_docs/1_platform/platform_*.md` | yes | new | yes | Projects, credentials, service hosts, uniform errors. |
 | Projects, API keys and identity | `src/30_docs/1_platform/1_identity/` | yes | new | yes | F1: project API keys, sessions + `X-Project`, `X-Hola-Identity`, ownership per service, legacy resources. |
-| Project logs | `src/30_docs/1_platform/2_project-logs/` | yes | new | yes | F2: `logger-project-<id>`, lambda/run/glue events and metadata, `/v1/ingest`. |
+| Project logs | `src/30_docs/1_platform/2_project-logs/` | yes | new | yes | F2: `logger-<uuid>` (alias `logger-project-<id>`), lambda/run/glue events and metadata, `/v1/ingest`. |
 | Workload identity | `src/30_docs/1_platform/3_workload-identity/` | yes | new | yes | F2: `holawl1`, `hola.url/token/fetch`, container `HOLA_*` and `HOLA_TOKEN_URL`. |
 | Routing and static sites | `src/30_docs/1_platform/4_routing/` | yes | new | yes | F4: router `paths`, `static`, `container`, Projects API with API keys. |
 | hola CLI | `src/30_docs/2_cli/**` | yes | new | yes | F4: manifest, commands, `hola dev`, MCP. Repository not published yet: install marked as coming soon. |

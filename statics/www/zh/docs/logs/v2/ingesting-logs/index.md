@@ -28,7 +28,7 @@ echo "payment received" | curl -X POST "https://instantlogs.hola.cloud/v1/ingest
   -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" --data-binary @-
 ```
 
-向 `POST /v1/loggers/logger-project-<project-id>/ingest` 发送日志行效果相同。
+向 `POST /v1/loggers/logger-<uuid>/ingest` 发送日志行效果相同。
 
 ## 谁可以摄入
 

@@ -15,7 +15,7 @@ An array of loggers, with the fields of [Get Logger](/docs/logs/v1/api-reference
 ```json
 [
   {
-    "id": "logger-project-project-123",
+    "id": "logger-123",
     "name": "Project logs: project-123",
     "kind": "project",
     "project_id": "project-123",

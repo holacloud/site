@@ -6,7 +6,7 @@ InstantLogs 将日志保存在内存中，因此可以在日志到达时通过 H
 
 | 类型 | Id | 存储内容 | 读取方式 |
 |------|----|----------|----------|
-| `project` | `logger-project-<project-id>` | 带元数据的事件：你的 lambda、容器和 Glue 请求的日志，以及你发送到 `POST /v1/ingest` 的内容 | `GET /v1/loggers/{id}/events` |
+| `project` | `logger-<uuid>`（项目 `project-<uuid>`）| 带元数据的事件：你的 lambda、容器和 Glue 请求的日志，以及你发送到 `POST /v1/ingest` 的内容 | `GET /v1/loggers/{id}/events` |
 | `manual` | `logger-<uuid>` | 原始行，与发送时完全一致 | `GET /v1/loggers/{id}/filter` |
 
 每个项目都有自己的项目 logger，首次使用时创建，无法删除：参见[项目日志](/zh/docs/platform/project-logs/)。如需把其他日志分开存放，可创建 manual logger。

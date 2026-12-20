@@ -10,8 +10,10 @@
 | `regex` | Expresión regular de Go (RE2) sobre el mensaje. Repítelo para exigir varias |
 | `follow` | Flag: mantiene la conexión abierta y envía los eventos nuevos |
 
+`$HOLA_LOGGER_ID` es el id del logger del proyecto: `logger-` más el id del proyecto sin `project-` (en una shell, `HOLA_LOGGER_ID=logger-${HOLA_PROJECT_ID#project-}`).
+
 ```bash
-curl "https://instantlogs.hola.cloud/v1/loggers/logger-project-$HOLA_PROJECT_ID/events?format=ndjson" \
+curl "https://instantlogs.hola.cloud/v1/loggers/$HOLA_LOGGER_ID/events?format=ndjson" \
   -H "Api-Key: $HOLA_API_KEY" \
   -H "Api-Secret: $HOLA_API_SECRET"
 ```
@@ -21,7 +23,7 @@ curl "https://instantlogs.hola.cloud/v1/loggers/logger-project-$HOLA_PROJECT_ID/
 Con `ndjson` (`application/x-ndjson`), un objeto por evento: sus metadatos más `message`.
 
 ```
-{"level":"info","logger_id":"logger-project-project-123","message":"payment received","project_id":"project-123","recv_ts":"2026-12-20T10:15:02.123456Z","request_id":"9f1c2d3e","source":"billing"}
+{"level":"info","logger_id":"logger-123","message":"payment received","project_id":"project-123","recv_ts":"2026-12-20T10:15:02.123456Z","request_id":"9f1c2d3e","source":"billing"}
 ```
 
 Con `text`, una línea por evento: `<recv_ts> <source> <level> <message>`.

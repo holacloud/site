@@ -28,7 +28,7 @@ echo "payment received" | curl -X POST "https://instantlogs.hola.cloud/v1/ingest
   -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" --data-binary @-
 ```
 
-Sending lines to `POST /v1/loggers/logger-project-<project-id>/ingest` does the same.
+Sending lines to `POST /v1/loggers/logger-<uuid>/ingest` does the same.
 
 ## Who can ingest
 

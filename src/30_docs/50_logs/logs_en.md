@@ -6,7 +6,7 @@ Every logger belongs to a project. There are two kinds:
 
 | Kind | Id | What it stores | Read it with |
 |------|----|----------------|--------------|
-| `project` | `logger-project-<project-id>` | Events with metadata: the logs of your lambdas, containers and Glue requests, and what you send to `POST /v1/ingest` | `GET /v1/loggers/{id}/events` |
+| `project` | `logger-<uuid>` (project `project-<uuid>`) | Events with metadata: the logs of your lambdas, containers and Glue requests, and what you send to `POST /v1/ingest` | `GET /v1/loggers/{id}/events` |
 | `manual` | `logger-<uuid>` | Raw lines, exactly as you send them | `GET /v1/loggers/{id}/filter` |
 
 Every project has its project logger, created on first use and impossible to delete: see [Project logs](/docs/platform/project-logs/). Create manual loggers to keep other logs apart.

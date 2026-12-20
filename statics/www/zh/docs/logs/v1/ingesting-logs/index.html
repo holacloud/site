@@ -470,7 +470,7 @@ public class Main {
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#b58900">echo</span> <span style="color:#2aa198">&#34;payment received&#34;</span> | curl -X POST <span style="color:#2aa198">&#34;https://instantlogs.hola.cloud/v1/ingest?source=billing&amp;level=info&#34;</span> <span style="color:#cb4b16">\
 </span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#cb4b16"></span>  -H <span style="color:#2aa198">&#34;Api-Key: </span><span style="color:#268bd2">$HOLA_API_KEY</span><span style="color:#2aa198">&#34;</span> -H <span style="color:#2aa198">&#34;Api-Secret: </span><span style="color:#268bd2">$HOLA_API_SECRET</span><span style="color:#2aa198">&#34;</span> --data-binary @-
 </span></span></code></pre>
-<p>向 <code>POST /v1/loggers/logger-project-&lt;project-id&gt;/ingest</code> 发送日志行效果相同。</p>
+<p>向 <code>POST /v1/loggers/logger-&lt;uuid&gt;/ingest</code> 发送日志行效果相同。</p>
 <h2 id="%E8%B0%81%E5%8F%AF%E4%BB%A5%E6%91%84%E5%85%A5">谁可以摄入</h2>
 <p>logger 所属项目的任何身份：项目 API 密钥、带有 <code>X-Project</code> 的成员会话，或项目中 lambda 和容器的代码。其他项目的 logger 返回 <code>403</code>。</p>
 <p><code>POST /v1/ingest/events</code> 仅供平台服务使用；项目调用会收到 <code>403</code>。</p>

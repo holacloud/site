@@ -25,8 +25,10 @@ curl -N "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/filter?regex=error
 
 El logger del proyecto guarda eventos con metadatos. `GET /v1/loggers/{id}/events` los devuelve con `format=ndjson` (por defecto: un objeto JSON por línea, los metadatos más `message`) o `format=text` (`<recv_ts> <source> <level> <message>`). `regex` se aplica al mensaje.
 
+`$HOLA_LOGGER_ID` es el id del logger del proyecto: `logger-` más el id del proyecto sin `project-` (en una shell, `HOLA_LOGGER_ID=logger-${HOLA_PROJECT_ID#project-}`).
+
 ```bash
-curl -N "https://instantlogs.hola.cloud/v1/loggers/logger-project-$HOLA_PROJECT_ID/events?format=text&regex=timeout&follow" \
+curl -N "https://instantlogs.hola.cloud/v1/loggers/$HOLA_LOGGER_ID/events?format=text&regex=timeout&follow" \
   -H "Api-Key: $HOLA_API_KEY" \
   -H "Api-Secret: $HOLA_API_SECRET"
 ```

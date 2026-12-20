@@ -13,7 +13,7 @@ Key facts for agents:
 
 - [Platform overview](https://hola.cloud/docs/platform/index.md): projects, the three kinds of credentials, service hosts and uniform errors.
 - [Projects, API keys and identity](https://hola.cloud/docs/platform/identity/index.md): project API keys, sessions with `X-Project`, the `X-Hola-Identity` token Glue signs, and who owns each resource.
-- [Project logs](https://hola.cloud/docs/platform/project-logs/index.md): the `logger-project-<id>` logger with lambda, container and Glue access logs; reading and writing events.
+- [Project logs](https://hola.cloud/docs/platform/project-logs/index.md): the `logger-<uuid>` logger with lambda, container and Glue access logs; reading and writing events.
 - [Workload identity](https://hola.cloud/docs/platform/workload-identity/index.md): `holawl1` workload credentials, `hola.token()`/`hola.url()`/`hola.fetch()` in lambdas, `HOLA_*` variables and `HOLA_TOKEN_URL` in containers.
 - [Routing and static sites](https://hola.cloud/docs/platform/routing/index.md): routers (`lambda`, `static`, `container`, `proxy`), path prefixes, websites from a bucket, and replacing routers with an API key.
 

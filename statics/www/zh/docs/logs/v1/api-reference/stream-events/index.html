@@ -359,9 +359,10 @@
 </tr>
 </tbody>
 </table>
-<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://instantlogs.hola.cloud/v1/loggers/logger-project-$HOLA_PROJECT_ID/events?format=ndjson&#34; \
+<p><code>$HOLA_LOGGER_ID</code> 是项目 logger 的 id：<code>logger-</code> 加上去掉 <code>project-</code> 前缀的项目 id（在 shell 中：<code>HOLA_LOGGER_ID=logger-${HOLA_PROJECT_ID#project-}</code>）。</p>
+<div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl &#34;https://instantlogs.hola.cloud/v1/loggers/$HOLA_LOGGER_ID/events?format=ndjson&#34; \
   -H &#34;Api-Key: $HOLA_API_KEY&#34; \
-  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v1/loggers/logger-project-$HOLA_PROJECT_ID/events?format=ndjson HTTP/1.1
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>GET /v1/loggers/$HOLA_LOGGER_ID/events?format=ndjson HTTP/1.1
 Host: instantlogs.hola.cloud
 Api-Key: $HOLA_API_KEY
 Api-Secret: $HOLA_API_SECRET
@@ -376,7 +377,7 @@ import (
 )
 
 func main() {
-	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://instantlogs.hola.cloud/v1/loggers/logger-project-&#34; + os.Getenv(&#34;HOLA_PROJECT_ID&#34;) + &#34;/events?format=ndjson&#34;, nil)
+	req, err := http.NewRequest(&#34;GET&#34;, &#34;https://instantlogs.hola.cloud/v1/loggers/&#34; + os.Getenv(&#34;HOLA_LOGGER_ID&#34;) + &#34;/events?format=ndjson&#34;, nil)
 	if err != nil {
 		panic(err)
 	}
@@ -402,7 +403,7 @@ func main() {
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://instantlogs.hola.cloud/v1/loggers/logger-project-&#39; . getenv(&#39;HOLA_PROJECT_ID&#39;) . &#39;/events?format=ndjson&#39;,
+    CURLOPT_URL =&gt; &#39;https://instantlogs.hola.cloud/v1/loggers/&#39; . getenv(&#39;HOLA_LOGGER_ID&#39;) . &#39;/events?format=ndjson&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_CUSTOMREQUEST =&gt; &#39;GET&#39;,
     CURLOPT_HTTPHEADER =&gt; [
@@ -428,14 +429,14 @@ headers = {
 
 response = requests.request(
     &#34;GET&#34;,
-    &#34;https://instantlogs.hola.cloud/v1/loggers/logger-project-&#34; + os.environ[&#34;HOLA_PROJECT_ID&#34;] + &#34;/events?format=ndjson&#34;,
+    &#34;https://instantlogs.hola.cloud/v1/loggers/&#34; + os.environ[&#34;HOLA_LOGGER_ID&#34;] + &#34;/events?format=ndjson&#34;,
     headers=headers
 )
 
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const response = await fetch(&#34;https://instantlogs.hola.cloud/v1/loggers/logger-project-&#34; + process.env.HOLA_PROJECT_ID + &#34;/events?format=ndjson&#34;, {
+const response = await fetch(&#34;https://instantlogs.hola.cloud/v1/loggers/&#34; + process.env.HOLA_LOGGER_ID + &#34;/events?format=ndjson&#34;, {
   method: &#34;GET&#34;,
   headers: {
     &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
@@ -454,7 +455,7 @@ import java.net.http.HttpResponse;
 public class Main {
     public static void main(String[] args) throws Exception {
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://instantlogs.hola.cloud/v1/loggers/logger-project-&#34; + System.getenv(&#34;HOLA_PROJECT_ID&#34;) + &#34;/events?format=ndjson&#34;))
+            .uri(URI.create(&#34;https://instantlogs.hola.cloud/v1/loggers/&#34; + System.getenv(&#34;HOLA_LOGGER_ID&#34;) + &#34;/events?format=ndjson&#34;))
             .method(&#34;GET&#34;, HttpRequest.BodyPublishers.noBody())
             .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
             .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
@@ -467,7 +468,7 @@ public class Main {
 }</code></pre></div></div>
 <h2 id="%E5%93%8D%E5%BA%94">响应</h2>
 <p>使用 <code>ndjson</code>（<code>application/x-ndjson</code>）时，每个事件一个对象：其元数据加上 <code>message</code>。</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{&#34;level&#34;:&#34;info&#34;,&#34;logger_id&#34;:&#34;logger-project-project-123&#34;,&#34;message&#34;:&#34;payment received&#34;,&#34;project_id&#34;:&#34;project-123&#34;,&#34;recv_ts&#34;:&#34;2026-12-20T10:15:02.123456Z&#34;,&#34;request_id&#34;:&#34;9f1c2d3e&#34;,&#34;source&#34;:&#34;billing&#34;}
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{&#34;level&#34;:&#34;info&#34;,&#34;logger_id&#34;:&#34;logger-123&#34;,&#34;message&#34;:&#34;payment received&#34;,&#34;project_id&#34;:&#34;project-123&#34;,&#34;recv_ts&#34;:&#34;2026-12-20T10:15:02.123456Z&#34;,&#34;request_id&#34;:&#34;9f1c2d3e&#34;,&#34;source&#34;:&#34;billing&#34;}
 </span></span></code></pre>
 <p>使用 <code>text</code> 时，每个事件一行：<code>&lt;recv_ts&gt; &lt;source&gt; &lt;level&gt; &lt;message&gt;</code>。</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>2026-12-20T10:15:02.123456Z billing info payment received

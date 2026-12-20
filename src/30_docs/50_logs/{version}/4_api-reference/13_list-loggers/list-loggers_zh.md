@@ -15,7 +15,7 @@ logger 数组，字段与[获取 Logger](/zh/docs/logs/v1/api-reference/get-logg
 ```json
 [
   {
-    "id": "logger-project-project-123",
+    "id": "logger-123",
     "name": "Project logs: project-123",
     "kind": "project",
     "project_id": "project-123",

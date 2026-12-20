@@ -1,8 +1,8 @@
 # Project logs
 
-Every project has a logger in InstantLogs, `logger-project-<project-id>`. The platform writes there the logs of your lambdas, of your containers and of the requests Glue serves for your project, so one place shows everything that happened in a request.
+Every project has a logger in InstantLogs: `logger-<uuid>` for the project `project-<uuid>` (the project id without its `project-` prefix). The platform writes there the logs of your lambdas, of your containers and of the requests Glue serves for your project, so one place shows everything that happened in a request.
 
-The project logger is created the first time it is used and cannot be deleted. Any identity of the project can read it and write to it.
+The project logger is created the first time it is used and cannot be deleted. Any identity of the project can read it and write to it. Its former id, `logger-project-<project-id>`, still works as an alias.
 
 ## What gets logged
 
@@ -35,8 +35,10 @@ hola logs --request-id <id>     # everything about one request
 
 With the API, using a project API key:
 
+`$HOLA_LOGGER_ID` is the id of the project logger: `logger-` plus the project id without `project-` (in a shell, `HOLA_LOGGER_ID=logger-${HOLA_PROJECT_ID#project-}`).
+
 ```bash
-curl "https://instantlogs.hola.cloud/v1/loggers/logger-project-$HOLA_PROJECT_ID/events?format=ndjson" \
+curl "https://instantlogs.hola.cloud/v1/loggers/$HOLA_LOGGER_ID/events?format=ndjson" \
   -H "Api-Key: $HOLA_API_KEY" \
   -H "Api-Secret: $HOLA_API_SECRET"
 ```

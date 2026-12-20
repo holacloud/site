@@ -1,8 +1,8 @@
 # 项目日志
 
-每个项目在 InstantLogs 中都有一个 logger：`logger-project-<project-id>`。平台会将你的 lambda、容器以及 Glue 为你的项目处理的请求的日志写入其中，因此在一个地方就能看到某个请求中发生的所有事情。
+每个项目在 InstantLogs 中都有一个 logger：项目 `project-<uuid>` 对应 `logger-<uuid>`（即去掉 `project-` 前缀的项目 id）。平台会将你的 lambda、容器以及 Glue 为你的项目处理的请求的日志写入其中，因此在一个地方就能看到某个请求中发生的所有事情。
 
-项目 logger 在首次使用时创建，且无法删除。项目的任何身份都可以读取和写入它。
+项目 logger 在首次使用时创建，且无法删除。项目的任何身份都可以读取和写入它。旧 id `logger-project-<project-id>` 仍可作为别名使用。
 
 ## 记录的内容
 
@@ -35,8 +35,10 @@ hola logs --request-id <id>     # 某个请求的全部内容
 
 使用 API，配合项目 API 密钥：
 
+`$HOLA_LOGGER_ID` 是项目 logger 的 id：`logger-` 加上去掉 `project-` 前缀的项目 id（在 shell 中：`HOLA_LOGGER_ID=logger-${HOLA_PROJECT_ID#project-}`）。
+
 ```bash
-curl "https://instantlogs.hola.cloud/v1/loggers/logger-project-$HOLA_PROJECT_ID/events?format=ndjson" \
+curl "https://instantlogs.hola.cloud/v1/loggers/$HOLA_LOGGER_ID/events?format=ndjson" \
   -H "Api-Key: $HOLA_API_KEY" \
   -H "Api-Secret: $HOLA_API_SECRET"
 ```

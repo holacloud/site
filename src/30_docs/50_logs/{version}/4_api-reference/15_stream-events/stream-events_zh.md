@@ -10,8 +10,10 @@
 | `regex` | 作用于消息的 Go（RE2）正则表达式。重复该参数可要求同时满足多个 |
 | `follow` | Flag：保持连接打开并发送新事件 |
 
+`$HOLA_LOGGER_ID` 是项目 logger 的 id：`logger-` 加上去掉 `project-` 前缀的项目 id（在 shell 中：`HOLA_LOGGER_ID=logger-${HOLA_PROJECT_ID#project-}`）。
+
 ```bash
-curl "https://instantlogs.hola.cloud/v1/loggers/logger-project-$HOLA_PROJECT_ID/events?format=ndjson" \
+curl "https://instantlogs.hola.cloud/v1/loggers/$HOLA_LOGGER_ID/events?format=ndjson" \
   -H "Api-Key: $HOLA_API_KEY" \
   -H "Api-Secret: $HOLA_API_SECRET"
 ```
@@ -21,7 +23,7 @@ curl "https://instantlogs.hola.cloud/v1/loggers/logger-project-$HOLA_PROJECT_ID/
 使用 `ndjson`（`application/x-ndjson`）时，每个事件一个对象：其元数据加上 `message`。
 
 ```
-{"level":"info","logger_id":"logger-project-project-123","message":"payment received","project_id":"project-123","recv_ts":"2026-12-20T10:15:02.123456Z","request_id":"9f1c2d3e","source":"billing"}
+{"level":"info","logger_id":"logger-123","message":"payment received","project_id":"project-123","recv_ts":"2026-12-20T10:15:02.123456Z","request_id":"9f1c2d3e","source":"billing"}
 ```
 
 使用 `text` 时，每个事件一行：`<recv_ts> <source> <level> <message>`。

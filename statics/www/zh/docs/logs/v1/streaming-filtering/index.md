@@ -25,8 +25,10 @@ curl -N "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/filter?regex=error
 
 项目 logger 存储带元数据的事件。`GET /v1/loggers/{id}/events` 以 `format=ndjson`（默认：每行一个 JSON 对象，包含元数据和 `message`）或 `format=text`（`<recv_ts> <source> <level> <message>`）返回事件。`regex` 匹配消息内容。
 
+`$HOLA_LOGGER_ID` 是项目 logger 的 id：`logger-` 加上去掉 `project-` 前缀的项目 id（在 shell 中：`HOLA_LOGGER_ID=logger-${HOLA_PROJECT_ID#project-}`）。
+
 ```bash
-curl -N "https://instantlogs.hola.cloud/v1/loggers/logger-project-$HOLA_PROJECT_ID/events?format=text&regex=timeout&follow" \
+curl -N "https://instantlogs.hola.cloud/v1/loggers/$HOLA_LOGGER_ID/events?format=text&regex=timeout&follow" \
   -H "Api-Key: $HOLA_API_KEY" \
   -H "Api-Secret: $HOLA_API_SECRET"
 ```
