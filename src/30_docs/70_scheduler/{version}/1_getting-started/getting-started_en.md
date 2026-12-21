@@ -1,147 +1,121 @@
-# Getting Started
+# Getting started
 
-This guide walks you through creating a scheduler, enqueuing a delayed task, listing tasks, reserving and acknowledging a task, and checking scheduler health.
+This guide creates a scheduler, enqueues a delayed task, reserves it like a worker would and acknowledges it.
 
 ## Prerequisites
 
-- A HolaCloud account with API credentials.
-- [curl](https://curl.se/) installed on your machine.
-
-## Authentication
-
-Some endpoints require authentication via API key. Pass it using the `X-API-Key` header or `Authorization: Bearer <key>`.
-
-## Step 1: Create a Scheduler
-
-Create a new scheduler:
+- A project API key (console: **project > API keys**), exported as environment variables:
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers" \
-  -H "X-API-Key: YOUR_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "display_name": "my-scheduler"
-  }'
+export HOLA_API_KEY="your-api-key"
+export HOLA_API_SECRET="your-api-secret"
 ```
 
-Expected response:
+- [curl](https://curl.se/).
+
+Every request below sends the `Api-Key` and `Api-Secret` headers. See [Projects, API keys and identity](/docs/platform/identity/) for sessions and workload credentials.
+
+## 1. Create a scheduler
+
+```bash
+curl -X POST "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"id": "jobs", "display_name": "Background jobs"}'
+```
+
+Response `201 Created`:
 
 ```json
 {
   "scheduler": {
-    "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "id": "jobs",
+    "project_id": "project-123",
     "ready": true,
     "scheduled": 0,
     "inflight": 0,
-    "display_name": "my-scheduler"
+    "display_name": "Background jobs",
+    "created_at": "2026-12-20T10:00:00Z",
+    "updated_at": "2026-12-20T10:00:00Z"
   }
 }
 ```
 
-Use the scheduler `id` in subsequent requests.
+The scheduler belongs to the project of the API key. You can also skip this step and use the `default` scheduler that every project has.
 
-## Step 2: Enqueue a Task with Delay
+## 2. Enqueue a task
 
-Enqueue a task that becomes available in 60 seconds:
+This task becomes available in 10 seconds:
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "id": "task-001",
-    "payload": {
-      "type": "send_email",
-      "to": "user@example.com",
-      "template": "welcome"
-    },
-    "delay": "60s",
-    "labels": ["project:onboarding", "priority:high"]
-  }'
+  -d '{"id": "email-42", "delay": "10s", "payload": {"to": "user@example.com"}, "labels": ["email"]}'
 ```
 
-Expected response: HTTP `202 Accepted` with an empty body.
+Response: `202 Accepted` with an empty body. Use `future` (an RFC 3339 time) instead of `delay` to set an absolute time.
 
-## Step 3: List Tasks
-
-View all tasks in the scheduler:
+## 3. List the tasks
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks"
+curl "https://scheduler.hola.cloud/schedulers/jobs/tasks" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Expected response:
 
 ```json
 {
   "scheduled": [
-    {
-      "id": "task-001",
-      "future": "2025-06-21T12:01:01Z",
-      "labels": ["project:onboarding", "priority:high"]
-    }
+    {"id": "email-42", "future": "2026-12-20T10:00:10Z", "payload": {"to": "user@example.com"}, "labels": ["email"]}
   ],
   "inflight": [],
-  "scheduled_meta": { "page": 1, "per_page": 25, "total": 1, "total_pages": 1 },
-  "inflight_meta": { "page": 1, "per_page": 25, "total": 0, "total_pages": 0 }
+  "scheduled_meta": {"page": 1, "per_page": 25, "total": 1, "total_pages": 1},
+  "inflight_meta": {"page": 1, "per_page": 25, "total": 0, "total_pages": 0}
 }
 ```
 
-## Step 4: Reserve and Acknowledge a Task
+## 4. Reserve the task
 
-Once the delay has elapsed, reserve the task:
+A worker asks for the next available task and a lease of `worktime`:
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/reserve" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/reserve" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "worktime": "30s"
-  }'
+  -d '{"worktime": "30s"}'
 ```
 
-Expected response:
+If no task is available yet, the request waits up to `worktime` for one. Response `200 OK`:
 
 ```json
 {
-  "id": "task-001",
-  "payload": { "type": "send_email", "to": "user@example.com", "template": "welcome" },
-  "lease_expires_at": "2025-06-21T12:02:01Z",
-  "labels": ["project:onboarding", "priority:high"]
+  "id": "email-42",
+  "payload": {"to": "user@example.com"},
+  "lease_expires_at": "2026-12-20T10:00:40Z",
+  "labels": ["email"]
 }
 ```
 
-Process the task, then acknowledge (delete) it:
+If nothing becomes available in that time, the response is `204 No Content`.
+
+## 5. Acknowledge the task
+
+When the work is done, delete the task before the lease expires:
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-001" \
-  -H "X-API-Key: YOUR_API_KEY"
+curl -X DELETE "https://scheduler.hola.cloud/schedulers/jobs/tasks/email-42" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-Expected response: HTTP `204 No Content`.
+Response: `204 No Content`. If you do not acknowledge it, the task goes back to the queue when the lease expires.
 
-## Step 5: Check Scheduler Health
+## Next steps
 
-Verify the scheduler is healthy:
-
-```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/health"
-```
-
-Expected response:
-
-```json
-{
-  "status": "ok",
-  "ready": true,
-  "scheduled": 0,
-  "inflight": 0,
-  "scheduler_id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"
-}
-```
-
-## Next Steps
-
-- Learn how to manage schedulers, including updates and monitoring, in [Managing Schedulers](../2_managing-schedulers/managing-schedulers_en.md).
-- Dive deeper into the task lifecycle — including lease extension, reschedule, and SSE streaming — in [Task Lifecycle](../3_task-lifecycle/task-lifecycle_en.md).
+- [Managing schedulers](/docs/scheduler/v1/managing-schedulers/)
+- [Task lifecycle](/docs/scheduler/v1/task-lifecycle/): extend leases, reschedule, stream snapshots.
+- [API reference](/docs/scheduler/v1/api-reference/)

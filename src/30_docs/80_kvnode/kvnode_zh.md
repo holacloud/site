@@ -1,43 +1,36 @@
-# Kvnode
+# KVNode
 
-KVNode 是一个复制式分布式键值存储系统，专为高可用性和低延迟访问而设计。它是 HolaCloud 生态系统的一部分，提供简单的 HTTP API 用于存储和检索 JSON 值。
+KVNode 是一个存储 JSON 值的键值存储。你的项目有自己的 **collection**；每个 collection 包含若干 **key**，每个 key 保存一个带版本的 JSON 值。每次写入都会返回一个新版本，你可以用它实现乐观并发（`If-Match`）和条件读取（`ETag`）。
 
-## 主要特性
+API 通过 Glue 在 `https://kvnode.hola.cloud` 提供服务，使用与平台其他部分相同的凭证：
 
-### 基于 WAL 的持久化
-每次写入在应用到内存存储之前都会先记录到预写日志（WAL）中。这确保了持久性，并实现了节点间的无缝复制。
+```bash
+curl "https://kvnode.hola.cloud/v1/collections" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
-### 可插拔的 WAL 后端
-KVNode 支持多种 WAL 后端——内存、Kafka、PostgreSQL、Redis 和 MongoDB——您可以选择最适合您基础设施的持久化层。
+## 工作原理
 
-### 多语言 SDK
-官方 SDK 支持 Go、Python、Java、JavaScript、Kotlin、PHP 和 Node.js，让 KVNode 能够轻松集成到任何技术栈中。
+- **Collection 属于凭证所在的项目**。两个项目可以各自拥有一个 `sessions` collection：每个项目只能看到自己的。KVNode 在内部将它们存储为 `<project-id>.<collection>`，但你始终使用短名称。
+- **Key** 是任意非空的 UTF-8 字符串，最长 4096 字节，可以包含 `/`。**值**是任意 JSON 值，最大 1 MiB。
+- **版本**：每个 key 都有一个版本号，每次写入或删除都会使其增长。写入返回 `{"ok": true, "seq": ..., "version": ...}` 以及一个 `ETag` 标头。
+- **持久性**：写入在被确认之前会先写入预写日志（write-ahead log）。
 
-### 强一致性
-根据 WAL 后端的不同，写入以同步或异步方式复制，单键操作具有线性化语义。
+读取需要该项目的任意身份；写入和删除需要 owner 角色，目前每个成员和每个项目 API 密钥都拥有该角色。参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。
 
 ## 使用场景
 
-- **配置存储**：以键值对的形式存储应用程序配置，并在节点间自动复制。
-- **功能开关**：集中管理功能开关，实时传播变更。
-- **服务发现**：以低延迟读取的方式注册和发现服务端点。
-- **会话存储**：存储用户会话，支持快速查找和内置复制以实现容错。
+- 应用配置和功能开关。
+- 按 key 快速读取的会话或状态存储。
+- 使用乐观并发更新的小型文档。
 
-## API 概述
+## 本节内容
 
-KVNode 在 `https://api.hola.cloud` 提供 RESTful API。所有修改数据的端点都需要通过 API 密钥和密钥或 Glue 网关认证头进行内部认证。
+- [入门](/zh/docs/kvnode/v1/getting-started/)：创建 collection，写入、读取、列出和删除 key。
+- [Collections 与 Keys](/zh/docs/kvnode/v1/collections-and-keys/)：命名规则、分页、版本和条件写入。
+- [API 参考](/zh/docs/kvnode/v1/api-reference/)：所有端点。
 
-| 方法 | 路径 | 描述 | 认证 |
-|--------|------|------|------|
-| GET | /healthz | 健康检查 | 公开 |
-| GET | /readyz | 就绪检查（检查父节点连接） | 公开 |
-| GET | /v1/status | 节点状态（集合、复制、运行时间） | 内部 |
-| GET | /v1/metrics | 节点指标（写入、读取） | 内部 |
-| GET | /v1/collections | 列出集合 | 内部 |
-| POST | /v1/collections | 创建集合 | 内部 |
-| DELETE | /v1/collections/{col} | 删除集合 | 内部 |
-| GET | /v1/collections/{col}/keys | 列出键（限制、前缀） | 内部 |
-| GET | /v1/collections/{col}/keys/* | 获取键值 | 内部 |
-| POST | /v1/collections/{col}/keys/* | 设置键值 | 内部 |
-| DELETE | /v1/collections/{col}/keys/* | 删除键 | 内部 |
-| POST | /v1/replicate | 复制流（NDJSON） | 内部 |
+## 运维端点
+
+KVNode 还为运行节点的人员提供了一些端点：状态、指标以及节点之间的复制流（`/v1/status`、`/v1/metrics`、`/metrics`、`/v1/replicate`）。它们需要运维令牌，项目凭证无法使用，会收到 `403 forbidden`。

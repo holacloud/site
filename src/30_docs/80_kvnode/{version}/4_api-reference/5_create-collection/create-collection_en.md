@@ -1,49 +1,28 @@
-# Create Collection
+# Create collection
 
-Creates a new collection in the KVNode.
+`POST /v1/collections/{collection}`
 
-## Authentication
+Creates a collection in the project. It is idempotent: an existing collection is not an error. Writing a key also creates its collection, so this call is optional. Requires the owner role (see [Authentication](/docs/kvnode/v1/api-reference/)).
 
-Requires internal authentication. Pass credentials via `X-Glue-Authentication` header, or `apikey` and `secret` headers.
+The name starts with a letter or digit and contains letters, digits, `_`, `-` or `.`; with the project id it must fit in 128 characters (see [Collections and keys](/docs/kvnode/v1/collections-and-keys/)).
 
-## Request Body
-
-```json
-{
-  "name": "users"
-}
-```
-
-## Example Request
+## Example
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "users"
-  }'
+curl -X POST "https://kvnode.hola.cloud/v1/collections/sessions" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`:
 
 ```json
-{
-  "ok": true,
-  "collection": "users"
-}
+{"ok": true, "collection": "sessions"}
 ```
 
-## Error Codes
+## Errors
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 400 | invalid_json | Invalid JSON payload |
-| 400 | missing_collection | Collection is required |
-| 403 | forbidden | Missing authentication headers |
-| 500 | internal_error | Internal server error |
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `invalid_collection` | Invalid or too long name |
+| 507 | `dataset_capacity_exceeded` | The node cannot hold more collections |

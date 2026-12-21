@@ -1,77 +1,47 @@
 # 修改 Lambda
 
-更新现有 lambda 的支持字段。
+`PATCH /api/v0/lambdas/{lambda_id}` 修改你发送的字段，其他字段保持不变。新的路由和代码立即生效；旧的 method 或 path 不再响应。
 
-## 认证
+需要 lambda 所属项目的 owner 角色。参见[认证](../)。
 
-需要 `X-Glue-Authentication`。
+## 路径参数
 
-## Path 参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
+| 参数 | 类型 | 说明 |
+|-----------|------|-------------|
 | `lambda_id` | string | Lambda 标识符 |
 
 ## 请求体
 
-| 字段 | 类型 | 描述 |
-|------|------|------|
-| `name` | string | 新的 lambda 名称 |
-| `language` | string | `javascript`、`static-html`、`static-css` 或 `static-js` |
-| `code` | string | 新源码或静态内容 |
-| `method` | string | 新 HTTP 方法 |
-| `path` | string | 新 HTTP path |
+所有字段都是可选的。
 
-## HTTP 请求
-
-```http
-PATCH /api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789 HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-Content-Type: application/json
-
-{
-  "name": "hello-updated",
-  "method": "POST",
-  "path": "/hello-updated",
-  "code": "export default (req) => ({ body: { message: 'Updated lambda', data: req.body } })"
-}
-```
+| 字段 | 类型 | 说明 |
+|-------|------|-------------|
+| `name` | string | Lambda 名称 |
+| `language` | string | `javascript`（其他任何值）、`static-html`、`static-css` 或 `static-js` |
+| `code` | string | JavaScript 源码或静态内容。JavaScript 必须能够编译 |
+| `method` | string | 其路由的 HTTP 方法，或用 `*` 表示任意方法 |
+| `path` | string | 其路由的 HTTP 路径 |
 
 ## 示例
 
 ```bash
-curl -X PATCH "https://api.hola.cloud/api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789" \
-  -H "X-Glue-Authentication: YOUR_TOKEN" \
+curl -X PATCH "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "name": "hello-updated",
-    "method": "POST",
-    "path": "/hello-updated",
-    "code": "export default (req) => ({ body: { message: \"Updated lambda\", data: req.body } })"
-  }'
+  -d '{"code": "write(\"Hello again\");"}'
 ```
 
 ## 响应
 
-```json
-{
-  "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-  "created_timestamp": 1751378400,
-  "owner": "user_123",
-  "project_id": "project_456",
-  "name": "hello-updated",
-  "language": "javascript",
-  "code": "export default (req) => ({ body: { message: \"Updated lambda\", data: req.body } })",
-  "method": "POST",
-  "path": "/hello-updated"
-}
-```
+`200`，返回更新后的完整 lambda（与[获取 Lambda](../get-lambda/) 的对象相同）。
 
-## 错误码
+## 错误
 
-| 代码 | 描述 |
-|------|------|
-| 400 | 请求体无效 |
-| 401 | 认证缺失或无效 |
-| 404 | Lambda 未找到 |
+| 状态 | 响应体 | 原因 |
+|--------|------|-------|
+| 400 | `{"error": "SyntaxError: (anonymous): Line 1:25 Unexpected token ;"}` | `code` 无法编译；不做任何修改 |
+| 401 | `{"error": {"code": "unauthenticated", ...}}` | 没有凭证 |
+| 403 | `{"error": {"code": "forbidden", ...}}` | Lambda 属于其他项目，或缺少 owner 角色 |
+| 404 | `{"error": "Lambda '<id>' not found"}` | 没有该 id 的 lambda |
+| 502 | `{"error": "Could not persist the lambda"}` | 无法读取或保存该 lambda |

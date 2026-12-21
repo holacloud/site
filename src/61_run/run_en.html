@@ -4,7 +4,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">🚀 Run</div>
         <h1>Container execution with built-in Docker registry</h1>
-        <p>Run combines a push-oriented Docker Registry v2 subset with console endpoints to start, stop, roll back, and configure repositories.</p>
+        <p>Push a Docker image to the registry of your project and Run deploys it, replacing the previous version only when the new one is healthy.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Get started</a>
             <a class="button button-secondary" href="/docs/run/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentation</a>
@@ -17,18 +17,18 @@
         <div class="section-header">
             <div class="section-kicker">Run</div>
             <h2>Key features</h2>
-            <p>Push container images to the built-in registry and manage repository runtime state through the console API.</p>
+            <p>Push to deploy, configure from the console or the API, and roll back when you need to.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Repository runtime</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Start, stop, and roll back the runtime associated with a repository.</p>
+            <h3>Push to deploy</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">A complete push of any tag deploys the service. The previous version keeps serving until the new one accepts connections and stays healthy.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Environment and volumes</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Save environment variables and volume definitions through the console API.</p>
+            <h3>Configuration and secrets</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Internal port, CPU and memory, environment variables, configuration files, volumes and secrets whose values are never returned.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Push-oriented registry</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Use the implemented Docker Registry v2 upload endpoints to push image layers and manifests.</p>
+            <h3>History and rollback</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Every deployment keeps its image and configuration, so a rollback restores both. Suspend a service at once in an emergency.</p>
           </div>
         </div>
     </section>
@@ -37,14 +37,14 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2>Quick start</h2>
-            <p>Get started with Run in seconds using the API.</p>
+            <p>Log in with a project API key, push, and check the deployment.</p>
         </div>
-        <pre><code># Inspect repository console data
-curl 'https://run.hola.cloud/api/console?repository=my-project/my-app'
+        <pre><code>docker login run.hola.cloud -u "$HOLA_API_KEY" -p "$HOLA_API_SECRET"
+docker build --push -t run.hola.cloud/&lt;project-id&gt;/my-app:latest .
 
-# Start the repository runtime
-curl -X POST https://run.hola.cloud/api/console/start \
-  -d '{"repository":"my-project/my-app","reference":"latest"}'</code></pre>
+curl "https://run.hola.cloud/api/service?repository=&lt;project-id&gt;/my-app" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"</code></pre>
     </section>
 
     <section class="section">

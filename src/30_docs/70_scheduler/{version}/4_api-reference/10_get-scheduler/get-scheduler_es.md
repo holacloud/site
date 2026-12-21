@@ -1,45 +1,39 @@
-# Obtener Scheduler
+# Obtener scheduler
 
-Devuelve los detalles de un scheduler específico.
+`GET /schedulers/{scheduler-id}`
 
-## Autenticación
+Devuelve un scheduler del proyecto con su número actual de tareas. Requiere una credencial del proyecto (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Este endpoint es público. No requiere autenticación.
-
-## Parámetros de Ruta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+curl "https://scheduler.hola.cloud/schedulers/jobs" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`:
 
 ```json
 {
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "mi-scheduler",
-  "ready": true,
-  "scheduled": 5,
-  "inflight": 0,
-  "created_at": "2025-06-20T10:00:00Z",
-  "updated_at": "2025-06-21T08:30:00Z"
+  "scheduler": {
+    "id": "jobs",
+    "project_id": "project-123",
+    "ready": true,
+    "scheduled": 4,
+    "inflight": 1,
+    "display_name": "Background jobs",
+    "created_at": "2026-12-20T10:00:00Z",
+    "updated_at": "2026-12-20T10:00:00Z"
+  }
 }
 ```
 
-## Códigos de Error
+`GET /schedulers/default` siempre funciona: el scheduler por defecto se crea en el primer uso.
 
-| Estado | Código | Descripción |
+## Errores
+
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 404 | not_found | Scheduler no encontrado |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `validation_error` | Id de scheduler no válido |
+| 404 | `not_found` | El proyecto no tiene ningún scheduler con ese id |

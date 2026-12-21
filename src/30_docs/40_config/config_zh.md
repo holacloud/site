@@ -1,42 +1,65 @@
 # 配置
 
-Config 是 Hola.Cloud 生态系统中的小型 JSON 配置 API。它存储配置条目，并允许已认证用户读取或更新运行时配置。
+Config 在 `https://config.hola.cloud` 存储两种 JSON 文档：
 
-## 关键优势
+- **项目配置**（`/v0/configs`）：属于某个项目、由命名条目组成的文档，用于存放应用的设置。每个环境使用一个项目，每个环境读取自己的配置。
+- **用户偏好**（`/v1/config`）：每个用户一个自由格式的 JSON 对象，例如用户界面的设置。只有用户会话才能读取或修改它。
 
-### 基于条目的配置
-v0 API 将配置存储为包含 `id` 和 `entries` 的 Thing。v1 用户 API 将当前用户配置返回为 `entries` 映射。
+## 凭证
 
-### 基于 JSON
-所有配置都存储为 JSON 文档，易于读写，并能与任何编程语言或工具链集成。模式灵活，您可以存储任何有效的 JSON 结构。
+| API | 凭证 | 权限 |
+|---|---|---|
+| `/v0/configs` | 项目 API 密钥、带 `X-Project` 的控制台会话、workload 凭证 | 项目的任何身份都可以读取；创建、修改和删除需要 owner 角色（`403 forbidden`）。没有项目时：`403 project_required`。 |
+| `/v1/config` | 仅限控制台会话，带或不带 `X-Project` 均可 | 会话用户的文档，在每个项目中都相同。API 密钥和 workload 凭证会收到 `403 user_required`。 |
 
-### 简单更新
-更新会替换或修补 API 接受的条目数据。
+```bash
+curl "https://config.hola.cloud/v0/configs" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
-### 易于集成
-Config 可与 Hola.Cloud 生态系统中的其他服务（如 InceptionDB、Lambda 和 InstantLogs）无缝集成。在服务之间集中配置可减少重复工作，并保持基础设施的一致性。
+参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。
 
-### 安全访问
-该服务提供两个 API 接口。v0 API（`/v0/configs`）管理配置 Thing。v1 用户 API（`/v1/config`）需要 `X-Glue-Authentication`，用于读取或更新已认证用户的运行时配置。
+## 项目配置
 
-## API 概览
+配置有一个自动生成的 `id`、创建它的凭证所在项目的 `project_id`，以及 `entries`：从名称到 `value`（字符串）、`description` 和 `isSecret` 的映射。
 
-| 方法 | 路径 | 描述 | 认证 |
-|--------|------|-------------|------|
-| GET | `/v0/configs` | 列出所有配置（管理） | 公开 |
-| POST | `/v0/configs` | 创建新配置（管理） | 公开 |
-| GET | `/v0/configs/{id}` | 根据 ID 获取配置（管理） | 公开 |
-| DELETE | `/v0/configs/{id}` | 删除配置（管理） | 公开 |
-| PATCH | `/v0/configs/{id}` | 部分更新配置（管理） | 公开 |
-| GET | `/v1/config` | 获取当前用户配置 `entries` 映射 | Glue 认证 |
-| PATCH | `/v1/config` | 更新当前用户配置 `entries` 映射 | Glue 认证 |
+```json
+{
+  "id": "3f8a2b1c-6d4e-4f5a-9b8c-7d6e5f4a3b2c",
+  "project_id": "project-123",
+  "entries": {
+    "database.host": {"description": "Primary database", "value": "db.example.com", "isSecret": false},
+    "feature.newCheckout": {"description": "Enable the new checkout", "value": "true", "isSecret": false}
+  }
+}
+```
 
-基础 URL：`https://api.hola.cloud`
+- `isSecret` 只是随条目一起存储：其值会原样返回给项目的任何身份。
+- 配置的条目无法修改：`PATCH` 只接受 `name` 和 `description`，而它们不属于配置的一部分。要修改某个值，请创建一个新配置并删除旧配置。
+- 其他项目的配置返回 `404`。
 
-## 最佳使用场景
+## 用户偏好
 
-### 运行时配置
-在启动时或运行期间从 `/v1/config` 获取已认证用户的配置。
+`GET /v1/config` 返回会话用户的对象（第一次为 `{}`）；`PATCH /v1/config` 将一个 JSON 对象合并到其中。
 
-### 功能开关
-将功能开关存储为配置项，并在运行时更新而无需修改代码。
+```bash
+curl "https://config.hola.cloud/v1/config" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
+```
+
+## API
+
+| 方法 | 路径 | 描述 |
+|--------|------|-------------|
+| GET | `/v0/configs` | [列出项目的配置](/zh/docs/config/v1/api-reference/list-configs/) |
+| POST | `/v0/configs` | [创建配置](/zh/docs/config/v1/api-reference/create-config/) |
+| GET | `/v0/configs/{config_id}` | [获取配置](/zh/docs/config/v1/api-reference/get-config/) |
+| PATCH | `/v0/configs/{config_id}` | [修补配置](/zh/docs/config/v1/api-reference/patch-config/)：不会修改 `entries` |
+| DELETE | `/v0/configs/{config_id}` | [删除配置](/zh/docs/config/v1/api-reference/delete-config/) |
+| GET | `/v1/config` | [获取用户的偏好设置](/zh/docs/config/v1/api-reference/get-user-config/) |
+| PATCH | `/v1/config` | [合并到用户的偏好设置](/zh/docs/config/v1/api-reference/update-user-config/) |
+| GET | `/openapi.json` | [OpenAPI 规范](/zh/docs/config/v1/api-reference/openapi/)，无需凭证 |
+| GET | `/version` | [服务版本](/zh/docs/config/v1/api-reference/version/)，无需凭证 |
+
+从[入门](/zh/docs/config/v1/getting-started/)开始，或前往 [API 参考](/zh/docs/config/v1/api-reference/)。

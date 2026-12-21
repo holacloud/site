@@ -1,70 +1,24 @@
-
 # Add Logger Owner
 
-Add an owner to a logger. Owners have management access to the logger.
+> Deprecated: access to loggers goes by project. Add people to the project instead.
 
-## Authentication
-
-Requires management credentials:
-
-- `Api-Key` — Your API key
-- `Api-Secret` — Your API secret
-
-## Path Parameters
-
-| Parameter | Description |
-|-----------|-------------|
-| `id` | The unique identifier of the logger |
-
-## Request Body
-
-| Field | Type | Required | Description |
-|-------|------|----------|-------------|
-| `user_id` | string | yes | The user ID to add as owner |
-
-```json
-{
-  "user_id": "user_abc123"
-}
-```
-
-## Request
+`POST /v1/loggers/{id}/owners` adds a user id to the logger's `owners`. Owners only grant access to loggers created before projects (without `project_id`); in a project's logger the list is informative. Needs the owner role.
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/loggers/logger_xyz789/owners" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET" \
+curl -X POST "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/owners" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "user_id": "user_abc123"
-  }'
-```
-
-```http
-POST /v1/loggers/logger_xyz789/owners HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
-Content-Type: application/json
-
-{
-  "user_id": "user_abc123"
-}
+  -d '{"user_id": "user-456"}'
 ```
 
 ## Response
 
-Returns the updated list of owners.
+`204 No Content`, also when the user was already an owner.
 
-```json
-["user_def456", "user_abc123"]
-```
+## Errors
 
-## Error Codes
-
-| Code | Description |
-|------|-------------|
-| 400 | Missing or invalid `user_id` field |
-| 401 | Missing or invalid API credentials |
-| 403 | API credentials do not have access to this logger |
-| 404 | Logger not found |
+| Status | When |
+|--------|------|
+| 401 | No credentials |
+| 403 | The logger belongs to another project, or the caller is not an owner |

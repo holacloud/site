@@ -1,49 +1,28 @@
-# 创建集合
+# 创建 collection
 
-在 KVNode 中创建一个新的集合。
+`POST /v1/collections/{collection}`
 
-## 身份验证
+在项目中创建一个 collection。该操作是幂等的：collection 已存在不会报错。写入 key 时也会创建其 collection，因此此调用是可选的。需要 owner 角色（参见[认证](/zh/docs/kvnode/v1/api-reference/)）。
 
-需要内部身份验证。通过 `X-Glue-Authentication` 头部或 `apikey` 和 `secret` 头部传递凭据。
+名称以字母或数字开头，包含字母、数字、`_`、`-` 或 `.`；加上项目 id 后必须不超过 128 个字符（参见 [Collections 与 Keys](/zh/docs/kvnode/v1/collections-and-keys/)）。
 
-## 请求体
-
-```json
-{
-  "name": "users"
-}
-```
-
-## 请求示例
+## 示例
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/collections" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "users"
-  }'
+curl -X POST "https://kvnode.hola.cloud/v1/collections/sessions" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
- {
-  "ok": true,
-  "collection": "users"
-}
+{"ok": true, "collection": "sessions"}
 ```
 
-## 错误代码
+## 错误
 
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 400 | invalid_json | 缺少或无效的集合名称 |
-| 403 | forbidden | Missing authentication headers |
-| 409 | conflict | 集合已存在 |
-| 500 | internal_error | 服务器内部错误 |
+| 状态码 | Code | 含义 |
+|--------|------|---------|
+| 400 | `invalid_collection` | 名称无效或过长 |
+| 507 | `dataset_capacity_exceeded` | 节点无法再容纳更多 collection |

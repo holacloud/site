@@ -1,43 +1,32 @@
 # 删除 Lambda
 
-永久删除一个 lambda。
+`DELETE /api/v0/lambdas/{lambda_id}` 永久删除一个 lambda。其路由立即停止提供。
 
-## 认证
+需要 lambda 所属项目的 owner 角色。参见[认证](../)。
 
-需要 `X-Glue-Authentication`。
+## 路径参数
 
-## Path 参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
+| 参数 | 类型 | 说明 |
+|-----------|------|-------------|
 | `lambda_id` | string | Lambda 标识符 |
-
-## HTTP 请求
-
-```http
-DELETE /api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789 HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
 
 ## 示例
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/api/v0/lambdas/f1a2b3c4-d5e6-7890-abcd-ef0123456789" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl -X DELETE "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## 响应
 
-```json
-{
-  "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789"
-}
-```
+`200`，返回被删除的 lambda（与[获取 Lambda](../get-lambda/) 的对象相同）。
 
-## 错误码
+## 错误
 
-| 代码 | 描述 |
-|------|------|
-| 401 | 认证缺失或无效 |
-| 404 | Lambda 未找到 |
+| 状态 | 响应体 | 原因 |
+|--------|------|-------|
+| 401 | `{"error": {"code": "unauthenticated", ...}}` | 没有凭证 |
+| 403 | `{"error": {"code": "forbidden", ...}}` | Lambda 属于其他项目，或缺少 owner 角色 |
+| 404 | `{"error": "Lambda '<id>' not found"}` | 没有该 id 的 lambda |
+| 502 | `{"error": "Could not delete the lambda"}` | 无法从数据库中删除该 lambda |

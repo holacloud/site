@@ -1,182 +1,101 @@
-# Administrando Schedulers
+# Administrando schedulers
 
-Este documento cubre el ciclo de vida de los schedulers: creación con metadatos, listado con búsqueda y filtro, actualización de configuración, monitoreo de salud y eliminación.
+Un scheduler es una cola con nombre de tu proyecto. Su id lo eliges tú y solo es único dentro del proyecto: otro proyecto puede tener un scheduler con el mismo id.
 
-## Crear un Scheduler
+Todos los ejemplos usan una API key del proyecto; consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
 
-Crea un nuevo scheduler con un nombre visible:
+## Crear
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers" \
-  -H "X-API-Key: TU_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "display_name": "scheduler-correos"
-  }'
+  -d '{"id": "emails", "display_name": "Emails", "description": "Outgoing email jobs"}'
 ```
 
-```http
-POST /schedulers HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: TU_API_KEY
-Content-Type: application/json
+- `id` (obligatorio): hasta 64 letras, dígitos, `-` o `_`.
+- `display_name` (opcional, hasta 128 caracteres) y `description` (opcional, hasta 512 caracteres).
 
-{
-  "display_name": "scheduler-correos"
-}
+Respuesta `201 Created` con el scheduler, o `409 conflict` si el id ya existe en el proyecto.
+
+## El scheduler por defecto
+
+Cada proyecto tiene un scheduler llamado `default`. Se crea en el primer uso (al listar los schedulers o al llamar a `/schedulers/default/...`) y no se puede borrar.
+
+## Listar
+
+```bash
+curl "https://scheduler.hola.cloud/schedulers?search=mail" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-Respuesta esperada:
+`search` (o `q`) es opcional y busca en el id, el nombre visible o la descripción, sin distinguir mayúsculas.
 
 ```json
 {
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "scheduler-correos",
-  "ready": true,
-  "scheduled": 0,
-  "inflight": 0
+  "default_scheduler_id": "default",
+  "schedulers": [
+    {
+      "id": "emails",
+      "project_id": "project-123",
+      "ready": true,
+      "scheduled": 3,
+      "inflight": 1,
+      "display_name": "Emails",
+      "description": "Outgoing email jobs",
+      "created_at": "2026-12-20T10:00:00Z",
+      "updated_at": "2026-12-20T10:00:00Z"
+    }
+  ]
 }
 ```
 
-## Listar Schedulers
+Solo se listan los schedulers de tu proyecto. `scheduled` e `inflight` son el número actual de tareas.
 
-Lista todos los schedulers de tu cuenta (público):
-
-```bash
-curl "https://api.hola.cloud/schedulers"
-```
-
-```http
-GET /schedulers HTTP/1.1
-Host: api.hola.cloud
-```
-
-Respuesta esperada:
-
-```json
-[
-  {
-    "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "display_name": "scheduler-correos",
-    "ready": true,
-    "scheduled": 5,
-    "inflight": 0
-  },
-  {
-    "id": "sched-b2c3d4e5-f6a7-8901-bcde-f12345678901",
-    "display_name": "generador-informes",
-    "ready": true,
-    "scheduled": 0,
-    "inflight": 0
-  }
-]
-```
-
-## Obtener Detalles de un Scheduler
-
-Recupera un scheduler por su ID:
+## Obtener
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+curl "https://scheduler.hola.cloud/schedulers/emails" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-```http
-GET /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890 HTTP/1.1
-Host: api.hola.cloud
-```
+Devuelve `{"scheduler": {...}}`, o `404 not_found`.
 
-Respuesta esperada:
+## Actualizar
 
-```json
-{
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "scheduler-correos",
-  "ready": true,
-  "scheduled": 5,
-  "inflight": 0
-}
-```
-
-## Actualizar un Scheduler
-
-Actualiza el nombre visible u otros metadatos:
+`PATCH` y `PUT` se comportan igual: envía los campos que quieras cambiar.
 
 ```bash
-curl -X PATCH "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "X-API-Key: TU_API_KEY" \
+curl -X PATCH "https://scheduler.hola.cloud/schedulers/emails" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "display_name": "scheduler-correos-v2"
-  }'
+  -d '{"display_name": "Transactional emails"}'
 ```
 
-```http
-PATCH /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890 HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: TU_API_KEY
-Content-Type: application/json
+Solo pueden cambiar `display_name` y `description`; una cadena vacía los borra. El id no se puede renombrar.
 
-{
-  "display_name": "scheduler-correos-v2"
-}
-```
-
-Respuesta esperada:
-
-```json
-{
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "scheduler-correos-v2",
-  "ready": true,
-  "scheduled": 5,
-  "inflight": 0
-}
-```
-
-PUT puede usarse indistintamente con PATCH.
-
-## Monitoreo de Salud
-
-Verifica el estado de salud de un scheduler en cualquier momento:
+## Salud
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/health"
+curl "https://scheduler.hola.cloud/schedulers/emails/health" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-```http
-GET /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/health HTTP/1.1
-Host: api.hola.cloud
-```
-
-Respuesta esperada:
 
 ```json
-{
-  "status": "ok",
-  "ready": true,
-  "scheduled": 0,
-  "inflight": 0,
-  "scheduler_id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"6
-}
+{"status": "ok", "ready": true, "scheduled": 3, "inflight": 1, "scheduler_id": "emails"}
 ```
 
-Un estado distinto de `ok` indica que el scheduler no está disponible o está en un estado degradado.
-
-## Eliminar un Scheduler
-
-Elimina permanentemente un scheduler y todas sus tareas:
+## Borrar
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "X-API-Key: TU_API_KEY"
+curl -X DELETE "https://scheduler.hola.cloud/schedulers/emails" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-```http
-DELETE /schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890 HTTP/1.1
-Host: api.hola.cloud
-X-API-Key: TU_API_KEY
-```
-
-Respuesta esperada: HTTP `204 No Content`.
-
-Una vez eliminado, el ID del scheduler ya no es válido y todas las tareas pendientes se descartan.
+Respuesta `204 No Content`. El scheduler y todas sus tareas (programadas y en curso) se descartan. Borrar `default` devuelve `400 validation_error`.

@@ -1,9 +1,17 @@
 # 版本
 
-获取 Config 服务的当前版本。
+`GET /version` 返回正在运行的服务的版本。
+
+## 认证
+
+无。
+
+## 请求
 
 ```bash
-curl "https://api.hola.cloud/version"
+curl "https://config.hola.cloud/version"
 ```
 
-响应：`200 OK`，返回版本字符串。
+## 响应
+
+`200`，内容为纯文本格式的版本。

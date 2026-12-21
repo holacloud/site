@@ -4,7 +4,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">⏰ Scheduler</div>
         <h1>带 Lease 的延迟任务队列</h1>
-        <p>Scheduler 通过 HTTP 管理延迟任务、基于 lease 的预留、任务确认和任务快照。</p>
+        <p>将任务排入队列以便稍后执行，让 worker 通过 lease 预留任务，完成后再确认。每个项目都有自己的 scheduler。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
             <a class="button button-secondary" href="/docs/scheduler/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
@@ -17,18 +17,18 @@
         <div class="section-header">
             <div class="section-kicker">Scheduler</div>
             <h2>核心功能</h2>
-            <p>创建 scheduler namespace，入队延迟任务，预留工作，延长 lease，并确认完成。</p>
+            <p>在项目中创建 scheduler，入队延迟任务，预留工作，延长 lease，并确认完成。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>延迟任务</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">使用显式任务 ID 和 Go 风格 duration（如 <code>30s</code> 或 <code>5m</code>）入队 JSON payload。</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">使用你自己的任务 id 入队 JSON payload，指定 RFC 3339 时间，或 <code>30s</code>、<code>5m</code> 这样的时长。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>基于 Lease 的 Worker</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">在工作窗口内预留任务，延长 lease，然后确认或重新调度任务。</p>
+            <h3>基于 lease 的 worker</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">在一个工作窗口内预留任务，延长 lease，然后确认或重新调度。lease 过期的任务会被再次投递。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Snapshot Stream</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 snapshot response 和 SSE snapshot 观察 scheduled 与 in-flight 任务。</p>
+            <h3>快照流</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过分页列表、标签过滤和 Server-Sent Events 流查看已调度和进行中的任务。</p>
           </div>
         </div>
     </section>
@@ -37,12 +37,17 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2>快速开始</h2>
-            <p>Get started with Scheduler in seconds using the API.</p>
+            <p>使用项目 API 密钥创建一个 scheduler 并入队一个任务。</p>
         </div>
         <pre><code>curl -X POST https://scheduler.hola.cloud/schedulers \
-  -d '{"id":"jobs","display_name":"Background jobs"}' \
-  && curl -X POST https://scheduler.hola.cloud/schedulers/jobs/tasks \
-  -d '{"id":"task-001","delay":"60s","payload":{"job":"backup"},"labels":["kind:backup"]}'</code></pre>
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"id":"jobs","display_name":"Background jobs"}'
+
+curl -X POST https://scheduler.hola.cloud/schedulers/jobs/tasks \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"id":"backup-1","delay":"60s","payload":{"job":"backup"}}'</code></pre>
     </section>
 
     <section class="section">
@@ -52,25 +57,25 @@
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">微服务编排</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">延迟邮件和通知</h3>
+            <p style="margin: 0; line-height: 1.6;">在用户注册十分钟后发送提醒，或在明天 9:00 发送跟进消息。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">数据管道自动化</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">带退避的重试</h3>
+            <p style="margin: 0; line-height: 1.6;">将失败的任务重新调度到几分钟之后，而不是在循环中立即重试。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">事件驱动架构</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Worker 池</h3>
+            <p style="margin: 0; line-height: 1.6;">多个 worker 从同一个 scheduler 预留任务；lease 保证每个任务同一时间只属于一个 worker。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(236, 72, 153, 0.1), rgba(236, 72, 153, 0.04)); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">后端 API 开发</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Scheduler on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">超时和过期</h3>
+            <p style="margin: 0; line-height: 1.6;">为某件事应当发生的时间入队一个检查任务，如果它已经发生就取消该任务。</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Scheduler.</p>
+            <h2>准备好开始了吗？</h2>
+            <p>阅读文档或打开控制台，开始使用 Scheduler 构建。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
                 <a class="button button-secondary" href="/docs/scheduler/">文档中心</a>

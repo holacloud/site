@@ -1,53 +1,31 @@
-
 # Managing Projects and Services
 
-Projects are the top-level organizational unit in HolaCloud. They group together service instances and routing settings. This guide covers what is currently documented for the Console.
+A project owns the resources you create in HolaCloud (databases, lambdas, buckets, Run services, loggers...) and the hosts that serve them. Everything in the console happens inside the selected project.
 
-## Creating and Switching Between Projects
+## Creating and Switching Projects
 
-To create a new project, open the project selector in the sidebar and click **New Project**. Provide a name and optional description. Once created, the Console switches to the new project automatically.
+The project list appears after signing in and whenever no project is selected. **New project** asks for a name and creates the project; you become its owner and it receives a free subdomain. Click any project to switch to it.
 
-The project creation API is currently not covered by the Console documentation.
-
-To switch projects, click the current project name in the sidebar and select a different one from the dropdown.
+The console uses the Projects API with your session, so you can do the same from a script:
 
 ```bash
-# List all accessible projects
-curl -X GET "https://console.hola.cloud/fakeapi/projectsapi/v0/projects"
+curl -X POST "https://projects.hola.cloud/v0/projects" \
+  -H "Cookie: YOUR_SESSION_COOKIE" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "My project"}'
 ```
 
-```json
-[
-  { "id": "project-00000000-0000-0000-0000-000000000001", "name": "Hello" }
-]
-```
+`GET /v0/projects` lists your projects. Creating and deleting projects needs a session: project API keys can only read their own project and replace its routers.
 
-## Managing Service Instances per Project
+## Project Settings
 
-Each project contains its own instances of HolaCloud services. Navigate to the service section (e.g., Databases, Functions, Files, Config, Logs, Queues, Scheduler) to manage instances within the current project.
+The **Projects API** tab manages the selected project:
 
-For example, to list InceptionDB databases in the current project:
+- **API keys**: create, rotate and delete the project API keys. See [Managing API Keys](/docs/glue2/v1/api-keys/).
+- **Owners**: the users who can work on the project.
+- **Domains**: the hosts of the project, including your own domains after verifying them.
+- **Routers**: what serves each host and path (lambdas, a static site from a bucket, a Run container or a proxy). See [Routing and static sites](/docs/platform/routing/).
 
-```bash
-curl -X GET "https://console.hola.cloud/fakeapi/inceptionapi/v1/databases"
-```
+## Services of the Project
 
-```json
-[
-  { "id": "00000000-0000-0000-0000-000000000001", "name": "db1", "owners_length": 1 }
-]
-```
-
-The same pattern applies to Lambda functions, Files buckets, Config stores, InstantLogs streams, Queues, and Scheduler jobs.
-
-## Project API Coverage
-
-Console project administration APIs are currently not covered by these docs. API key management is implemented by the serviceprojects API under `/v0/apikeys`.
-
-## Import/Export Configuration as JSON
-
-Import/export endpoints are currently not covered by the Console documentation.
-
-## Summary
-
-Projects in HolaCloud provide isolated environments for your applications. Through the Console you can switch projects and inspect the service data exposed by the configured APIs.
+The other tabs and the side panel work on the resources of the selected project: InceptionDB databases, lambdas, Config, Files buckets, and the [project logs](/docs/platform/project-logs/) in the bottom panel. What each identity of the project may do is explained in [Projects, API keys and identity](/docs/platform/identity/).

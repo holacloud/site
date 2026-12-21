@@ -1,18 +1,14 @@
 # Console API Reference
 
-The Console exposes a set of mock API endpoints used by the web UI during development and demo mode. These endpoints simulate backend services and require no authentication.
+The Console is a web application served at `https://console.hola.cloud`. It has no API of its own for your resources: the interface calls the public APIs of each service (`projects.hola.cloud`, `inceptiondb.hola.cloud`, `lambda.hola.cloud`, `files.hola.cloud`...) with your session and the `X-Project` header.
+
+## Authentication
+
+The endpoints below are public and need no credentials. To work with your resources from a script, call the services with a project API key: see [Projects, API keys and identity](/docs/platform/identity/).
 
 ## Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
-| `GET` | `/version` | Return the current Console version |
-| `GET` | `/fakeapi/*` | Mock API endpoints for development |
-
-### GET /version
-
-Returns the version string for the Console service.
-
-### GET /fakeapi/*
-
-Wildcard endpoint that serves mock data for various backend services including authentication, InceptionDB, Lambda, Files, and project management.
+| `GET` | `/version` | [Version of the Console](/docs/console/v1/api-reference/get-version/) |
+| `GET` | `/fakeapi/...` | [Fixed demo data for local development](/docs/console/v1/api-reference/fake-api/) |

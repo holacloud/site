@@ -1,45 +1,22 @@
+# 删除 Logger API 密钥
 
-# Delete Logger API Key
+> 已弃用：请使用[项目 API 密钥](/zh/docs/platform/identity/)。
 
-从日志记录器中删除 API 密钥。
-
-## 认证
-
-需要管理凭据：
-
-- `Api-Key` — 您的 API 密钥
-- `Api-Secret` — 您的 API 密钥密码
-
-## 路径参数
-
-| 参数 | 描述 |
-|------|-------------|
-| `id` | 日志记录器的唯一标识符 |
-| `key` | 要删除的 API 密钥的 ID |
-
-## 请求
+`DELETE /v1/loggers/{id}/apiKeys/{apiKey}` 删除一个 logger 级 API 密钥。`{apiKey}` 是密钥对中的 `key`。需要 owner 角色。
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/loggers/logger_xyz789/apiKeys/ak_123456" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET"
-```
-
-```http
-DELETE /v1/loggers/logger_xyz789/apiKeys/ak_123456 HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
+curl -X DELETE "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/apiKeys/3b9f6c2e-1d4a-4f0b-9c8e-7a6d5e4f3a2b" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## 响应
 
-HTTP `204 无内容`。
+`204 No Content`，即使该密钥不存在也是如此。
 
-## 错误代码
+## 错误
 
-| 代码 | 描述 |
-|------|------|
-| 401 | 缺少或无效的 API 凭据 |
-| 403 | API 凭据无权访问此日志记录器 |
-| 404 | 日志记录器或 API 密钥未找到 |
+| 状态码 | 何时 |
+|--------|------|
+| 401 | 没有凭证 |
+| 403 | logger 属于其他项目，或调用方不是 owner |

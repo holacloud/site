@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <title>部署你的第一个应用（starter）</title>
+    <meta name="description" content="inceptiondb">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://hola.cloud/zh/docs/cli/starter/">
+    <link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/starter/">
+    <link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/primera-app/">
+    <link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/starter/">
+    <link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/starter/">
+    <link rel="alternate" type="text/markdown" href="/zh/docs/cli/starter/index.md">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/blue.css" rel="stylesheet">
+    <script src="/js/marked.min.js"></script>
+    <script>
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+            document.documentElement.classList.toggle('dark', e.matches);
+        });
+    </script>
+    <script defer src="https://umami.hola.cloud/script.js" data-website-id="cbcb870c-e9a8-460a-8b38-ab2fa77a4cc2"></script>
+</head>
+<body url="starter">
+
+<div class="top-frame">
+    <div class="top">
+        <a href="/" class="logo"></a>
+        <div class="main-menu">
+            <div class="dropdown">
+                <button class="link dropdown-toggle" type="button">
+                    Products
+                    <span class="dropdown-icon" aria-hidden="true">▾</span>
+                </button>
+                <div class="dropdown-menu" role="menu">
+                    <a class="dropdown-item" href="/inceptiondb/">
+                        <span class="item-title">InceptionDB</span>
+                        <span class="item-description">Managed NoSQL document database.</span>
+                    </a>
+                    <a class="dropdown-item" href="/lambda/">
+                        <span class="item-title">Lambda</span>
+                        <span class="item-description">Serverless function execution platform.</span>
+                    </a>
+                    <a class="dropdown-item" href="/files/">
+                        <span class="item-title">Files</span>
+                        <span class="item-description">Secure object storage service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/config/">
+                        <span class="item-title">Config</span>
+                        <span class="item-description">Centralized configuration management.</span>
+                    </a>
+                    <a class="dropdown-item" href="/logs/">
+                        <span class="item-title">InstantLogs</span>
+                        <span class="item-description">Real-time log ingestion and streaming.</span>
+                    </a>
+                    <a class="dropdown-item" href="/queues/">
+                        <span class="item-title">Tailon</span>
+                        <span class="item-description">Message queue and async workload system.</span>
+                    </a>
+                    <a class="dropdown-item" href="/scheduler/">
+                        <span class="item-title">Scheduler</span>
+                        <span class="item-description">Distributed task scheduling service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/kvnode/">
+                        <span class="item-title">KVNode</span>
+                        <span class="item-description">Replicated key-value store.</span>
+                    </a>
+                    <a class="dropdown-item" href="/console/">
+                        <span class="item-title">Console</span>
+                        <span class="item-description">Web-based management console.</span>
+                    </a>
+                    <a class="dropdown-item" href="/glue2/">
+                        <span class="item-title">Glue2</span>
+                        <span class="item-description">API Gateway and authentication layer.</span>
+                    </a>
+                    <a class="dropdown-item" href="/holamail/">
+                        <span class="item-title">Holamail</span>
+                        <span class="item-description">SMTP transactional email service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/run/">
+                        <span class="item-title">Run</span>
+                        <span class="item-description">Container execution with built-in Docker registry.</span>
+                    </a>
+                </div>
+            </div>
+            
+            <a class="link" href="/zh/docs/">文档</a>
+            
+            <a class="link button-console" href="https://console.hola.cloud/">Console</a>
+        </div>
+        <div class="right">
+            <div class="languages"><a class="" href="/docs/cli/starter/">en</a><a class="" href="/es/docs/cli/primera-app/">es</a><a class="selected" href="/zh/docs/cli/starter/">zh</a></div>
+            <a id="login-button" class="button button-noborder" href="https://console.hola.cloud/">Log In</a>
+            <a class="button button-action" href="https://console.hola.cloud/">Start now</a>
+        </div>
+    </div>
+</div>
+<div class="docs-layout">
+<div class="tree">
+
+
+    <div class="item"><a href="/zh/docs/platform/">平台概览</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a></div>
+<div class="item"><a href="/zh/docs/platform/project-logs/">项目日志</a></div>
+<div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
+<div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
+</div>
+<div class="item active"><a href="/zh/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item active selected"><a href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a></div>
+<div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
+<div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
+<div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
+<div class="item"><a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a></div>
+</div>
+<div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/inceptiondb/v2/getting-started/">快速开始</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/managing-collections/">集合</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/working-with-data/">处理数据</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/querying/">查询</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/indexes/">索引</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-keys/">API key</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/">API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/create-collection/">创建集合</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/create-database/">创建数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/drop-database/">删除数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/get-database/">获取数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/list-collections/">列出集合</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/list-databases/">列出数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/update-database/">重命名数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/access-management/">API key 与所有者</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/collection-management/">集合管理</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/index-management/">索引管理</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/insert-documents/">插入文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/find-documents/">查找文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/patch-documents/">更新文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/remove-documents/">删除文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v2/api-reference/get-document/">按 id 获取文档</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/lambda/">Lambda</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/lambda/v2/getting-started/">Lambda 入门</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/managing-functions/">管理 Lambda 函数</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/invoking-functions/">调用 Lambda 函数</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/">Lambda API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/create-lambda/">创建 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/delete-lambda/">删除 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/get-lambda/">获取 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/list-lambdas/">列出 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/modify-lambda/">修改 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/mux-router/">Mux 预览</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda-admin/">运行 Lambda 并获取日志</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/run-lambda/">运行 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/ongoing/">列出正在进行的调用</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/me/">获取当前身份</a></div>
+<div class="item"><a href="/zh/docs/lambda/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+</div>
+<div class="item"><a href="/zh/docs/lambda/v2/runtime/">JavaScript Runtime</a></div>
+</div>
+<div class="item"><a href="/zh/docs/files/">Files</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/files/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/files/v2/managing-buckets/">管理 Buckets</a></div>
+<div class="item"><a href="/zh/docs/files/v2/working-with-files/">使用文件</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/">Files API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/files/v2/api-reference/create-bucket/">创建 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/delete-bucket/">删除 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/delete-file/">删除文件</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/download-file/">下载文件</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/file-metadata/">文件 Headers</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/get-bucket/">获取 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/list-buckets/">列出 Buckets</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/list-files/">列出文件</a></div>
+<div class="item"><a href="/zh/docs/files/v2/api-reference/upload-file/">上传文件</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/config/">配置</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/config/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/config/v2/managing-configs/">管理 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/">Config API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/config/v2/api-reference/create-config/">创建 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/delete-config/">删除配置</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/get-config/">获取 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/get-user-config/">获取用户偏好</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/list-configs/">列出 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/patch-config/">修补 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/update-user-config/">更新用户偏好</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+<div class="item"><a href="/zh/docs/config/v2/api-reference/version/">版本</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/logs/">InstantLogs</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/logs/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/ingesting-logs/">摄入日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/streaming-filtering/">流式传输和过滤</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/">InstantLogs API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger/">创建 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/create-logger-apikey/">创建 Logger API 密钥</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger/">删除 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-logger-apikey/">删除 Logger API 密钥</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/filter-logs/">过滤日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/get-logger/">获取 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/ingest-logs/">摄入日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/list-loggers/">列出 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/logger-stats/">Logger 统计</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/stream-events/">流式传输事件</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/add-owner/">添加 Logger Owner</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/delete-owner/">删除 Logger Owner</a></div>
+<div class="item"><a href="/zh/docs/logs/v2/api-reference/archive/">归档</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/queues/">队列</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/queues/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/managing-queues/">管理队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/producing-consuming/">生产与消费</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/">队列 API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/create-queue/">创建队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/delete-queue/">删除队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/get-queue/">获取队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/list-clients/">列出客户端</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/list-queues/">列出队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/read-messages/">读取消息</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/write-messages/">写入消息</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/release/">Release</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/me/">Me</a></div>
+<div class="item"><a href="/zh/docs/queues/v2/api-reference/openapi/">OpenAPI</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/scheduler/">Scheduler</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/scheduler/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/managing-schedulers/">管理 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/task-lifecycle/">任务生命周期</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/">Scheduler API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/acknowledge-task/">确认任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/create-scheduler/">创建 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/delete-scheduler/">删除 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/enqueue-task/">入队任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/extend-lease/">延长 lease</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/get-scheduler/">获取 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-schedulers/">列出 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/list-tasks/">列出任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/patch-scheduler/">更新 scheduler（PATCH）</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/reschedule-task/">重新调度任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/reserve-task/">预留任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/scheduler-health/">Scheduler 健康状态</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/task-stream/">任务流</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/update-scheduler/">更新 scheduler（PUT）</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v2/api-reference/openapi/">OpenAPI 文档</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/kvnode/">KVNode</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/kvnode/v2/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/collections-and-keys/">Collections 与 Keys</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/">KVNode API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/create-collection/">创建 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-collection/">删除 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/delete-key/">删除 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/get-key/">读取 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/health-check/">健康检查</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-collections/">列出 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/list-keys/">列出 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v2/api-reference/set-key/">写入 key</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/console/">控制台</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/console/v2/getting-started/">控制台快速入门</a></div>
+<div class="item"><a href="/zh/docs/console/v2/managing-projects/">管理项目和服务</a></div>
+<div class="item"><a href="/zh/docs/console/v2/api-reference/">控制台 API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/console/v2/api-reference/fake-api/">Fake API</a></div>
+<div class="item"><a href="/zh/docs/console/v2/api-reference/get-version/">获取版本</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/glue2/">Glue2</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/glue2/v2/architecture-routing/">架构与路由</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/authentication/">认证</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-keys/">管理 API 密钥</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/">Glue2 API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/backend-status/">后端状态</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/get-version/">获取版本</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/list-virtualhosts/">列出虚拟主机</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/openapi-spec/">OpenAPI 规范</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/traffic-stats/">流量统计</a></div>
+<div class="item"><a href="/zh/docs/glue2/v2/api-reference/identity-keys/">身份公钥</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/holamail/">Holamail</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/holamail/v2/sending-email/">发送邮件</a></div>
+<div class="item"><a href="/zh/docs/holamail/v2/api-reference/">Holamail API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/holamail/v2/api-reference/smtp-reference/">SMTP 参考</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/run/">Run</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/run/v2/getting-started/">快速入门</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/">Run API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/run/v2/api-reference/services/">服务</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/service-config/">服务配置</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/deploy/">部署</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/rollback-image/">回滚</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/stop-container/">停止和恢复</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/docker-registry/">Docker Registry</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/get-version/">获取版本</a></div>
+<div class="item"><a href="/zh/docs/run/v2/api-reference/openapi/">OpenAPI 规范</a></div>
+</div>
+</div>
+
+
+</div>
+<div class="content">
+    <div class="breadcrumb"><a class="item" href="/zh/docs/">文档</a><span class="arrow">→</span><a class="item" href="/zh/docs/cli/">hola CLI</a><span class="arrow">→</span><a class="item selected" href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a></div>
+    <div class="document">
+    <h1>部署你的第一个应用（starter）</h1>
+<p>本指南会一步步把 <a href="https://github.com/holacloud/hola-starter">hola-starter</a>（一个小而完整、使用了 <code>hola</code> CLI 能部署的所有服务的应用）部署到你的项目中。然后，把同一个 repository 不做任何修改地部署到第二个项目。整个过程大约需要 15 分钟。</p>
+<h2 id="%E4%BD%A0%E4%BC%9A%E5%BE%97%E5%88%B0%E4%BB%80%E4%B9%88">你会得到什么</h2>
+<p>一个 repository，包含一个 <code>hola.yaml</code> 以及它所指向的代码：</p>
+<table>
+<thead>
+<tr>
+<th>服务</th>
+<th>在 repository 中</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态网站（Files + Glue）</td>
+<td><code>public/</code></td>
+<td>页面，从 bucket <code>site</code> 提供，位于项目 host 的 <code>/</code></td>
+</tr>
+<tr>
+<td>Lambda</td>
+<td><code>api/*.js</code></td>
+<td><code>/api/</code> 下的 7 个 JavaScript 函数</td>
+</tr>
+<tr>
+<td>数据库（InceptionDB）</td>
+<td><code>databases.main</code></td>
+<td>集合 <code>messages</code>，带一个 <code>map</code> 索引和一个按日期的 <code>btree</code> 索引</td>
+</tr>
+<tr>
+<td>Bucket（Files）</td>
+<td><code>buckets: [exports]</code></td>
+<td><code>POST /api/exports</code> 把消息复制到其中的一个 JSON 文件</td>
+</tr>
+<tr>
+<td>容器（Run）</td>
+<td><code>svc/</code></td>
+<td>一个用其 <code>Dockerfile</code> 构建的 Go HTTP 服务，位于 <code>/svc/</code></td>
+</tr>
+<tr>
+<td>项目配置（Glue）</td>
+<td><code>config:</code></td>
+<td><code>WELCOME</code>、<code>APP_NAME</code>：lambda 中用 <code>hola.config()</code>，容器中为环境变量</td>
+</tr>
+<tr>
+<td>项目 secret（Glue）</td>
+<td><code>secrets: [ADMIN_TOKEN]</code></td>
+<td>保护 <code>DELETE /api/messages</code>；lambda 中用 <code>hola.secret()</code>，容器中为环境变量</td>
+</tr>
+<tr>
+<td>项目日志（InstantLogs）</td>
+<td><code>console.log(...)</code></td>
+<td>用 <code>hola logs</code> 读取</td>
+</tr>
+<tr>
+<td>你的用户登录（Glue）</td>
+<td><code>public/app.js</code></td>
+<td><code>/auth/login</code>、<code>/auth/me</code>、<code>/auth/logout</code>，以及 lambda 中的 <code>auth()</code></td>
+</tr>
+</tbody>
+</table>
+<p>starter 的 <code>hola.yaml</code> 中没有项目 id，也没有 host：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span><span style="color:#268bd2">project</span>: hola-starter
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span><span style="color:#268bd2">environments</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  <span style="color:#268bd2">app</span>: {}                       <span style="color:#586e75"># the project of your API key (hola login)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span><span style="color:#268bd2">static</span>: { <span style="color:#268bd2">dir: public/, path: /, bucket</span>: site }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span><span style="color:#268bd2">lambdas</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>  - { <span style="color:#268bd2">name: info,            method: GET,    path: /api/info,     file</span>: api/info.js }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  - { <span style="color:#268bd2">name: messages-list,   method: GET,    path: /api/messages, file</span>: api/messages-list.js }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>  - { <span style="color:#268bd2">name: messages-create, method: POST,   path: /api/messages, file</span>: api/messages-create.js }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L12"><a style="outline: none; text-decoration:none; color:inherit" href="#L12">12</a></span><span>  <span style="color:#586e75"># ... 4 more</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L13"><a style="outline: none; text-decoration:none; color:inherit" href="#L13">13</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L14"><a style="outline: none; text-decoration:none; color:inherit" href="#L14">14</a></span><span><span style="color:#268bd2">databases</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L15"><a style="outline: none; text-decoration:none; color:inherit" href="#L15">15</a></span><span>  <span style="color:#268bd2">main</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L16"><a style="outline: none; text-decoration:none; color:inherit" href="#L16">16</a></span><span>    <span style="color:#268bd2">collections</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L17"><a style="outline: none; text-decoration:none; color:inherit" href="#L17">17</a></span><span>      <span style="color:#268bd2">messages</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L18"><a style="outline: none; text-decoration:none; color:inherit" href="#L18">18</a></span><span>        <span style="color:#268bd2">indexes</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L19"><a style="outline: none; text-decoration:none; color:inherit" href="#L19">19</a></span><span>          - { <span style="color:#268bd2">name: by-id,   field: id, type</span>: map }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L20"><a style="outline: none; text-decoration:none; color:inherit" href="#L20">20</a></span><span>          - { <span style="color:#268bd2">name: by-date, type: btree, fields</span>: [created_at] }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L21"><a style="outline: none; text-decoration:none; color:inherit" href="#L21">21</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L22"><a style="outline: none; text-decoration:none; color:inherit" href="#L22">22</a></span><span><span style="color:#268bd2">buckets</span>: [exports]
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L23"><a style="outline: none; text-decoration:none; color:inherit" href="#L23">23</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L24"><a style="outline: none; text-decoration:none; color:inherit" href="#L24">24</a></span><span><span style="color:#268bd2">config</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L25"><a style="outline: none; text-decoration:none; color:inherit" href="#L25">25</a></span><span>  <span style="color:#268bd2">APP_NAME</span>: hola starter
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L26"><a style="outline: none; text-decoration:none; color:inherit" href="#L26">26</a></span><span>  <span style="color:#268bd2">WELCOME</span>: Hello from hola.cloud!
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L27"><a style="outline: none; text-decoration:none; color:inherit" href="#L27">27</a></span><span>  <span style="color:#268bd2">MAX_MESSAGES</span>: <span style="color:#2aa198">&#34;50&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L28"><a style="outline: none; text-decoration:none; color:inherit" href="#L28">28</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L29"><a style="outline: none; text-decoration:none; color:inherit" href="#L29">29</a></span><span><span style="color:#268bd2">secrets</span>: [ADMIN_TOKEN]
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L30"><a style="outline: none; text-decoration:none; color:inherit" href="#L30">30</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L31"><a style="outline: none; text-decoration:none; color:inherit" href="#L31">31</a></span><span><span style="color:#268bd2">containers</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L32"><a style="outline: none; text-decoration:none; color:inherit" href="#L32">32</a></span><span>  - { <span style="color:#268bd2">name: svc, build: svc/, port: 8080, path: /svc, cpu: 0.25, memory</span>: 64Mi }
+</span></span></code></pre>
+<p>没有 <code>project_id</code> 的环境会部署到当前所用 API 密钥的项目。正因如此，同一份代码可以部署到任意多个项目。</p>
+<p>未包含：<strong>schedule</strong>。<code>hola.yaml</code> 接受 <code>schedules:</code> 部分，但平台目前还没有 cron，所以 <code>hola plan</code> 会把 schedule 列为 <code>skip</code>，不会部署它们。</p>
+<h2 id="%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6">前提条件</h2>
+<ul>
+<li>一个 HolaCloud 账号：登录<a href="https://console.hola.cloud/">控制台</a>。</li>
+<li><strong>Git</strong>。</li>
+<li><strong>Docker 25 或更高版本</strong>，并处于运行状态。<code>hola deploy</code> 会在你的机器上构建 <code>svc/</code> 的镜像，并由它自己上传到项目 registry：无需 <code>docker login</code>，也无需 <code>docker push</code>。</li>
+<li><strong>Go 1.26 或更高版本</strong>，用于安装 CLI。</li>
+<li>可选，用于单元测试：<strong>Node.js 20</strong> 或更高版本。</li>
+</ul>
+<h2 id="1.%20%E5%AE%89%E8%A3%85%20hola">1. 安装 hola</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>go install github.com/holacloud/hola/cmd/hola@latest
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola version
+</span></span></code></pre>
+<p>其他安装方式参见 <a href="/zh/docs/cli/">hola CLI</a>。</p>
+<h2 id="2.%20%E5%85%8B%E9%9A%86%20starter">2. 克隆 starter</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>git clone https://github.com/holacloud/hola-starter
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#b58900">cd</span> hola-starter
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>make check        <span style="color:#586e75"># hola validate + the unit tests of the lambdas and the container</span>
+</span></span></code></pre>
+<p><code>make check</code> 可离线运行。没有 Node.js 或 Go 时会跳过相应测试。</p>
+<h2 id="3.%20%E5%88%9B%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%92%8C%20API%20%E5%AF%86%E9%92%A5">3. 创建项目和 API 密钥</h2>
+<ol>
+<li>在<a href="https://console.hola.cloud/">控制台</a>中点击 <strong>New project</strong>（新建项目），并为它命名，例如 <code>starter</code>。新项目会获得一个免费 host（例如 <code>bright-otter.holacloud.app</code>），并已启用用户登录。</li>
+<li>创建一个<strong>项目 API 密钥</strong>：打开该项目的 <strong>Projects API</strong> 页面（<a href="https://projects.hola.cloud/">projects.hola.cloud</a>），然后点击 <strong>API Keys</strong> 和 <strong>Generate API Key</strong>。复制 key 和 secret：<strong>secret 只显示一次</strong>。</li>
+</ol>
+<p>该密钥只作用于这个项目。参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。</p>
+<h2 id="4.%20%E7%99%BB%E5%BD%95">4. 登录</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login            <span style="color:#586e75"># asks for the API key and the secret (the secret without echo)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola whoami           <span style="color:#586e75"># project-... on hola.cloud (apikey, key from file)</span>
+</span></span></code></pre>
+<p><code>hola login</code> 会检查密钥并将其保存在 <code>~/.config/hola/credentials.json</code>（权限 0600）中。永远不要把它提交到 git。在 CI 中，请改用变量 <code>HOLA_API_KEY</code> 和 <code>HOLA_API_SECRET</code>。</p>
+<h2 id="5.%20%E4%BF%9D%E5%AD%98%20secret">5. 保存 secret</h2>
+<p>应用需要一个 secret：<code>ADMIN_TOKEN</code>。<code>hola.yaml</code> 中只有它的名称；值由你来保存：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>cp .env.example .env              <span style="color:#586e75"># .env is git-ignored</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#268bd2">$EDITOR</span> .env                      <span style="color:#586e75"># ADMIN_TOKEN=&lt;a long random value&gt;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>make secrets                      <span style="color:#586e75"># = hola secrets set ADMIN_TOKEN --from-env ADMIN_TOKEN</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola secrets list                 <span style="color:#586e75"># ADMIN_TOKEN  present</span>
+</span></span></code></pre>
+<p>也可以不用 <code>.env</code> 文件直接输入：<code>hola secrets set ADMIN_TOKEN</code> 会从终端读取值，不回显。</p>
+<p>Glue 以加密且<strong>只写</strong>的方式保存每个项目的 secret：没有任何 API 会返回它们，它们也永远不会出现在计划或任何输出中。在 secret 有值之前，<code>hola plan</code> 会将其显示为 <code>* secret ADMIN_TOKEN (no value)</code>，<code>hola deploy</code> 会拒绝执行（<code>missing_secrets</code>）。</p>
+<h2 id="6.%20Plan%20%E5%92%8C%20deploy">6. Plan 和 deploy</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola plan
+</span></span></code></pre>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span>Plan for app: project-... on hola.cloud
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>  + database   main
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span>  + collection main/messages
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  + index      main/messages/by-id  (map on id)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  + index      main/messages/by-date  (btree on created_at)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>  + bucket     site
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  + file       app.js  (4056 bytes)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>  + file       index.html  (2376 bytes)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>  + file       style.css  (1376 bytes)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  + bucket     exports
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>  + config     APP_NAME
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L12"><a style="outline: none; text-decoration:none; color:inherit" href="#L12">12</a></span><span>  + config     MAX_MESSAGES
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L13"><a style="outline: none; text-decoration:none; color:inherit" href="#L13">13</a></span><span>  + config     WELCOME
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L14"><a style="outline: none; text-decoration:none; color:inherit" href="#L14">14</a></span><span>  + lambda     info  (GET /api/info)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L15"><a style="outline: none; text-decoration:none; color:inherit" href="#L15">15</a></span><span>  ...
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L16"><a style="outline: none; text-decoration:none; color:inherit" href="#L16">16</a></span><span>  + container  svc  (build svc/, at /svc (build-...))
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L17"><a style="outline: none; text-decoration:none; color:inherit" href="#L17">17</a></span><span>  ~ routers    routers  (... static / ...; lambda /api/exports,/api/info,/api/messages ...; container /svc ...)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L18"><a style="outline: none; text-decoration:none; color:inherit" href="#L18">18</a></span><span>20 to create, 1 to update, 0 to delete, 1 unchanged, 0 orphans
+</span></span></code></pre>
+<p><strong>检查第一行</strong>：它就是你要部署到的项目。然后：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola deploy           <span style="color:#586e75"># asks for confirmation; --yes skips it</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola plan             <span style="color:#586e75"># must say: 0 to create, 0 to update, 0 to delete</span>
+</span></span></code></pre>
+<p><code>hola deploy</code> 会按顺序创建所有内容（数据库、bucket 和文件、配置、lambda、容器，最后是项目 host 的 router），并等待容器运行起来。第二次 <code>hola deploy</code> 不会做任何更改。</p>
+<h2 id="7.%20%E6%89%93%E5%BC%80%E5%BA%94%E7%94%A8%E5%B9%B6%E6%A3%80%E6%9F%A5%E6%AF%8F%E9%A1%B9%E6%9C%8D%E5%8A%A1">7. 打开应用并检查每项服务</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola open             <span style="color:#586e75"># https://&lt;your host&gt;/</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>scripts/smoke.sh      <span style="color:#586e75"># checks every service with curl: PASS=13 FAIL=0</span>
+</span></span></code></pre>
+<p>页面上有一张表格，每项服务一行实时检查，还有一个留言板、导出列表以及容器的响应。手动检查：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">URL</span><span style="color:#719e07">=</span><span style="color:#719e07">$(</span>hola open<span style="color:#719e07">)</span>; <span style="color:#268bd2">URL</span><span style="color:#719e07">=</span><span style="color:#2aa198">${</span><span style="color:#268bd2">URL</span>%/<span style="color:#2aa198">}</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl <span style="color:#268bd2">$URL</span>/api/info                 <span style="color:#586e75"># lambda: config, &#34;admin_token_set&#34;: true, your user</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>curl -X POST -H <span style="color:#2aa198">&#39;Content-Type: application/json&#39;</span> -d <span style="color:#2aa198">&#39;{&#34;text&#34;:&#34;hi&#34;}&#39;</span> <span style="color:#268bd2">$URL</span>/api/messages   <span style="color:#586e75"># database insert</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>curl <span style="color:#268bd2">$URL</span>/api/messages             <span style="color:#586e75"># database query with the btree index, newest first</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>curl -X POST <span style="color:#268bd2">$URL</span>/api/exports      <span style="color:#586e75"># writes a JSON file to the bucket exports</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>curl <span style="color:#268bd2">$URL</span>/api/exports              <span style="color:#586e75"># lists the bucket</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>curl <span style="color:#268bd2">$URL</span>/svc/                     <span style="color:#586e75"># the container: config, secret set, project id</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>curl <span style="color:#268bd2">$URL</span>/auth/me                  <span style="color:#586e75"># Glue&#39;s login of your users</span>
+</span></span></code></pre>
+<p>各部分的作用：</p>
+<ul>
+<li><strong>Lambda</strong> 通过 <code>hola.fetch(&#34;inceptiondb&#34;, ...)</code> 和 <code>hola.fetch(&#34;files&#34;, ...)</code> 调用项目自己的服务：平台会为它们提供项目的凭证，因此代码中没有 API 密钥。<code>${db.main}</code> 和 <code>${bucket.exports}</code> 会在部署时替换为 id。参见 <a href="/zh/docs/lambda/v1/runtime/">JavaScript Runtime</a>。</li>
+<li><strong>容器</strong>以环境变量的形式获得项目的配置和 secret，以及 <code>PORT</code>、<code>HOLA_PROJECT_ID</code> 和 Run 的其他变量。Glue 把 <code>/svc/...</code> 路由给它。</li>
+<li><strong>你的用户登录</strong>：在页面上点击 <strong>Log in</strong>（<code>/auth/login?return_to=/</code>）。Glue 在你项目的 host 上保持会话；<code>/auth/me</code> 返回用户，lambda 通过 <code>auth()</code> 看到它，因此新消息会以用户的昵称署名。<code>/auth/logout</code> 关闭会话。</li>
+</ul>
+<h2 id="8.%20%E4%BF%AE%E6%94%B9%E9%85%8D%E7%BD%AE%E5%92%8C%20secret">8. 修改配置和 secret</h2>
+<p>配置不是机密：它保存在 <code>hola.yaml</code> 中。修改 <code>WELCOME</code> 并查看计划：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola plan
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#586e75">#   ~ config     WELCOME  (value changed)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span><span style="color:#586e75">#   ~ container  svc  (env ~WELCOME)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola deploy
+</span></span></code></pre>
+<p>Lambda 会在 30 秒内看到新值（<code>hola.config()</code> 会缓存它），无需重新部署 lambda；容器会以新的环境重新部署。</p>
+<p>要轮换 secret，再保存一次即可：<code>hola secrets set ADMIN_TOKEN</code>。Lambda 会在 30 秒内读到新值；容器在下一次 <code>hola deploy</code> 时获得它。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl -X DELETE -H <span style="color:#2aa198">&#34;Authorization: Bearer </span><span style="color:#268bd2">$ADMIN_TOKEN</span><span style="color:#2aa198">&#34;</span> <span style="color:#268bd2">$URL</span>/api/messages    <span style="color:#586e75"># {&#34;deleted&#34;: n}</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl -X DELETE -H <span style="color:#2aa198">&#34;Authorization: Bearer wrong&#34;</span> <span style="color:#268bd2">$URL</span>/api/messages           <span style="color:#586e75"># 401</span>
+</span></span></code></pre>
+<p>永远不要把 secret 写进 <code>config:</code>、代码或日志行。lambda 通过 <code>hola.secret()</code> 读取的值在其日志中显示为 <code>[secret]</code>。</p>
+<h2 id="9.%20%E8%AF%BB%E5%8F%96%E6%97%A5%E5%BF%97">9. 读取日志</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola logs                      <span style="color:#586e75"># the last 100 events of the project</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola logs -f                   <span style="color:#586e75"># follow</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola logs --source lambda      <span style="color:#586e75"># console.log / console.error of the lambdas</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola logs --source run         <span style="color:#586e75"># output of the container</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>hola logs --source glue        <span style="color:#586e75"># access log of the project&#39;s hosts</span>
+</span></span></code></pre>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>2026-12-20T13:18:07.862Z info  lambda [ca82f911] message cd24b5a8-... created by anonymous
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>2026-12-20T13:18:21.228Z warn  lambda [20de07d3] clear refused: wrong admin token
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>2026-12-20T13:18:57.871Z info  run    [ed2ff008] svc: GET / request req-9a1cf9ba... (1 served)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>2026-12-20T13:18:15.241Z info  glue   POST bright-otter.holacloud.app /api/messages 201 127B 1.72ms
+</span></span></code></pre>
+<p>参见<a href="/zh/docs/platform/project-logs/">项目日志</a>。</p>
+<h2 id="10.%20%E6%8A%8A%E5%90%8C%E4%B8%80%E4%B8%AA%20repository%20%E9%83%A8%E7%BD%B2%E5%88%B0%E7%AC%AC%E4%BA%8C%E4%B8%AA%E9%A1%B9%E7%9B%AE">10. 把同一个 repository 部署到第二个项目</h2>
+<p>创建另一个项目及其 API 密钥（第 3 步）。然后在同一份代码中，不修改任何文件：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login                     <span style="color:#586e75"># the key of the second project: it becomes the default</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola secrets <span style="color:#b58900">set</span> ADMIN_TOKEN   <span style="color:#586e75"># secrets are per project</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola deploy
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola open                      <span style="color:#586e75"># another host, with its own database, buckets and container</span>
+</span></span></code></pre>
+<p><code>hola login</code> 会保留你登录过的每个项目的密钥。<code>HOLA_PROJECT_ID</code> 可以在不重新登录的情况下选择其中一个：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">HOLA_PROJECT_ID</span><span style="color:#719e07">=</span>project-&lt;first&gt; hola plan
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#268bd2">HOLA_PROJECT_ID</span><span style="color:#719e07">=</span>project-&lt;second&gt; hola logs -f
+</span></span></code></pre>
+<p>设置了 <code>HOLA_PROJECT_ID</code>（或 <code>hola.yaml</code> 中的 <code>project_id</code>）时，另一个项目的密钥会以 <code>project_mismatch</code> 失败，而不会部署到那里。</p>
+<p>要为项目起固定的名称，可以在你自己的 repository 副本中添加带 id 的环境，并用 <code>--env</code> 选择：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">environments</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  <span style="color:#268bd2">app</span>: {}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  <span style="color:#268bd2">prod</span>:    { <span style="color:#268bd2">project_id</span>: project-... }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  <span style="color:#268bd2">staging</span>: { <span style="color:#268bd2">project_id: project-..., domain</span>: fulldump.net }   <span style="color:#586e75"># another installation of the platform</span>
+</span></span></code></pre>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola deploy --env prod
+</span></span></code></pre>
+<p>在 CI 中，通过变量传入密钥：<code>HOLA_API_KEY=... HOLA_API_SECRET=... hola deploy --yes</code>。</p>
+<h2 id="11.%20%E4%BD%BF%E7%94%A8%20hola%20dev%20%E8%BF%9B%E8%A1%8C%E6%9C%AC%E5%9C%B0%E5%BC%80%E5%8F%91">11. 使用 hola dev 进行本地开发</h2>
+<p><a href="/zh/docs/cli/local-cloud/">hola dev</a> 会在你的机器上运行 HolaCloud（Glue、InceptionDB、InstantLogs、Lambda 和 Files），把 starter 部署到其中，并在你每次保存文件时重新部署：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">HOLA_SRC</span><span style="color:#719e07">=</span>&lt;checkout of the platform&gt; hola dev install    <span style="color:#586e75"># once: builds the platform binaries</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola dev                                                <span style="color:#586e75"># http://hola-starter.localhost:18000/</span>
+</span></span></code></pre>
+<p>在另一个终端中：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola secrets <span style="color:#b58900">set</span> ADMIN_TOKEN --env dev
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola deploy --env dev          <span style="color:#586e75"># deploys again now that the secret has a value</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola logs --env dev -f
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span><span style="color:#268bd2">NO_CONTAINER</span><span style="color:#719e07">=</span><span style="color:#2aa198">1</span> scripts/smoke.sh http://hola-starter.localhost:18000/
+</span></span></code></pre>
+<ul>
+<li><code>hola dev</code> 目前还不运行容器：计划会把 <code>svc</code> 列为 <code>skip</code>，在本地 <code>/svc/</code> 返回 404。其他一切都能正常工作。</li>
+<li><strong>Log in</strong> 使用开发登录（<code>/auth/fake-login</code>）。</li>
+<li>编辑 <code>api/info.js</code> 并保存：<code>hola dev</code> 会在几毫秒内只重新部署这个 lambda。</li>
+<li>本地数据保存在 <code>.hola/dev/</code> 中（已被 git 忽略）；<code>make clean</code> 会将其重置。</li>
+</ul>
+<h2 id="%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5">故障排查</h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>解决方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>missing_credentials</code></td>
+<td>运行 <code>hola login</code>，或设置 <code>HOLA_API_KEY</code> 和 <code>HOLA_API_SECRET</code></td>
+</tr>
+<tr>
+<td><code>project_mismatch</code></td>
+<td>密钥属于 <code>HOLA_PROJECT_ID</code> 或 <code>project_id</code> 之外的另一个项目：用 <code>hola whoami</code> 检查</td>
+</tr>
+<tr>
+<td><code>missing_secrets</code></td>
+<td>运行 <code>hola secrets set ADMIN_TOKEN</code>，然后重新部署</td>
+</tr>
+<tr>
+<td><code>docker_not_found</code>、<code>docker_failed</code></td>
+<td>启动 Docker（25 或更高版本）；错误中包含 docker 的输出</td>
+</tr>
+<tr>
+<td><code>deploy_failed</code></td>
+<td>容器已退出或没有响应：<code>hola logs --source run</code>，修复 <code>svc/</code> 后重新部署</td>
+</tr>
+<tr>
+<td>页面上某一行显示 <code>failed</code></td>
+<td><code>hola logs --source lambda</code>，并且 <code>hola plan</code> 必须显示没有变更</td>
+</tr>
+<tr>
+<td><code>/api/...</code> 返回空的 <code>200</code></td>
+<td>该 lambda 不存在（尚未部署或已被删除）：<code>hola plan</code></td>
+</tr>
+<tr>
+<td><code>secrets_disabled</code>、<code>secrets_unavailable</code></td>
+<td>该平台安装没有用于 secret 的密钥：请告知其运维人员</td>
+</tr>
+<tr>
+<td><code>hola plan</code> 显示了你没有做的变更</td>
+<td>有人手动修改了项目（控制台或 API）：<code>hola deploy</code> 会把它恢复为 <code>hola.yaml</code> 所描述的状态</td>
+</tr>
+</tbody>
+</table>
+<h2 id="%E6%B8%85%E7%90%86">清理</h2>
+<ol>
+<li>
+<p>删除 starter 创建的内容：lambda、数据库（及其数据）、配置、secret 和空 bucket，并停止容器。<code>scripts/teardown.yaml</code> 是一个空项目；使用 <code>--prune</code> 时，<code>hola</code> 会删除所有不在其中的内容：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola plan   -m scripts/teardown.yaml --prune      <span style="color:#586e75"># read it!</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola deploy -m scripts/teardown.yaml --prune
+</span></span></code></pre>
+<p><strong><code>--prune</code> 会删除项目中所有不在清单里的内容</strong>，包括不是 starter 创建的内容：只在专为 starter 创建的项目上使用它。bucket <code>site</code> 因为有文件会被保留（hola 只删除空 bucket），容器镜像也会留在 registry 中。</p>
+</li>
+<li>
+<p>在控制台中删除该项目。它的 host 会立即停止响应。</p>
+</li>
+<li>
+<p>忘掉它的密钥：<code>hola logout --project-id project-...</code>。</p>
+</li>
+</ol>
+<h2 id="%E5%90%8E%E7%BB%AD%E6%AD%A5%E9%AA%A4">后续步骤</h2>
+<ul>
+<li><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a>：所有部分，用于把 starter 改造成你的应用。</li>
+<li><a href="/zh/docs/lambda/v1/runtime/">JavaScript Runtime</a>：lambda 能做的一切。</li>
+<li><a href="/zh/docs/platform/routing/">路由和静态网站</a>：自定义域名和 router。</li>
+<li><a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a>：starter 带有一个供编程智能体使用的 <code>AGENTS.md</code>。</li>
+</ul>
+
+
+    <div id="comments-section">
+    <h2>评论</h2>
+    <div id="comments-list"></div>
+    <form id="comment-form" class="comment-form">
+        <div id="reply-info" class="reply-info" style="display:none">
+            <span id="reply-label">回复给</span>
+            <span id="reply-author" class="reply-author"></span>
+            <button type="button" id="cancel-reply" class="cancel-reply">取消</button>
+        </div>
+        <h3 id="form-title">发表评论</h3>
+        <div class="comment-form-row">
+            <input type="text" name="author" id="comment-author" placeholder="您的姓名" required>
+            <input type="email" name="email" id="comment-email" placeholder="邮箱（选填）">
+        </div>
+        <textarea name="content" id="comment-content" placeholder="写评论（支持 Markdown）..." required></textarea>
+        <button type="submit" id="comment-submit">提交</button>
+        <p id="comment-status" class="comment-status"></p>
+    </form>
+</div>
+</div>
+<div class="index"><div class="index-h2">
+<a href="#%E4%BD%A0%E4%BC%9A%E5%BE%97%E5%88%B0%E4%BB%80%E4%B9%88">你会得到什么</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%89%8D%E6%8F%90%E6%9D%A1%E4%BB%B6">前提条件</a>
+</div>
+<div class="index-h2">
+<a href="#1.%20%E5%AE%89%E8%A3%85%20hola">1. 安装 hola</a>
+</div>
+<div class="index-h2">
+<a href="#2.%20%E5%85%8B%E9%9A%86%20starter">2. 克隆 starter</a>
+</div>
+<div class="index-h2">
+<a href="#3.%20%E5%88%9B%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%92%8C%20API%20%E5%AF%86%E9%92%A5">3. 创建项目和 API 密钥</a>
+</div>
+<div class="index-h2">
+<a href="#4.%20%E7%99%BB%E5%BD%95">4. 登录</a>
+</div>
+<div class="index-h2">
+<a href="#5.%20%E4%BF%9D%E5%AD%98%20secret">5. 保存 secret</a>
+</div>
+<div class="index-h2">
+<a href="#6.%20Plan%20%E5%92%8C%20deploy">6. Plan 和 deploy</a>
+</div>
+<div class="index-h2">
+<a href="#7.%20%E6%89%93%E5%BC%80%E5%BA%94%E7%94%A8%E5%B9%B6%E6%A3%80%E6%9F%A5%E6%AF%8F%E9%A1%B9%E6%9C%8D%E5%8A%A1">7. 打开应用并检查每项服务</a>
+</div>
+<div class="index-h2">
+<a href="#8.%20%E4%BF%AE%E6%94%B9%E9%85%8D%E7%BD%AE%E5%92%8C%20secret">8. 修改配置和 secret</a>
+</div>
+<div class="index-h2">
+<a href="#9.%20%E8%AF%BB%E5%8F%96%E6%97%A5%E5%BF%97">9. 读取日志</a>
+</div>
+<div class="index-h2">
+<a href="#10.%20%E6%8A%8A%E5%90%8C%E4%B8%80%E4%B8%AA%20repository%20%E9%83%A8%E7%BD%B2%E5%88%B0%E7%AC%AC%E4%BA%8C%E4%B8%AA%E9%A1%B9%E7%9B%AE">10. 把同一个 repository 部署到第二个项目</a>
+</div>
+<div class="index-h2">
+<a href="#11.%20%E4%BD%BF%E7%94%A8%20hola%20dev%20%E8%BF%9B%E8%A1%8C%E6%9C%AC%E5%9C%B0%E5%BC%80%E5%8F%91">11. 使用 hola dev 进行本地开发</a>
+</div>
+<div class="index-h2">
+<a href="#%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5">故障排查</a>
+</div>
+<div class="index-h2">
+<a href="#%E6%B8%85%E7%90%86">清理</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%90%8E%E7%BB%AD%E6%AD%A5%E9%AA%A4">后续步骤</a>
+</div>
+</div>
+</div>
+</div>
+<style>
+#comments-section {
+    margin: 3rem 0 0;
+}
+#comments-section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.comment {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-header {
+    margin-bottom: 0.25rem;
+}
+.comment-author {
+    font-weight: 600;
+    color: var(--text);
+}
+.comment-date {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+}
+.comment-content {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+.comment-content p {
+    margin: 0 0 0.5rem;
+}
+.comment-content p:last-child {
+    margin-bottom: 0;
+}
+.comment-content pre {
+    background: var(--bg-code);
+    color: #e2e8f0;
+    padding: 0.75rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    margin: 0.5rem 0;
+}
+.comment-content code {
+    background: var(--code-inline-bg);
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+.comment-content pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+.comment-reply {
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.comment-reply:hover {
+    background: var(--accent);
+    color: #fff;
+}
+.comment-form {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-alt);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-form h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.comment-form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+.comment-form-row input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-content {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-submit {
+    padding: 0.5rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+#comment-submit:hover {
+    filter: brightness(0.85);
+}
+#comment-submit:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+}
+.comment-status {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+.comment-status.error {
+    color: #dc2626;
+}
+.reply-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+.reply-author {
+    font-weight: 600;
+    color: var(--accent);
+}
+.cancel-reply {
+    margin-left: auto;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.cancel-reply:hover {
+    background: var(--border);
+}
+</style>
+<script>
+(function() {
+    function getPageID() {
+        var el = document.querySelector('[data-page-id]');
+        if (el) return el.getAttribute('data-page-id');
+        var url = window.location.pathname || '/';
+        var lang = document.documentElement.lang || 'en';
+        return url.replace(/\/$/, '') + '|' + lang;
+    }
+    var pageID = getPageID();
+    var list = document.getElementById('comments-list');
+    var form = document.getElementById('comment-form');
+    var authorInput = document.getElementById('comment-author');
+    var emailInput = document.getElementById('comment-email');
+    var contentInput = document.getElementById('comment-content');
+    var submitBtn = document.getElementById('comment-submit');
+    var statusEl = document.getElementById('comment-status');
+    var cancelReplyBtn = document.getElementById('cancel-reply');
+    var replyInfo = document.getElementById('reply-info');
+    var replyAuthor = document.getElementById('reply-author');
+    var formTitle = document.getElementById('form-title');
+    var currentParentID = '';
+
+    marked.setOptions({
+        gfm: true,
+        breaks: true,
+        pedantic: false
+    });
+    var renderer = new marked.Renderer();
+    renderer.link = function(t) {
+        var href = t.href;
+        if (href && href.toLowerCase().startsWith('javascript:')) href = '#';
+        return '<a href="' + href + '" rel="nofollow">' + t.text + '</a>';
+    };
+    marked.setOptions({ renderer: renderer });
+
+    function renderMarkdown(text) {
+        return marked.parse(text);
+    }
+
+    function buildTree(comments) {
+        var map = {};
+        var roots = [];
+        comments.forEach(function(c) { map[c.id] = c; c.children = []; });
+        comments.forEach(function(c) {
+            if (c.parent_id && map[c.parent_id]) {
+                map[c.parent_id].children.push(c);
+            } else {
+                roots.push(c);
+            }
+        });
+        return roots;
+    }
+
+    function renderComment(c, depth) {
+        var margin = Math.min(depth * 24, 96);
+        var date = new Date(c.created_at).toLocaleDateString();
+        var content = renderMarkdown(c.content);
+        var html = '<div class="comment" style="margin-left:' + margin + 'px">';
+        html += '<div class="comment-header">';
+        html += '<span class="comment-author">' + escapeHTML(c.author) + '</span>';
+        html += '<span class="comment-date">' + date + '</span>';
+        html += '</div>';
+        html += '<div class="comment-content">' + content + '</div>';
+        html += '<button class="comment-reply" data-id="' + escapeHTML(c.id) + '" data-author="' + escapeHTML(c.author) + '">' + getText('reply') + '</button>';
+        html += '</div>';
+        if (c.children) {
+            c.children.forEach(function(child) { html += renderComment(child, depth + 1); });
+        }
+        return html;
+    }
+
+    function loadComments() {
+        fetch('/api/comments?page_id=' + encodeURIComponent(pageID))
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (!data.comments || data.comments.length === 0) {
+                    list.innerHTML = '<p class="comments-empty">' + getText('noComments') + '</p>';
+                    return;
+                }
+                var roots = buildTree(data.comments);
+                var html = '';
+                roots.forEach(function(c) { html += renderComment(c, 0); });
+                list.innerHTML = html;
+                attachReplyHandlers();
+            })
+            .catch(function() {
+                list.innerHTML = '<p class="comment-status error">' + getText('loadError') + '</p>';
+            });
+    }
+
+    function attachReplyHandlers() {
+        document.querySelectorAll('.comment-reply').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                currentParentID = btn.getAttribute('data-id');
+                var author = btn.getAttribute('data-author');
+                replyAuthor.textContent = author;
+                replyInfo.style.display = 'flex';
+                formTitle.textContent = getText('replyTitle');
+                contentInput.focus();
+                contentInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    }
+
+    function getText(key) {
+        var lang = document.documentElement.lang;
+        var texts = {
+            es: { noComments: 'No hay comentarios aún. Sé el primero en comentar.', loadError: 'Error al cargar comentarios.', sending: 'Enviando...', success: 'Comentario enviado con éxito.', error: 'Error al enviar el comentario.', submit: 'Enviar', reply: 'Responder', replyTitle: 'Responder', cancel: 'Cancelar' },
+            zh: { noComments: '还没有评论。成为第一个评论者。', loadError: '加载评论时出错。', sending: '发送中...', success: '评论发送成功。', error: '发送评论时出错。', submit: '提交', reply: '回复', replyTitle: '回复', cancel: '取消' },
+            en: { noComments: 'No comments yet. Be the first to comment.', loadError: 'Error loading comments.', sending: 'Sending...', success: 'Comment submitted successfully.', error: 'Error submitting comment.', submit: 'Submit', reply: 'Reply', replyTitle: 'Reply', cancel: 'Cancel' }
+        };
+        return (texts[lang] || texts['en'])[key];
+    }
+
+    function escapeHTML(str) {
+        var d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+    }
+
+    cancelReplyBtn.addEventListener('click', function() {
+        currentParentID = '';
+        replyInfo.style.display = 'none';
+        formTitle.textContent = getText('submit');
+    });
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = getText('sending');
+        statusEl.textContent = '';
+        statusEl.className = 'comment-status';
+        var body = {
+            page_id: pageID,
+            author: authorInput.value.trim(),
+            email: emailInput.value.trim(),
+            content: contentInput.value.trim()
+        };
+        if (currentParentID) {
+            body.parent_id = currentParentID;
+        }
+        fetch('/api/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        })
+        .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
+        .then(function() {
+            statusEl.textContent = getText('success');
+            statusEl.className = 'comment-status success';
+            authorInput.value = '';
+            emailInput.value = '';
+            contentInput.value = '';
+            currentParentID = '';
+            replyInfo.style.display = 'none';
+            formTitle.textContent = getText('submit');
+            loadComments();
+        })
+        .catch(function() {
+            statusEl.textContent = getText('error');
+            statusEl.className = 'comment-status error';
+        })
+        .finally(function() {
+            submitBtn.disabled = false;
+            submitBtn.textContent = getText('submit');
+        });
+    });
+    loadComments();
+})();
+</script>
+<div class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">hola.cloud</div>
+            
+            <p>企业级云软件，服务受监管与高速增长的团队。</p>
+            
+        </div>
+        <div class="footer-columns">
+            <div class="footer-column">
+                
+                <h4>解决方案</h4>
+                <ul>
+                    <li><a href="#start-now">平台总览</a></li>
+                    <li><a href="#solutions">行业方案</a></li>
+                    <li><a href="#partnership">合作模式</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>资源中心</h4>
+                <ul>
+                    <li><a href="/docs/">文档中心</a></li>
+                    <li><a href="https://console.hola.cloud/">客户控制台</a></li>
+                    <li><a href="mailto:contact@hola.cloud">支持服务</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="mailto:contact@hola.cloud">contact@hola.cloud</a></li>
+                    <li><a href="tel:+34910000000">+34 910 000 000</a></li>
+                    <li><a href="https://www.linkedin.com/company/hola-cloud" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+    <div class="footer-meta">
+        <span>© 2025 hola.cloud</span>
+        <span class="footer-meta-divider" aria-hidden="true">•</span>
+        
+        <span>保留所有权利。</span>
+        
+    </div>
+</div>
+<script>
+
+    
+    function isElementInViewport (el) {
+
+        
+        
+        
+        
+
+        var rect     = el.getBoundingClientRect(),
+            vWidth   = window.innerWidth || doc.documentElement.clientWidth,
+            vHeight  = window.innerHeight || doc.documentElement.clientHeight,
+            efp      = function (x, y) { return document.elementFromPoint(x, y) };
+
+        
+        if (rect.right < 0 || rect.bottom < 0
+            || rect.left > vWidth || rect.top > vHeight)
+            return false;
+
+        
+        return (
+            el.contains(efp(rect.left,  rect.top))
+            ||  el.contains(efp(rect.right, rect.top))
+            ||  el.contains(efp(rect.right, rect.bottom))
+            ||  el.contains(efp(rect.left,  rect.bottom))
+        );
+    }
+
+    function highlightIndex() {
+        let v = false;
+        document.querySelectorAll('.index a').forEach(a => {
+            const el = document.getElementById(a.getAttribute('href').slice(1));
+
+            if (!v && isElementInViewport(el)) {
+                a.classList.add('active');
+                v = true;
+            } else {
+                a.classList.remove('active');
+            }
+        });
+    }
+
+    document.addEventListener('scroll', highlightIndex, true);
+    document.addEventListener('load', highlightIndex, true);
+
+    (function () {
+        const storageKey = 'hola-docs-http-language';
+        const fallback = 'curl';
+
+        function setHttpLanguage(lang) {
+            document.querySelectorAll('[data-http-request]').forEach(request => {
+                request.querySelectorAll('[data-http-lang]').forEach(tab => {
+                    const active = tab.dataset.httpLang === lang;
+                    tab.classList.toggle('active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                request.querySelectorAll('[data-http-panel]').forEach(panel => {
+                    panel.classList.toggle('active', panel.dataset.httpPanel === lang);
+                });
+            });
+        }
+
+        let selected = localStorage.getItem(storageKey) || fallback;
+        setHttpLanguage(selected);
+
+        document.addEventListener('click', event => {
+            const tab = event.target.closest('[data-http-lang]');
+            if (!tab) return;
+
+            selected = tab.dataset.httpLang;
+            localStorage.setItem(storageKey, selected);
+            setHttpLanguage(selected);
+        });
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('[data-http-copy]');
+            if (!button) return;
+
+            const request = button.closest('[data-http-request]');
+            const code = request && request.querySelector('.http-request-panel.active code');
+            if (!code) return;
+
+            navigator.clipboard.writeText(code.textContent).then(() => {
+                button.classList.add('copied');
+                const label = button.querySelector('span');
+                if (label) label.textContent = 'Copied';
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    if (label) label.textContent = 'Copy';
+                }, 1200);
+            });
+        });
+    })();
+</script>
+</body>
+</html>

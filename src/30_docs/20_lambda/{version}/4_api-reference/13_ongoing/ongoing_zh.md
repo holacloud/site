@@ -1,43 +1,38 @@
-# 列出正在运行的调用
+# 列出正在进行的调用
 
-返回当前已认证账户正在运行的 lambda 调用列表。
+`GET /ongoing` 返回项目中此刻正在运行的 lambda 调用，以调用 id 为键。永远不包含 lambda 的代码。
 
-## 认证
-
-需要 `X-Glue-Authentication`。
-
-## HTTP 请求
-
-```http
-GET /api/v0/ongoing HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
+项目的任何身份都可以调用它。参见[认证](../)。
 
 ## 示例
 
 ```bash
-curl -X GET "https://api.hola.cloud/api/v0/ongoing" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl "https://lambda.hola.cloud/ongoing" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## 响应
 
 ```json
-[
-  {
-    "id": "inv_abc123",
-    "lambda_id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-    "lambda_name": "hello-world",
-    "started_at": "2025-07-01T12:00:00Z",
-    "method": "POST",
-    "path": "/hello-world"
+{
+  "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f": {
+    "Lambda": {
+      "id": "6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b",
+      "name": "hello",
+      "project_id": "project-123",
+      "method": "GET",
+      "path": "/api/hello"
+    },
+    "Timestamp": "2026-12-20T10:30:00.123456789Z"
   }
-]
+}
 ```
 
-## 错误码
+没有正在运行的调用时返回 `{}`。`Timestamp` 是调用开始的时间。
 
-| 代码 | 描述 |
-|------|------|
-| 401 | 认证缺失或无效 |
+## 错误
+
+| 状态 | Code | 原因 |
+|--------|------|-------|
+| 401 | `unauthenticated` | 没有凭证 |

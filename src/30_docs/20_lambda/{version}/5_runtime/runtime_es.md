@@ -1,0 +1,167 @@
+# Runtime JavaScript
+
+Una lambda `javascript` es un **script**, no un módulo: no exporta ningún manejador. En cada petición el runtime crea una VM JavaScript nueva, ejecuta el script de principio a fin y envía lo que haya escrito. La petición se lee y la respuesta se escribe con funciones globales.
+
+```javascript
+// GET /api/greet/{name}?lang=es
+var name = param("name");
+var greeting = query("lang") === "es" ? "Hola" : "Hello";
+
+setHeader("Content-Type", "application/json; charset=utf-8");
+write(JSON.stringify({ message: greeting + ", " + name }));
+```
+
+## El lenguaje
+
+- El motor es [goja](https://github.com/dop251/goja), un motor ECMAScript 5.1 con buena parte de ES2015+ (`let`/`const`, funciones flecha, template literals, clases, `Map`/`Set`...). El script se ejecuta en **modo estricto**.
+- No hay `import`, `export` ni `require`, ni paquetes npm, ni APIs de Node.js o del navegador: solo los objetos estándar (`JSON`, `Math`, `Date`, `RegExp`...) y las funciones de esta página.
+- Cada petición recibe una VM nueva: las variables globales no se conservan entre peticiones. Guarda el estado en un servicio de la plataforma (por ejemplo InceptionDB con `hola.fetch`).
+- Todo es síncrono: `fetch` y `hola.fetch` devuelven la respuesta directamente. No hay `setTimeout`, y ninguna función del runtime devuelve una `Promise`.
+
+## Petición
+
+| Función | Devuelve |
+|---|---|
+| `method()` | El método HTTP, como `"GET"` |
+| `host()` | El host al que llamó el cliente (`X-Forwarded-Host`, lo pone Glue) |
+| `param(name)` | Un parámetro de ruta: `param("id")` para una lambda con la ruta `/items/{id}`; `param("*")` para el resto de la ruta en una ruta `/files/*`. `""` si no existe |
+| `query(name)` | El primer valor de un parámetro de la query string, o `""` |
+| `header(name)` | El primer valor de una cabecera de la petición (sin distinguir mayúsculas), o `""` |
+| `headers()` | Todas las cabeceras de la petición, un objeto de arrays: `{"Content-Type": ["application/json"], ...}` |
+| `body()` | El cuerpo de la petición como string. Solo se puede leer **una vez**: una segunda llamada devuelve `""`, así que guárdalo en una variable |
+| `auth()` | El llamante verificado por Glue, o `null` (ver más abajo) |
+| `requestId()` | El request id de la invocación, el mismo que `header("X-Request-Id")` y el de sus logs |
+
+```javascript
+var input;
+try {
+  input = JSON.parse(body() || "{}");
+} catch (e) {
+  input = null;
+}
+```
+
+## Respuesta
+
+| Función | Efecto |
+|---|---|
+| `write(...values)` | Añade los valores al cuerpo de la respuesta como texto. Serializa los objetos con `JSON.stringify` |
+| `writeStatus(code)` | Fija el código de estado. Llámala antes del primer `write`; por defecto es `200` |
+| `setHeader(name, value)` | Fija una cabecera de la respuesta, sustituyendo los valores anteriores. Llámala antes del primer `write` |
+| `addHeader(name, value)` | Añade un valor a una cabecera de la respuesta, como un segundo `Set-Cookie` |
+
+Sin `Content-Type`, el tipo se deduce de los primeros bytes escritos (`text/plain; charset=utf-8` para texto plano). Fíjalo explícitamente para JSON.
+
+```javascript
+function reply(status, data) {
+  setHeader("Content-Type", "application/json; charset=utf-8");
+  writeStatus(status);
+  write(JSON.stringify(data));
+}
+```
+
+## Llamar a servicios HTTP: `fetch`
+
+`fetch(url, options)` hace una petición HTTP y vuelve cuando llega la respuesta:
+
+```javascript
+var r = fetch("https://api.example.com/items", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name: "first" }),
+});
+if (r.error || r.statusCode >= 300) {
+  console.error("request failed: " + (r.error || r.statusCode + " " + r.body));
+}
+```
+
+- `options` es opcional: `method` (`"GET"` por defecto), `headers` (un objeto de strings) y `body` (un string).
+- Devuelve `{status, statusCode, body}`, como `{"status": "200 OK", "statusCode": 200, "body": "..."}`, con el cuerpo como string; o `{error}` cuando la petición no se pudo hacer. Nunca lanza excepciones: comprueba `error`.
+- Límites: 10 segundos por petición; cabeceras de respuesta de hasta 4 KiB; el cuerpo se lee hasta aproximadamente 1 MiB (por encima, `error` es `"response payload too big"` y el cuerpo se trunca).
+- Se rechazan las direcciones IP privadas, de loopback y multicast.
+- Cada petición lleva `X-Hola-Recursion`, incrementada en uno. Una lambda invocada con un valor de 3 o más no puede usar `fetch` (`error: "recursion limit reached"`), así que las lambdas que se llaman entre sí no pueden entrar en un bucle infinito.
+
+## Llamar a la plataforma: `hola`
+
+| Función | Devuelve |
+|---|---|
+| `hola.url(service)` | La URL de un servicio de la plataforma: `hola.url("inceptiondb")` es `https://inceptiondb.hola.cloud` |
+| `hola.token()` | Una credencial de workload `holawl1...` del propio proyecto de la lambda |
+| `hola.fetch(service, path, options)` | `fetch(hola.url(service) + path, options)` con `Authorization: Bearer <hola.token()>` |
+
+```javascript
+var r = hola.fetch("inceptiondb", "/v1/databases", { method: "GET" });
+write(r.body);
+```
+
+El proyecto es siempre el de la lambda, nunca el del llamante. `hola.token()` y `hola.fetch` lanzan un error JavaScript cuando no hay credencial (por ejemplo, en una lambda creada antes de los proyectos). Los detalles están en [Identidad de workloads](/es/docs/plataforma/identidad-de-workloads/).
+
+## Configuración y secretos: `hola.config` y `hola.secret`
+
+Cada proyecto tiene una configuración y unos secretos, que guarda Glue. Las lambdas los leen en ejecución:
+
+| Función | Devuelve |
+|---|---|
+| `hola.config(name)` | El valor de la entrada `name` de la configuración del proyecto (un string), o `undefined` si no existe |
+| `hola.secret(name)` | El valor del secreto `name` del proyecto (un string), o `undefined` si no existe |
+
+```javascript
+var greeting = hola.config("WELCOME") || "Hello";
+var token = hola.secret("ADMIN_TOKEN");
+if (token === undefined) {
+  writeStatus(503);
+  write("ADMIN_TOKEN is not set");
+} else if (header("Authorization") !== "Bearer " + token) {
+  writeStatus(401);
+  write("wrong token");
+} else {
+  write(greeting + ", admin");
+}
+```
+
+- Los valores se leen una vez por invocación y se guardan en caché **30 segundos** por lambda: un cambio llega a las lambdas en 30 segundos, sin redesplegarlas.
+- Los nombres siguen `^[A-Z_][A-Z0-9_]{0,63}$`. Un nombre no válido, o un error de Glue, lanza un error JavaScript con el código y el mensaje de Glue (nunca un valor).
+- Nunca escribas un secreto en una respuesta ni en una línea de log. Como red de seguridad, los valores leídos con `hola.secret()` (de 6 caracteres o más) aparecen como `[secret]` en la salida de consola de la lambda y en los logs del proyecto; los valores que transformes (por ejemplo, codificados) no se detectan.
+- Se definen con la [CLI hola](/es/docs/cli/manifiesto/): `config:` en `hola.yaml` (no secreto, versionado en git) y `hola secrets set NAME` para los secretos (cifrados, de solo escritura: ninguna API los devuelve). La API de proyectos tiene las mismas operaciones: `PUT https://projects.hola.cloud/v0/projects/{project_id}/config/{KEY}` y `.../secrets/{NAME}` con `{"value": "..."}`.
+- Los mismos valores llegan como variables de entorno a los contenedores de [Run](/es/docs/run/) del proyecto.
+- En los runners locales (`lc run`, `lc start`), salen de las variables de entorno `HOLA_CONFIG_<NAME>` y `HOLA_SECRET_<NAME>`.
+
+## El llamante: `auth()`
+
+`auth()` devuelve la identidad que Glue verificó para la petición, o `null` en las peticiones anónimas:
+
+```json
+{
+  "user": {"id": "user-123", "nick": "ana", "email": "ana@example.com", "picture": "https://..."},
+  "kind": "user",
+  "subject": "user-123",
+  "project": "",
+  "route_project": "project-123",
+  "roles": [],
+  "request_id": "req-5f2c9a7d1e3b4c6a8f0e2d1c"
+}
+```
+
+- `kind` es `user`, `apikey`, `workload` o `service`. Con una API key, `user.id` es el `subject` (`apikey:<id>`) y hay un objeto `api_key` (`id`, `name`, `owner_id`).
+- `route_project` es el proyecto cuyo host se llamó; `project` y `roles` son el proyecto sobre el que actúa el llamante, si lo hay.
+- Una ruta pública la puede llamar cualquiera: comprueba `auth()` en la lambda cuando solo algunos llamantes estén permitidos. Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
+
+El token de identidad firmado nunca es visible para la lambda.
+
+## Logs: `console`
+
+`console.log`, `console.info`, `console.warn`, `console.error` y `console.debug` envían sus argumentos a los [logs del proyecto](/es/docs/plataforma/logs-del-proyecto/) con `source: lambda`, el id de la lambda como `resource_id` y el `request_id`. Las excepciones no capturadas, los timeouts y los errores de compilación también se registran ahí. Cada mensaje se trunca a 16 KiB y cada invocación envía como máximo 200 líneas de consola.
+
+## Otras funciones
+
+| Función | |
+|---|---|
+| `uuid()` | Un UUID aleatorio (versión 4), como `"0b6f7c1e-..."` |
+| `btoa(text)` / `atob(base64)` | Codificación y decodificación Base64 estándar (`atob` devuelve `""` si la entrada no es válida) |
+| `sleep(duration)` | Espera, con una duración de Go como `"200ms"` o `"1s"`. Como máximo 1 segundo por llamada |
+
+## Límites y errores
+
+- Una invocación puede durar **10 segundos**; después se interrumpe. También se interrumpe cuando el cliente cierra la conexión.
+- Una excepción no capturada o un timeout terminan el script: se envía lo que ya se había escrito, y una respuesta vacía es un `200`. Escribe tú las respuestas de error que necesites (`writeStatus(500)`) y consulta la excepción en los logs del proyecto.
+- Un script que no compila responde `500` con el cuerpo vacío en su ruta; el error de compilación va a los logs del proyecto. `PATCH` rechaza el código que no compila, `POST` no lo comprueba.

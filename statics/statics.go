@@ -24,7 +24,18 @@ func FileReader(statics string) func(filename string) ([]byte, error) {
 	}
 }
 
-func ServeStatics(statics string) http.HandlerFunc {
+// ServeStatics serves the site from the embedded files (statics empty), a
+// directory or another server (an http(s) URL). Pages from files are served
+// with the hosts of platform p (see Platform.Rewrite).
+func ServeStatics(statics string, p Platform) http.HandlerFunc {
+	files := serveFiles(statics)
+	if p.IsDefault() || strings.HasPrefix(statics, "http://") || strings.HasPrefix(statics, "https://") {
+		return files
+	}
+	return rewriteStatics(statics, p, files)
+}
+
+func serveFiles(statics string) http.HandlerFunc {
 	if statics == "" {
 		return AddPrefix("../www", http.FileServer(http.FS(www)))
 	}

@@ -112,7 +112,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">🚀 Run</div>
         <h1>Ejecución de contenedores con registro Docker integrado</h1>
-        <p>Run combina un subconjunto Docker Registry v2 orientado a push con endpoints de consola para arrancar, detener, hacer rollback y configurar repositorios.</p>
+        <p>Sube una imagen Docker al registry de tu proyecto y Run la despliega, sustituyendo la versión anterior solo cuando la nueva está sana.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Comenzar</a>
             <a class="button button-secondary" href="/docs/run/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
@@ -125,18 +125,18 @@
         <div class="section-header">
             <div class="section-kicker">Run</div>
             <h2 id="Funcionalidades">Funcionalidades</h2>
-            <p>Sube imágenes de contenedor al registro integrado y gestiona el runtime del repositorio con la API de consola.</p>
+            <p>Push para desplegar, configuración desde la consola o la API, y rollback cuando lo necesites.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Runtime%20por%20repositorio">Runtime por repositorio</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Arranca, detiene y revierte el runtime asociado a un repositorio.</p>
+            <h3 id="Push%20para%20desplegar">Push para desplegar</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Un push completo de cualquier tag despliega el servicio. La versión anterior sigue atendiendo hasta que la nueva acepta conexiones y se mantiene sana.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Entorno%20y%20vol%C3%BAmenes">Entorno y volúmenes</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Guarda variables de entorno y definiciones de volúmenes con la API de consola.</p>
+            <h3 id="Configuraci%C3%B3n%20y%20secretos">Configuración y secretos</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Puerto interno, CPU y memoria, variables de entorno, archivos de configuración, volúmenes y secretos cuyos valores nunca se devuelven.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Registro%20orientado%20a%20push">Registro orientado a push</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Usa los endpoints Docker Registry v2 implementados para subir capas y manifests.</p>
+            <h3 id="Hist%C3%B3rico%20y%20rollback">Histórico y rollback</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Cada despliegue guarda su imagen y su configuración, así que un rollback restaura ambas. En una emergencia, suspende un servicio al instante.</p>
           </div>
         </div>
     </section>
@@ -145,14 +145,14 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2 id="Inicio%20r%C3%A1pido">Inicio rápido</h2>
-            <p>Get started with Run in seconds using the API.</p>
+            <p>Inicia sesión con una API key del proyecto, haz push y comprueba el despliegue.</p>
         </div>
-        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span># Consulta datos de consola del repositorio
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl &#39;https://run.hola.cloud/api/console?repository=my-project/my-app&#39;
+        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>docker login run.hola.cloud -u &#34;$HOLA_API_KEY&#34; -p &#34;$HOLA_API_SECRET&#34;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>docker build --push -t run.hola.cloud/&lt;project-id&gt;/my-app:latest .
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span># Arranca el runtime del repositorio
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>curl -X POST https://run.hola.cloud/api/console/start \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>  -d &#39;{&#34;repository&#34;:&#34;my-project/my-app&#34;,&#34;reference&#34;:&#34;latest&#34;}&#39;</span></span></code></pre>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>curl &#34;https://run.hola.cloud/api/service?repository=&lt;project-id&gt;/my-app&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>  -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</span></span></code></pre>
     </section>
 
     <section class="section">
@@ -179,8 +179,8 @@
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Run.</p>
+            <h2 id="%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</h2>
+            <p>Explora la documentación o abre la consola para empezar a construir con Run.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Consola</a>
                 <a class="button button-secondary" href="/docs/run/">Documentación</a>
@@ -214,13 +214,13 @@
 <a href="#Funcionalidades">Funcionalidades</a>
 </div>
 <div class="index-h3">
-<a href="#Runtime%20por%20repositorio">Runtime por repositorio</a>
+<a href="#Push%20para%20desplegar">Push para desplegar</a>
 </div>
 <div class="index-h3">
-<a href="#Entorno%20y%20vol%C3%BAmenes">Entorno y volúmenes</a>
+<a href="#Configuraci%C3%B3n%20y%20secretos">Configuración y secretos</a>
 </div>
 <div class="index-h3">
-<a href="#Registro%20orientado%20a%20push">Registro orientado a push</a>
+<a href="#Hist%C3%B3rico%20y%20rollback">Histórico y rollback</a>
 </div>
 <div class="index-h2">
 <a href="#Inicio%20r%C3%A1pido">Inicio rápido</a>
@@ -241,7 +241,7 @@
 <a href="#Desarrollo%20de%20APIs%20backend">Desarrollo de APIs backend</a>
 </div>
 <div class="index-h2">
-<a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>
+<a href="#%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</a>
 </div>
 </div>
 </div>

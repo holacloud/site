@@ -3,8 +3,8 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">📁 Files</div>
-        <h1>Secure object storage service</h1>
-        <p>Files provides a REST API for buckets and file upload, download, listing, metadata, and deletion.</p>
+        <h1>File storage for your projects</h1>
+        <p>Files stores files in buckets that belong to your project, with a simple HTTP API and websites served from a bucket on your own domain.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Get started</a>
             <a class="button button-secondary" href="/docs/files/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentation</a>
@@ -17,18 +17,18 @@
         <div class="section-header">
             <div class="section-kicker">Files</div>
             <h2>Key features</h2>
-            <p>Use buckets to organize files and access them through simple HTTP endpoints.</p>
+            <p>Organize files in buckets and access them with plain HTTP requests.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Bucket API</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Create, list, retrieve, and delete buckets with names and descriptions.</p>
+            <h3>Buckets per project</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Buckets belong to the project of the credential that creates them; any identity of the project can read them.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>File operations</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Upload, download, list, inspect, and delete files inside buckets.</p>
+            <h3>HTTP done right</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Downloads carry <code>ETag</code>, <code>Last-Modified</code> and the right <code>Content-Type</code>, and support conditional and <code>Range</code> requests.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Stored metadata</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Files track size, MIME type, timestamps, and content hashes returned by the API.</p>
+            <h3>Static websites</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Publish a bucket as a website on your own host with a <code>static</code> router, including single page applications.</p>
           </div>
         </div>
     </section>
@@ -37,10 +37,12 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2>Quick start</h2>
-            <p>Get started with Files in seconds using the API.</p>
+            <p>Create a bucket with a project API key.</p>
         </div>
         <pre><code>curl -X POST https://files.hola.cloud/v1/buckets \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
   -d '{"name":"my-bucket","description":"Uploads for my app"}'</code></pre>
     </section>
 
@@ -51,17 +53,17 @@
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Microservices orchestration</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Static websites</h3>
+            <p style="margin: 0; line-height: 1.6;">Upload the build of your site and serve it on your domain with a <code>static</code> router.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Data pipeline automation</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">User uploads</h3>
+            <p style="margin: 0; line-height: 1.6;">Store the images and documents your app receives, and serve them back with their hashes and types.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Event-driven architectures</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Files for lambdas</h3>
+            <p style="margin: 0; line-height: 1.6;">Lambdas and containers read the buckets of their project with their workload credential, without API keys.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">API backend development</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Deploys from CI</h3>
+            <p style="margin: 0; line-height: 1.6;">Upload files from CI with a project API key; the hola CLI only uploads the files that changed.</p>
           </div>
         </div>
     </section>
@@ -69,7 +71,7 @@
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
             <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Files.</p>
+            <p>Explore the documentation or open the console to create your first bucket.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Console</a>
                 <a class="button button-secondary" href="/docs/files/">Documentation</a>

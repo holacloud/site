@@ -1,43 +1,36 @@
-# Kvnode
+# KVNode
 
-KVNode is a key-value node for low-latency JSON storage with an HTTP API and NDJSON replication stream. It is part of the HolaCloud ecosystem.
+KVNode is a key-value store for JSON values. Your project has its own **collections**; each collection holds **keys**, and each key a JSON value with a version. Every write returns a new version, which you can use for optimistic concurrency (`If-Match`) and conditional reads (`ETag`).
 
-## Key Features
+The API is served at `https://kvnode.hola.cloud`, through Glue, with the same credentials as the rest of the platform:
 
-### WAL-Based Persistence
-Every write is recorded in a Write-Ahead Log (WAL) before being applied to the in-memory store. The WAL feeds the replication stream used by child nodes.
+```bash
+curl "https://kvnode.hola.cloud/v1/collections" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
+```
 
-### Pluggable WAL Backends
-KVNode supports multiple WAL backends — memory, Kafka, PostgreSQL, Redis, and MongoDB — so you can choose the persistence layer that best fits your infrastructure.
+## How it works
 
-### Multi-Language SDKs
-Official SDKs are available for Go, Python, Java, JavaScript, Kotlin, PHP, and Node.js, making it easy to integrate KVNode into any stack.
+- **Collections belong to the project** of the credential. Two projects can both have a `sessions` collection: each one only sees its own. KVNode stores them internally as `<project-id>.<collection>`, but you always use the short name.
+- **Keys** are any non-empty UTF-8 string up to 4096 bytes, `/` included. **Values** are any JSON value up to 1 MiB.
+- **Versions**: every key has a version that grows with each write or delete. Writes answer `{"ok": true, "seq": ..., "version": ...}` and an `ETag` header.
+- **Durability**: writes go to a write-ahead log before they are acknowledged.
 
-### Replication Stream
-Replication uses `/v1/replicate` and uppercase NDJSON commands such as `SET`, `DELETE`, `BASELINE_BEGIN`, `BASELINE_END`, and `PING`.
+Reads need any identity of the project; writes and deletes need the owner role, which every member and project API key has today. See [Projects, API keys and identity](/docs/platform/identity/).
 
-## Use Cases
+## Use cases
 
-- **Configuration Storage**: Store application configuration as JSON key-value pairs.
-- **Feature Flags**: Manage feature toggles centrally and propagate changes in real time.
-- **Service Discovery**: Register and discover service endpoints with low-latency reads.
-- **Session Store**: Store user sessions with fast lookups.
+- Application settings and feature flags.
+- Session or state storage with fast reads by key.
+- Small documents updated with optimistic concurrency.
 
-## API Overview
+## In this section
 
-KVNode exposes a RESTful API at `https://api.hola.cloud`. Internal endpoints require the presence of `X-Glue-Authentication` or both `apikey` and `secret` headers; missing headers return `403 forbidden`.
+- [Getting started](/docs/kvnode/v1/getting-started/): create a collection, write, read, list and delete keys.
+- [Collections and keys](/docs/kvnode/v1/collections-and-keys/): naming rules, pagination, versions and conditional writes.
+- [API reference](/docs/kvnode/v1/api-reference/): every endpoint.
 
-| Method | Path | Description | Auth |
-|--------|------|-------------|------|
-| GET | /healthz | Health check | Public |
-| GET | /readyz | Readiness (checks parent connection) | Public |
-| GET | /v1/status | Node status (collections, replication, uptime) | Internal |
-| GET | /v1/metrics | Node metrics (writes, reads) | Internal |
-| GET | /v1/collections | List collections | Internal |
-| POST | /v1/collections | Create collection | Internal |
-| DELETE | /v1/collections/{col} | Delete collection | Internal |
-| GET | /v1/collections/{col}/keys | List keys (limit, prefix) | Internal |
-| GET | /v1/collections/{col}/keys/* | Get key value | Internal |
-| POST | /v1/collections/{col}/keys/* | Set key value | Internal |
-| DELETE | /v1/collections/{col}/keys/* | Delete key | Internal |
-| POST | /v1/replicate | Replication stream (NDJSON) | Internal |
+## Operator endpoints
+
+KVNode also has endpoints for whoever runs the nodes: status, metrics and the replication stream between nodes (`/v1/status`, `/v1/metrics`, `/metrics`, `/v1/replicate`). They need operator tokens and are not available to project credentials, which get `403 forbidden`.

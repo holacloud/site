@@ -1,43 +1,34 @@
-# Eliminar Clave
+# Borrar clave
 
-Elimina una clave de una colección. El comodín `*` en la ruta se reemplaza con el nombre de la clave.
+`DELETE /v1/collections/{collection}/keys/{key}`
 
-## Autenticación
+Borra una clave. La clave conserva su historial de versiones: el borrado recibe una nueva versión y una escritura posterior continúa a partir de ella. Requiere el rol owner (consulta [Autenticación](/es/docs/kvnode/v1/api-reference/)).
 
-Requiere autenticación interna. Pasa las credenciales mediante el encabezado `X-Glue-Authentication`, o los encabezados `apikey` y `secret`.
+## Cabeceras
 
-## Parámetros de Ruta
+| Cabecera | Descripción |
+|----------|-------------|
+| `If-Match: "<version>"` | Opcional. Borra solo si la clave está en esa versión |
+| `Idempotency-Key` | Opcional. Hace que los reintentos sean seguros (consulta [Colecciones y claves](/es/docs/kvnode/v1/colecciones-y-claves/)) |
 
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| col | string | Nombre de la colección |
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/usuarios/keys/usuario:1001" \
-  -H "X-Glue-Authentication: TU_TOKEN_AUTH"
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/sessions/keys/user:1" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`, con la nueva versión también en la cabecera `ETag`:
 
 ```json
-{
-  "ok": true,
-  "seq": 2,
-  "version": 2
-}
+{"ok": true, "seq": 9, "version": 5}
 ```
 
-## Códigos de Error
+## Errores
 
-| Estado | Código | Descripción |
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 403 | forbidden | Missing authentication headers |
-| 404 | not_found | Colección o clave no encontrada |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `invalid_precondition` | `If-Match` o `Idempotency-Key` mal formados |
+| 409 | `idempotency_conflict` | `Idempotency-Key` reutilizada con una petición distinta |
+| 412 | `version_conflict` | La clave no está en la versión de `If-Match` |

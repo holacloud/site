@@ -1,49 +1,35 @@
-# Obtener Clave
+# Leer clave
 
-Obtiene el valor de una clave en una colección. El comodín `*` en la ruta se reemplaza con el nombre de la clave.
+`GET /v1/collections/{collection}/keys/{key}`
 
-## Autenticación
+Lee una clave. Todo lo que va después de `/keys/` es la clave, así que puede contener `/`; codifica con porcentajes `?`, `#`, `%` y los espacios. Requiere una credencial del proyecto (consulta [Autenticación](/es/docs/kvnode/v1/api-reference/)).
 
-Requiere autenticación interna. Pasa las credenciales mediante el encabezado `X-Glue-Authentication`, o los encabezados `apikey` y `secret`.
-
-## Parámetros de Ruta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| col | string | Nombre de la colección |
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/usuarios/keys/usuario:1001" \
-  -H "X-Glue-Authentication: TU_TOKEN_AUTH"
+curl -i "https://kvnode.hola.cloud/v1/collections/sessions/keys/user:1" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK` con `ETag: "4"`:
 
 ```json
-{
-  "key": "usuario:1001",
-  "collection": "usuarios",
-  "value": {
-    "name": "Alicia",
-    "email": "alicia@example.com",
-    "role": "admin"
-  },
-  "created_at": "2025-06-21T10:00:00Z",
-  "updated_at": "2025-06-21T10:00:00Z"
-}
+{"key": "user:1", "value": {"cart": 3}, "version": 4, "updated_at": 1797760800}
 ```
 
-## Códigos de Error
+| Campo | Descripción |
+|-------|-------------|
+| `key` | La clave |
+| `value` | El valor JSON, tal como se escribió |
+| `version` | Versión de la clave; también en `ETag` |
+| `updated_at` | Hora Unix de la última escritura, en segundos |
 
-| Estado | Código | Descripción |
+Envía `If-None-Match: "4"` para recibir `304 Not Modified` (sin cuerpo) mientras la clave siga en la versión 4.
+
+## Errores
+
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 403 | forbidden | Missing authentication headers |
-| 404 | not_found | Colección o clave no encontrada |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `invalid_key` | Vacía, no UTF-8 o de más de 4096 bytes |
+| 404 | `not_found` | La clave o la colección no existen |

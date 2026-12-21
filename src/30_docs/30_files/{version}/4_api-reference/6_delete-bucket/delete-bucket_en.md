@@ -1,43 +1,45 @@
-# Delete Bucket
+# Delete bucket
 
-Delete a bucket by ID.
+`DELETE /v1/buckets/{bucket_id}` deletes a bucket. Its files are not deleted and stop being reachable: delete them first.
 
 ## Authentication
 
-Requires `X-Glue-Authentication`.
+Owner of the project. See [Authentication](/docs/files/v1/api-reference/).
 
-## Path Parameters
+## Path parameters
 
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `bucket_id` | string | The bucket ID |
+| Parameter | Description |
+|-----------|-------------|
+| `bucket_id` | Bucket id |
 
 ## Request
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl -X DELETE "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Response
 
-The response body is the deleted bucket object.
+The deleted bucket:
 
 ```json
 {
   "id": "bucket-550e8400-e29b-41d4-a716-446655440000",
-  "project_id": "",
+  "project_id": "project-123",
   "created_timestamp": 1782045600000000000,
   "owners": ["user-123"],
-  "name": "my-new-bucket",
-  "description": "Optional bucket description"
+  "name": "assets",
+  "description": "Static assets of my app"
 }
 ```
 
-## Error Codes
+## Errors
 
 | Status | Description |
 |--------|-------------|
-| 401 | Missing or invalid `X-Glue-Authentication` |
-| 404 | Bucket not found |
-| 500 | Persistence error |
+| 401 | `unauthenticated`: no valid credential |
+| 403 | `forbidden`: not an owner of the project |
+| 404 | `NotFound`: the bucket does not exist or belongs to another project |
+| 500 | Storage error |

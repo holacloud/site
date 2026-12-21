@@ -1,45 +1,35 @@
-# Mux Router
+# Vista Previa Mux
 
-Enruta solicitudes públicas mediante un path con alcance de propietario. No requiere autenticación.
+`/mux/{project_id}/*` sirve las rutas de un proyecto en el host de la API de Lambda, comparando método y ruta igual que los hosts del proyecto: `/mux/project-123/api/hello` lo sirve la lambda con la ruta `/api/hello`. El editor de la consola lo usa para previsualizar lambdas.
 
-La ruta mux es `/mux/{owner_id}/*`. El resto del path se reenvía a la lógica de rutas de las lambdas del propietario.
+Está restringido a propósito, porque se ejecuta en el origen de la API de Lambda, donde la sesión del visitante es válida:
 
-## Parámetros de Path
+- Requiere una **sesión de usuario** (una cookie de la consola). Con una API key o un workload, toda ruta que coincida responde `403`.
+- Solo sirve las lambdas **creadas por el usuario que llama**. Una ruta de una lambda creada por otra persona responde `403 forbidden`, con la indicación de usar el dominio del proyecto.
+
+Para llamar a las lambdas de un proyecto, usa sus hosts (consulta [Invocando Funciones Lambda](../../invocando-funciones/)).
+
+## Parámetros de Ruta
 
 | Parámetro | Tipo | Descripción |
 |-----------|------|-------------|
-| `owner_id` | string | Identificador del propietario |
-| `*` | path | Resto del path reenviado al alcance del propietario |
-
-## Solicitud HTTP
-
-```http
-GET /mux/user_123/hello-world HTTP/1.1
-Host: api.hola.cloud
-```
+| `project_id` | string | El id del proyecto (para las lambdas creadas antes de los proyectos, el id de usuario del owner) |
+| `*` | path | La ruta |
 
 ## Ejemplo
 
 ```bash
-curl -X GET "https://api.hola.cloud/mux/user_123/hello-world"
+curl "https://lambda.hola.cloud/mux/project-123/api/hello?name=Ana" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
 ```
 
 ## Respuesta
 
-La respuesta la produce la lambda seleccionada por la ruta del propietario.
+La propia respuesta de la lambda. Si no coincide ninguna lambda, un `200` vacío; si el proyecto no tiene lambdas, `200` con el texto `Owner id '<project_id>' does not exist`.
 
-```json
-{
-  "body": {
-    "message": "Hello from mux",
-    "path": "/hello-world"
-  }
-}
-```
+## Errores
 
-## Códigos de Error
-
-| Código | Descripción |
-|--------|-------------|
-| 404 | Propietario o ruta de lambda no encontrada |
-| 500 | Error de ejecución de Lambda |
+| Estado | Código | Causa |
+|--------|--------|-------|
+| 401 | `unauthenticated` | Sin credenciales |
+| 403 | `forbidden` | La lambda que coincide no la creó el usuario que llama |

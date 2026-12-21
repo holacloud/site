@@ -1,26 +1,26 @@
 # Traffic Stats
 
-Returns real-time traffic statistics for the gateway.
-
-## Description
-
-This endpoint returns an array of per-host gateway statistics. Each item uses Glue2's `prettyStats` fields, with aggregate rows for `*` and `-noroute-`.
+Returns the traffic counters of the gateway per host, since Glue2 started.
 
 ## Authentication
 
-None. This endpoint is public.
+Platform admins only: the console session of a user listed in Glue2's admin configuration. Requests without credentials get `401`; API keys and users who are not admins get `403`.
 
 ## Request
 
-No request body required.
-
-## Example
+```http
+GET /v0/stats
+Host: glue2.hola.cloud
+```
 
 ```bash
-curl -X GET "https://api.hola.cloud/v0/stats"
+curl "https://glue2.hola.cloud/v0/stats" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
 ```
 
 ## Response
+
+One item per host, followed by the totals (`*`) and the requests that matched no host (`-noroute-`):
 
 ```json
 [
@@ -30,13 +30,23 @@ curl -X GET "https://api.hola.cloud/v0/stats"
     "serving_time": "32.4s",
     "latency_avg": "210µs",
     "uptime": "24h0m0s",
-    "start_timestamp": "2026-06-21T10:00:00Z"
+    "start_timestamp": "2026-12-19T10:00:00Z"
+  },
+  {
+    "host": "*",
+    "served_requests": 902114,
+    "serving_time": "3m1.2s",
+    "latency_avg": "200µs",
+    "uptime": "24h0m0s",
+    "start_timestamp": "2026-12-19T10:00:00Z"
+  },
+  {
+    "host": "-noroute-",
+    "served_requests": 311,
+    "serving_time": "40ms",
+    "latency_avg": "128µs",
+    "uptime": "24h0m0s",
+    "start_timestamp": "2026-12-19T10:00:00Z"
   }
 ]
 ```
-
-## Error Codes
-
-| Code | Description |
-|------|-------------|
-| 200 | Statistics returned successfully |

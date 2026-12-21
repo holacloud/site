@@ -1,33 +1,25 @@
 # List Virtualhosts
 
-Returns the current virtual host routing table.
-
-## Description
-
-This endpoint lists the configured virtual host names.
+Returns the hosts the gateway currently routes: the hosts of every project (subdomains and verified custom domains).
 
 ## Authentication
 
-None. This endpoint is public.
+Platform admins only: the console session of a user listed in Glue2's admin configuration. Requests without credentials get `401`; API keys and users who are not admins get `403`.
 
 ## Request
 
-No request body required.
-
-## Example
+```http
+GET /v0/virtualhosts
+Host: glue2.hola.cloud
+```
 
 ```bash
-curl -X GET "https://api.hola.cloud/v0/virtualhosts"
+curl "https://glue2.hola.cloud/v0/virtualhosts" \
+  -H "Cookie: YOUR_SESSION_COOKIE"
 ```
 
 ## Response
 
 ```json
-["my-project.hola.cloud", "api.my-project.hola.cloud"]
+["my-project.hola.cloud", "www.example.com"]
 ```
-
-## Error Codes
-
-| Code | Description |
-|------|-------------|
-| 200 | Routing table returned successfully |

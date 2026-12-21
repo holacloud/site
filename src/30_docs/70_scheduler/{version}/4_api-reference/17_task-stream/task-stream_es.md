@@ -1,40 +1,28 @@
-# Tarea Transmitir
+# Stream de tareas
 
-Transmite eventos de tareas en tiempo real mediante Server-Sent Events (SSE).
+`GET /schedulers/{scheduler-id}/tasks/stream`
 
-## Autenticación
+Un stream de [Server-Sent Events](https://developer.mozilla.org/docs/Web/API/Server-sent_events) con las tareas de un scheduler. Requiere una credencial del proyecto (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Este endpoint es público. No requiere autenticación.
+Acepta los mismos parámetros de consulta que [Listar tareas](/es/docs/scheduler/v1/api-reference/list-tasks/) (páginas, `label`, `search`).
 
-## Parámetros de Ruta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -N "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/stream"
+curl -N "https://scheduler.hola.cloud/schedulers/jobs/tasks/stream" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: text/event-stream
-Cache-Control: no-cache
-Connection: keep-alive
-```
+La respuesta tiene `Content-Type: text/event-stream`. El primer evento `snapshot` se envía inmediatamente; el scheduler comprueba cada segundo y envía uno nuevo solo cuando algo ha cambiado. Cada 15 segundos se envía un comentario `: keep-alive`.
 
 ```
 event: snapshot
-data: {"scheduler_id":"sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890","generated_at":"2025-06-21T12:00:01Z","scheduled":[{"id":"task-x1y2z3","future":"2025-06-21T12:01:01Z","labels":["priority:high"]}],"inflight":[],"scheduled_meta":{"page":1,"per_page":25,"total":1,"total_pages":1},"inflight_meta":{"page":1,"per_page":25,"total":0,"total_pages":0},"health":{"status":"ok","ready":true,"scheduled":1,"inflight":0,"scheduler_id":"sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890"}}
+data: {"scheduler_id":"jobs","generated_at":"2026-12-20T10:05:00Z","scheduled":[{"id":"email-42","future":"2026-12-20T10:10:00Z","payload":{"to":"user@example.com"},"labels":["email"]}],"inflight":[],"scheduled_meta":{"page":1,"per_page":25,"total":1,"total_pages":1},"inflight_meta":{"page":1,"per_page":25,"total":0,"total_pages":0},"health":{"status":"ok","ready":true,"scheduled":1,"inflight":0,"scheduler_id":"jobs"}}
 ```
 
-## Códigos de Error
+Los campos de `data` son los de la lista de tareas más `scheduler_id`, `generated_at` y `health` (cuyos contadores son los de la página devuelta).
 
-| Estado | Código | Descripción |
-|--------|--------|-------------|
-| 404 | not_found | Scheduler no encontrado |
-| 500 | internal_error | Error interno del servidor |
+## Errores
+
+Los errores se devuelven antes de que empiece el stream, como en [Listar tareas](/es/docs/scheduler/v1/api-reference/list-tasks/): `400 validation_error`, `404 not_found`.

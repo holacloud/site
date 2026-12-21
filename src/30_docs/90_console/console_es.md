@@ -1,32 +1,24 @@
 # Consola
 
-La Consola es la interfaz de administración web de HolaCloud. Proporciona un entorno unificado para gestionar todos los servicios de HolaCloud — bases de datos, funciones, archivos, configuración y más.
+La Consola es la interfaz web de HolaCloud, en [https://console.hola.cloud](https://console.hola.cloud). Reúne en un solo sitio las interfaces de los servicios de un proyecto: bases de datos, lambdas, configuración, archivos y el propio proyecto, con los logs en vivo del proyecto debajo.
 
-![Panel de la Consola](img/console.png)
+![Panel de la Consola](/img/console.png)
 
 ## Funcionalidades
 
-### Panel Principal
-Monitorea la salud general de tu proyecto de un vistazo. El panel muestra el estado de los servicios y las métricas clave de cada servicio activo.
+### Proyectos
+Tras iniciar sesión con Google o GitHub ves tus proyectos y puedes crear otros nuevos. Todo lo que abras después actúa sobre el proyecto seleccionado: la consola envía el proyecto en cada petición (`X-Project`).
 
-### Administración de Bases de Datos
-Explora, consulta y administra bases de datos InceptionDB directamente desde el navegador. Crea colecciones, inspecciona documentos y ejecuta consultas ad-hoc sin salir de la Consola.
+### Recursos del proyecto
+El panel lateral lista las bases de datos de InceptionDB (con sus colecciones), los buckets de Files y las lambdas del proyecto. Cada uno se abre en su propia pestaña.
 
-### Administración de Lambda
-Visualiza, crea, edita e invoca funciones Lambda. La Consola incluye un editor de código integrado y un visor de registros de invocación para depurar funciones serverless.
+### Pestañas de servicios
+Unas pestañas fijas integran la interfaz de cada servicio para el proyecto seleccionado: **InceptionDB**, **Lambdas**, **Config**, **Files** y **Projects API**. La última gestiona el proyecto: hosts y dominios, routers, owners y API keys.
 
-### Explorador de Archivos
-Sube, descarga y organiza archivos en el servicio Files. El explorador admite navegación por directorios, vista previa de archivos y operaciones por lotes.
+### Logs en vivo
+El panel inferior muestra en directo los [logs del proyecto](/es/docs/plataforma/logs-del-proyecto/) de InstantLogs: la salida de lambdas y contenedores y el log de acceso de Glue.
 
-### Editor de Configuración
-Administra la configuración de la aplicación mediante un editor estructurado. Edita claves individualmente, importa/exporta configuración como JSON y realiza seguimiento de cambios.
+## Siguientes pasos
 
-### Visor de Registros
-Transmite y busca registros de InstantLogs en tiempo real. Filtra por severidad, servicio o rango de tiempo para identificar rápidamente problemas.
-
-### Configuración del Proyecto
-Configura los parámetros generales del proyecto expuestos por la interfaz actual de la Consola.
-
-## Disponibilidad
-
-La Consola es accesible desde la URL del panel de control de tu proyecto en HolaCloud después de la autenticación. Las instrucciones detalladas de uso están disponibles dentro de la propia aplicación.
+- [Primeros pasos](/es/docs/console/v1/primeros-pasos/)
+- [Administrando proyectos](/es/docs/console/v1/administrando-proyectos/)

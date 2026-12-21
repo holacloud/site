@@ -1,50 +1,50 @@
-# 列出Schedulers
+# 列出 scheduler
 
-返回所有调度器的列表。
+`GET /schedulers`
 
-## 身份验证
-
-此端点为公开，无需身份验证。
+列出项目中的 scheduler，按 id 排序。需要项目凭证（参见[认证](/zh/docs/scheduler/v1/api-reference/)）。
 
 ## 查询参数
 
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| search | string | 按显示名称过滤调度器（部分匹配） |
-| q | string | 通用搜索查询 |
+| 参数 | 说明 |
+|-----------|-------------|
+| `search`（或 `q`） | 可选。只保留 id、显示名称或描述中包含该文本的 scheduler（不区分大小写） |
 
-## 请求示例
+## 示例
 
 ```bash
-curl "https://api.hola.cloud/schedulers?search=my"
+curl "https://scheduler.hola.cloud/schedulers" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
 {
+  "default_scheduler_id": "default",
   "schedulers": [
     {
-      "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-      "display_name": "my-scheduler",
+      "id": "default",
+      "project_id": "project-123",
       "ready": true,
-      "scheduled": 5,
+      "scheduled": 0,
       "inflight": 0,
-      "created_at": "2025-06-20T10:00:00Z",
-      "updated_at": "2025-06-21T08:30:00Z"
+      "created_at": "2026-12-20T09:00:00Z",
+      "updated_at": "2026-12-20T09:00:00Z"
+    },
+    {
+      "id": "jobs",
+      "project_id": "project-123",
+      "ready": true,
+      "scheduled": 4,
+      "inflight": 1,
+      "display_name": "Background jobs",
+      "created_at": "2026-12-20T10:00:00Z",
+      "updated_at": "2026-12-20T10:00:00Z"
     }
-  ],
-  "total": 1
+  ]
 }
 ```
 
-## 错误代码
-
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 500 | internal_error | 服务器内部错误 |
+项目的 `default` scheduler 在首次被列出或使用时创建。

@@ -1,54 +1,28 @@
 # OpenAPI Specification
 
-Returns the OpenAPI specification document for the Lambda API.
-
-## Authentication
-
-Requires `X-Glue-Authentication`.
-
-## HTTP Request
-
-```http
-GET /api/v0/openapi HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-```
+`GET /openapi` returns an OpenAPI 3.0 document generated from the routes of the Lambda API. It does not need credentials.
 
 ## Example
 
 ```bash
-curl -X GET "https://api.hola.cloud/api/v0/openapi" \
-  -H "X-Glue-Authentication: YOUR_TOKEN"
+curl "https://lambda.hola.cloud/openapi"
 ```
 
 ## Response
 
-Returns the full OpenAPI specification as a JSON document.
+Abridged:
 
 ```json
 {
-  "openapi": "3.0.3",
-  "info": {
-    "title": "Lambda API",
-    "version": "1.0.0"
-  },
-  "paths": {
-    "/api/v0/lambdas": {
-      "get": {
-        "summary": "List lambdas",
-        "responses": {
-          "200": {
-            "description": "List of lambdas"
-          }
-        }
-      }
-    }
-  }
+    "openapi": "3.0.0",
+    "info": {"version": "1", "title": "Gopress"},
+    "servers": [{"url": "https://fincaman.dataless.io"}],
+    "paths": {
+        "/api/v0/lambdas": {"get": {"operationId": "ListLambdas"}, "post": {"operationId": "CreateLambda"}},
+        "/api/v0/lambdas/{lambda_id}": {"get": {"operationId": "GetLambda"}}
+    },
+    "components": {"schemas": {}}
 }
 ```
 
-## Error Codes
-
-| Code | Description |
-|------|-------------|
-| 401 | Missing or invalid authentication |
+The document is generated automatically and is incomplete: its `info` and `servers` are placeholders (use `https://lambda.hola.cloud`), and responses and errors are not described. This reference is the authoritative description of the API.

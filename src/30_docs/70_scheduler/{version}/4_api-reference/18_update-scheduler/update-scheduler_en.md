@@ -1,61 +1,25 @@
-# Update Scheduler
+# Update scheduler (PUT)
 
-Replaces the configuration of an existing scheduler.
+`PUT /schedulers/{scheduler-id}`
 
-## Authentication
+Same handler as [`PATCH`](/docs/scheduler/v1/api-reference/patch-scheduler/): it changes only the fields you send (`display_name`, `description`) and keeps the others. Requires the owner role (see [Authentication](/docs/scheduler/v1/api-reference/)).
 
-Requires authentication. Pass your API key via `X-API-Key` or `Authorization: Bearer` header.
-
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| id | string | The unique identifier of the scheduler |
-
-## Request Body
-
-```json
-{
-  "display_name": "renamed-scheduler"
-}
-```
-
-## Example Request
+## Example
 
 ```bash
-curl -X PUT "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "X-API-Key: YOUR_API_KEY" \
+curl -X PUT "https://scheduler.hola.cloud/schedulers/jobs" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "display_name": "renamed-scheduler"
-  }'
+  -d '{"display_name": "Jobs", "description": ""}'
 ```
 
-## Example Response
+Response `200 OK` with `{"scheduler": {...}}`, like `PATCH`.
 
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+## Errors
 
-```json
-{
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "renamed-scheduler",
-  "ready": true,
-  "scheduled": 5,
-  "inflight": 0,
-  "created_at": "2025-06-20T10:00:00Z",
-  "updated_at": "2025-06-21T09:00:00Z"
-}
-```
-
-## Error Codes
-
-| Status | Code | Description |
-|--------|------|-------------|
-| 400 | invalid_json | Invalid JSON payload |
-| 400 | validation_error | Invalid request body |
-| 401 | unauthorized | Missing or invalid API key |
-| 404 | not_found | Scheduler not found |
-| 500 | internal_error | Internal server error |
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `invalid_json` | The body is not valid JSON |
+| 400 | `validation_error` | No field sent, or a field too long |
+| 404 | `not_found` | The scheduler does not exist |

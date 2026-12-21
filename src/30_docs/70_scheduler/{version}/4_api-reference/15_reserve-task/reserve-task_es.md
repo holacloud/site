@@ -1,64 +1,44 @@
-# Reservar Tarea
+# Reservar tarea
 
-Reserva una tarea disponible para procesamiento. La tarea entra en un período de concesión definido por `worktime`.
+`POST /schedulers/{scheduler-id}/tasks/reserve`
 
-## Autenticación
+Toma la tarea disponible más antigua y se la cede a quien llama con un lease de `worktime`. Si no hay ninguna tarea disponible, la petición espera hasta `worktime` a que aparezca una. Requiere el rol owner (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)).
 
-Requiere autenticación. Pasa tu clave API mediante el encabezado `X-API-Key` o `Authorization: Bearer`.
-
-## Parámetros de Ruta
-
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
-
-## Cuerpo de la Solicitud
+## Cuerpo
 
 | Campo | Tipo | Descripción |
 |-------|------|-------------|
-| worktime | integer | Duración de la concesión en segundos |
+| `worktime` | string | Obligatorio. Duración de Go positiva, como `30s` o `2m`: el lease y también la espera máxima |
 
-```json
-{
-  "worktime": "30s"
-}
-```
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X POST "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/reserve" \
-  -H "X-API-Key: TU_API_KEY" \
+curl -X POST "https://scheduler.hola.cloud/schedulers/jobs/tasks/reserve" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "worktime": "30s"
-  }'
+  -d '{"worktime": "30s"}'
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`:
 
 ```json
 {
-  "id": "tarea-x1y2z3",
-  "payload": {
-    "type": "enviar_correo",
-    "to": "usuario@example.com",
-    "template": "bienvenida"
-  },
-  "lease_expires_at": "2025-06-21T12:02:01Z"
+  "id": "email-42",
+  "payload": {"to": "user@example.com"},
+  "lease_expires_at": "2026-12-20T10:10:30Z",
+  "labels": ["email"]
 }
 ```
 
-## Códigos de Error
+Si no queda ninguna tarea disponible dentro de `worktime`, la respuesta es `204 No Content` con el cuerpo vacío.
 
-| Estado | Código | Descripción |
+Confirma la tarea con [`DELETE`](/es/docs/scheduler/v1/api-reference/acknowledge-task/) antes de `lease_expires_at`, o [extiende el lease](/es/docs/scheduler/v1/api-reference/extend-lease/). Si no, vuelve a la cola.
+
+## Errores
+
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 401 | unauthorized | Clave API faltante o inválida |
-| 404 | not_found | Scheduler no encontrado |
-| 409 | conflict | No hay tareas disponibles para reservar |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `invalid_json` | El cuerpo no es JSON válido |
+| 400 | `validation_error` | Falta `worktime`, no es válido o no es positivo |
+| 404 | `not_found` | El scheduler no existe |

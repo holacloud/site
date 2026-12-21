@@ -3,8 +3,8 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">🔑 KVNode</div>
-        <h1>高性能复制型键值存储</h1>
-        <p>KVNode 通过 HTTP 暴露 collections 和 keys，并使用 WAL 协议进行 root/replica 同步。</p>
+        <h1>面向 JSON 值的键值存储</h1>
+        <p>KVNode 按 collection 和 key 存储 JSON 值，支持带版本的写入和条件请求。每个项目都有自己的 collection。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
             <a class="button button-secondary" href="/docs/kvnode/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
@@ -17,18 +17,18 @@
         <div class="section-header">
             <div class="section-kicker">KVNode</div>
             <h2>核心功能</h2>
-            <p>按 collection 和 key 存储值，列出 keys，并在节点之间复制变更。</p>
+            <p>按 collection 和 key 存储值，按前缀列出 key，并借助版本安全地更新它们。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>Collections 与 Keys</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 v1 HTTP API 创建 collection，并设置、获取、列出或删除 key。</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 v1 HTTP API 创建 collection，并写入、读取、列出或删除 key。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Root/Replica 模型</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Replica 使用 KVNode 实现的协议命令跟随 root 节点。</p>
+            <h3>按项目隔离的 collection</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">collection 属于你的项目：其他项目可以使用相同的名称，但永远看不到你的数据。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>带版本的写入</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">写入操作返回 sequence 和 version 信息，用于同步。</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">每次写入都会返回新版本和 <code>ETag</code>；使用 <code>If-Match</code> 和 <code>Idempotency-Key</code> 实现安全的并发更新和重试。</p>
           </div>
         </div>
     </section>
@@ -37,14 +37,15 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2>快速开始</h2>
-            <p>使用 API 在几秒内开始使用 KVNode。</p>
+            <p>使用项目 API 密钥写入一个 key 并读回。</p>
         </div>
-        <pre><code>curl -X POST https://kvnode.hola.cloud/v1/collections \
-  -H 'Api-Key: $API_KEY' -H 'Api-Secret: $API_SECRET' \
-  -d '{"collection":"users"}' \
-  && curl -X POST https://kvnode.hola.cloud/v1/collections/users/keys/123 \
-  -H 'Api-Key: $API_KEY' -H 'Api-Secret: $API_SECRET' \
-  -d '{"value":{"name":"Alice"}}'</code></pre>
+        <pre><code>curl -X POST https://kvnode.hola.cloud/v1/collections/users/keys/123 \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"value":{"name":"Alice"}}'
+
+curl https://kvnode.hola.cloud/v1/collections/users/keys/123 \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET"</code></pre>
     </section>
 
     <section class="section">
@@ -54,25 +55,25 @@
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">微服务编排</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">配置和功能开关</h3>
+            <p style="margin: 0; line-height: 1.6;">将应用配置保存为 JSON 文档，按 key 读取。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">数据管道自动化</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">会话和用户状态</h3>
+            <p style="margin: 0; line-height: 1.6;">保存按用户划分的小型文档，按 key 快速读取。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">事件驱动架构</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">乐观并发</h3>
+            <p style="margin: 0; line-height: 1.6;">仅当文档自你读取后未被修改时才更新它。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">后端 API 开发</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">按前缀列出</h3>
+            <p style="margin: 0; line-height: 1.6;">用 <code>user:42:</code> 这样的前缀组织 key，并分页列出。</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with KVNode.</p>
+            <h2>准备好开始了吗？</h2>
+            <p>阅读文档或打开控制台，开始使用 KVNode 构建。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
                 <a class="button button-secondary" href="/docs/kvnode/">文档中心</a>

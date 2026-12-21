@@ -10,7 +10,7 @@ import (
 
 type JSON = map[string]any
 
-func Build(staticsDir, version string) *box.B {
+func Build(staticsDir, version string, platform statics.Platform) *box.B {
 
 	b := box.NewBox()
 
@@ -23,7 +23,7 @@ func Build(staticsDir, version string) *box.B {
 	b.Handle("GET", "/version", Write(version))
 
 	// Static files (catch-all: must be registered last so specific routes match first)
-	b.Handle("GET", "/*", statics.ServeStatics(staticsDir)).
+	b.Handle("GET", "/*", statics.ServeStatics(staticsDir, platform)).
 		WithInterceptors(
 			IfModifiedSince(),
 		)
@@ -31,7 +31,7 @@ func Build(staticsDir, version string) *box.B {
 	return b
 }
 
-func BuildWithComments(staticsDir, version, commentsDir string) *box.B {
+func BuildWithComments(staticsDir, version, commentsDir string, platform statics.Platform) *box.B {
 	b := box.NewBox()
 
 	b.WithInterceptors(
@@ -44,7 +44,7 @@ func BuildWithComments(staticsDir, version, commentsDir string) *box.B {
 
 	// Draw redirect
 	b.Handle("GET", "/draw", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Location", "https://draw.hola.cloud/")
+		w.Header().Set("Location", platform.URL("draw"))
 		w.WriteHeader(http.StatusFound)
 	})
 
@@ -58,7 +58,7 @@ func BuildWithComments(staticsDir, version, commentsDir string) *box.B {
 	b.Handle("POST", "/api/comments", commentsAPI.Create)
 
 	// Static files (catch-all: must be registered last so specific routes match first)
-	b.Handle("GET", "/*", statics.ServeStatics(staticsDir)).
+	b.Handle("GET", "/*", statics.ServeStatics(staticsDir, platform)).
 		WithInterceptors(
 			IfModifiedSince(),
 		)

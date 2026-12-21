@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Despliega tu primera app (starter)</title>
+    <meta name="description" content="inceptiondb">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://hola.cloud/es/docs/cli/primera-app/">
+    <link rel="alternate" hreflang="en" href="https://hola.cloud/docs/cli/starter/">
+    <link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/cli/primera-app/">
+    <link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/cli/starter/">
+    <link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/cli/starter/">
+    <link rel="alternate" type="text/markdown" href="/es/docs/cli/primera-app/index.md">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/blue.css" rel="stylesheet">
+    <script src="/js/marked.min.js"></script>
+    <script>
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+            document.documentElement.classList.toggle('dark', e.matches);
+        });
+    </script>
+    <script defer src="https://umami.hola.cloud/script.js" data-website-id="cbcb870c-e9a8-460a-8b38-ab2fa77a4cc2"></script>
+</head>
+<body url="primera-app">
+
+<div class="top-frame">
+    <div class="top">
+        <a href="/" class="logo"></a>
+        <div class="main-menu">
+            <div class="dropdown">
+                <button class="link dropdown-toggle" type="button">
+                    Products
+                    <span class="dropdown-icon" aria-hidden="true">▾</span>
+                </button>
+                <div class="dropdown-menu" role="menu">
+                    <a class="dropdown-item" href="/inceptiondb/">
+                        <span class="item-title">InceptionDB</span>
+                        <span class="item-description">Managed NoSQL document database.</span>
+                    </a>
+                    <a class="dropdown-item" href="/lambda/">
+                        <span class="item-title">Lambda</span>
+                        <span class="item-description">Serverless function execution platform.</span>
+                    </a>
+                    <a class="dropdown-item" href="/files/">
+                        <span class="item-title">Files</span>
+                        <span class="item-description">Secure object storage service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/config/">
+                        <span class="item-title">Config</span>
+                        <span class="item-description">Centralized configuration management.</span>
+                    </a>
+                    <a class="dropdown-item" href="/logs/">
+                        <span class="item-title">InstantLogs</span>
+                        <span class="item-description">Real-time log ingestion and streaming.</span>
+                    </a>
+                    <a class="dropdown-item" href="/queues/">
+                        <span class="item-title">Tailon</span>
+                        <span class="item-description">Message queue and async workload system.</span>
+                    </a>
+                    <a class="dropdown-item" href="/scheduler/">
+                        <span class="item-title">Scheduler</span>
+                        <span class="item-description">Distributed task scheduling service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/kvnode/">
+                        <span class="item-title">KVNode</span>
+                        <span class="item-description">Replicated key-value store.</span>
+                    </a>
+                    <a class="dropdown-item" href="/console/">
+                        <span class="item-title">Console</span>
+                        <span class="item-description">Web-based management console.</span>
+                    </a>
+                    <a class="dropdown-item" href="/glue2/">
+                        <span class="item-title">Glue2</span>
+                        <span class="item-description">API Gateway and authentication layer.</span>
+                    </a>
+                    <a class="dropdown-item" href="/holamail/">
+                        <span class="item-title">Holamail</span>
+                        <span class="item-description">SMTP transactional email service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/run/">
+                        <span class="item-title">Run</span>
+                        <span class="item-description">Container execution with built-in Docker registry.</span>
+                    </a>
+                </div>
+            </div>
+            
+            <a class="link" href="/es/docs/">Documentación</a>
+            
+            <a class="link button-console" href="https://console.hola.cloud/">Console</a>
+        </div>
+        <div class="right">
+            <div class="languages"><a class="" href="/docs/cli/starter/">en</a><a class="selected" href="/es/docs/cli/primera-app/">es</a><a class="" href="/zh/docs/cli/starter/">zh</a></div>
+            <a id="login-button" class="button button-noborder" href="https://console.hola.cloud/">Log In</a>
+            <a class="button button-action" href="https://console.hola.cloud/">Start now</a>
+        </div>
+    </div>
+</div>
+<div class="docs-layout">
+<div class="tree">
+
+
+    <div class="item"><a href="/es/docs/plataforma/">Visión general de la plataforma</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a></div>
+<div class="item"><a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a></div>
+<div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
+<div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
+</div>
+<div class="item active"><a href="/es/docs/cli/">CLI hola</a></div>
+<div class="children">
+<div class="item active selected"><a href="/es/docs/cli/primera-app/">Despliega tu primera app (starter)</a></div>
+<div class="item"><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a></div>
+<div class="item"><a href="/es/docs/cli/comandos/">Comandos</a></div>
+<div class="item"><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a></div>
+<div class="item"><a href="/es/docs/cli/agentes-ia/">Agentes de IA y MCP</a></div>
+</div>
+<div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/inceptiondb/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/manejando-colecciones/">Colecciones</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/trabajando-con-datos/">Trabajando con datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/consultas/">Consultas</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/indices/">Índices</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/claves-api/">API keys</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/">Referencia del API</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/create-collection/">Crear una colección</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/create-database/">Crear una base de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/drop-database/">Borrar una base de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/get-database/">Obtener una base de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/list-collections/">Listar colecciones</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/list-databases/">Listar bases de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/update-database/">Renombrar una base de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/access-management/">API keys y owners</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/collection-management/">Gestión de colecciones</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/index-management/">Gestión de índices</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/insert-documents/">Insertar documentos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/find-documents/">Buscar documentos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/patch-documents/">Actualizar documentos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/remove-documents/">Borrar documentos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/get-document/">Obtener un documento por id</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/lambda/">Lambda</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/lambda/v2/primeros-pasos/">Primeros Pasos con Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/manejando-funciones/">Manejando Funciones Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/invocando-funciones/">Invocando Funciones Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/">Referencia de la API de Lambda</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/create-lambda/">Crear Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/delete-lambda/">Borrar Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/get-lambda/">Obtener Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/list-lambdas/">Listar Lambdas</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/modify-lambda/">Modificar Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/mux-router/">Vista Previa Mux</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/run-lambda-admin/">Ejecutar Lambda con Logs</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/run-lambda/">Ejecutar Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/ongoing/">Listar Invocaciones en Curso</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/me/">Obtener la Identidad Actual</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/openapi/">Especificación OpenAPI</a></div>
+</div>
+<div class="item"><a href="/es/docs/lambda/v2/runtime/">Runtime JavaScript</a></div>
+</div>
+<div class="item"><a href="/es/docs/files/">Files</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/files/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/files/v2/administrando-buckets/">Administrando buckets</a></div>
+<div class="item"><a href="/es/docs/files/v2/trabajando-con-archivos/">Trabajando con archivos</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/">Referencia de la API de Files</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/files/v2/api-reference/create-bucket/">Crear bucket</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/delete-bucket/">Borrar bucket</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/delete-file/">Borrar archivo</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/download-file/">Descargar archivo</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/file-metadata/">Cabeceras de un archivo</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/get-bucket/">Obtener bucket</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/list-buckets/">Listar buckets</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/list-files/">Listar archivos</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/upload-file/">Subir archivo</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/config/">Config</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/config/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/config/v2/administrando-configs/">Administrando configs</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/">Referencia de la API de Config</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/config/v2/api-reference/create-config/">Crear config</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/delete-config/">Borrar config</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/get-config/">Obtener config</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/get-user-config/">Obtener preferencias de usuario</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/list-configs/">Listar configs</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/patch-config/">Parchear config</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/update-user-config/">Actualizar preferencias de usuario</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/openapi/">Especificación OpenAPI</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/version/">Versión</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/logs/">InstantLogs</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/logs/v2/primeros-pasos/">Primeros Pasos</a></div>
+<div class="item"><a href="/es/docs/logs/v2/enviando-logs/">Enviando Logs</a></div>
+<div class="item"><a href="/es/docs/logs/v2/streaming-y-filtrado/">Streaming y Filtrado</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/">Referencia de la API de InstantLogs</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/logs/v2/api-reference/create-logger/">Crear Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/create-logger-apikey/">Crear API Key del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/delete-logger/">Borrar Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/delete-logger-apikey/">Borrar API Key del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/filter-logs/">Filtrar Logs</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/get-logger/">Obtener Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/ingest-logs/">Ingerir Logs</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/list-loggers/">Listar Loggers</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/logger-stats/">Estadísticas del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/stream-events/">Transmitir Eventos</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/add-owner/">Añadir Owner del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/delete-owner/">Quitar Owner del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/archive/">Archivo</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/queues/">Colas</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/queues/v2/primeros-pasos/">Primeros Pasos</a></div>
+<div class="item"><a href="/es/docs/queues/v2/administrando-colas/">Administrando Colas</a></div>
+<div class="item"><a href="/es/docs/queues/v2/produciendo-consumiendo/">Produciendo y Consumiendo</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/">Referencia de la API de Colas</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/queues/v2/api-reference/create-queue/">Crear Cola</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/delete-queue/">Borrar Cola</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/get-queue/">Obtener Cola</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/list-clients/">Listar Clientes</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/list-queues/">Listar Colas</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/read-messages/">Leer Mensajes</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/write-messages/">Escribir Mensajes</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/release/">Release</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/me/">Me</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/openapi/">OpenAPI</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/scheduler/">Scheduler</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/scheduler/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/administrando-schedulers/">Administrando schedulers</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/ciclo-de-vida-tareas/">Ciclo de vida de las tareas</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/">Referencia de la API de Scheduler</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/acknowledge-task/">Confirmar tarea</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/create-scheduler/">Crear scheduler</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/delete-scheduler/">Borrar scheduler</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/enqueue-task/">Encolar tarea</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/extend-lease/">Extender lease</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/get-scheduler/">Obtener scheduler</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/list-schedulers/">Listar schedulers</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/list-tasks/">Listar tareas</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/patch-scheduler/">Actualizar scheduler (PATCH)</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/reschedule-task/">Reprogramar tarea</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/reserve-task/">Reservar tarea</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/scheduler-health/">Salud del scheduler</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/task-stream/">Stream de tareas</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/update-scheduler/">Actualizar scheduler (PUT)</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/openapi/">Documento OpenAPI</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/kvnode/">KVNode</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/kvnode/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/colecciones-y-claves/">Colecciones y claves</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/">Referencia de la API de KVNode</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/create-collection/">Crear colección</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/delete-collection/">Borrar colección</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/delete-key/">Borrar clave</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/get-key/">Leer clave</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/health-check/">Comprobaciones de salud</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/list-collections/">Listar colecciones</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/list-keys/">Listar claves</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/set-key/">Escribir clave</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/console/">Consola</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/console/v2/primeros-pasos/">Primeros pasos con la Consola</a></div>
+<div class="item"><a href="/es/docs/console/v2/administrando-proyectos/">Administrando proyectos y servicios</a></div>
+<div class="item"><a href="/es/docs/console/v2/api-reference/">Referencia de API de la Consola</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/console/v2/api-reference/fake-api/">Fake API</a></div>
+<div class="item"><a href="/es/docs/console/v2/api-reference/get-version/">Obtener la versión</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/glue2/">Glue2</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/glue2/v2/arquitectura-y-enrutamiento/">Arquitectura y Enrutamiento</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/autenticacion/">Autenticación</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de claves API</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/">Referencia de API de Glue2</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/backend-status/">Estado del backend</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/get-version/">Obtener la versión</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/list-virtualhosts/">Listar hosts virtuales</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/openapi-spec/">Especificación OpenAPI</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/traffic-stats/">Estadísticas de tráfico</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/identity-keys/">Claves de identidad</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/holamail/">Holamail</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/holamail/v2/enviando-correos/">Enviando correos</a></div>
+<div class="item"><a href="/es/docs/holamail/v2/api-reference/">Referencia de API de Holamail</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/holamail/v2/api-reference/smtp-reference/">Referencia SMTP</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/run/">Run</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/run/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/">Referencia de API de Run</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/run/v2/api-reference/services/">Servicios</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/service-config/">Configuración del servicio</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/deploy/">Desplegar</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/rollback-image/">Rollback</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/stop-container/">Detener y reactivar</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/docker-registry/">Registry Docker</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/get-version/">Obtener la versión</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/openapi/">Especificación OpenAPI</a></div>
+</div>
+</div>
+
+
+</div>
+<div class="content">
+    <div class="breadcrumb"><a class="item" href="/es/docs/">Documentación</a><span class="arrow">→</span><a class="item" href="/es/docs/cli/">CLI hola</a><span class="arrow">→</span><a class="item selected" href="/es/docs/cli/primera-app/">Despliega tu primera app (starter)</a></div>
+    <div class="document">
+    <h1>Despliega tu primera app (starter)</h1>
+<p>Esta guía despliega <a href="https://github.com/holacloud/hola-starter">hola-starter</a>, una aplicación pequeña pero completa que usa todos los servicios que despliega la CLI <code>hola</code>, en un proyecto tuyo, paso a paso. Después despliega el mismo repositorio, sin cambios, en un segundo proyecto. Lleva unos 15 minutos.</p>
+<h2 id="Qu%C3%A9%20obtienes">Qué obtienes</h2>
+<p>Un repositorio con un <code>hola.yaml</code> y el código al que apunta:</p>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>En el repositorio</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web estática (Files + Glue)</td>
+<td><code>public/</code></td>
+<td>La página, servida en <code>/</code> del host del proyecto desde el bucket <code>site</code></td>
+</tr>
+<tr>
+<td>Lambdas</td>
+<td><code>api/*.js</code></td>
+<td>7 funciones JavaScript bajo <code>/api/</code></td>
+</tr>
+<tr>
+<td>Base de datos (InceptionDB)</td>
+<td><code>databases.main</code></td>
+<td>La colección <code>messages</code>, con un índice <code>map</code> y un índice <code>btree</code> por fecha</td>
+</tr>
+<tr>
+<td>Bucket (Files)</td>
+<td><code>buckets: [exports]</code></td>
+<td><code>POST /api/exports</code> copia allí los mensajes en un fichero JSON</td>
+</tr>
+<tr>
+<td>Contenedor (Run)</td>
+<td><code>svc/</code></td>
+<td>Un servicio HTTP en Go construido desde su <code>Dockerfile</code>, servido en <code>/svc/</code></td>
+</tr>
+<tr>
+<td>Configuración del proyecto (Glue)</td>
+<td><code>config:</code></td>
+<td><code>WELCOME</code>, <code>APP_NAME</code>: <code>hola.config()</code> en las lambdas, variables de entorno en el contenedor</td>
+</tr>
+<tr>
+<td>Secretos del proyecto (Glue)</td>
+<td><code>secrets: [ADMIN_TOKEN]</code></td>
+<td>Protege <code>DELETE /api/messages</code>; <code>hola.secret()</code> en las lambdas, una variable de entorno en el contenedor</td>
+</tr>
+<tr>
+<td>Logs del proyecto (InstantLogs)</td>
+<td><code>console.log(...)</code></td>
+<td>Se leen con <code>hola logs</code></td>
+</tr>
+<tr>
+<td>Login de tus usuarios (Glue)</td>
+<td><code>public/app.js</code></td>
+<td><code>/auth/login</code>, <code>/auth/me</code>, <code>/auth/logout</code>, y <code>auth()</code> en las lambdas</td>
+</tr>
+</tbody>
+</table>
+<p>El <code>hola.yaml</code> del starter no tiene ids de proyecto ni hosts:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span><span style="color:#268bd2">project</span>: hola-starter
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span><span style="color:#268bd2">environments</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  <span style="color:#268bd2">app</span>: {}                       <span style="color:#586e75"># the project of your API key (hola login)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span><span style="color:#268bd2">static</span>: { <span style="color:#268bd2">dir: public/, path: /, bucket</span>: site }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span><span style="color:#268bd2">lambdas</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>  - { <span style="color:#268bd2">name: info,            method: GET,    path: /api/info,     file</span>: api/info.js }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  - { <span style="color:#268bd2">name: messages-list,   method: GET,    path: /api/messages, file</span>: api/messages-list.js }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>  - { <span style="color:#268bd2">name: messages-create, method: POST,   path: /api/messages, file</span>: api/messages-create.js }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L12"><a style="outline: none; text-decoration:none; color:inherit" href="#L12">12</a></span><span>  <span style="color:#586e75"># ... 4 more</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L13"><a style="outline: none; text-decoration:none; color:inherit" href="#L13">13</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L14"><a style="outline: none; text-decoration:none; color:inherit" href="#L14">14</a></span><span><span style="color:#268bd2">databases</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L15"><a style="outline: none; text-decoration:none; color:inherit" href="#L15">15</a></span><span>  <span style="color:#268bd2">main</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L16"><a style="outline: none; text-decoration:none; color:inherit" href="#L16">16</a></span><span>    <span style="color:#268bd2">collections</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L17"><a style="outline: none; text-decoration:none; color:inherit" href="#L17">17</a></span><span>      <span style="color:#268bd2">messages</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L18"><a style="outline: none; text-decoration:none; color:inherit" href="#L18">18</a></span><span>        <span style="color:#268bd2">indexes</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L19"><a style="outline: none; text-decoration:none; color:inherit" href="#L19">19</a></span><span>          - { <span style="color:#268bd2">name: by-id,   field: id, type</span>: map }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L20"><a style="outline: none; text-decoration:none; color:inherit" href="#L20">20</a></span><span>          - { <span style="color:#268bd2">name: by-date, type: btree, fields</span>: [created_at] }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L21"><a style="outline: none; text-decoration:none; color:inherit" href="#L21">21</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L22"><a style="outline: none; text-decoration:none; color:inherit" href="#L22">22</a></span><span><span style="color:#268bd2">buckets</span>: [exports]
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L23"><a style="outline: none; text-decoration:none; color:inherit" href="#L23">23</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L24"><a style="outline: none; text-decoration:none; color:inherit" href="#L24">24</a></span><span><span style="color:#268bd2">config</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L25"><a style="outline: none; text-decoration:none; color:inherit" href="#L25">25</a></span><span>  <span style="color:#268bd2">APP_NAME</span>: hola starter
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L26"><a style="outline: none; text-decoration:none; color:inherit" href="#L26">26</a></span><span>  <span style="color:#268bd2">WELCOME</span>: Hello from hola.cloud!
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L27"><a style="outline: none; text-decoration:none; color:inherit" href="#L27">27</a></span><span>  <span style="color:#268bd2">MAX_MESSAGES</span>: <span style="color:#2aa198">&#34;50&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L28"><a style="outline: none; text-decoration:none; color:inherit" href="#L28">28</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L29"><a style="outline: none; text-decoration:none; color:inherit" href="#L29">29</a></span><span><span style="color:#268bd2">secrets</span>: [ADMIN_TOKEN]
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L30"><a style="outline: none; text-decoration:none; color:inherit" href="#L30">30</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L31"><a style="outline: none; text-decoration:none; color:inherit" href="#L31">31</a></span><span><span style="color:#268bd2">containers</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L32"><a style="outline: none; text-decoration:none; color:inherit" href="#L32">32</a></span><span>  - { <span style="color:#268bd2">name: svc, build: svc/, port: 8080, path: /svc, cpu: 0.25, memory</span>: 64Mi }
+</span></span></code></pre>
+<p>Un entorno sin <code>project_id</code> despliega en el proyecto de la API key que se use. Eso es lo que permite que una misma copia del repositorio despliegue en tantos proyectos como quieras.</p>
+<p>No incluido: <strong>schedules</strong>. <code>hola.yaml</code> acepta una sección <code>schedules:</code>, pero la plataforma todavía no tiene cron, así que <code>hola plan</code> lista los schedules como <code>skip</code> y no los despliega.</p>
+<h2 id="Requisitos">Requisitos</h2>
+<ul>
+<li>Una cuenta de HolaCloud: inicia sesión en la <a href="https://console.hola.cloud/">consola</a>.</li>
+<li><strong>Git</strong>.</li>
+<li><strong>Docker 25 o posterior</strong>, en marcha. <code>hola deploy</code> construye la imagen de <code>svc/</code> en tu máquina y la sube él mismo al registry del proyecto: sin <code>docker login</code> ni <code>docker push</code>.</li>
+<li><strong>Go 1.26 o posterior</strong> para instalar la CLI.</li>
+<li>Opcional, para los tests unitarios: <strong>Node.js 20</strong> o posterior.</li>
+</ul>
+<h2 id="1.%20Instala%20hola">1. Instala hola</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>go install github.com/holacloud/hola/cmd/hola@latest
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola version
+</span></span></code></pre>
+<p>Consulta <a href="/es/docs/cli/">CLI hola</a> para otras formas de instalarla.</p>
+<h2 id="2.%20Clona%20el%20starter">2. Clona el starter</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>git clone https://github.com/holacloud/hola-starter
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#b58900">cd</span> hola-starter
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>make check        <span style="color:#586e75"># hola validate + the unit tests of the lambdas and the container</span>
+</span></span></code></pre>
+<p><code>make check</code> funciona sin conexión. Sin Node.js o Go se salta esos tests.</p>
+<h2 id="3.%20Crea%20un%20proyecto%20y%20una%20API%20key">3. Crea un proyecto y una API key</h2>
+<ol>
+<li>En la <a href="https://console.hola.cloud/">consola</a>, pulsa <strong>Nuevo proyecto</strong> y dale un nombre, por ejemplo <code>starter</code>. Un proyecto nuevo recibe un host gratuito (como <code>bright-otter.holacloud.app</code>) y tiene activado el login de usuarios.</li>
+<li>Crea una <strong>API key del proyecto</strong>: abre la página <strong>Projects API</strong> del proyecto (<a href="https://projects.hola.cloud/">projects.hola.cloud</a>), después <strong>API Keys</strong> y <strong>Generate API Key</strong>. Copia la key y el secret: <strong>el secret solo se muestra una vez</strong>.</li>
+</ol>
+<p>La key actúa solo sobre ese proyecto. Consulta <a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a>.</p>
+<h2 id="4.%20Inicia%20sesi%C3%B3n">4. Inicia sesión</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login            <span style="color:#586e75"># asks for the API key and the secret (the secret without echo)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola whoami           <span style="color:#586e75"># project-... on hola.cloud (apikey, key from file)</span>
+</span></span></code></pre>
+<p><code>hola login</code> comprueba la key y la guarda en <code>~/.config/hola/credentials.json</code> (permisos 0600). Nunca la subas a git. En CI, usa en su lugar las variables <code>HOLA_API_KEY</code> y <code>HOLA_API_SECRET</code>.</p>
+<h2 id="5.%20Guarda%20el%20secreto">5. Guarda el secreto</h2>
+<p>La app necesita un secreto, <code>ADMIN_TOKEN</code>. <code>hola.yaml</code> solo tiene su nombre; el valor lo guardas tú:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>cp .env.example .env              <span style="color:#586e75"># .env is git-ignored</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#268bd2">$EDITOR</span> .env                      <span style="color:#586e75"># ADMIN_TOKEN=&lt;a long random value&gt;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>make secrets                      <span style="color:#586e75"># = hola secrets set ADMIN_TOKEN --from-env ADMIN_TOKEN</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola secrets list                 <span style="color:#586e75"># ADMIN_TOKEN  present</span>
+</span></span></code></pre>
+<p>O escríbelo, sin fichero <code>.env</code>: <code>hola secrets set ADMIN_TOKEN</code> lee el valor del terminal sin eco.</p>
+<p>Glue guarda los secretos de cada proyecto cifrados y <strong>de solo escritura</strong>: ninguna API los devuelve y nunca aparecen en el plan ni en ninguna salida. Mientras el secreto no tenga valor, <code>hola plan</code> lo muestra como <code>* secret ADMIN_TOKEN (no value)</code> y <code>hola deploy</code> se niega a ejecutarse (<code>missing_secrets</code>).</p>
+<h2 id="6.%20Plan%20y%20deploy">6. Plan y deploy</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola plan
+</span></span></code></pre>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span>Plan for app: project-... on hola.cloud
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>  + database   main
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span>  + collection main/messages
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  + index      main/messages/by-id  (map on id)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  + index      main/messages/by-date  (btree on created_at)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>  + bucket     site
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  + file       app.js  (4056 bytes)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>  + file       index.html  (2376 bytes)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>  + file       style.css  (1376 bytes)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  + bucket     exports
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>  + config     APP_NAME
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L12"><a style="outline: none; text-decoration:none; color:inherit" href="#L12">12</a></span><span>  + config     MAX_MESSAGES
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L13"><a style="outline: none; text-decoration:none; color:inherit" href="#L13">13</a></span><span>  + config     WELCOME
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L14"><a style="outline: none; text-decoration:none; color:inherit" href="#L14">14</a></span><span>  + lambda     info  (GET /api/info)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L15"><a style="outline: none; text-decoration:none; color:inherit" href="#L15">15</a></span><span>  ...
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L16"><a style="outline: none; text-decoration:none; color:inherit" href="#L16">16</a></span><span>  + container  svc  (build svc/, at /svc (build-...))
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L17"><a style="outline: none; text-decoration:none; color:inherit" href="#L17">17</a></span><span>  ~ routers    routers  (... static / ...; lambda /api/exports,/api/info,/api/messages ...; container /svc ...)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L18"><a style="outline: none; text-decoration:none; color:inherit" href="#L18">18</a></span><span>20 to create, 1 to update, 0 to delete, 1 unchanged, 0 orphans
+</span></span></code></pre>
+<p><strong>Comprueba la primera línea</strong>: es el proyecto en el que vas a desplegar. Después:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola deploy           <span style="color:#586e75"># asks for confirmation; --yes skips it</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola plan             <span style="color:#586e75"># must say: 0 to create, 0 to update, 0 to delete</span>
+</span></span></code></pre>
+<p><code>hola deploy</code> lo crea todo en orden (bases de datos, buckets y ficheros, configuración, lambdas, el contenedor y, por último, los routers de los hosts del proyecto) y espera a que el contenedor esté en marcha. Un segundo <code>hola deploy</code> no cambia nada.</p>
+<h2 id="7.%20Abre%20la%20app%20y%20comprueba%20cada%20servicio">7. Abre la app y comprueba cada servicio</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola open             <span style="color:#586e75"># https://&lt;your host&gt;/</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>scripts/smoke.sh      <span style="color:#586e75"># checks every service with curl: PASS=13 FAIL=0</span>
+</span></span></code></pre>
+<p>La página tiene una tabla con una comprobación en vivo por servicio, un tablón de mensajes, las exportaciones y la respuesta del contenedor. Para comprobarlos a mano:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">URL</span><span style="color:#719e07">=</span><span style="color:#719e07">$(</span>hola open<span style="color:#719e07">)</span>; <span style="color:#268bd2">URL</span><span style="color:#719e07">=</span><span style="color:#2aa198">${</span><span style="color:#268bd2">URL</span>%/<span style="color:#2aa198">}</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl <span style="color:#268bd2">$URL</span>/api/info                 <span style="color:#586e75"># lambda: config, &#34;admin_token_set&#34;: true, your user</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>curl -X POST -H <span style="color:#2aa198">&#39;Content-Type: application/json&#39;</span> -d <span style="color:#2aa198">&#39;{&#34;text&#34;:&#34;hi&#34;}&#39;</span> <span style="color:#268bd2">$URL</span>/api/messages   <span style="color:#586e75"># database insert</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>curl <span style="color:#268bd2">$URL</span>/api/messages             <span style="color:#586e75"># database query with the btree index, newest first</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>curl -X POST <span style="color:#268bd2">$URL</span>/api/exports      <span style="color:#586e75"># writes a JSON file to the bucket exports</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>curl <span style="color:#268bd2">$URL</span>/api/exports              <span style="color:#586e75"># lists the bucket</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>curl <span style="color:#268bd2">$URL</span>/svc/                     <span style="color:#586e75"># the container: config, secret set, project id</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>curl <span style="color:#268bd2">$URL</span>/auth/me                  <span style="color:#586e75"># Glue&#39;s login of your users</span>
+</span></span></code></pre>
+<p>Qué hace cada parte:</p>
+<ul>
+<li><strong>Las lambdas</strong> llaman a los servicios del propio proyecto con <code>hola.fetch(&#34;inceptiondb&#34;, ...)</code> y <code>hola.fetch(&#34;files&#34;, ...)</code>: la plataforma les da una credencial del proyecto, así que no hay API keys en el código. <code>${db.main}</code> y <code>${bucket.exports}</code> se sustituyen por los ids al desplegar. Consulta <a href="/es/docs/lambda/v1/runtime/">Runtime JavaScript</a>.</li>
+<li><strong>El contenedor</strong> recibe la configuración y los secretos del proyecto como variables de entorno, además de <code>PORT</code>, <code>HOLA_PROJECT_ID</code> y las demás variables de Run. Glue le enruta <code>/svc/...</code>.</li>
+<li><strong>Login de tus usuarios</strong>: pulsa <strong>Log in</strong> en la página (<code>/auth/login?return_to=/</code>). Glue mantiene la sesión en el host de tu proyecto; <code>/auth/me</code> devuelve el usuario y las lambdas lo ven con <code>auth()</code>, así que los mensajes nuevos se firman con el nick del usuario. <code>/auth/logout</code> cierra la sesión.</li>
+</ul>
+<h2 id="8.%20Cambia%20la%20configuraci%C3%B3n%20y%20el%20secreto">8. Cambia la configuración y el secreto</h2>
+<p>La configuración no es secreta: vive en <code>hola.yaml</code>. Cambia <code>WELCOME</code> y mira el plan:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola plan
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#586e75">#   ~ config     WELCOME  (value changed)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span><span style="color:#586e75">#   ~ container  svc  (env ~WELCOME)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola deploy
+</span></span></code></pre>
+<p>Las lambdas ven el valor nuevo en 30 segundos (<code>hola.config()</code> lo guarda en caché), sin redesplegar las lambdas; el contenedor se redespliega con el entorno nuevo.</p>
+<p>Para rotar el secreto, guárdalo otra vez: <code>hola secrets set ADMIN_TOKEN</code>. Las lambdas leen el valor nuevo en 30 segundos; el contenedor lo recibe en su siguiente <code>hola deploy</code>.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl -X DELETE -H <span style="color:#2aa198">&#34;Authorization: Bearer </span><span style="color:#268bd2">$ADMIN_TOKEN</span><span style="color:#2aa198">&#34;</span> <span style="color:#268bd2">$URL</span>/api/messages    <span style="color:#586e75"># {&#34;deleted&#34;: n}</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl -X DELETE -H <span style="color:#2aa198">&#34;Authorization: Bearer wrong&#34;</span> <span style="color:#268bd2">$URL</span>/api/messages           <span style="color:#586e75"># 401</span>
+</span></span></code></pre>
+<p>Nunca escribas secretos en <code>config:</code>, en el código ni en una línea de log. Los valores que una lambda lee con <code>hola.secret()</code> aparecen como <code>[secret]</code> en sus logs.</p>
+<h2 id="9.%20Lee%20los%20logs">9. Lee los logs</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola logs                      <span style="color:#586e75"># the last 100 events of the project</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola logs -f                   <span style="color:#586e75"># follow</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola logs --source lambda      <span style="color:#586e75"># console.log / console.error of the lambdas</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola logs --source run         <span style="color:#586e75"># output of the container</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>hola logs --source glue        <span style="color:#586e75"># access log of the project&#39;s hosts</span>
+</span></span></code></pre>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>2026-12-20T13:18:07.862Z info  lambda [ca82f911] message cd24b5a8-... created by anonymous
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>2026-12-20T13:18:21.228Z warn  lambda [20de07d3] clear refused: wrong admin token
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>2026-12-20T13:18:57.871Z info  run    [ed2ff008] svc: GET / request req-9a1cf9ba... (1 served)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>2026-12-20T13:18:15.241Z info  glue   POST bright-otter.holacloud.app /api/messages 201 127B 1.72ms
+</span></span></code></pre>
+<p>Consulta <a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a>.</p>
+<h2 id="10.%20Despliega%20el%20mismo%20repositorio%20en%20un%20segundo%20proyecto">10. Despliega el mismo repositorio en un segundo proyecto</h2>
+<p>Crea otro proyecto y su API key (paso 3). Después, en la misma copia del repositorio y sin cambiar ningún fichero:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login                     <span style="color:#586e75"># the key of the second project: it becomes the default</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola secrets <span style="color:#b58900">set</span> ADMIN_TOKEN   <span style="color:#586e75"># secrets are per project</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola deploy
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola open                      <span style="color:#586e75"># another host, with its own database, buckets and container</span>
+</span></span></code></pre>
+<p><code>hola login</code> conserva las keys de todos los proyectos en los que inicias sesión. <code>HOLA_PROJECT_ID</code> elige uno sin volver a iniciar sesión:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">HOLA_PROJECT_ID</span><span style="color:#719e07">=</span>project-&lt;first&gt; hola plan
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#268bd2">HOLA_PROJECT_ID</span><span style="color:#719e07">=</span>project-&lt;second&gt; hola logs -f
+</span></span></code></pre>
+<p>Con <code>HOLA_PROJECT_ID</code> (o un <code>project_id</code> en <code>hola.yaml</code>), una key de otro proyecto falla con <code>project_mismatch</code> en lugar de desplegar allí.</p>
+<p>Para dar nombres fijos a los proyectos, añade entornos con sus ids en tu copia del repositorio y elige uno con <code>--env</code>:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">environments</span>:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  <span style="color:#268bd2">app</span>: {}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  <span style="color:#268bd2">prod</span>:    { <span style="color:#268bd2">project_id</span>: project-... }
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  <span style="color:#268bd2">staging</span>: { <span style="color:#268bd2">project_id: project-..., domain</span>: fulldump.net }   <span style="color:#586e75"># another installation of the platform</span>
+</span></span></code></pre>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola deploy --env prod
+</span></span></code></pre>
+<p>En CI, pasa la key en variables: <code>HOLA_API_KEY=... HOLA_API_SECRET=... hola deploy --yes</code>.</p>
+<h2 id="11.%20Desarrolla%20en%20local%20con%20hola%20dev">11. Desarrolla en local con hola dev</h2>
+<p><a href="/es/docs/cli/nube-local/">hola dev</a> ejecuta HolaCloud en tu máquina (Glue, InceptionDB, InstantLogs, Lambda y Files), despliega en ella el starter y vuelve a desplegar cada vez que guardas un fichero:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">HOLA_SRC</span><span style="color:#719e07">=</span>&lt;checkout of the platform&gt; hola dev install    <span style="color:#586e75"># once: builds the platform binaries</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola dev                                                <span style="color:#586e75"># http://hola-starter.localhost:18000/</span>
+</span></span></code></pre>
+<p>En otro terminal:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola secrets <span style="color:#b58900">set</span> ADMIN_TOKEN --env dev
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola deploy --env dev          <span style="color:#586e75"># deploys again now that the secret has a value</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola logs --env dev -f
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span><span style="color:#268bd2">NO_CONTAINER</span><span style="color:#719e07">=</span><span style="color:#2aa198">1</span> scripts/smoke.sh http://hola-starter.localhost:18000/
+</span></span></code></pre>
+<ul>
+<li><code>hola dev</code> todavía no ejecuta contenedores: el plan lista <code>svc</code> como <code>skip</code> y <code>/svc/</code> responde 404 en local. Todo lo demás funciona.</li>
+<li><strong>Log in</strong> usa el login de desarrollo (<code>/auth/fake-login</code>).</li>
+<li>Edita <code>api/info.js</code> y guarda: <code>hola dev</code> redespliega solo esa lambda en unos milisegundos.</li>
+<li>Los datos locales viven en <code>.hola/dev/</code> (ignorado por git); <code>make clean</code> los reinicia.</li>
+</ul>
+<h2 id="Soluci%C3%B3n%20de%20problemas">Solución de problemas</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>missing_credentials</code></td>
+<td><code>hola login</code>, o define <code>HOLA_API_KEY</code> y <code>HOLA_API_SECRET</code></td>
+</tr>
+<tr>
+<td><code>project_mismatch</code></td>
+<td>La key es de otro proyecto distinto de <code>HOLA_PROJECT_ID</code> o <code>project_id</code>: compruébalo con <code>hola whoami</code></td>
+</tr>
+<tr>
+<td><code>missing_secrets</code></td>
+<td><code>hola secrets set ADMIN_TOKEN</code> y vuelve a desplegar</td>
+</tr>
+<tr>
+<td><code>docker_not_found</code>, <code>docker_failed</code></td>
+<td>Arranca Docker (25 o posterior); el error incluye la salida de docker</td>
+</tr>
+<tr>
+<td><code>deploy_failed</code></td>
+<td>El contenedor terminó o no respondió: <code>hola logs --source run</code>, corrige <code>svc/</code> y vuelve a desplegar</td>
+</tr>
+<tr>
+<td>Una fila de la página dice <code>failed</code></td>
+<td><code>hola logs --source lambda</code>, y <code>hola plan</code> no debe mostrar cambios</td>
+</tr>
+<tr>
+<td><code>/api/...</code> responde un <code>200</code> vacío</td>
+<td>Esa lambda no existe (aún no desplegada, o borrada): <code>hola plan</code></td>
+</tr>
+<tr>
+<td><code>secrets_disabled</code>, <code>secrets_unavailable</code></td>
+<td>La instalación de la plataforma no tiene clave para los secretos: avisa a quien la opera</td>
+</tr>
+<tr>
+<td><code>hola plan</code> muestra cambios que no has hecho</td>
+<td>Alguien cambió el proyecto a mano (consola o API): <code>hola deploy</code> lo deja como dice <code>hola.yaml</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="Limpieza">Limpieza</h2>
+<ol>
+<li>
+<p>Borra lo que creó el starter: las lambdas, la base de datos (y sus datos), la configuración, los secretos y el bucket vacío, y para el contenedor. <code>scripts/teardown.yaml</code> es un proyecto vacío; con <code>--prune</code>, <code>hola</code> borra todo lo que no está en él:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola plan   -m scripts/teardown.yaml --prune      <span style="color:#586e75"># read it!</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola deploy -m scripts/teardown.yaml --prune
+</span></span></code></pre>
+<p><strong><code>--prune</code> borra todo lo del proyecto que no está en el manifiesto</strong>, también lo que no creó el starter: úsalo solo en un proyecto hecho para el starter. El bucket <code>site</code> se conserva porque tiene ficheros (hola solo borra buckets vacíos), y la imagen del contenedor se queda en el registry.</p>
+</li>
+<li>
+<p>Borra el proyecto en la consola. Su host deja de responder al momento.</p>
+</li>
+<li>
+<p>Olvida su key: <code>hola logout --project-id project-...</code>.</p>
+</li>
+</ol>
+<h2 id="Siguientes%20pasos">Siguientes pasos</h2>
+<ul>
+<li><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a>: todas las secciones, para adaptar el starter a tu app.</li>
+<li><a href="/es/docs/lambda/v1/runtime/">Runtime JavaScript</a>: todo lo que puede hacer una lambda.</li>
+<li><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a>: dominios propios y routers.</li>
+<li><a href="/es/docs/cli/agentes-ia/">Agentes de IA y MCP</a>: el starter tiene un <code>AGENTS.md</code> para agentes de programación.</li>
+</ul>
+
+
+    <div id="comments-section">
+    <h2>Comentarios</h2>
+    <div id="comments-list"></div>
+    <form id="comment-form" class="comment-form">
+        <div id="reply-info" class="reply-info" style="display:none">
+            <span id="reply-label">Respondiendo a</span>
+            <span id="reply-author" class="reply-author"></span>
+            <button type="button" id="cancel-reply" class="cancel-reply">Cancelar</button>
+        </div>
+        <h3 id="form-title">Deja un comentario</h3>
+        <div class="comment-form-row">
+            <input type="text" name="author" id="comment-author" placeholder="Tu nombre" required>
+            <input type="email" name="email" id="comment-email" placeholder="Tu email (opcional)">
+        </div>
+        <textarea name="content" id="comment-content" placeholder="Escribe un comentario (soporta Markdown)..." required></textarea>
+        <button type="submit" id="comment-submit">Enviar</button>
+        <p id="comment-status" class="comment-status"></p>
+    </form>
+</div>
+</div>
+<div class="index"><div class="index-h2">
+<a href="#Qu%C3%A9%20obtienes">Qué obtienes</a>
+</div>
+<div class="index-h2">
+<a href="#Requisitos">Requisitos</a>
+</div>
+<div class="index-h2">
+<a href="#1.%20Instala%20hola">1. Instala hola</a>
+</div>
+<div class="index-h2">
+<a href="#2.%20Clona%20el%20starter">2. Clona el starter</a>
+</div>
+<div class="index-h2">
+<a href="#3.%20Crea%20un%20proyecto%20y%20una%20API%20key">3. Crea un proyecto y una API key</a>
+</div>
+<div class="index-h2">
+<a href="#4.%20Inicia%20sesi%C3%B3n">4. Inicia sesión</a>
+</div>
+<div class="index-h2">
+<a href="#5.%20Guarda%20el%20secreto">5. Guarda el secreto</a>
+</div>
+<div class="index-h2">
+<a href="#6.%20Plan%20y%20deploy">6. Plan y deploy</a>
+</div>
+<div class="index-h2">
+<a href="#7.%20Abre%20la%20app%20y%20comprueba%20cada%20servicio">7. Abre la app y comprueba cada servicio</a>
+</div>
+<div class="index-h2">
+<a href="#8.%20Cambia%20la%20configuraci%C3%B3n%20y%20el%20secreto">8. Cambia la configuración y el secreto</a>
+</div>
+<div class="index-h2">
+<a href="#9.%20Lee%20los%20logs">9. Lee los logs</a>
+</div>
+<div class="index-h2">
+<a href="#10.%20Despliega%20el%20mismo%20repositorio%20en%20un%20segundo%20proyecto">10. Despliega el mismo repositorio en un segundo proyecto</a>
+</div>
+<div class="index-h2">
+<a href="#11.%20Desarrolla%20en%20local%20con%20hola%20dev">11. Desarrolla en local con hola dev</a>
+</div>
+<div class="index-h2">
+<a href="#Soluci%C3%B3n%20de%20problemas">Solución de problemas</a>
+</div>
+<div class="index-h2">
+<a href="#Limpieza">Limpieza</a>
+</div>
+<div class="index-h2">
+<a href="#Siguientes%20pasos">Siguientes pasos</a>
+</div>
+</div>
+</div>
+</div>
+<style>
+#comments-section {
+    margin: 3rem 0 0;
+}
+#comments-section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.comment {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-header {
+    margin-bottom: 0.25rem;
+}
+.comment-author {
+    font-weight: 600;
+    color: var(--text);
+}
+.comment-date {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+}
+.comment-content {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+.comment-content p {
+    margin: 0 0 0.5rem;
+}
+.comment-content p:last-child {
+    margin-bottom: 0;
+}
+.comment-content pre {
+    background: var(--bg-code);
+    color: #e2e8f0;
+    padding: 0.75rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    margin: 0.5rem 0;
+}
+.comment-content code {
+    background: var(--code-inline-bg);
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+.comment-content pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+.comment-reply {
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.comment-reply:hover {
+    background: var(--accent);
+    color: #fff;
+}
+.comment-form {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-alt);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-form h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.comment-form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+.comment-form-row input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-content {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-submit {
+    padding: 0.5rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+#comment-submit:hover {
+    filter: brightness(0.85);
+}
+#comment-submit:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+}
+.comment-status {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+.comment-status.error {
+    color: #dc2626;
+}
+.reply-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+.reply-author {
+    font-weight: 600;
+    color: var(--accent);
+}
+.cancel-reply {
+    margin-left: auto;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.cancel-reply:hover {
+    background: var(--border);
+}
+</style>
+<script>
+(function() {
+    function getPageID() {
+        var el = document.querySelector('[data-page-id]');
+        if (el) return el.getAttribute('data-page-id');
+        var url = window.location.pathname || '/';
+        var lang = document.documentElement.lang || 'en';
+        return url.replace(/\/$/, '') + '|' + lang;
+    }
+    var pageID = getPageID();
+    var list = document.getElementById('comments-list');
+    var form = document.getElementById('comment-form');
+    var authorInput = document.getElementById('comment-author');
+    var emailInput = document.getElementById('comment-email');
+    var contentInput = document.getElementById('comment-content');
+    var submitBtn = document.getElementById('comment-submit');
+    var statusEl = document.getElementById('comment-status');
+    var cancelReplyBtn = document.getElementById('cancel-reply');
+    var replyInfo = document.getElementById('reply-info');
+    var replyAuthor = document.getElementById('reply-author');
+    var formTitle = document.getElementById('form-title');
+    var currentParentID = '';
+
+    marked.setOptions({
+        gfm: true,
+        breaks: true,
+        pedantic: false
+    });
+    var renderer = new marked.Renderer();
+    renderer.link = function(t) {
+        var href = t.href;
+        if (href && href.toLowerCase().startsWith('javascript:')) href = '#';
+        return '<a href="' + href + '" rel="nofollow">' + t.text + '</a>';
+    };
+    marked.setOptions({ renderer: renderer });
+
+    function renderMarkdown(text) {
+        return marked.parse(text);
+    }
+
+    function buildTree(comments) {
+        var map = {};
+        var roots = [];
+        comments.forEach(function(c) { map[c.id] = c; c.children = []; });
+        comments.forEach(function(c) {
+            if (c.parent_id && map[c.parent_id]) {
+                map[c.parent_id].children.push(c);
+            } else {
+                roots.push(c);
+            }
+        });
+        return roots;
+    }
+
+    function renderComment(c, depth) {
+        var margin = Math.min(depth * 24, 96);
+        var date = new Date(c.created_at).toLocaleDateString();
+        var content = renderMarkdown(c.content);
+        var html = '<div class="comment" style="margin-left:' + margin + 'px">';
+        html += '<div class="comment-header">';
+        html += '<span class="comment-author">' + escapeHTML(c.author) + '</span>';
+        html += '<span class="comment-date">' + date + '</span>';
+        html += '</div>';
+        html += '<div class="comment-content">' + content + '</div>';
+        html += '<button class="comment-reply" data-id="' + escapeHTML(c.id) + '" data-author="' + escapeHTML(c.author) + '">' + getText('reply') + '</button>';
+        html += '</div>';
+        if (c.children) {
+            c.children.forEach(function(child) { html += renderComment(child, depth + 1); });
+        }
+        return html;
+    }
+
+    function loadComments() {
+        fetch('/api/comments?page_id=' + encodeURIComponent(pageID))
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (!data.comments || data.comments.length === 0) {
+                    list.innerHTML = '<p class="comments-empty">' + getText('noComments') + '</p>';
+                    return;
+                }
+                var roots = buildTree(data.comments);
+                var html = '';
+                roots.forEach(function(c) { html += renderComment(c, 0); });
+                list.innerHTML = html;
+                attachReplyHandlers();
+            })
+            .catch(function() {
+                list.innerHTML = '<p class="comment-status error">' + getText('loadError') + '</p>';
+            });
+    }
+
+    function attachReplyHandlers() {
+        document.querySelectorAll('.comment-reply').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                currentParentID = btn.getAttribute('data-id');
+                var author = btn.getAttribute('data-author');
+                replyAuthor.textContent = author;
+                replyInfo.style.display = 'flex';
+                formTitle.textContent = getText('replyTitle');
+                contentInput.focus();
+                contentInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    }
+
+    function getText(key) {
+        var lang = document.documentElement.lang;
+        var texts = {
+            es: { noComments: 'No hay comentarios aún. Sé el primero en comentar.', loadError: 'Error al cargar comentarios.', sending: 'Enviando...', success: 'Comentario enviado con éxito.', error: 'Error al enviar el comentario.', submit: 'Enviar', reply: 'Responder', replyTitle: 'Responder', cancel: 'Cancelar' },
+            zh: { noComments: '还没有评论。成为第一个评论者。', loadError: '加载评论时出错。', sending: '发送中...', success: '评论发送成功。', error: '发送评论时出错。', submit: '提交', reply: '回复', replyTitle: '回复', cancel: '取消' },
+            en: { noComments: 'No comments yet. Be the first to comment.', loadError: 'Error loading comments.', sending: 'Sending...', success: 'Comment submitted successfully.', error: 'Error submitting comment.', submit: 'Submit', reply: 'Reply', replyTitle: 'Reply', cancel: 'Cancel' }
+        };
+        return (texts[lang] || texts['en'])[key];
+    }
+
+    function escapeHTML(str) {
+        var d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+    }
+
+    cancelReplyBtn.addEventListener('click', function() {
+        currentParentID = '';
+        replyInfo.style.display = 'none';
+        formTitle.textContent = getText('submit');
+    });
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = getText('sending');
+        statusEl.textContent = '';
+        statusEl.className = 'comment-status';
+        var body = {
+            page_id: pageID,
+            author: authorInput.value.trim(),
+            email: emailInput.value.trim(),
+            content: contentInput.value.trim()
+        };
+        if (currentParentID) {
+            body.parent_id = currentParentID;
+        }
+        fetch('/api/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        })
+        .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
+        .then(function() {
+            statusEl.textContent = getText('success');
+            statusEl.className = 'comment-status success';
+            authorInput.value = '';
+            emailInput.value = '';
+            contentInput.value = '';
+            currentParentID = '';
+            replyInfo.style.display = 'none';
+            formTitle.textContent = getText('submit');
+            loadComments();
+        })
+        .catch(function() {
+            statusEl.textContent = getText('error');
+            statusEl.className = 'comment-status error';
+        })
+        .finally(function() {
+            submitBtn.disabled = false;
+            submitBtn.textContent = getText('submit');
+        });
+    });
+    loadComments();
+})();
+</script>
+<div class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">hola.cloud</div>
+            
+            <p>Software cloud empresarial para equipos regulados y de alto crecimiento.</p>
+            
+        </div>
+        <div class="footer-columns">
+            <div class="footer-column">
+                
+                <h4>Soluciones</h4>
+                <ul>
+                    <li><a href="#start-now">Visión de la plataforma</a></li>
+                    <li><a href="#solutions">Soluciones por industria</a></li>
+                    <li><a href="#partnership">Modelo de acompañamiento</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>Recursos</h4>
+                <ul>
+                    <li><a href="/docs/">Documentación</a></li>
+                    <li><a href="https://console.hola.cloud/">Consola de clientes</a></li>
+                    <li><a href="mailto:contact@hola.cloud">Centro de soporte</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="mailto:contact@hola.cloud">contact@hola.cloud</a></li>
+                    <li><a href="tel:+34910000000">+34 910 000 000</a></li>
+                    <li><a href="https://www.linkedin.com/company/hola-cloud" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+    <div class="footer-meta">
+        <span>© 2025 hola.cloud</span>
+        <span class="footer-meta-divider" aria-hidden="true">•</span>
+        
+        <span>Todos los derechos reservados.</span>
+        
+    </div>
+</div>
+<script>
+
+    
+    function isElementInViewport (el) {
+
+        
+        
+        
+        
+
+        var rect     = el.getBoundingClientRect(),
+            vWidth   = window.innerWidth || doc.documentElement.clientWidth,
+            vHeight  = window.innerHeight || doc.documentElement.clientHeight,
+            efp      = function (x, y) { return document.elementFromPoint(x, y) };
+
+        
+        if (rect.right < 0 || rect.bottom < 0
+            || rect.left > vWidth || rect.top > vHeight)
+            return false;
+
+        
+        return (
+            el.contains(efp(rect.left,  rect.top))
+            ||  el.contains(efp(rect.right, rect.top))
+            ||  el.contains(efp(rect.right, rect.bottom))
+            ||  el.contains(efp(rect.left,  rect.bottom))
+        );
+    }
+
+    function highlightIndex() {
+        let v = false;
+        document.querySelectorAll('.index a').forEach(a => {
+            const el = document.getElementById(a.getAttribute('href').slice(1));
+
+            if (!v && isElementInViewport(el)) {
+                a.classList.add('active');
+                v = true;
+            } else {
+                a.classList.remove('active');
+            }
+        });
+    }
+
+    document.addEventListener('scroll', highlightIndex, true);
+    document.addEventListener('load', highlightIndex, true);
+
+    (function () {
+        const storageKey = 'hola-docs-http-language';
+        const fallback = 'curl';
+
+        function setHttpLanguage(lang) {
+            document.querySelectorAll('[data-http-request]').forEach(request => {
+                request.querySelectorAll('[data-http-lang]').forEach(tab => {
+                    const active = tab.dataset.httpLang === lang;
+                    tab.classList.toggle('active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                request.querySelectorAll('[data-http-panel]').forEach(panel => {
+                    panel.classList.toggle('active', panel.dataset.httpPanel === lang);
+                });
+            });
+        }
+
+        let selected = localStorage.getItem(storageKey) || fallback;
+        setHttpLanguage(selected);
+
+        document.addEventListener('click', event => {
+            const tab = event.target.closest('[data-http-lang]');
+            if (!tab) return;
+
+            selected = tab.dataset.httpLang;
+            localStorage.setItem(storageKey, selected);
+            setHttpLanguage(selected);
+        });
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('[data-http-copy]');
+            if (!button) return;
+
+            const request = button.closest('[data-http-request]');
+            const code = request && request.querySelector('.http-request-panel.active code');
+            if (!code) return;
+
+            navigator.clipboard.writeText(code.textContent).then(() => {
+                button.classList.add('copied');
+                const label = button.querySelector('span');
+                if (label) label.textContent = 'Copied';
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    if (label) label.textContent = 'Copy';
+                }, 1200);
+            });
+        });
+    })();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <title>Sistema de colas de mensajes y trabajos asíncronos</title>
+    <title>Colas de mensajes HTTP sencillas</title>
     <meta name="description" content="inceptiondb">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="canonical" href="https://hola.cloud/es/queues/">
@@ -110,12 +110,12 @@
     radial-gradient(circle at top left, rgba(6, 182, 212, 0.30), transparent 55%),
     #0f172a;">
     <div class="hero-inner">
-        <div class="hero-eyebrow">📨 Tailon</div>
-        <h1>Sistema de colas de mensajes y trabajos asíncronos</h1>
-        <p>Tailon es una API ligera de colas JSON con creación de colas, escrituras, lecturas y estadísticas simples.</p>
+        <div class="hero-eyebrow">📨 Colas</div>
+        <h1>Colas de mensajes HTTP sencillas</h1>
+        <p>Las colas (Tailon) son un servicio ligero en memoria para mensajes JSON: crea una cola, escribe mensajes y léelos por HTTP.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Comenzar</a>
-            <a class="button button-secondary" href="/docs/queues/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
+            <a class="button button-secondary" href="/es/docs/queues/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
         </div>
     </div>
 </section>
@@ -123,65 +123,71 @@
 <div class="landing">
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Tailon</div>
+            <div class="section-kicker">Colas</div>
             <h2 id="Funcionalidades">Funcionalidades</h2>
-            <p>Usa Tailon cuando necesites una cola HTTP sencilla para mensajes JSON.</p>
+            <p>Úsalas cuando necesites una cola HTTP sencilla entre tus servicios.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Colas%20con%20nombre">Colas con nombre</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Crea colas por nombre y consulta longitud, lecturas y escrituras actuales.</p>
+            <h3 id="Colas%20por%20proyecto">Colas por proyecto</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Cada proyecto tiene su propio espacio de nombres de colas, con su longitud, lecturas y escrituras.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="Escrituras%20JSON">Escrituras JSON</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Escribe payloads JSON directamente en una cola con el endpoint <code>:write</code>.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Escribe uno o muchos mensajes JSON en una sola petición al endpoint <code>:write</code>.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="Lecturas%20bloqueantes">Lecturas bloqueantes</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Lee mensajes desde el endpoint <code>:read</code> como JSON delimitado por saltos de línea.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">El endpoint <code>:read</code> espera mensajes y los envía como JSON delimitado por saltos de línea; cada mensaje va a un solo lector.</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">Inicio rápido</div>
             <h2 id="Inicio%20r%C3%A1pido">Inicio rápido</h2>
-            <p>Empieza con Tailon en segundos usando la API.</p>
+            <p>Crea una cola, escribe un mensaje y léelo con la API key de tu proyecto.</p>
         </div>
-        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl -X POST https://queues.hola.cloud/v1/queues \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  -d &#39;{&#34;name&#34;:&#34;orders&#34;}&#39; \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  &amp;&amp; curl -X POST https://queues.hola.cloud/v1/queues/orders:write \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  -d &#39;{&#34;message&#34;:&#34;order-12345&#34;}&#39;</span></span></code></pre>
+        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span>curl -X POST &#34;https://queues.hola.cloud/v1/queues&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span>  -d &#39;{&#34;name&#34;: &#34;jobs&#34;}&#39;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>curl -X POST &#34;https://queues.hola.cloud/v1/queues/jobs:write&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  --data-binary &#39;{&#34;task&#34;: &#34;resize&#34;, &#34;id&#34;: 1}&#39;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>curl &#34;https://queues.hola.cloud/v1/queues/jobs:read&#34; -H &#34;Limit: 1&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</span></span></code></pre>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">Casos de uso</div>
             <h2 id="Casos%20de%20uso">Casos de uso</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Orquestaci%C3%B3n%20de%20microservicios">Orquestación de microservicios</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Tareas%20en%20segundo%20plano">Tareas en segundo plano</h3>
+            <p style="margin: 0; line-height: 1.6;">Una petición web encola trabajo y un contenedor worker lo procesa.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Automatizaci%C3%B3n%20de%20pipelines">Automatización de pipelines</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Desacoplar%20servicios">Desacoplar servicios</h3>
+            <p style="margin: 0; line-height: 1.6;">Productores y consumidores solo comparten el nombre de una cola y hablan HTTP.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Arquitecturas%20basadas%20en%20eventos">Arquitecturas basadas en eventos</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Lambdas%20y%20contenedores">Lambdas y contenedores</h3>
+            <p style="margin: 0; line-height: 1.6;">El código que se ejecuta en HolaCloud usa su credencial de workload, sin keys que gestionar.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(6, 182, 212, 0.1), rgba(6, 182, 212, 0.04)); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Desarrollo%20de%20APIs%20backend">Desarrollo de APIs backend</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Tailon on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Prototipos">Prototipos</h3>
+            <p style="margin: 0; line-height: 1.6;">Una cola en una petición, sin broker que instalar ni configurar.</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Tailon.</p>
+            <h2 id="%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</h2>
+            <p>Explora la documentación o abre la consola para crear una API key del proyecto.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Consola</a>
-                <a class="button button-secondary" href="/docs/queues/">Documentación</a>
+                <a class="button button-secondary" href="/es/docs/queues/">Documentación</a>
             </div>
         </div>
     </section>
@@ -212,7 +218,7 @@
 <a href="#Funcionalidades">Funcionalidades</a>
 </div>
 <div class="index-h3">
-<a href="#Colas%20con%20nombre">Colas con nombre</a>
+<a href="#Colas%20por%20proyecto">Colas por proyecto</a>
 </div>
 <div class="index-h3">
 <a href="#Escrituras%20JSON">Escrituras JSON</a>
@@ -227,19 +233,19 @@
 <a href="#Casos%20de%20uso">Casos de uso</a>
 </div>
 <div class="index-h3">
-<a href="#Orquestaci%C3%B3n%20de%20microservicios">Orquestación de microservicios</a>
+<a href="#Tareas%20en%20segundo%20plano">Tareas en segundo plano</a>
 </div>
 <div class="index-h3">
-<a href="#Automatizaci%C3%B3n%20de%20pipelines">Automatización de pipelines</a>
+<a href="#Desacoplar%20servicios">Desacoplar servicios</a>
 </div>
 <div class="index-h3">
-<a href="#Arquitecturas%20basadas%20en%20eventos">Arquitecturas basadas en eventos</a>
+<a href="#Lambdas%20y%20contenedores">Lambdas y contenedores</a>
 </div>
 <div class="index-h3">
-<a href="#Desarrollo%20de%20APIs%20backend">Desarrollo de APIs backend</a>
+<a href="#Prototipos">Prototipos</a>
 </div>
 <div class="index-h2">
-<a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>
+<a href="#%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</a>
 </div>
 </div>
 </div>

@@ -3,11 +3,11 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">⚙️ Config</div>
-        <h1>Gestión centralizada de configuración</h1>
-        <p>Config almacena entradas de configuración JSON por usuario y expone APIs HTTP v0 y v1.</p>
+        <h1>Configuración para tus proyectos</h1>
+        <p>Config guarda los ajustes de cada proyecto como entradas JSON, y las preferencias de cada usuario.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Comenzar</a>
-            <a class="button button-secondary" href="/docs/config/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
+            <a class="button button-secondary" href="/es/docs/config/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
         </div>
     </div>
 </section>
@@ -17,62 +17,64 @@
         <div class="section-header">
             <div class="section-kicker">Config</div>
             <h2>Funcionalidades</h2>
-            <p>Lee y actualiza mapas de configuración sin añadir un servicio propio a tu aplicación.</p>
+            <p>Saca los ajustes de tu código y léelos con las credenciales que ya tienes.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Configuración de usuario</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Usa <code>GET /v1/config</code> y <code>PATCH /v1/config</code> para configuración autenticada por usuario.</p>
+            <h3>Configs del proyecto</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Los documentos de <code>/v0/configs</code> pertenecen a un proyecto: léelos con una API key del proyecto, una sesión o una credencial de workload.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Mapa de entradas</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Guarda configuración como entradas JSON: strings, números, booleanos y objetos anidados.</p>
+            <h3>Entradas con nombre</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Cada entrada tiene un <code>value</code> y una <code>description</code>, así que una config se documenta sola.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Configs v0 legacy</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Gestiona documentos de configuración v0 con campos <code>id</code> y <code>entries</code> cuando sea necesario.</p>
+            <h3>Preferencias de usuario</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;"><code>/v1/config</code> guarda un objeto JSON por usuario, que se lee y se fusiona con la sesión del usuario.</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">Inicio rápido</div>
             <h2>Inicio rápido</h2>
-            <p>Empieza con Config en segundos usando la API.</p>
+            <p>Crea una config del proyecto con una API key del proyecto.</p>
         </div>
-        <pre><code>curl -X PATCH https://config.hola.cloud/v1/config \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
-  -d '{"database.url":"postgres://prod:5432/db","feature.enabled":true}'</code></pre>
+        <pre><code>curl -X POST https://config.hola.cloud/v0/configs \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"entries":{"database.host":{"value":"db.example.com"}}}'</code></pre>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">Casos de uso</div>
             <h2>Casos de uso</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Orquestación de microservicios</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Ajustes por entorno</h3>
+            <p style="margin: 0; line-height: 1.6;">Usa un proyecto por entorno: el mismo código lee las configs de su propio proyecto.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Automatización de pipelines</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Ajustes para lambdas</h3>
+            <p style="margin: 0; line-height: 1.6;">Las lambdas y los contenedores leen las configs de su proyecto con su credencial de workload, sin API keys.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Arquitecturas basadas en eventos</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Configs desde CI</h3>
+            <p style="margin: 0; line-height: 1.6;">Crea y sustituye configs desde CI con una API key del proyecto.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">Desarrollo de APIs backend</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">Preferencias de la interfaz</h3>
+            <p style="margin: 0; line-height: 1.6;">Guarda ajustes por usuario, como un tema, con la sesión del usuario.</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Config.</p>
+            <h2>¿Listo para empezar?</h2>
+            <p>Explora la documentación o abre la consola para empezar a usar Config.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Consola</a>
-                <a class="button button-secondary" href="/docs/config/">Documentación</a>
+                <a class="button button-secondary" href="/es/docs/config/">Documentación</a>
             </div>
         </div>
     </section>

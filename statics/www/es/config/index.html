@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <title>Gestión centralizada de configuración</title>
+    <title>Configuración para tus proyectos</title>
     <meta name="description" content="inceptiondb">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="canonical" href="https://hola.cloud/es/config/">
@@ -111,11 +111,11 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">⚙️ Config</div>
-        <h1>Gestión centralizada de configuración</h1>
-        <p>Config almacena entradas de configuración JSON por usuario y expone APIs HTTP v0 y v1.</p>
+        <h1>Configuración para tus proyectos</h1>
+        <p>Config guarda los ajustes de cada proyecto como entradas JSON, y las preferencias de cada usuario.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Comenzar</a>
-            <a class="button button-secondary" href="/docs/config/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
+            <a class="button button-secondary" href="/es/docs/config/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
         </div>
     </div>
 </section>
@@ -125,58 +125,65 @@
         <div class="section-header">
             <div class="section-kicker">Config</div>
             <h2 id="Funcionalidades">Funcionalidades</h2>
-            <p>Lee y actualiza mapas de configuración sin añadir un servicio propio a tu aplicación.</p>
+            <p>Saca los ajustes de tu código y léelos con las credenciales que ya tienes.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Configuraci%C3%B3n%20de%20usuario">Configuración de usuario</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Usa <code>GET /v1/config</code> y <code>PATCH /v1/config</code> para configuración autenticada por usuario.</p>
+            <h3 id="Configs%20del%20proyecto">Configs del proyecto</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Los documentos de <code>/v0/configs</code> pertenecen a un proyecto: léelos con una API key del proyecto, una sesión o una credencial de workload.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Mapa%20de%20entradas">Mapa de entradas</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Guarda configuración como entradas JSON: strings, números, booleanos y objetos anidados.</p>
+            <h3 id="Entradas%20con%20nombre">Entradas con nombre</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Cada entrada tiene un <code>value</code> y una <code>description</code>, así que una config se documenta sola.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Configs%20v0%20legacy">Configs v0 legacy</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Gestiona documentos de configuración v0 con campos <code>id</code> y <code>entries</code> cuando sea necesario.</p>
+            <h3 id="Preferencias%20de%20usuario">Preferencias de usuario</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;"><code>/v1/config</code> guarda un objeto JSON por usuario, que se lee y se fusiona con la sesión del usuario.</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">Inicio rápido</div>
             <h2 id="Inicio%20r%C3%A1pido">Inicio rápido</h2>
-            <p>Empieza con Config en segundos usando la API.</p>
+            <p>Crea una config del proyecto con una API key del proyecto.</p>
         </div>
-        <div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="javascript" role="tab" aria-selected="false">JavaScript</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X PATCH https://config.hola.cloud/v1/config \
-  -H &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}&#39; \
-  -d &#39;{&#34;database.url&#34;:&#34;postgres://prod:5432/db&#34;,&#34;feature.enabled&#34;:true}&#39;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>PATCH /v1/config HTTP/1.1
+        <div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -X POST https://config.hola.cloud/v0/configs \
+  -H &#34;Api-Key: $HOLA_API_KEY&#34; \
+  -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+  -H &#34;Content-Type: application/json&#34; \
+  -d &#39;{&#34;entries&#34;:{&#34;database.host&#34;:{&#34;value&#34;:&#34;db.example.com&#34;}}}&#39;</code></pre></div><div class="http-request-panel" data-http-panel="http" role="tabpanel"><pre><code>POST /v0/configs HTTP/1.1
 Host: config.hola.cloud
-X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}
+Api-Key: $HOLA_API_KEY
+Api-Secret: $HOLA_API_SECRET
+Content-Type: application/json
 
-{&#34;database.url&#34;:&#34;postgres://prod:5432/db&#34;,&#34;feature.enabled&#34;:true}</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
+{&#34;entries&#34;:{&#34;database.host&#34;:{&#34;value&#34;:&#34;db.example.com&#34;}}}</code></pre></div><div class="http-request-panel" data-http-panel="go" role="tabpanel"><pre><code>// Go 1.21+, standard library only. Save as main.go and run: go run main.go
 package main
 
 import (
 	&#34;fmt&#34;
 	&#34;io&#34;
 	&#34;net/http&#34;
+	&#34;os&#34;
 	&#34;encoding/json&#34;
 	&#34;strings&#34;
 )
 
 func main() {
-	payload := map[string]any{&#34;database.url&#34;: &#34;postgres://prod:5432/db&#34;, &#34;feature.enabled&#34;: true}
+	payload := map[string]any{&#34;entries&#34;: map[string]any{&#34;database.host&#34;: map[string]any{&#34;value&#34;: &#34;db.example.com&#34;}}}
 	bodyBytes, err := json.Marshal(payload)
 	if err != nil {
 		panic(err)
 	}
 	body := string(bodyBytes)
 
-	req, err := http.NewRequest(&#34;PATCH&#34;, &#34;https://config.hola.cloud/v1/config&#34;, strings.NewReader(body))
+	req, err := http.NewRequest(&#34;POST&#34;, &#34;https://config.hola.cloud/v0/configs&#34;, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
-	req.Header.Set(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;)
+	req.Header.Set(&#34;Api-Key&#34;, os.Getenv(&#34;HOLA_API_KEY&#34;))
+	req.Header.Set(&#34;Api-Secret&#34;, os.Getenv(&#34;HOLA_API_SECRET&#34;))
+	req.Header.Set(&#34;Content-Type&#34;, &#34;application/json&#34;)
 
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
@@ -194,18 +201,20 @@ func main() {
 </code></pre></div><div class="http-request-panel" data-http-panel="php" role="tabpanel"><pre><code>&lt;?php
 // PHP 8+ with the curl extension. Save as example.php and run: php example.php
 
-$payload = [&#39;database.url&#39; =&gt; &#39;postgres://prod:5432/db&#39;, &#39;feature.enabled&#39; =&gt; true];
+$payload = [&#39;entries&#39; =&gt; [&#39;database.host&#39; =&gt; [&#39;value&#39; =&gt; &#39;db.example.com&#39;]]];
 $body = json_encode($payload);
 
 $ch = curl_init();
 
 curl_setopt_array($ch, [
-    CURLOPT_URL =&gt; &#39;https://config.hola.cloud/v1/config&#39;,
+    CURLOPT_URL =&gt; &#39;https://config.hola.cloud/v0/configs&#39;,
     CURLOPT_RETURNTRANSFER =&gt; true,
-    CURLOPT_CUSTOMREQUEST =&gt; &#39;PATCH&#39;,
+    CURLOPT_CUSTOMREQUEST =&gt; &#39;POST&#39;,
     CURLOPT_POSTFIELDS =&gt; $body,
     CURLOPT_HTTPHEADER =&gt; [
-        &#39;X-Glue-Authentication: {&#34;user&#34;:{&#34;id&#34;:&#34;user-123&#34;}}&#39;,
+        &#39;Api-Key: &#39; . getenv(&#39;HOLA_API_KEY&#39;),
+        &#39;Api-Secret: &#39; . getenv(&#39;HOLA_API_SECRET&#39;),
+        &#39;Content-Type: application/json&#39;,
     ],
 ]);
 
@@ -216,17 +225,20 @@ if ($response === false) {
 echo curl_getinfo($ch, CURLINFO_RESPONSE_CODE), &#34;\n&#34;, $response, &#34;\n&#34;;
 curl_close($ch);
 </code></pre></div><div class="http-request-panel" data-http-panel="python" role="tabpanel"><pre><code># Python 3.8+. Install: pip install requests. Save as example.py and run: python example.py
+import os
 import requests
 
 headers = {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;,
+    &#34;Api-Key&#34;: os.environ[&#34;HOLA_API_KEY&#34;],
+    &#34;Api-Secret&#34;: os.environ[&#34;HOLA_API_SECRET&#34;],
+    &#34;Content-Type&#34;: &#34;application/json&#34;,
 }
 
-payload = {&#34;database.url&#34;: &#34;postgres://prod:5432/db&#34;, &#34;feature.enabled&#34;: True}
+payload = {&#34;entries&#34;: {&#34;database.host&#34;: {&#34;value&#34;: &#34;db.example.com&#34;}}}
 
 response = requests.request(
-    &#34;PATCH&#34;,
-    &#34;https://config.hola.cloud/v1/config&#34;,
+    &#34;POST&#34;,
+    &#34;https://config.hola.cloud/v0/configs&#34;,
     headers=headers,
     json=payload
 )
@@ -234,24 +246,14 @@ response = requests.request(
 print(response.status_code)
 print(response.text)
 </code></pre></div><div class="http-request-panel" data-http-panel="nodejs" role="tabpanel"><pre><code>// Node.js 18+. Save as example.mjs and run: node example.mjs
-const payload = {&#34;database.url&#34;: &#34;postgres://prod:5432/db&#34;, &#34;feature.enabled&#34;: true};
+const payload = {&#34;entries&#34;: {&#34;database.host&#34;: {&#34;value&#34;: &#34;db.example.com&#34;}}};
 
-const response = await fetch(&#34;https://config.hola.cloud/v1/config&#34;, {
-  method: &#34;PATCH&#34;,
+const response = await fetch(&#34;https://config.hola.cloud/v0/configs&#34;, {
+  method: &#34;POST&#34;,
   headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;
-  },
-  body: JSON.stringify(payload)
-});
-
-console.log(response.status);
-console.log(await response.text());
-</code></pre></div><div class="http-request-panel" data-http-panel="javascript" role="tabpanel"><pre><code>const payload = {&#34;database.url&#34;: &#34;postgres://prod:5432/db&#34;, &#34;feature.enabled&#34;: true};
-
-const response = await fetch(&#34;https://config.hola.cloud/v1/config&#34;, {
-  method: &#34;PATCH&#34;,
-  headers: {
-    &#34;X-Glue-Authentication&#34;: &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;
+    &#34;Api-Key&#34;: process.env.HOLA_API_KEY,
+    &#34;Api-Secret&#34;: process.env.HOLA_API_SECRET,
+    &#34;Content-Type&#34;: &#34;application/json&#34;
   },
   body: JSON.stringify(payload)
 });
@@ -267,13 +269,15 @@ import java.net.http.HttpResponse;
 public class Main {
     public static void main(String[] args) throws Exception {
         var body = &#34;&#34;&#34;
-{&#34;database.url&#34;:&#34;postgres://prod:5432/db&#34;,&#34;feature.enabled&#34;:true}
+{&#34;entries&#34;:{&#34;database.host&#34;:{&#34;value&#34;:&#34;db.example.com&#34;}}}
 &#34;&#34;&#34;;
 
         var request = HttpRequest.newBuilder()
-            .uri(URI.create(&#34;https://config.hola.cloud/v1/config&#34;))
-            .method(&#34;PATCH&#34;, HttpRequest.BodyPublishers.ofString(body))
-            .header(&#34;X-Glue-Authentication&#34;, &#34;{\&#34;user\&#34;:{\&#34;id\&#34;:\&#34;user-123\&#34;}}&#34;)
+            .uri(URI.create(&#34;https://config.hola.cloud/v0/configs&#34;))
+            .method(&#34;POST&#34;, HttpRequest.BodyPublishers.ofString(body))
+            .header(&#34;Api-Key&#34;, System.getenv(&#34;HOLA_API_KEY&#34;))
+            .header(&#34;Api-Secret&#34;, System.getenv(&#34;HOLA_API_SECRET&#34;))
+            .header(&#34;Content-Type&#34;, &#34;application/json&#34;)
             .build();
 
         var response = HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
@@ -285,33 +289,33 @@ public class Main {
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">Casos de uso</div>
             <h2 id="Casos%20de%20uso">Casos de uso</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Orquestaci%C3%B3n%20de%20microservicios">Orquestación de microservicios</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Ajustes%20por%20entorno">Ajustes por entorno</h3>
+            <p style="margin: 0; line-height: 1.6;">Usa un proyecto por entorno: el mismo código lee las configs de su propio proyecto.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Automatizaci%C3%B3n%20de%20pipelines">Automatización de pipelines</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Ajustes%20para%20lambdas">Ajustes para lambdas</h3>
+            <p style="margin: 0; line-height: 1.6;">Las lambdas y los contenedores leen las configs de su proyecto con su credencial de workload, sin API keys.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Arquitecturas%20basadas%20en%20eventos">Arquitecturas basadas en eventos</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Configs%20desde%20CI">Configs desde CI</h3>
+            <p style="margin: 0; line-height: 1.6;">Crea y sustituye configs desde CI con una API key del proyecto.</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(139, 92, 246, 0.1), rgba(139, 92, 246, 0.04)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="Desarrollo%20de%20APIs%20backend">Desarrollo de APIs backend</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Config on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="Preferencias%20de%20la%20interfaz">Preferencias de la interfaz</h3>
+            <p style="margin: 0; line-height: 1.6;">Guarda ajustes por usuario, como un tema, con la sesión del usuario.</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Config.</p>
+            <h2 id="%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</h2>
+            <p>Explora la documentación o abre la consola para empezar a usar Config.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Consola</a>
-                <a class="button button-secondary" href="/docs/config/">Documentación</a>
+                <a class="button button-secondary" href="/es/docs/config/">Documentación</a>
             </div>
         </div>
     </section>
@@ -342,13 +346,13 @@ public class Main {
 <a href="#Funcionalidades">Funcionalidades</a>
 </div>
 <div class="index-h3">
-<a href="#Configuraci%C3%B3n%20de%20usuario">Configuración de usuario</a>
+<a href="#Configs%20del%20proyecto">Configs del proyecto</a>
 </div>
 <div class="index-h3">
-<a href="#Mapa%20de%20entradas">Mapa de entradas</a>
+<a href="#Entradas%20con%20nombre">Entradas con nombre</a>
 </div>
 <div class="index-h3">
-<a href="#Configs%20v0%20legacy">Configs v0 legacy</a>
+<a href="#Preferencias%20de%20usuario">Preferencias de usuario</a>
 </div>
 <div class="index-h2">
 <a href="#Inicio%20r%C3%A1pido">Inicio rápido</a>
@@ -357,19 +361,19 @@ public class Main {
 <a href="#Casos%20de%20uso">Casos de uso</a>
 </div>
 <div class="index-h3">
-<a href="#Orquestaci%C3%B3n%20de%20microservicios">Orquestación de microservicios</a>
+<a href="#Ajustes%20por%20entorno">Ajustes por entorno</a>
 </div>
 <div class="index-h3">
-<a href="#Automatizaci%C3%B3n%20de%20pipelines">Automatización de pipelines</a>
+<a href="#Ajustes%20para%20lambdas">Ajustes para lambdas</a>
 </div>
 <div class="index-h3">
-<a href="#Arquitecturas%20basadas%20en%20eventos">Arquitecturas basadas en eventos</a>
+<a href="#Configs%20desde%20CI">Configs desde CI</a>
 </div>
 <div class="index-h3">
-<a href="#Desarrollo%20de%20APIs%20backend">Desarrollo de APIs backend</a>
+<a href="#Preferencias%20de%20la%20interfaz">Preferencias de la interfaz</a>
 </div>
 <div class="index-h2">
-<a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>
+<a href="#%C2%BFListo%20para%20empezar%3F">¿Listo para empezar?</a>
 </div>
 </div>
 </div>

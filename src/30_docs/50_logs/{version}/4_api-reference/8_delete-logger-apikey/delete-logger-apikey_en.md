@@ -1,45 +1,22 @@
-
 # Delete Logger API Key
 
-Delete an API key from a logger.
+> Deprecated: use [project API keys](/docs/platform/identity/).
 
-## Authentication
-
-Requires management credentials:
-
-- `Api-Key` — Your API key
-- `Api-Secret` — Your API secret
-
-## Path Parameters
-
-| Parameter | Description |
-|-----------|-------------|
-| `id` | The unique identifier of the logger |
-| `key` | The ID of the API key to delete |
-
-## Request
+`DELETE /v1/loggers/{id}/apiKeys/{apiKey}` removes a per-logger API key. `{apiKey}` is the `key` of the pair. Needs the owner role.
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/loggers/logger_xyz789/apiKeys/ak_123456" \
-  -H "Api-Key: LOGGER_API_KEY" \
-  -H "Api-Secret: LOGGER_API_SECRET"
-```
-
-```http
-DELETE /v1/loggers/logger_xyz789/apiKeys/ak_123456 HTTP/1.1
-Host: api.hola.cloud
-Api-Key: LOGGER_API_KEY
-Api-Secret: LOGGER_API_SECRET
+curl -X DELETE "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/apiKeys/3b9f6c2e-1d4a-4f0b-9c8e-7a6d5e4f3a2b" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
 ## Response
 
-HTTP `204 No Content`.
+`204 No Content`, also when the key did not exist.
 
-## Error Codes
+## Errors
 
-| Code | Description |
-|------|-------------|
-| 401 | Missing or invalid API credentials |
-| 403 | API credentials do not have access to this logger |
-| 404 | Logger or API key not found |
+| Status | When |
+|--------|------|
+| 401 | No credentials |
+| 403 | The logger belongs to another project, or the caller is not an owner |

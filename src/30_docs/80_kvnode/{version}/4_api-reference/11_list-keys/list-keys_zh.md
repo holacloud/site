@@ -1,62 +1,41 @@
-# 列出Keys
+# 列出 key
 
-列出集合中的键，支持分页和前缀过滤。
+`GET /v1/collections/{collection}/keys`
 
-## 身份验证
-
-需要内部身份验证。通过 `X-Glue-Authentication` 头部或 `apikey` 和 `secret` 头部传递凭据。
-
-## 路径参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| col | string | 集合名称 |
+按字典序逐页返回 key 及其值。需要项目凭证（参见[认证](/zh/docs/kvnode/v1/api-reference/)）。
 
 ## 查询参数
 
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| limit | integer | 返回的最大键数（默认：100） |
-| prefix | string | 按前缀过滤键 |
+| 参数 | 说明 |
+|-----------|-------------|
+| `prefix` | 可选。只返回以它开头的 key |
+| `start` | 可选。返回的第一个 key（包含）；使用上一页的 `next` |
+| `limit` | 可选。1 到 1000；其他值使用默认值 100 |
 
-## 请求示例
+## 示例
 
 ```bash
-curl "https://api.hola.cloud/v1/collections/users/keys?prefix=user:&limit=10" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN"
+curl "https://kvnode.hola.cloud/v1/collections/sessions/keys?prefix=user:&limit=2" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
 {
   "items": [
-    {
-      "key": "user:1001",
-      "value": { "name": "Alice" },
-      "version": 1,
-      "updatedAt": "2025-06-20T15:30:00Z"
-    },
-    {
-      "key": "user:1002",
-      "value": { "name": "Bob" },
-      "version": 1,
-      "updatedAt": "2025-06-21T08:00:00Z"
-    }
+    {"key": "user:1", "value": {"cart": 3}, "version": 4, "updated_at": 1797760800},
+    {"key": "user:2", "value": {"cart": 0}, "version": 1, "updated_at": 1797760805}
   ],
-  "next": "user:1002"
+  "next": "user:3"
 }
 ```
 
-## 错误代码
+`next` 只在还有更多 key 时出现。
 
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 403 | forbidden | Missing authentication headers |
-| 404 | not_found | 未找到集合 |
-| 500 | internal_error | 服务器内部错误 |
+## 错误
+
+| 状态码 | Code | 含义 |
+|--------|------|---------|
+| 404 | `missing_collection` | collection 不存在 |

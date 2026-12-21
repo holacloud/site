@@ -1,60 +1,50 @@
-# Modificar Scheduler
+# Actualizar scheduler (PATCH)
 
-Actualiza parcialmente la configuración de un scheduler.
+`PATCH /schedulers/{scheduler-id}`
 
-## Autenticación
+Cambia el nombre visible o la descripción de un scheduler. Los campos que no se envían se conservan; una cadena vacía borra un campo. El id no se puede cambiar. Requiere el rol owner (consulta [Autenticación](/es/docs/scheduler/v1/api-reference/)). [`PUT`](/es/docs/scheduler/v1/api-reference/update-scheduler/) hace exactamente lo mismo.
 
-Requiere autenticación. Pasa tu clave API mediante el encabezado `X-API-Key` o `Authorization: Bearer`.
+## Cuerpo
 
-## Parámetros de Ruta
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| `display_name` | string | Opcional, hasta 128 caracteres |
+| `description` | string | Opcional, hasta 512 caracteres |
 
-| Parámetro | Tipo | Descripción |
-|-----------|------|-------------|
-| id | string | Identificador único del scheduler |
+Envía al menos uno de los dos.
 
-## Cuerpo de la Solicitud
-
-```json
-{
-  "display_name": "scheduler-actualizado"
-}
-```
-
-## Ejemplo de Solicitud
+## Ejemplo
 
 ```bash
-curl -X PATCH "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890" \
-  -H "X-API-Key: TU_API_KEY" \
+curl -X PATCH "https://scheduler.hola.cloud/schedulers/jobs" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{
-    "display_name": "scheduler-actualizado"
-  }'
+  -d '{"description": "Nightly and hourly jobs"}'
 ```
 
-## Ejemplo de Respuesta
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Respuesta `200 OK`:
 
 ```json
 {
-  "id": "sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "display_name": "scheduler-actualizado",
-  "ready": true,
-  "scheduled": 5,
-  "inflight": 0,
-  "created_at": "2025-06-20T10:00:00Z",
-  "updated_at": "2025-06-21T09:15:00Z"
+  "scheduler": {
+    "id": "jobs",
+    "project_id": "project-123",
+    "ready": true,
+    "scheduled": 4,
+    "inflight": 1,
+    "display_name": "Background jobs",
+    "description": "Nightly and hourly jobs",
+    "created_at": "2026-12-20T10:00:00Z",
+    "updated_at": "2026-12-20T10:30:00Z"
+  }
 }
 ```
 
-## Códigos de Error
+## Errores
 
-| Estado | Código | Descripción |
+| Estado | Código | Significado |
 |--------|--------|-------------|
-| 400 | validation_error | Cuerpo de solicitud inválido |
-| 401 | unauthorized | Clave API faltante o inválida |
-| 404 | not_found | Scheduler no encontrado |
-| 500 | internal_error | Error interno del servidor |
+| 400 | `invalid_json` | El cuerpo no es JSON válido |
+| 400 | `validation_error` | No se envió ningún campo, o un campo es demasiado largo |
+| 404 | `not_found` | El scheduler no existe |

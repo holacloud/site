@@ -4,7 +4,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">🔗 Glue2</div>
         <h1>Puerta de enlace API y capa de autenticación</h1>
-        <p>Glue2 es el reverse proxy por host y capa de unión de servicios de HolaCloud.</p>
+        <p>Glue2 es la puerta de enlace delante de todos los hosts de HolaCloud: autentica cada petición una sola vez, la enruta y firma la identidad en la que confían los servicios.</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">Comenzar</a>
             <a class="button button-secondary" href="/docs/glue2/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">Documentación</a>
@@ -17,18 +17,18 @@
         <div class="section-header">
             <div class="section-kicker">Glue2</div>
             <h2>Funcionalidades</h2>
-            <p>Everything you need to build, deploy, and scale with Glue2 on HolaCloud.</p>
+            <p>Enruta hosts y rutas, autentica una sola vez y reenvía una identidad firmada a cada servicio.</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Límite de tasa</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Protege tus APIs con límites de tasa configurables por cliente.</p>
+            <h3>Hosts y routers</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Los servicios de la plataforma tienen sus propios hosts; los hosts de los proyectos los sirven routers lambda, static, container y proxy, repartidos por prefijo de ruta.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Validación JWT</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Validación automática de tokens e inyección de contexto de usuario.</p>
+            <h3>Identidad firmada</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Las sesiones, las API keys del proyecto y las credenciales de workload se convierten en un token <code>X-Hola-Identity</code> de corta duración firmado con Ed25519, la única identidad en la que confían los servicios.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Composición de APIs</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Combina múltiples servicios backend en un único endpoint.</p>
+            <h3>Logs de acceso</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Cada petición a los hosts de un proyecto, y cada llamada que hace a la plataforma, se registra en el logger del proyecto.</p>
           </div>
         </div>
     </section>
@@ -37,11 +37,13 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2>Inicio rápido</h2>
-            <p>Get started with Glue2 in seconds using the API.</p>
+            <p>Los endpoints públicos de la API de Glue2 no necesitan credenciales.</p>
         </div>
-        <pre><code>curl https://glue2.hola.cloud/version
-curl https://glue2.hola.cloud/v0/virtualhosts
-curl https://glue2.hola.cloud/v0/stats</code></pre>
+        <pre><code># Version of the gateway
+curl https://glue2.hola.cloud/version
+
+# Public keys that verify X-Hola-Identity
+curl https://glue2.hola.cloud/.well-known/hola-identity-keys</code></pre>
     </section>
 
     <section class="section">
@@ -68,8 +70,8 @@ curl https://glue2.hola.cloud/v0/stats</code></pre>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Glue2.</p>
+            <h2>¿Listo para empezar?</h2>
+            <p>Explora la documentación o abre la consola para empezar a construir con Glue2.</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">Consola</a>
                 <a class="button button-secondary" href="/docs/glue2/">Documentación</a>

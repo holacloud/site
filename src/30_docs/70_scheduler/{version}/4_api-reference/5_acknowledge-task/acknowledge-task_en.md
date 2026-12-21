@@ -1,36 +1,24 @@
-# Acknowledge Task
+# Acknowledge task
 
-Acknowledges and removes a task from the scheduler. This should be called after a worker successfully processes a reserved task.
+`DELETE /schedulers/{scheduler-id}/tasks/{task-id}`
 
-## Authentication
+Removes a task. Workers call it when they finish a reserved task; it also cancels a task that is still scheduled. Requires the owner role (see [Authentication](/docs/scheduler/v1/api-reference/)).
 
-Requires authentication. Pass your API key via `X-API-Key` or `Authorization: Bearer` header.
-
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| id | string | The unique identifier of the scheduler |
-| task | string | The unique identifier of the task |
-
-## Example Request
+## Example
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks/task-x1y2z3" \
-  -H "X-API-Key: YOUR_API_KEY"
+curl -X DELETE "https://scheduler.hola.cloud/schedulers/jobs/tasks/email-42" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
+Response: `204 No Content`.
 
-```http
-HTTP/1.1 204 No Content
-```
+If the lease already expired, the task is back in the scheduled list and this call still removes it, even if another worker reserved it again in the meantime.
 
-## Error Codes
+## Errors
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 401 | unauthorized | Missing or invalid API key |
-| 404 | not_found | Scheduler or task not found |
-| 409 | conflict | Task is not currently reserved |
-| 500 | internal_error | Internal server error |
+| Status | Code | Meaning |
+|--------|------|---------|
+| 404 | `not_found` | The scheduler does not exist |
+| 404 | `task_not_found` | The task does not exist (already acknowledged or never enqueued) |

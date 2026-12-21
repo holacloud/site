@@ -25,7 +25,7 @@
             <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Ejecuta JavaScript con helpers integrados como <code>write</code>, <code>body</code>, <code>query</code> y <code>headers</code>.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>Invocación HTTP</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Invoca funciones mediante URLs públicas, URLs administrativas autenticadas o enrutado mux por owner/proyecto.</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Sirve funciones en los hosts de tu proyecto por método y ruta, como <code>GET /api/items/{id}</code>, y pruébalas por id con la API de Lambda.</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3>Respuestas estáticas</h3>
             <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Sirve fragmentos HTML, CSS y JavaScript estáticos con el mismo modelo de Lambda.</p>
@@ -39,9 +39,11 @@
             <h2>Inicio rápido</h2>
             <p>Empieza con Lambda en segundos usando la API.</p>
         </div>
-        <pre><code>curl -X POST https://api.hola.cloud/api/v0/lambdas \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
-  -d '{"name":"hello","language":"javascript","method":"GET","path":"/hello","code":"write(\"Hello from Lambda\")"}'</code></pre>
+        <pre><code>curl -X POST "https://lambda.hola.cloud/api/v0/lambdas" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"hello","language":"javascript","method":"GET","path":"/api/hello","code":"write(\"Hello from Lambda\")"}'</code></pre>
     </section>
 
     <section class="section">

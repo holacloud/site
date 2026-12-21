@@ -1,33 +1,20 @@
-# Obtener Versión
+# Obtener la versión
 
-Devuelve la versión actual del servicio Consola.
+Devuelve la versión de la Consola como texto plano. No necesita credenciales.
 
-## Descripción
+## Petición
 
-Este endpoint devuelve la versión configurada de la Consola como texto plano. No requiere autenticación.
-
-## Autenticación
-
-Ninguna. Este endpoint es público.
-
-## Solicitud
-
-No se requiere cuerpo en la solicitud.
-
-## Ejemplo
+```http
+GET /version
+Host: console.hola.cloud
+```
 
 ```bash
-curl -X GET "https://api.hola.cloud/version"
+curl "https://console.hola.cloud/version"
 ```
 
 ## Respuesta
 
 ```text
-1.0.0
+v1.8.0
 ```
-
-## Códigos de Error
-
-| Código | Descripción |
-|--------|-------------|
-| 200 | Información de versión devuelta correctamente |

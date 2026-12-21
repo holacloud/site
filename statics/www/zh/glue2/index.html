@@ -112,7 +112,7 @@
     <div class="hero-inner">
         <div class="hero-eyebrow">🔗 Glue2</div>
         <h1>API 网关与认证层</h1>
-        <p>Glue2 是 HolaCloud 基于 host 的反向代理和服务 glue 层。</p>
+        <p>Glue2 是位于所有 HolaCloud host 之前的网关：它对每个请求只认证一次，进行路由，并签发服务所信任的身份。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
             <a class="button button-secondary" href="/docs/glue2/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
@@ -125,18 +125,18 @@
         <div class="section-header">
             <div class="section-kicker">Glue2</div>
             <h2 id="%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD">核心功能</h2>
-            <p>Everything you need to build, deploy, and scale with Glue2 on HolaCloud.</p>
+            <p>按 host 和路径路由，只认证一次，并向每个服务转发签名身份。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="%E9%80%9F%E7%8E%87%E9%99%90%E5%88%B6">速率限制</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过可配置的客户端速率限制保护 API。</p>
+            <h3 id="Host%20%E5%92%8C%20router">Host 和 router</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">平台服务拥有各自的 host；项目 host 由 lambda、static、container 和 proxy router 提供服务，并可按路径前缀拆分。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="JWT%20%E9%AA%8C%E8%AF%81">JWT 验证</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">自动令牌验证和用户上下文注入。</p>
+            <h3 id="%E7%AD%BE%E5%90%8D%E8%BA%AB%E4%BB%BD">签名身份</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">会话、项目 API 密钥和 workload 凭证会被转换为使用 Ed25519 签名的短期 <code>X-Hola-Identity</code> 令牌，这是服务唯一信任的身份。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="API%20%E7%BB%84%E5%90%88">API 组合</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">将多个后端服务组合到单个 API 端点。</p>
+            <h3 id="%E8%AE%BF%E9%97%AE%E6%97%A5%E5%BF%97">访问日志</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">发往项目 host 的每个请求，以及项目对平台的每次调用，都会记录到项目的 logger 中。</p>
           </div>
         </div>
     </section>
@@ -145,11 +145,13 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2 id="%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</h2>
-            <p>Get started with Glue2 in seconds using the API.</p>
+            <p>Glue2 API 的公开端点不需要凭证。</p>
         </div>
-        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl https://glue2.hola.cloud/version
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl https://glue2.hola.cloud/v0/virtualhosts
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>curl https://glue2.hola.cloud/v0/stats</span></span></code></pre>
+        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span># Version of the gateway
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>curl https://glue2.hola.cloud/version
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span># Public keys that verify X-Hola-Identity
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>curl https://glue2.hola.cloud/.well-known/hola-identity-keys</span></span></code></pre>
     </section>
 
     <section class="section">
@@ -176,8 +178,8 @@
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Glue2.</p>
+            <h2 id="%E5%87%86%E5%A4%87%E5%A5%BD%E5%BC%80%E5%A7%8B%E4%BA%86%E5%90%97%EF%BC%9F">准备好开始了吗？</h2>
+            <p>浏览文档或打开控制台，开始使用 Glue2 进行构建。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
                 <a class="button button-secondary" href="/docs/glue2/">文档中心</a>
@@ -211,13 +213,13 @@
 <a href="#%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD">核心功能</a>
 </div>
 <div class="index-h3">
-<a href="#%E9%80%9F%E7%8E%87%E9%99%90%E5%88%B6">速率限制</a>
+<a href="#Host%20%E5%92%8C%20router">Host 和 router</a>
 </div>
 <div class="index-h3">
-<a href="#JWT%20%E9%AA%8C%E8%AF%81">JWT 验证</a>
+<a href="#%E7%AD%BE%E5%90%8D%E8%BA%AB%E4%BB%BD">签名身份</a>
 </div>
 <div class="index-h3">
-<a href="#API%20%E7%BB%84%E5%90%88">API 组合</a>
+<a href="#%E8%AE%BF%E9%97%AE%E6%97%A5%E5%BF%97">访问日志</a>
 </div>
 <div class="index-h2">
 <a href="#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</a>
@@ -238,7 +240,7 @@
 <a href="#%E5%90%8E%E7%AB%AF%20API%20%E5%BC%80%E5%8F%91">后端 API 开发</a>
 </div>
 <div class="index-h2">
-<a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>
+<a href="#%E5%87%86%E5%A4%87%E5%A5%BD%E5%BC%80%E5%A7%8B%E4%BA%86%E5%90%97%EF%BC%9F">准备好开始了吗？</a>
 </div>
 </div>
 </div>

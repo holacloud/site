@@ -3,11 +3,11 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">📊 InstantLogs</div>
-        <h1>实时日志采集与流式处理</h1>
-        <p>InstantLogs 通过 HTTP 接收 raw log stream，并提供过滤、流式读取、API key 和 logger 统计。</p>
+        <h1>项目的实时日志</h1>
+        <p>InstantLogs 将你的 lambda、容器和请求的日志汇集在一处，并允许你通过 HTTP 发送、实时跟踪和过滤自己的日志。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
-            <a class="button button-secondary" href="/docs/logs/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
+            <a class="button button-secondary" href="/zh/docs/logs/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
         </div>
     </div>
 </section>
@@ -17,65 +17,65 @@
         <div class="section-header">
             <div class="section-kicker">InstantLogs</div>
             <h2>核心功能</h2>
-            <p>Everything you need to build, deploy, and scale with InstantLogs on HolaCloud.</p>
+            <p>每个项目开箱即有一个 logger，你还可以按需创建任意数量的自有 logger。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>高吞吐采集</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">每秒发送数百万日志事件，支持自动批处理。</p>
+            <h3>项目日志</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">每个项目都有一个 logger，包含其 lambda 和容器的输出以及 Glue 的访问日志，并通过 <code>request_id</code> 关联。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>实时追踪与过滤</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">实时流式查看日志，支持强大的过滤和搜索功能。</p>
+            <h3>实时跟踪与过滤</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">在日志到达时持续跟踪，并使用正则表达式过滤（<code>regex</code>、<code>follow</code>）。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>保留与归档</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">可配置的保留策略，支持冷存储归档。</p>
+            <h3>归档</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">写满的块会被压缩并保存在磁盘上，每个 logger 最多 1 GiB，可随时下载。</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">快速开始</div>
             <h2>快速开始</h2>
-            <p>Get started with InstantLogs in seconds using the API.</p>
+            <p>使用项目 API 密钥创建一个 logger 并发送一行日志。</p>
         </div>
-        <pre><code>curl -X POST https://logs.hola.cloud/v1/loggers \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
-  -d '{"name":"app-logger"}' \
-  && printf 'info Hello world\n' | curl https://logs.hola.cloud/v1/loggers/logger-123/ingest \
-  -H 'Api-Key: $LOGGER_KEY' -H 'Api-Secret: $LOGGER_SECRET' \
-  --data-binary @-</code></pre>
+        <pre><code>curl -X POST "https://instantlogs.hola.cloud/v1/loggers" \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" \
+  -d '{"name": "app"}'
+
+printf 'info Hello world\n' | curl -X POST "https://instantlogs.hola.cloud/v1/loggers/$LOGGER_ID/ingest" \
+  -H "Api-Key: $HOLA_API_KEY" -H "Api-Secret: $HOLA_API_SECRET" --data-binary @-</code></pre>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">使用场景</div>
             <h2>常见用例</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">微服务编排</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with InstantLogs on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">调试请求</h3>
+            <p style="margin: 0; line-height: 1.6;">从 Glue 的访问日志一路跟踪某个 <code>request_id</code>，直到处理该请求的 lambda 的日志。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">数据管道自动化</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with InstantLogs on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">跟踪部署</h3>
+            <p style="margin: 0; line-height: 1.6;">在部署时查看容器的 stdout 和 stderr。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">事件驱动架构</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with InstantLogs on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">应用日志</h3>
+            <p style="margin: 0; line-height: 1.6;">将应用自己的日志行发送到单独的 logger，之后再进行过滤。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.04)); border: 1px solid rgba(245, 158, 11, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">后端 API 开发</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with InstantLogs on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">脚本与 CI</h3>
+            <p style="margin: 0; line-height: 1.6;">只需一个 HTTP 请求和项目 API 密钥，即可从任何脚本或流水线记录日志。</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with InstantLogs.</p>
+            <h2>准备好开始了吗？</h2>
+            <p>浏览文档，或打开控制台查看你项目的日志。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
-                <a class="button button-secondary" href="/docs/logs/">文档中心</a>
+                <a class="button button-secondary" href="/zh/docs/logs/">文档中心</a>
             </div>
         </div>
     </section>

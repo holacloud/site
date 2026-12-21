@@ -36,6 +36,9 @@ type Config struct {
 	Serve     string `json:"serve" usage:"Address to serve files locally, example ':8080'"`
 	BaseURL   string `json:"baseurl" usage:"Base URL for sitemap generation, e.g. https://holacloud.com"`
 	Version   bool   `json:"version" usage:"Display version and exit"`
+	// Markdown publishes the source of every .md page next to its HTML, as
+	// index.md, for readers that prefer plain markdown (AI agents, llms.txt).
+	Markdown bool `json:"markdown" usage:"Also publish the markdown source of each .md page as index.md"`
 }
 
 // todo: avoid globals
@@ -261,6 +264,12 @@ func HolaDoc(c Config) {
 
 				outputPath := getOutputPath(node, variation, language, version)
 
+				isMarkdown := strings.ToLower(path.Ext(variation.Filename)) == ".md"
+				markdownUrl := ""
+				if c.Markdown && isMarkdown {
+					markdownUrl = getLink(node, language, version) + "index.md"
+				}
+
 				data := map[string]any{
 					"lang":        variation.Language,
 					"langs":       languages,
@@ -277,6 +286,7 @@ func HolaDoc(c Config) {
 					"breadcrumb":  template.HTML(getBreadcrumb(node, language, version)),
 					"index":       template.HTML(onThisPage),
 					"content":     template.HTML(content),
+					"markdownUrl": markdownUrl,
 				}
 
 				sitemapURLs = append(sitemapURLs, sitemapURL{
@@ -286,6 +296,10 @@ func HolaDoc(c Config) {
 
 				newFilename := path.Join(c.Www, outputPath)
 				os.MkdirAll(path.Dir(newFilename), 0777) // todo: handle err
+
+				if markdownUrl != "" {
+					copyFile(variation.Filename, path.Join(path.Dir(newFilename), "index.md"))
+				}
 
 				f, err := os.Create(newFilename)
 				if err != nil {

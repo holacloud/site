@@ -1,88 +1,88 @@
-# Managing Buckets
+# Managing buckets
 
-Buckets are containers for files. The implemented bucket operations are create, list, get, and delete.
+A bucket groups files and belongs to the project of the credential that creates it. Buckets can be created, listed, read and deleted; they cannot be renamed yet (`PATCH /v1/buckets/{bucket_id}` is registered but does nothing).
 
-## Bucket Input
-
-`POST /v1/buckets` accepts `name` and `description`.
-
-- `name` is trimmed, may be empty, and can contain letters, digits, `_`, and `-` up to 64 characters.
-- `description` can be up to 4096 characters.
-- If `name` is empty, the generated bucket ID is used as the name.
-
-## Create a Bucket
+## Create a bucket
 
 ```bash
-curl -X POST "https://api.hola.cloud/v1/buckets" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
+curl -X POST "https://files.hola.cloud/v1/buckets" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
-  -d '{"name":"assets","description":"Application assets"}'
+  -d '{"name": "assets", "description": "Static assets of my app"}'
 ```
-
-Response:
 
 ```json
 {
   "id": "bucket-550e8400-e29b-41d4-a716-446655440000",
-  "project_id": "",
+  "project_id": "project-123",
   "created_timestamp": 1782045600000000000,
   "owners": ["user-123"],
   "name": "assets",
-  "description": "Application assets"
+  "description": "Static assets of my app"
 }
 ```
 
-## List Buckets
+- `name` is optional and trimmed: letters, digits, `_` and `-`, up to 64 characters. Without a name, the bucket's `id` is used as its name.
+- `description` is optional, up to 4096 characters.
+- An invalid `name` or `description` is rejected (today with status `500` and the reason in `error.message`).
+- Creating needs the owner role in the project (`403 forbidden`); a credential without a project gets `403 project_required`.
+
+## List buckets
+
+Returns the buckets of the caller's project; `created_h` is `created_timestamp` as a date.
 
 ```bash
-curl "https://api.hola.cloud/v1/buckets" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl "https://files.hola.cloud/v1/buckets" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Response:
 
 ```json
 [
   {
+    "created_h": "2026-06-21T12:40:00Z",
+    "created_timestamp": 1782045600000000000,
+    "description": "Static assets of my app",
     "id": "bucket-550e8400-e29b-41d4-a716-446655440000",
     "name": "assets",
-    "description": "Application assets",
-    "created_timestamp": 1782045600000000000,
-    "created_h": "2026-06-21T10:00:00Z",
-    "owners": ["user-123"]
+    "owners": ["user-123"],
+    "project_id": "project-123"
   }
 ]
 ```
 
-## Get Bucket Details
+## Get a bucket
 
 ```bash
-curl "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
-
-Response:
 
 ```json
 {
   "id": "bucket-550e8400-e29b-41d4-a716-446655440000",
-  "project_id": "",
+  "project_id": "project-123",
   "created_timestamp": 1782045600000000000,
   "owners": ["user-123"],
   "name": "assets",
-  "description": "Application assets"
+  "description": "Static assets of my app"
 }
 ```
 
-## Modify Bucket
+A bucket that does not exist, or belongs to another project, answers `404`.
 
-`PATCH /v1/buckets/{bucket_id}` is registered but not implemented.
-
-## Delete Bucket
+## Delete a bucket
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000" \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}'
+curl -X DELETE "https://files.hola.cloud/v1/buckets/bucket-550e8400-e29b-41d4-a716-446655440000" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-The response body is the deleted bucket object.
+The response is the deleted bucket. Only the bucket is deleted: its files are not, and they stop being reachable. Delete the files first.
+
+## Publish a bucket as a website
+
+A bucket can be served as a website on a host of the project (your free subdomain or your own domain) with a `static` router, which also supports single page applications. Glue reads the bucket with a read-only identity, so the site can never modify it. See [Routing and static sites](/docs/platform/routing/).

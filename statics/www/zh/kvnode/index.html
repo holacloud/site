@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh">
 <head>
-    <title>高性能复制型键值存储</title>
+    <title>面向 JSON 值的键值存储</title>
     <meta name="description" content="inceptiondb">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="canonical" href="https://hola.cloud/zh/kvnode/">
@@ -111,8 +111,8 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">🔑 KVNode</div>
-        <h1>高性能复制型键值存储</h1>
-        <p>KVNode 通过 HTTP 暴露 collections 和 keys，并使用 WAL 协议进行 root/replica 同步。</p>
+        <h1>面向 JSON 值的键值存储</h1>
+        <p>KVNode 按 collection 和 key 存储 JSON 值，支持带版本的写入和条件请求。每个项目都有自己的 collection。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
             <a class="button button-secondary" href="/docs/kvnode/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
@@ -125,18 +125,18 @@
         <div class="section-header">
             <div class="section-kicker">KVNode</div>
             <h2 id="%E6%A0%B8%E5%BF%83%E5%8A%9F%E8%83%BD">核心功能</h2>
-            <p>按 collection 和 key 存储值，列出 keys，并在节点之间复制变更。</p>
+            <p>按 collection 和 key 存储值，按前缀列出 key，并借助版本安全地更新它们。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="Collections%20%E4%B8%8E%20Keys">Collections 与 Keys</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 v1 HTTP API 创建 collection，并设置、获取、列出或删除 key。</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 v1 HTTP API 创建 collection，并写入、读取、列出或删除 key。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3 id="Root%2FReplica%20%E6%A8%A1%E5%9E%8B">Root/Replica 模型</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">Replica 使用 KVNode 实现的协议命令跟随 root 节点。</p>
+            <h3 id="%E6%8C%89%E9%A1%B9%E7%9B%AE%E9%9A%94%E7%A6%BB%E7%9A%84%20collection">按项目隔离的 collection</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">collection 属于你的项目：其他项目可以使用相同的名称，但永远看不到你的数据。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
             <h3 id="%E5%B8%A6%E7%89%88%E6%9C%AC%E7%9A%84%E5%86%99%E5%85%A5">带版本的写入</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">写入操作返回 sequence 和 version 信息，用于同步。</p>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">每次写入都会返回新版本和 <code>ETag</code>；使用 <code>If-Match</code> 和 <code>Idempotency-Key</code> 实现安全的并发更新和重试。</p>
           </div>
         </div>
     </section>
@@ -145,14 +145,15 @@
         <div class="section-header">
             <div class="section-kicker">Quick start</div>
             <h2 id="%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">快速开始</h2>
-            <p>使用 API 在几秒内开始使用 KVNode。</p>
+            <p>使用项目 API 密钥写入一个 key 并读回。</p>
         </div>
-        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl -X POST https://kvnode.hola.cloud/v1/collections \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  -H &#39;Api-Key: $API_KEY&#39; -H &#39;Api-Secret: $API_SECRET&#39; \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  -d &#39;{&#34;collection&#34;:&#34;users&#34;}&#39; \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  &amp;&amp; curl -X POST https://kvnode.hola.cloud/v1/collections/users/keys/123 \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>  -H &#39;Api-Key: $API_KEY&#39; -H &#39;Api-Secret: $API_SECRET&#39; \
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>  -d &#39;{&#34;value&#34;:{&#34;name&#34;:&#34;Alice&#34;}}&#39;</span></span></code></pre>
+        <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>curl -X POST https://kvnode.hola.cloud/v1/collections/users/keys/123 \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  -H &#34;Content-Type: application/json&#34; \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  -d &#39;{&#34;value&#34;:{&#34;name&#34;:&#34;Alice&#34;}}&#39;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>curl https://kvnode.hola.cloud/v1/collections/users/keys/123 \
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>  -H &#34;Api-Key: $HOLA_API_KEY&#34; -H &#34;Api-Secret: $HOLA_API_SECRET&#34;</span></span></code></pre>
     </section>
 
     <section class="section">
@@ -162,25 +163,25 @@
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="%E5%BE%AE%E6%9C%8D%E5%8A%A1%E7%BC%96%E6%8E%92">微服务编排</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="%E9%85%8D%E7%BD%AE%E5%92%8C%E5%8A%9F%E8%83%BD%E5%BC%80%E5%85%B3">配置和功能开关</h3>
+            <p style="margin: 0; line-height: 1.6;">将应用配置保存为 JSON 文档，按 key 读取。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E8%87%AA%E5%8A%A8%E5%8C%96">数据管道自动化</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="%E4%BC%9A%E8%AF%9D%E5%92%8C%E7%94%A8%E6%88%B7%E7%8A%B6%E6%80%81">会话和用户状态</h3>
+            <p style="margin: 0; line-height: 1.6;">保存按用户划分的小型文档，按 key 快速读取。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%E6%9E%B6%E6%9E%84">事件驱动架构</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="%E4%B9%90%E8%A7%82%E5%B9%B6%E5%8F%91">乐观并发</h3>
+            <p style="margin: 0; line-height: 1.6;">仅当文档自你读取后未被修改时才更新它。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(20, 184, 166, 0.1), rgba(20, 184, 166, 0.04)); border: 1px solid rgba(20, 184, 166, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;" id="%E5%90%8E%E7%AB%AF%20API%20%E5%BC%80%E5%8F%91">后端 API 开发</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with KVNode on HolaCloud&#39;s enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;" id="%E6%8C%89%E5%89%8D%E7%BC%80%E5%88%97%E5%87%BA">按前缀列出</h3>
+            <p style="margin: 0; line-height: 1.6;">用 <code>user:42:</code> 这样的前缀组织 key，并分页列出。</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2 id="Ready%20to%20get%20started%3F">Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with KVNode.</p>
+            <h2 id="%E5%87%86%E5%A4%87%E5%A5%BD%E5%BC%80%E5%A7%8B%E4%BA%86%E5%90%97%EF%BC%9F">准备好开始了吗？</h2>
+            <p>阅读文档或打开控制台，开始使用 KVNode 构建。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
                 <a class="button button-secondary" href="/docs/kvnode/">文档中心</a>
@@ -217,7 +218,7 @@
 <a href="#Collections%20%E4%B8%8E%20Keys">Collections 与 Keys</a>
 </div>
 <div class="index-h3">
-<a href="#Root%2FReplica%20%E6%A8%A1%E5%9E%8B">Root/Replica 模型</a>
+<a href="#%E6%8C%89%E9%A1%B9%E7%9B%AE%E9%9A%94%E7%A6%BB%E7%9A%84%20collection">按项目隔离的 collection</a>
 </div>
 <div class="index-h3">
 <a href="#%E5%B8%A6%E7%89%88%E6%9C%AC%E7%9A%84%E5%86%99%E5%85%A5">带版本的写入</a>
@@ -229,19 +230,19 @@
 <a href="#%E5%B8%B8%E8%A7%81%E7%94%A8%E4%BE%8B">常见用例</a>
 </div>
 <div class="index-h3">
-<a href="#%E5%BE%AE%E6%9C%8D%E5%8A%A1%E7%BC%96%E6%8E%92">微服务编排</a>
+<a href="#%E9%85%8D%E7%BD%AE%E5%92%8C%E5%8A%9F%E8%83%BD%E5%BC%80%E5%85%B3">配置和功能开关</a>
 </div>
 <div class="index-h3">
-<a href="#%E6%95%B0%E6%8D%AE%E7%AE%A1%E9%81%93%E8%87%AA%E5%8A%A8%E5%8C%96">数据管道自动化</a>
+<a href="#%E4%BC%9A%E8%AF%9D%E5%92%8C%E7%94%A8%E6%88%B7%E7%8A%B6%E6%80%81">会话和用户状态</a>
 </div>
 <div class="index-h3">
-<a href="#%E4%BA%8B%E4%BB%B6%E9%A9%B1%E5%8A%A8%E6%9E%B6%E6%9E%84">事件驱动架构</a>
+<a href="#%E4%B9%90%E8%A7%82%E5%B9%B6%E5%8F%91">乐观并发</a>
 </div>
 <div class="index-h3">
-<a href="#%E5%90%8E%E7%AB%AF%20API%20%E5%BC%80%E5%8F%91">后端 API 开发</a>
+<a href="#%E6%8C%89%E5%89%8D%E7%BC%80%E5%88%97%E5%87%BA">按前缀列出</a>
 </div>
 <div class="index-h2">
-<a href="#Ready%20to%20get%20started%3F">Ready to get started?</a>
+<a href="#%E5%87%86%E5%A4%87%E5%A5%BD%E5%BC%80%E5%A7%8B%E4%BA%86%E5%90%97%EF%BC%9F">准备好开始了吗？</a>
 </div>
 </div>
 </div>

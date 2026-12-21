@@ -1,42 +1,26 @@
-# Delete Collection
+# Delete collection
 
-Deletes a collection and all its keys.
+`DELETE /v1/collections/{collection}`
 
-## Authentication
+Deletes a collection of the project with all its keys. It cannot be undone. Requires the owner role (see [Authentication](/docs/kvnode/v1/api-reference/)).
 
-Requires internal authentication. Pass credentials via `X-Glue-Authentication` header, or `apikey` and `secret` headers.
-
-## Path Parameters
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| col | string | The name of the collection |
-
-## Example Request
+## Example
 
 ```bash
-curl -X DELETE "https://api.hola.cloud/v1/collections/users" \
-  -H "X-Glue-Authentication: YOUR_AUTH_TOKEN"
+curl -X DELETE "https://kvnode.hola.cloud/v1/collections/sessions" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## Example Response
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+Response `200 OK`:
 
 ```json
-{
-  "ok": true,
-  "collection": "users"
-}
+{"ok": true, "collection": "sessions"}
 ```
 
-## Error Codes
+## Errors
 
-| Status | Code | Description |
-|--------|------|-------------|
-| 403 | forbidden | Missing authentication headers |
-| 404 | not_found | Collection not found |
-| 500 | internal_error | Internal server error |
+| Status | Code | Meaning |
+|--------|------|---------|
+| 400 | `invalid_collection` | Invalid or too long name |
+| 409 | `collection_busy` | Writes to the collection are still pending; retry |

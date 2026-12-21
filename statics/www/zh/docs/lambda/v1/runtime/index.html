@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <title>JavaScript Runtime</title>
+    <meta name="description" content="inceptiondb">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://hola.cloud/zh/docs/lambda/v1/runtime/">
+    <link rel="alternate" hreflang="en" href="https://hola.cloud/docs/lambda/v1/runtime/">
+    <link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/lambda/v1/runtime/">
+    <link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/lambda/v1/runtime/">
+    <link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/lambda/v1/runtime/">
+    <link rel="alternate" type="text/markdown" href="/zh/docs/lambda/v1/runtime/index.md">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/blue.css" rel="stylesheet">
+    <script src="/js/marked.min.js"></script>
+    <script>
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+            document.documentElement.classList.toggle('dark', e.matches);
+        });
+    </script>
+    <script defer src="https://umami.hola.cloud/script.js" data-website-id="cbcb870c-e9a8-460a-8b38-ab2fa77a4cc2"></script>
+</head>
+<body url="runtime">
+
+<div class="top-frame">
+    <div class="top">
+        <a href="/" class="logo"></a>
+        <div class="main-menu">
+            <div class="dropdown">
+                <button class="link dropdown-toggle" type="button">
+                    Products
+                    <span class="dropdown-icon" aria-hidden="true">▾</span>
+                </button>
+                <div class="dropdown-menu" role="menu">
+                    <a class="dropdown-item" href="/inceptiondb/">
+                        <span class="item-title">InceptionDB</span>
+                        <span class="item-description">Managed NoSQL document database.</span>
+                    </a>
+                    <a class="dropdown-item" href="/lambda/">
+                        <span class="item-title">Lambda</span>
+                        <span class="item-description">Serverless function execution platform.</span>
+                    </a>
+                    <a class="dropdown-item" href="/files/">
+                        <span class="item-title">Files</span>
+                        <span class="item-description">Secure object storage service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/config/">
+                        <span class="item-title">Config</span>
+                        <span class="item-description">Centralized configuration management.</span>
+                    </a>
+                    <a class="dropdown-item" href="/logs/">
+                        <span class="item-title">InstantLogs</span>
+                        <span class="item-description">Real-time log ingestion and streaming.</span>
+                    </a>
+                    <a class="dropdown-item" href="/queues/">
+                        <span class="item-title">Tailon</span>
+                        <span class="item-description">Message queue and async workload system.</span>
+                    </a>
+                    <a class="dropdown-item" href="/scheduler/">
+                        <span class="item-title">Scheduler</span>
+                        <span class="item-description">Distributed task scheduling service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/kvnode/">
+                        <span class="item-title">KVNode</span>
+                        <span class="item-description">Replicated key-value store.</span>
+                    </a>
+                    <a class="dropdown-item" href="/console/">
+                        <span class="item-title">Console</span>
+                        <span class="item-description">Web-based management console.</span>
+                    </a>
+                    <a class="dropdown-item" href="/glue2/">
+                        <span class="item-title">Glue2</span>
+                        <span class="item-description">API Gateway and authentication layer.</span>
+                    </a>
+                    <a class="dropdown-item" href="/holamail/">
+                        <span class="item-title">Holamail</span>
+                        <span class="item-description">SMTP transactional email service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/run/">
+                        <span class="item-title">Run</span>
+                        <span class="item-description">Container execution with built-in Docker registry.</span>
+                    </a>
+                </div>
+            </div>
+            
+            <a class="link" href="/zh/docs/">文档</a>
+            
+            <a class="link button-console" href="https://console.hola.cloud/">Console</a>
+        </div>
+        <div class="right">
+            <div class="languages"><a class="" href="/docs/lambda/v1/runtime/">en</a><a class="" href="/es/docs/lambda/v1/runtime/">es</a><a class="selected" href="/zh/docs/lambda/v1/runtime/">zh</a></div>
+            <a id="login-button" class="button button-noborder" href="https://console.hola.cloud/">Log In</a>
+            <a class="button button-action" href="https://console.hola.cloud/">Start now</a>
+        </div>
+    </div>
+</div>
+<div class="docs-layout">
+<div class="tree">
+
+
+    <div class="item"><a href="/zh/docs/platform/">平台概览</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a></div>
+<div class="item"><a href="/zh/docs/platform/project-logs/">项目日志</a></div>
+<div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
+<div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
+</div>
+<div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/cli/starter/">部署你的第一个应用（starter）</a></div>
+<div class="item"><a href="/zh/docs/cli/manifest/">hola.yaml 清单</a></div>
+<div class="item"><a href="/zh/docs/cli/commands/">命令</a></div>
+<div class="item"><a href="/zh/docs/cli/local-cloud/">本地云：hola dev</a></div>
+<div class="item"><a href="/zh/docs/cli/ai-agents/">AI 智能体和 MCP</a></div>
+</div>
+<div class="item"><a href="/zh/docs/inceptiondb/">InceptionDB</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/inceptiondb/v1/getting-started/">快速开始</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/managing-collections/">集合</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/working-with-data/">处理数据</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/querying/">查询</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/indexes/">索引</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-keys/">API key</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/">API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/create-collection/">创建集合</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/create-database/">创建数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/drop-database/">删除数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/get-database/">获取数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/list-collections/">列出集合</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/list-databases/">列出数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/update-database/">重命名数据库</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/access-management/">API key 与所有者</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/collection-management/">集合管理</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/index-management/">索引管理</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/insert-documents/">插入文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/find-documents/">查找文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/patch-documents/">更新文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/remove-documents/">删除文档</a></div>
+<div class="item"><a href="/zh/docs/inceptiondb/v1/api-reference/get-document/">按 id 获取文档</a></div>
+</div>
+</div>
+<div class="item active"><a href="/zh/docs/lambda/">Lambda</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/lambda/v1/getting-started/">Lambda 入门</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/managing-functions/">管理 Lambda 函数</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/invoking-functions/">调用 Lambda 函数</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/">Lambda API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/create-lambda/">创建 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/delete-lambda/">删除 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/get-lambda/">获取 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/list-lambdas/">列出 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/modify-lambda/">修改 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/mux-router/">Mux 预览</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/run-lambda-admin/">运行 Lambda 并获取日志</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/run-lambda/">运行 Lambda</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/ongoing/">列出正在进行的调用</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/me/">获取当前身份</a></div>
+<div class="item"><a href="/zh/docs/lambda/v1/api-reference/openapi/">OpenAPI 规范</a></div>
+</div>
+<div class="item active selected"><a href="/zh/docs/lambda/v1/runtime/">JavaScript Runtime</a></div>
+</div>
+<div class="item"><a href="/zh/docs/files/">Files</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/files/v1/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/files/v1/managing-buckets/">管理 Buckets</a></div>
+<div class="item"><a href="/zh/docs/files/v1/working-with-files/">使用文件</a></div>
+<div class="item"><a href="/zh/docs/files/v1/api-reference/">Files API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/files/v1/api-reference/create-bucket/">创建 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v1/api-reference/delete-bucket/">删除 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v1/api-reference/delete-file/">删除文件</a></div>
+<div class="item"><a href="/zh/docs/files/v1/api-reference/download-file/">下载文件</a></div>
+<div class="item"><a href="/zh/docs/files/v1/api-reference/file-metadata/">文件 Headers</a></div>
+<div class="item"><a href="/zh/docs/files/v1/api-reference/get-bucket/">获取 Bucket</a></div>
+<div class="item"><a href="/zh/docs/files/v1/api-reference/list-buckets/">列出 Buckets</a></div>
+<div class="item"><a href="/zh/docs/files/v1/api-reference/list-files/">列出文件</a></div>
+<div class="item"><a href="/zh/docs/files/v1/api-reference/upload-file/">上传文件</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/config/">配置</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/config/v1/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/config/v1/managing-configs/">管理 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v1/api-reference/">Config API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/config/v1/api-reference/create-config/">创建 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v1/api-reference/delete-config/">删除配置</a></div>
+<div class="item"><a href="/zh/docs/config/v1/api-reference/get-config/">获取 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v1/api-reference/get-user-config/">获取用户偏好</a></div>
+<div class="item"><a href="/zh/docs/config/v1/api-reference/list-configs/">列出 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v1/api-reference/patch-config/">修补 Config</a></div>
+<div class="item"><a href="/zh/docs/config/v1/api-reference/update-user-config/">更新用户偏好</a></div>
+<div class="item"><a href="/zh/docs/config/v1/api-reference/openapi/">OpenAPI 规范</a></div>
+<div class="item"><a href="/zh/docs/config/v1/api-reference/version/">版本</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/logs/">InstantLogs</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/logs/v1/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/ingesting-logs/">摄入日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/streaming-filtering/">流式传输和过滤</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/">InstantLogs API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/create-logger/">创建 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/create-logger-apikey/">创建 Logger API 密钥</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/delete-logger/">删除 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/delete-logger-apikey/">删除 Logger API 密钥</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/filter-logs/">过滤日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/get-logger/">获取 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/ingest-logs/">摄入日志</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/list-loggers/">列出 Logger</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/logger-stats/">Logger 统计</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/stream-events/">流式传输事件</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/add-owner/">添加 Logger Owner</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/delete-owner/">删除 Logger Owner</a></div>
+<div class="item"><a href="/zh/docs/logs/v1/api-reference/archive/">归档</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/queues/">队列</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/queues/v1/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/managing-queues/">管理队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/producing-consuming/">生产与消费</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/">队列 API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/create-queue/">创建队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/delete-queue/">删除队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/get-queue/">获取队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/list-clients/">列出客户端</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/list-queues/">列出队列</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/read-messages/">读取消息</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/write-messages/">写入消息</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/release/">Release</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/me/">Me</a></div>
+<div class="item"><a href="/zh/docs/queues/v1/api-reference/openapi/">OpenAPI</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/scheduler/">Scheduler</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/scheduler/v1/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/managing-schedulers/">管理 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/task-lifecycle/">任务生命周期</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/">Scheduler API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/acknowledge-task/">确认任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/create-scheduler/">创建 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/delete-scheduler/">删除 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/enqueue-task/">入队任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/extend-lease/">延长 lease</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/get-scheduler/">获取 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/list-schedulers/">列出 scheduler</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/list-tasks/">列出任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/patch-scheduler/">更新 scheduler（PATCH）</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/reschedule-task/">重新调度任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/reserve-task/">预留任务</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/scheduler-health/">Scheduler 健康状态</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/task-stream/">任务流</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/update-scheduler/">更新 scheduler（PUT）</a></div>
+<div class="item"><a href="/zh/docs/scheduler/v1/api-reference/openapi/">OpenAPI 文档</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/kvnode/">KVNode</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/kvnode/v1/getting-started/">入门</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v1/collections-and-keys/">Collections 与 Keys</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v1/api-reference/">KVNode API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/kvnode/v1/api-reference/create-collection/">创建 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v1/api-reference/delete-collection/">删除 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v1/api-reference/delete-key/">删除 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v1/api-reference/get-key/">读取 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v1/api-reference/health-check/">健康检查</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v1/api-reference/list-collections/">列出 collection</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v1/api-reference/list-keys/">列出 key</a></div>
+<div class="item"><a href="/zh/docs/kvnode/v1/api-reference/set-key/">写入 key</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/console/">控制台</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/console/v1/getting-started/">控制台快速入门</a></div>
+<div class="item"><a href="/zh/docs/console/v1/managing-projects/">管理项目和服务</a></div>
+<div class="item"><a href="/zh/docs/console/v1/api-reference/">控制台 API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/console/v1/api-reference/fake-api/">Fake API</a></div>
+<div class="item"><a href="/zh/docs/console/v1/api-reference/get-version/">获取版本</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/glue2/">Glue2</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/glue2/v1/architecture-routing/">架构与路由</a></div>
+<div class="item"><a href="/zh/docs/glue2/v1/authentication/">认证</a></div>
+<div class="item"><a href="/zh/docs/glue2/v1/api-keys/">管理 API 密钥</a></div>
+<div class="item"><a href="/zh/docs/glue2/v1/api-reference/">Glue2 API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/glue2/v1/api-reference/backend-status/">后端状态</a></div>
+<div class="item"><a href="/zh/docs/glue2/v1/api-reference/get-version/">获取版本</a></div>
+<div class="item"><a href="/zh/docs/glue2/v1/api-reference/list-virtualhosts/">列出虚拟主机</a></div>
+<div class="item"><a href="/zh/docs/glue2/v1/api-reference/openapi-spec/">OpenAPI 规范</a></div>
+<div class="item"><a href="/zh/docs/glue2/v1/api-reference/traffic-stats/">流量统计</a></div>
+<div class="item"><a href="/zh/docs/glue2/v1/api-reference/identity-keys/">身份公钥</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/holamail/">Holamail</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/holamail/v1/sending-email/">发送邮件</a></div>
+<div class="item"><a href="/zh/docs/holamail/v1/api-reference/">Holamail API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/holamail/v1/api-reference/smtp-reference/">SMTP 参考</a></div>
+</div>
+</div>
+<div class="item"><a href="/zh/docs/run/">Run</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/run/v1/getting-started/">快速入门</a></div>
+<div class="item"><a href="/zh/docs/run/v1/api-reference/">Run API 参考</a></div>
+<div class="children">
+<div class="item"><a href="/zh/docs/run/v1/api-reference/services/">服务</a></div>
+<div class="item"><a href="/zh/docs/run/v1/api-reference/service-config/">服务配置</a></div>
+<div class="item"><a href="/zh/docs/run/v1/api-reference/deploy/">部署</a></div>
+<div class="item"><a href="/zh/docs/run/v1/api-reference/rollback-image/">回滚</a></div>
+<div class="item"><a href="/zh/docs/run/v1/api-reference/stop-container/">停止和恢复</a></div>
+<div class="item"><a href="/zh/docs/run/v1/api-reference/docker-registry/">Docker Registry</a></div>
+<div class="item"><a href="/zh/docs/run/v1/api-reference/get-version/">获取版本</a></div>
+<div class="item"><a href="/zh/docs/run/v1/api-reference/openapi/">OpenAPI 规范</a></div>
+</div>
+</div>
+
+
+</div>
+<div class="content">
+    
+    <div class="document">
+    <h1>JavaScript Runtime</h1>
+<p><code>javascript</code> lambda 是一个<strong>脚本</strong>，而不是模块：不需要导出任何 handler。每个请求到来时，runtime 都会创建一个全新的 JavaScript VM，从头到尾运行脚本，并发送脚本写出的内容。读取请求和写入响应都通过全局函数完成。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75">// GET /api/greet/{name}?lang=es
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#586e75"></span><span style="color:#268bd2">var</span> name <span style="color:#719e07">=</span> param(<span style="color:#2aa198">&#34;name&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span><span style="color:#268bd2">var</span> greeting <span style="color:#719e07">=</span> query(<span style="color:#2aa198">&#34;lang&#34;</span>) <span style="color:#719e07">===</span> <span style="color:#2aa198">&#34;es&#34;</span> <span style="color:#719e07">?</span> <span style="color:#2aa198">&#34;Hola&#34;</span> <span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;Hello&#34;</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>setHeader(<span style="color:#2aa198">&#34;Content-Type&#34;</span>, <span style="color:#2aa198">&#34;application/json; charset=utf-8&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>write(JSON.stringify({ message<span style="color:#719e07">:</span> greeting <span style="color:#719e07">+</span> <span style="color:#2aa198">&#34;, &#34;</span> <span style="color:#719e07">+</span> name }));
+</span></span></code></pre>
+<h2 id="%E8%AF%AD%E8%A8%80">语言</h2>
+<ul>
+<li>引擎是 <a href="https://github.com/dop251/goja">goja</a>，一个 ECMAScript 5.1 引擎，并支持 ES2015+ 的大部分特性（<code>let</code>/<code>const</code>、箭头函数、模板字符串、类、<code>Map</code>/<code>Set</code>……）。脚本以<strong>严格模式</strong>运行。</li>
+<li>不支持 <code>import</code>、<code>export</code> 和 <code>require</code>，也不支持 npm 包、Node.js 或浏览器 API：只有标准内置对象（<code>JSON</code>、<code>Math</code>、<code>Date</code>、<code>RegExp</code>……）和下面列出的函数。</li>
+<li>每个请求都使用新的 VM：全局变量不会在请求之间保留。请把状态保存在平台服务中（例如通过 <code>hola.fetch</code> 使用 InceptionDB）。</li>
+<li>一切都是同步的：<code>fetch</code> 和 <code>hola.fetch</code> 直接返回响应。没有 <code>setTimeout</code>，runtime 的任何函数都不返回 <code>Promise</code>。</li>
+</ul>
+<h2 id="%E8%AF%B7%E6%B1%82">请求</h2>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>返回值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method()</code></td>
+<td>HTTP 方法，例如 <code>&#34;GET&#34;</code></td>
+</tr>
+<tr>
+<td><code>host()</code></td>
+<td>客户端调用的 host（<code>X-Forwarded-Host</code>，由 Glue 设置）</td>
+</tr>
+<tr>
+<td><code>param(name)</code></td>
+<td>路径参数：对路径为 <code>/items/{id}</code> 的 lambda 使用 <code>param(&#34;id&#34;)</code>；对 <code>/files/*</code> 路径使用 <code>param(&#34;*&#34;)</code> 获取路径的剩余部分。不存在时为 <code>&#34;&#34;</code></td>
+</tr>
+<tr>
+<td><code>query(name)</code></td>
+<td>查询字符串参数的第一个值，或 <code>&#34;&#34;</code></td>
+</tr>
+<tr>
+<td><code>header(name)</code></td>
+<td>请求头的第一个值（不区分大小写），或 <code>&#34;&#34;</code></td>
+</tr>
+<tr>
+<td><code>headers()</code></td>
+<td>所有请求头，值为数组的对象：<code>{&#34;Content-Type&#34;: [&#34;application/json&#34;], ...}</code></td>
+</tr>
+<tr>
+<td><code>body()</code></td>
+<td>字符串形式的请求体。只能读取<strong>一次</strong>：第二次调用返回 <code>&#34;&#34;</code>，所以请把它保存在变量中</td>
+</tr>
+<tr>
+<td><code>auth()</code></td>
+<td>由 Glue 验证的调用方，或 <code>null</code>（见下文）</td>
+</tr>
+<tr>
+<td><code>requestId()</code></td>
+<td>本次调用的请求 id，与 <code>header(&#34;X-Request-Id&#34;)</code> 以及其日志中的值相同</td>
+</tr>
+</tbody>
+</table>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> input;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#719e07">try</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  input <span style="color:#719e07">=</span> JSON.parse(body() <span style="color:#719e07">||</span> <span style="color:#2aa198">&#34;{}&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>} <span style="color:#719e07">catch</span> (e) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>  input <span style="color:#719e07">=</span> <span style="color:#cb4b16">null</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>}
+</span></span></code></pre>
+<h2 id="%E5%93%8D%E5%BA%94">响应</h2>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>write(...values)</code></td>
+<td>将这些值以文本形式追加到响应体。对象请用 <code>JSON.stringify</code> 序列化</td>
+</tr>
+<tr>
+<td><code>writeStatus(code)</code></td>
+<td>设置状态码。请在第一次 <code>write</code> 之前调用；默认是 <code>200</code></td>
+</tr>
+<tr>
+<td><code>setHeader(name, value)</code></td>
+<td>设置响应头，替换之前的值。请在第一次 <code>write</code> 之前调用</td>
+</tr>
+<tr>
+<td><code>addHeader(name, value)</code></td>
+<td>为响应头添加一个值，例如第二个 <code>Set-Cookie</code></td>
+</tr>
+</tbody>
+</table>
+<p>如果没有 <code>Content-Type</code>，类型会根据写出的前几个字节推断（纯文本为 <code>text/plain; charset=utf-8</code>）。返回 JSON 时请显式设置。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">function</span> reply(status, data) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  setHeader(<span style="color:#2aa198">&#34;Content-Type&#34;</span>, <span style="color:#2aa198">&#34;application/json; charset=utf-8&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  writeStatus(status);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  write(JSON.stringify(data));
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>}
+</span></span></code></pre>
+<h2 id="%E8%B0%83%E7%94%A8%20HTTP%20%E6%9C%8D%E5%8A%A1%EF%BC%9A">调用 HTTP 服务：<code>fetch</code></h2>
+<p><code>fetch(url, options)</code> 发出一个 HTTP 请求，并在响应到达时返回：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> r <span style="color:#719e07">=</span> fetch(<span style="color:#2aa198">&#34;https://api.example.com/items&#34;</span>, {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  method<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;POST&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  headers<span style="color:#719e07">:</span> { <span style="color:#2aa198">&#34;Content-Type&#34;</span><span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;application/json&#34;</span> },
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  body<span style="color:#719e07">:</span> JSON.stringify({ name<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;first&#34;</span> }),
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>});
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span><span style="color:#719e07">if</span> (r.error <span style="color:#719e07">||</span> r.statusCode <span style="color:#719e07">&gt;=</span> <span style="color:#2aa198">300</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>  console.error(<span style="color:#2aa198">&#34;request failed: &#34;</span> <span style="color:#719e07">+</span> (r.error <span style="color:#719e07">||</span> r.statusCode <span style="color:#719e07">+</span> <span style="color:#2aa198">&#34; &#34;</span> <span style="color:#719e07">+</span> r.body));
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>}
+</span></span></code></pre>
+<ul>
+<li><code>options</code> 是可选的：<code>method</code>（默认 <code>&#34;GET&#34;</code>）、<code>headers</code>（字符串组成的对象）和 <code>body</code>（字符串）。</li>
+<li>它返回 <code>{status, statusCode, body}</code>，例如 <code>{&#34;status&#34;: &#34;200 OK&#34;, &#34;statusCode&#34;: 200, &#34;body&#34;: &#34;...&#34;}</code>，其中 body 为字符串；无法发出请求时返回 <code>{error}</code>。它从不抛出异常：请检查 <code>error</code>。</li>
+<li>限制：每个请求 10 秒；响应头最多 4 KiB；响应体最多读取约 1 MiB（超出时 <code>error</code> 为 <code>&#34;response payload too big&#34;</code>，且响应体被截断）。</li>
+<li>私有、回环和组播 IP 地址会被拒绝。</li>
+<li>每个请求都带有 <code>X-Hola-Recursion</code>，其值加一。以 3 或更大的值被调用的 lambda 不能再 <code>fetch</code>（<code>error: &#34;recursion limit reached&#34;</code>），因此相互调用的 lambda 不会无限循环。</li>
+</ul>
+<h2 id="%E8%B0%83%E7%94%A8%E5%B9%B3%E5%8F%B0%EF%BC%9A">调用平台：<code>hola</code></h2>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>返回值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hola.url(service)</code></td>
+<td>平台服务的 URL：<code>hola.url(&#34;inceptiondb&#34;)</code> 为 <code>https://inceptiondb.hola.cloud</code></td>
+</tr>
+<tr>
+<td><code>hola.token()</code></td>
+<td>该 lambda 所属项目的 workload 凭证 <code>holawl1...</code></td>
+</tr>
+<tr>
+<td><code>hola.fetch(service, path, options)</code></td>
+<td><code>fetch(hola.url(service) + path, options)</code>，并带上 <code>Authorization: Bearer &lt;hola.token()&gt;</code></td>
+</tr>
+</tbody>
+</table>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> r <span style="color:#719e07">=</span> hola.fetch(<span style="color:#2aa198">&#34;inceptiondb&#34;</span>, <span style="color:#2aa198">&#34;/v1/databases&#34;</span>, { method<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;GET&#34;</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>write(r.body);
+</span></span></code></pre>
+<p>项目始终是 lambda 所属的项目，绝不是调用方的项目。没有凭证时（例如在项目功能出现之前创建的 lambda），<code>hola.token()</code> 和 <code>hola.fetch</code> 会抛出 JavaScript 错误。详情参见 <a href="/zh/docs/platform/workload-identity/">Workload 身份</a>。</p>
+<h2 id="%E9%85%8D%E7%BD%AE%E5%92%8C%20secret%EF%BC%9A">配置和 secret：<code>hola.config</code> 与 <code>hola.secret</code></h2>
+<p>每个项目都有配置和 secret，由 Glue 保存。Lambda 在运行时读取它们：</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>返回值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hola.config(name)</code></td>
+<td>项目配置项 <code>name</code> 的值（字符串），不存在时为 <code>undefined</code></td>
+</tr>
+<tr>
+<td><code>hola.secret(name)</code></td>
+<td>项目 secret <code>name</code> 的值（字符串），不存在时为 <code>undefined</code></td>
+</tr>
+</tbody>
+</table>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1"> 1</a></span><span><span style="color:#268bd2">var</span> greeting <span style="color:#719e07">=</span> hola.config(<span style="color:#2aa198">&#34;WELCOME&#34;</span>) <span style="color:#719e07">||</span> <span style="color:#2aa198">&#34;Hello&#34;</span>;
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2"> 2</a></span><span><span style="color:#268bd2">var</span> token <span style="color:#719e07">=</span> hola.secret(<span style="color:#2aa198">&#34;ADMIN_TOKEN&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3"> 3</a></span><span><span style="color:#719e07">if</span> (token <span style="color:#719e07">===</span> <span style="color:#cb4b16">undefined</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4"> 4</a></span><span>  writeStatus(<span style="color:#2aa198">503</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5"> 5</a></span><span>  write(<span style="color:#2aa198">&#34;ADMIN_TOKEN is not set&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6"> 6</a></span><span>} <span style="color:#719e07">else</span> <span style="color:#719e07">if</span> (header(<span style="color:#2aa198">&#34;Authorization&#34;</span>) <span style="color:#719e07">!==</span> <span style="color:#2aa198">&#34;Bearer &#34;</span> <span style="color:#719e07">+</span> token) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7"> 7</a></span><span>  writeStatus(<span style="color:#2aa198">401</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8"> 8</a></span><span>  write(<span style="color:#2aa198">&#34;wrong token&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9"> 9</a></span><span>} <span style="color:#719e07">else</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10">10</a></span><span>  write(greeting <span style="color:#719e07">+</span> <span style="color:#2aa198">&#34;, admin&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11">11</a></span><span>}
+</span></span></code></pre>
+<ul>
+<li>每次调用只读取一次，并按 lambda 缓存 <strong>30 秒</strong>：修改会在 30 秒内到达 lambda，无需重新部署。</li>
+<li>名称需符合 <code>^[A-Z_][A-Z0-9_]{0,63}$</code>。名称无效或 Glue 出错时，会抛出带有 Glue 错误码和消息的 JavaScript 错误（绝不包含值）。</li>
+<li>绝不要把 secret 写进响应或日志行。作为安全网，通过 <code>hola.secret()</code> 读取的值（6 个字符及以上）在 lambda 的控制台输出和项目日志中显示为 <code>[secret]</code>；经过你变换的值（例如编码后的）不会被检测到。</li>
+<li>使用 <a href="/zh/docs/cli/manifest/">hola CLI</a> 设置它们：<code>hola.yaml</code> 中的 <code>config:</code>（非机密，在 git 中进行版本管理），以及用于 secret 的 <code>hola secrets set NAME</code>（加密、只写：没有任何 API 会返回它们）。Projects API 提供相同的操作：<code>PUT https://projects.hola.cloud/v0/projects/{project_id}/config/{KEY}</code> 和 <code>.../secrets/{NAME}</code>，请求体为 <code>{&#34;value&#34;: &#34;...&#34;}</code>。</li>
+<li>同样的值会以环境变量的形式到达项目的 <a href="/zh/docs/run/">Run</a> 容器。</li>
+<li>在本地 runner（<code>lc run</code>、<code>lc start</code>）中，它们来自环境变量 <code>HOLA_CONFIG_&lt;NAME&gt;</code> 和 <code>HOLA_SECRET_&lt;NAME&gt;</code>。</li>
+</ul>
+<h2 id="%E8%B0%83%E7%94%A8%E6%96%B9%EF%BC%9A">调用方：<code>auth()</code></h2>
+<p><code>auth()</code> 返回 Glue 为该请求验证的身份，匿名请求则返回 <code>null</code>：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  <span style="color:#268bd2">&#34;user&#34;</span>: {<span style="color:#268bd2">&#34;id&#34;</span>: <span style="color:#2aa198">&#34;user-123&#34;</span>, <span style="color:#268bd2">&#34;nick&#34;</span>: <span style="color:#2aa198">&#34;ana&#34;</span>, <span style="color:#268bd2">&#34;email&#34;</span>: <span style="color:#2aa198">&#34;ana@example.com&#34;</span>, <span style="color:#268bd2">&#34;picture&#34;</span>: <span style="color:#2aa198">&#34;https://...&#34;</span>},
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  <span style="color:#268bd2">&#34;kind&#34;</span>: <span style="color:#2aa198">&#34;user&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  <span style="color:#268bd2">&#34;subject&#34;</span>: <span style="color:#2aa198">&#34;user-123&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>  <span style="color:#268bd2">&#34;project&#34;</span>: <span style="color:#2aa198">&#34;&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>  <span style="color:#268bd2">&#34;route_project&#34;</span>: <span style="color:#2aa198">&#34;project-123&#34;</span>,
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>  <span style="color:#268bd2">&#34;roles&#34;</span>: [],
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>  <span style="color:#268bd2">&#34;request_id&#34;</span>: <span style="color:#2aa198">&#34;req-5f2c9a7d1e3b4c6a8f0e2d1c&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9">9</a></span><span>}
+</span></span></code></pre>
+<ul>
+<li><code>kind</code> 为 <code>user</code>、<code>apikey</code>、<code>workload</code> 或 <code>service</code>。对于 API 密钥，<code>user.id</code> 即 <code>subject</code>（<code>apikey:&lt;id&gt;</code>），并且有一个 <code>api_key</code> 对象（<code>id</code>、<code>name</code>、<code>owner_id</code>）。</li>
+<li><code>route_project</code> 是被调用 host 所属的项目；<code>project</code> 和 <code>roles</code> 是调用方所操作的项目（如果有）。</li>
+<li>公开路由任何人都可以调用：如果只允许部分调用方，请在 lambda 中检查 <code>auth()</code>。参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。</li>
+</ul>
+<p>签名的身份令牌对 lambda 永远不可见。</p>
+<h2 id="%E6%97%A5%E5%BF%97%EF%BC%9A">日志：<code>console</code></h2>
+<p><code>console.log</code>、<code>console.info</code>、<code>console.warn</code>、<code>console.error</code> 和 <code>console.debug</code> 会将其参数发送到<a href="/zh/docs/platform/project-logs/">项目日志</a>，带有 <code>source: lambda</code>、作为 <code>resource_id</code> 的 lambda id 以及 <code>request_id</code>。未捕获的异常、超时和编译错误也会记录在那里。每条消息在 16 KiB 处截断，每次调用最多发送 200 行 console 输出。</p>
+<h2 id="%E5%85%B6%E4%BB%96%E5%87%BD%E6%95%B0">其他函数</h2>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>uuid()</code></td>
+<td>随机 UUID（版本 4），例如 <code>&#34;0b6f7c1e-...&#34;</code></td>
+</tr>
+<tr>
+<td><code>btoa(text)</code> / <code>atob(base64)</code></td>
+<td>标准 Base64 编码和解码（输入无效时 <code>atob</code> 返回 <code>&#34;&#34;</code>）</td>
+</tr>
+<tr>
+<td><code>sleep(duration)</code></td>
+<td>等待一段时间，使用 Go duration 格式，例如 <code>&#34;200ms&#34;</code> 或 <code>&#34;1s&#34;</code>。每次调用最多 1 秒</td>
+</tr>
+</tbody>
+</table>
+<h2 id="%E9%99%90%E5%88%B6%E5%92%8C%E9%94%99%E8%AF%AF">限制和错误</h2>
+<ul>
+<li>一次调用最多运行 <strong>10 秒</strong>，之后会被中断。客户端关闭连接时也会被中断。</li>
+<li>未捕获的异常或超时会结束脚本：已经写出的内容会被发送，空响应的状态为 <code>200</code>。请自行写出需要的错误响应（<code>writeStatus(500)</code>），并在项目日志中查看异常。</li>
+<li>无法编译的脚本在其路由上返回 <code>500</code>，响应体为空；编译错误会写入项目日志。<code>PATCH</code> 会拒绝无法编译的代码，<code>POST</code> 不检查。</li>
+</ul>
+
+
+    <div id="comments-section">
+    <h2>评论</h2>
+    <div id="comments-list"></div>
+    <form id="comment-form" class="comment-form">
+        <div id="reply-info" class="reply-info" style="display:none">
+            <span id="reply-label">回复给</span>
+            <span id="reply-author" class="reply-author"></span>
+            <button type="button" id="cancel-reply" class="cancel-reply">取消</button>
+        </div>
+        <h3 id="form-title">发表评论</h3>
+        <div class="comment-form-row">
+            <input type="text" name="author" id="comment-author" placeholder="您的姓名" required>
+            <input type="email" name="email" id="comment-email" placeholder="邮箱（选填）">
+        </div>
+        <textarea name="content" id="comment-content" placeholder="写评论（支持 Markdown）..." required></textarea>
+        <button type="submit" id="comment-submit">提交</button>
+        <p id="comment-status" class="comment-status"></p>
+    </form>
+</div>
+</div>
+<div class="index"><div class="index-h2">
+<a href="#%E8%AF%AD%E8%A8%80">语言</a>
+</div>
+<div class="index-h2">
+<a href="#%E8%AF%B7%E6%B1%82">请求</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%93%8D%E5%BA%94">响应</a>
+</div>
+<div class="index-h2">
+<a href="#%E8%B0%83%E7%94%A8%20HTTP%20%E6%9C%8D%E5%8A%A1%EF%BC%9A">调用 HTTP 服务：</a>
+</div>
+<div class="index-h2">
+<a href="#%E8%B0%83%E7%94%A8%E5%B9%B3%E5%8F%B0%EF%BC%9A">调用平台：</a>
+</div>
+<div class="index-h2">
+<a href="#%E9%85%8D%E7%BD%AE%E5%92%8C%20secret%EF%BC%9A">配置和 secret：</a>
+</div>
+<div class="index-h2">
+<a href="#%E8%B0%83%E7%94%A8%E6%96%B9%EF%BC%9A">调用方：</a>
+</div>
+<div class="index-h2">
+<a href="#%E6%97%A5%E5%BF%97%EF%BC%9A">日志：</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%85%B6%E4%BB%96%E5%87%BD%E6%95%B0">其他函数</a>
+</div>
+<div class="index-h2">
+<a href="#%E9%99%90%E5%88%B6%E5%92%8C%E9%94%99%E8%AF%AF">限制和错误</a>
+</div>
+</div>
+</div>
+</div>
+<style>
+#comments-section {
+    margin: 3rem 0 0;
+}
+#comments-section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.comment {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-header {
+    margin-bottom: 0.25rem;
+}
+.comment-author {
+    font-weight: 600;
+    color: var(--text);
+}
+.comment-date {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+}
+.comment-content {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+.comment-content p {
+    margin: 0 0 0.5rem;
+}
+.comment-content p:last-child {
+    margin-bottom: 0;
+}
+.comment-content pre {
+    background: var(--bg-code);
+    color: #e2e8f0;
+    padding: 0.75rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    margin: 0.5rem 0;
+}
+.comment-content code {
+    background: var(--code-inline-bg);
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+.comment-content pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+.comment-reply {
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.comment-reply:hover {
+    background: var(--accent);
+    color: #fff;
+}
+.comment-form {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-alt);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-form h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.comment-form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+.comment-form-row input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-content {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-submit {
+    padding: 0.5rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+#comment-submit:hover {
+    filter: brightness(0.85);
+}
+#comment-submit:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+}
+.comment-status {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+.comment-status.error {
+    color: #dc2626;
+}
+.reply-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+.reply-author {
+    font-weight: 600;
+    color: var(--accent);
+}
+.cancel-reply {
+    margin-left: auto;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.cancel-reply:hover {
+    background: var(--border);
+}
+</style>
+<script>
+(function() {
+    function getPageID() {
+        var el = document.querySelector('[data-page-id]');
+        if (el) return el.getAttribute('data-page-id');
+        var url = window.location.pathname || '/';
+        var lang = document.documentElement.lang || 'en';
+        return url.replace(/\/$/, '') + '|' + lang;
+    }
+    var pageID = getPageID();
+    var list = document.getElementById('comments-list');
+    var form = document.getElementById('comment-form');
+    var authorInput = document.getElementById('comment-author');
+    var emailInput = document.getElementById('comment-email');
+    var contentInput = document.getElementById('comment-content');
+    var submitBtn = document.getElementById('comment-submit');
+    var statusEl = document.getElementById('comment-status');
+    var cancelReplyBtn = document.getElementById('cancel-reply');
+    var replyInfo = document.getElementById('reply-info');
+    var replyAuthor = document.getElementById('reply-author');
+    var formTitle = document.getElementById('form-title');
+    var currentParentID = '';
+
+    marked.setOptions({
+        gfm: true,
+        breaks: true,
+        pedantic: false
+    });
+    var renderer = new marked.Renderer();
+    renderer.link = function(t) {
+        var href = t.href;
+        if (href && href.toLowerCase().startsWith('javascript:')) href = '#';
+        return '<a href="' + href + '" rel="nofollow">' + t.text + '</a>';
+    };
+    marked.setOptions({ renderer: renderer });
+
+    function renderMarkdown(text) {
+        return marked.parse(text);
+    }
+
+    function buildTree(comments) {
+        var map = {};
+        var roots = [];
+        comments.forEach(function(c) { map[c.id] = c; c.children = []; });
+        comments.forEach(function(c) {
+            if (c.parent_id && map[c.parent_id]) {
+                map[c.parent_id].children.push(c);
+            } else {
+                roots.push(c);
+            }
+        });
+        return roots;
+    }
+
+    function renderComment(c, depth) {
+        var margin = Math.min(depth * 24, 96);
+        var date = new Date(c.created_at).toLocaleDateString();
+        var content = renderMarkdown(c.content);
+        var html = '<div class="comment" style="margin-left:' + margin + 'px">';
+        html += '<div class="comment-header">';
+        html += '<span class="comment-author">' + escapeHTML(c.author) + '</span>';
+        html += '<span class="comment-date">' + date + '</span>';
+        html += '</div>';
+        html += '<div class="comment-content">' + content + '</div>';
+        html += '<button class="comment-reply" data-id="' + escapeHTML(c.id) + '" data-author="' + escapeHTML(c.author) + '">' + getText('reply') + '</button>';
+        html += '</div>';
+        if (c.children) {
+            c.children.forEach(function(child) { html += renderComment(child, depth + 1); });
+        }
+        return html;
+    }
+
+    function loadComments() {
+        fetch('/api/comments?page_id=' + encodeURIComponent(pageID))
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (!data.comments || data.comments.length === 0) {
+                    list.innerHTML = '<p class="comments-empty">' + getText('noComments') + '</p>';
+                    return;
+                }
+                var roots = buildTree(data.comments);
+                var html = '';
+                roots.forEach(function(c) { html += renderComment(c, 0); });
+                list.innerHTML = html;
+                attachReplyHandlers();
+            })
+            .catch(function() {
+                list.innerHTML = '<p class="comment-status error">' + getText('loadError') + '</p>';
+            });
+    }
+
+    function attachReplyHandlers() {
+        document.querySelectorAll('.comment-reply').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                currentParentID = btn.getAttribute('data-id');
+                var author = btn.getAttribute('data-author');
+                replyAuthor.textContent = author;
+                replyInfo.style.display = 'flex';
+                formTitle.textContent = getText('replyTitle');
+                contentInput.focus();
+                contentInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    }
+
+    function getText(key) {
+        var lang = document.documentElement.lang;
+        var texts = {
+            es: { noComments: 'No hay comentarios aún. Sé el primero en comentar.', loadError: 'Error al cargar comentarios.', sending: 'Enviando...', success: 'Comentario enviado con éxito.', error: 'Error al enviar el comentario.', submit: 'Enviar', reply: 'Responder', replyTitle: 'Responder', cancel: 'Cancelar' },
+            zh: { noComments: '还没有评论。成为第一个评论者。', loadError: '加载评论时出错。', sending: '发送中...', success: '评论发送成功。', error: '发送评论时出错。', submit: '提交', reply: '回复', replyTitle: '回复', cancel: '取消' },
+            en: { noComments: 'No comments yet. Be the first to comment.', loadError: 'Error loading comments.', sending: 'Sending...', success: 'Comment submitted successfully.', error: 'Error submitting comment.', submit: 'Submit', reply: 'Reply', replyTitle: 'Reply', cancel: 'Cancel' }
+        };
+        return (texts[lang] || texts['en'])[key];
+    }
+
+    function escapeHTML(str) {
+        var d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+    }
+
+    cancelReplyBtn.addEventListener('click', function() {
+        currentParentID = '';
+        replyInfo.style.display = 'none';
+        formTitle.textContent = getText('submit');
+    });
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = getText('sending');
+        statusEl.textContent = '';
+        statusEl.className = 'comment-status';
+        var body = {
+            page_id: pageID,
+            author: authorInput.value.trim(),
+            email: emailInput.value.trim(),
+            content: contentInput.value.trim()
+        };
+        if (currentParentID) {
+            body.parent_id = currentParentID;
+        }
+        fetch('/api/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        })
+        .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
+        .then(function() {
+            statusEl.textContent = getText('success');
+            statusEl.className = 'comment-status success';
+            authorInput.value = '';
+            emailInput.value = '';
+            contentInput.value = '';
+            currentParentID = '';
+            replyInfo.style.display = 'none';
+            formTitle.textContent = getText('submit');
+            loadComments();
+        })
+        .catch(function() {
+            statusEl.textContent = getText('error');
+            statusEl.className = 'comment-status error';
+        })
+        .finally(function() {
+            submitBtn.disabled = false;
+            submitBtn.textContent = getText('submit');
+        });
+    });
+    loadComments();
+})();
+</script>
+<div class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">hola.cloud</div>
+            
+            <p>企业级云软件，服务受监管与高速增长的团队。</p>
+            
+        </div>
+        <div class="footer-columns">
+            <div class="footer-column">
+                
+                <h4>解决方案</h4>
+                <ul>
+                    <li><a href="#start-now">平台总览</a></li>
+                    <li><a href="#solutions">行业方案</a></li>
+                    <li><a href="#partnership">合作模式</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>资源中心</h4>
+                <ul>
+                    <li><a href="/docs/">文档中心</a></li>
+                    <li><a href="https://console.hola.cloud/">客户控制台</a></li>
+                    <li><a href="mailto:contact@hola.cloud">支持服务</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>联系我们</h4>
+                <ul>
+                    <li><a href="mailto:contact@hola.cloud">contact@hola.cloud</a></li>
+                    <li><a href="tel:+34910000000">+34 910 000 000</a></li>
+                    <li><a href="https://www.linkedin.com/company/hola-cloud" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+    <div class="footer-meta">
+        <span>© 2025 hola.cloud</span>
+        <span class="footer-meta-divider" aria-hidden="true">•</span>
+        
+        <span>保留所有权利。</span>
+        
+    </div>
+</div>
+<script>
+
+    
+    function isElementInViewport (el) {
+
+        
+        
+        
+        
+
+        var rect     = el.getBoundingClientRect(),
+            vWidth   = window.innerWidth || doc.documentElement.clientWidth,
+            vHeight  = window.innerHeight || doc.documentElement.clientHeight,
+            efp      = function (x, y) { return document.elementFromPoint(x, y) };
+
+        
+        if (rect.right < 0 || rect.bottom < 0
+            || rect.left > vWidth || rect.top > vHeight)
+            return false;
+
+        
+        return (
+            el.contains(efp(rect.left,  rect.top))
+            ||  el.contains(efp(rect.right, rect.top))
+            ||  el.contains(efp(rect.right, rect.bottom))
+            ||  el.contains(efp(rect.left,  rect.bottom))
+        );
+    }
+
+    function highlightIndex() {
+        let v = false;
+        document.querySelectorAll('.index a').forEach(a => {
+            const el = document.getElementById(a.getAttribute('href').slice(1));
+
+            if (!v && isElementInViewport(el)) {
+                a.classList.add('active');
+                v = true;
+            } else {
+                a.classList.remove('active');
+            }
+        });
+    }
+
+    document.addEventListener('scroll', highlightIndex, true);
+    document.addEventListener('load', highlightIndex, true);
+
+    (function () {
+        const storageKey = 'hola-docs-http-language';
+        const fallback = 'curl';
+
+        function setHttpLanguage(lang) {
+            document.querySelectorAll('[data-http-request]').forEach(request => {
+                request.querySelectorAll('[data-http-lang]').forEach(tab => {
+                    const active = tab.dataset.httpLang === lang;
+                    tab.classList.toggle('active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                request.querySelectorAll('[data-http-panel]').forEach(panel => {
+                    panel.classList.toggle('active', panel.dataset.httpPanel === lang);
+                });
+            });
+        }
+
+        let selected = localStorage.getItem(storageKey) || fallback;
+        setHttpLanguage(selected);
+
+        document.addEventListener('click', event => {
+            const tab = event.target.closest('[data-http-lang]');
+            if (!tab) return;
+
+            selected = tab.dataset.httpLang;
+            localStorage.setItem(storageKey, selected);
+            setHttpLanguage(selected);
+        });
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('[data-http-copy]');
+            if (!button) return;
+
+            const request = button.closest('[data-http-request]');
+            const code = request && request.querySelector('.http-request-panel.active code');
+            if (!code) return;
+
+            navigator.clipboard.writeText(code.textContent).then(() => {
+                button.classList.add('copied');
+                const label = button.querySelector('span');
+                if (label) label.textContent = 'Copied';
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    if (label) label.textContent = 'Copy';
+                }, 1200);
+            });
+        });
+    })();
+</script>
+</body>
+</html>

@@ -1,73 +1,59 @@
 # Create Lambda
 
-Creates a lambda with source code or static content and route metadata.
+`POST /api/v0/lambdas` creates a lambda in the caller's project. Its route is served on the project's hosts at once.
 
-## Authentication
-
-Requires `X-Glue-Authentication`.
+Needs the owner role on the project (project API keys have it). See [Authentication](../).
 
 ## Request Body
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `name` | string | Human-readable lambda name |
-| `language` | string | `javascript`, `static-html`, `static-css`, or `static-js` |
-| `code` | string | Source code or static content |
-| `method` | string | HTTP method for the lambda route |
-| `path` | string | HTTP path for the lambda route |
+| `name` | string | Lambda name |
+| `language` | string | `javascript` (default: any other value), `static-html`, `static-css`, or `static-js` |
+| `code` | string | JavaScript source or static content |
+| `method` | string | HTTP method of its route (`GET`, `POST`...), or `*` for any method |
+| `path` | string | HTTP path of its route, such as `/api/items/{id}` |
 
-## HTTP Request
-
-```http
-POST /api/v0/lambdas HTTP/1.1
-Host: api.hola.cloud
-X-Glue-Authentication: YOUR_TOKEN
-Content-Type: application/json
-
-{
-  "name": "hello-world",
-  "language": "javascript",
-  "method": "GET",
-  "path": "/hello-world",
-  "code": "export default (req) => ({ body: { message: 'Hello, World!' } })"
-}
-```
+No field is required, but a lambda without `method` or `path` is not served on the project's hosts. The code is not checked here: a `javascript` lambda that does not compile answers `500` on its route (`PATCH` does check it).
 
 ## Example
 
 ```bash
-curl -X POST "https://api.hola.cloud/api/v0/lambdas" \
-  -H "X-Glue-Authentication: YOUR_TOKEN" \
+curl -X POST "https://lambda.hola.cloud/api/v0/lambdas" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
   -H "Content-Type: application/json" \
   -d '{
-    "name": "hello-world",
+    "name": "hello",
     "language": "javascript",
     "method": "GET",
-    "path": "/hello-world",
-    "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })"
+    "path": "/api/hello",
+    "code": "write(\"Hello, \" + (query(\"name\") || \"world\"));"
   }'
 ```
 
 ## Response
 
+`200` with the new lambda:
+
 ```json
 {
-  "id": "f1a2b3c4-d5e6-7890-abcd-ef0123456789",
-  "created_timestamp": 1751378400,
-  "owner": "user_123",
-  "project_id": "project_456",
-  "name": "hello-world",
+  "id": "6f1c2a8e-3b4d-4e5f-9a7b-1c2d3e4f5a6b",
+  "created_timestamp": 1766223000123456789,
+  "owner": "user-123",
+  "project_id": "project-123",
+  "name": "hello",
   "language": "javascript",
-  "code": "export default (req) => ({ body: { message: \"Hello, World!\" } })",
+  "code": "write(\"Hello, \" + (query(\"name\") || \"world\"));",
   "method": "GET",
-  "path": "/hello-world"
+  "path": "/api/hello"
 }
 ```
 
-## Error Codes
+## Errors
 
-| Code | Description |
-|------|-------------|
-| 400 | Missing or invalid required fields |
-| 401 | Missing or invalid authentication |
-| 409 | A lambda with the same name already exists |
+| Status | Code | Cause |
+|--------|------|-------|
+| 401 | `unauthenticated` | No credentials |
+| 403 | `project_required` | An API key or workload without project |
+| 403 | `forbidden` | The caller does not have the owner role on the project |

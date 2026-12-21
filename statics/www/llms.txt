@@ -1,0 +1,46 @@
+# HolaCloud
+
+> HolaCloud (hola.cloud) is a cloud platform of small managed services (InceptionDB document databases, JavaScript lambdas, file buckets, logs, Docker containers) behind one gateway, Glue. Every resource belongs to a project, one project API key (`Api-Key`/`Api-Secret` headers) works with every service at `https://<service>.hola.cloud`, and the `hola` CLI deploys a whole project described in a `hola.yaml` file.
+
+Every documentation page is also available as plain markdown: the links below point to those `index.md` files; drop `index.md` for the HTML page. Pages exist in English, Spanish (`/es/...`) and Chinese (`/zh/...`).
+
+Key facts for agents:
+- Errors are JSON `{"error": {"code", "message", "hint", "docs_url"}}`; branch on `code`, follow `hint`.
+- Code running on HolaCloud never needs API keys: lambdas use `hola.fetch(service, path, options)`, containers ask `HOLA_TOKEN_URL` for a workload credential.
+- With the CLI, always use `--json`; the safe loop is `hola validate` → `hola plan` → `hola deploy` → `hola plan --exit-code` (must exit 0). `hola mcp` is an MCP server with the same operations.
+
+## Platform
+
+- [Platform overview](https://hola.cloud/docs/platform/index.md): projects, the three kinds of credentials, service hosts and uniform errors.
+- [Projects, API keys and identity](https://hola.cloud/docs/platform/identity/index.md): project API keys, sessions with `X-Project`, the `X-Hola-Identity` token Glue signs, and who owns each resource.
+- [Project logs](https://hola.cloud/docs/platform/project-logs/index.md): the `logger-<uuid>` logger with lambda, container and Glue access logs; reading and writing events.
+- [Workload identity](https://hola.cloud/docs/platform/workload-identity/index.md): `holawl1` workload credentials, `hola.token()`/`hola.url()`/`hola.fetch()` in lambdas, `HOLA_*` variables and `HOLA_TOKEN_URL` in containers.
+- [Routing and static sites](https://hola.cloud/docs/platform/routing/index.md): routers (`lambda`, `static`, `container`, `proxy`), path prefixes, websites from a bucket, and replacing routers with an API key.
+
+## hola CLI
+
+- [Deploy your first app (starter)](https://hola.cloud/docs/cli/starter/index.md): step-by-step guide with https://github.com/holacloud/hola-starter (static site, lambdas with `hola.config()`/`hola.secret()`, database, bucket, container, config, secrets, logs, user login): clone, create a project, `hola login`, `hola secrets set`, `hola plan`, `hola deploy`, a second project, `hola dev`, cleanup.
+- [hola CLI](https://hola.cloud/docs/cli/index.md): what it is, installation and first steps.
+- [The hola.yaml manifest](https://hola.cloud/docs/cli/manifest/index.md): environments (`project_id` optional: one repository, many projects), static, lambdas, databases, buckets, project config and secrets, containers, schedules and the `${db.<name>}` placeholders.
+- [Commands](https://hola.cloud/docs/cli/commands/index.md): init, validate, login, whoami, plan, deploy, pull, logs, secrets, open, dev, mcp, docs; environment variables and exit codes.
+- [Local cloud: hola dev](https://hola.cloud/docs/cli/local-cloud/index.md): HolaCloud on your machine, the `dev` environment and the `--json` events.
+- [AI agents and MCP](https://hola.cloud/docs/cli/ai-agents/index.md): the MCP server tools, the workflow for agents, safety rules and common errors.
+
+## Services
+
+- [Documentation index](https://hola.cloud/docs/index.md): every service with a one-line description.
+- [InceptionDB](https://hola.cloud/docs/inceptiondb/index.md): document database; [getting started](https://hola.cloud/docs/inceptiondb/v1/getting-started/index.md), [querying](https://hola.cloud/docs/inceptiondb/v1/querying/index.md), [indexes](https://hola.cloud/docs/inceptiondb/v1/indexes/index.md), [API reference](https://hola.cloud/docs/inceptiondb/v1/api-reference/index.md).
+- [Lambda](https://hola.cloud/docs/lambda/index.md): JavaScript functions behind HTTP routes and their permissions; [JavaScript runtime](https://hola.cloud/docs/lambda/v1/runtime/index.md) (the globals a lambda uses: `body()`, `param()`, `write()`, `fetch()`, `hola.fetch()`, `hola.config()`, `hola.secret()`...), [API reference](https://hola.cloud/docs/lambda/v1/api-reference/index.md).
+- [Files](https://hola.cloud/docs/files/index.md): buckets and files, uploads, downloads and websites; [API reference](https://hola.cloud/docs/files/v1/api-reference/index.md).
+- [InstantLogs](https://hola.cloud/docs/logs/index.md): loggers, ingestion, filtering and streaming; [API reference](https://hola.cloud/docs/logs/v1/api-reference/index.md).
+- [Run](https://hola.cloud/docs/run/index.md): Docker containers deployed by pushing to the project registry; [API reference](https://hola.cloud/docs/run/v1/api-reference/index.md) (services, config, secrets, deploys, rollback, volume backups).
+- [Glue2](https://hola.cloud/docs/glue2/index.md): the gateway: authentication, signed identity, routing and access logs.
+- [Glue2 authentication](https://hola.cloud/docs/glue2/v1/authentication/index.md) and [API keys](https://hola.cloud/docs/glue2/v1/api-keys/index.md): creating, rotating and revoking project API keys.
+
+## Optional
+
+- [Config](https://hola.cloud/docs/config/index.md): project configs (v0) and per-user preferences (v1).
+- [Scheduler](https://hola.cloud/docs/scheduler/index.md): delayed task queue with leases.
+- [Queues](https://hola.cloud/docs/queues/index.md): per-project in-memory message queues.
+- [KVNode](https://hola.cloud/docs/kvnode/index.md): per-project key-value store with versioned writes.
+- [Console](https://hola.cloud/docs/console/index.md): the web console.

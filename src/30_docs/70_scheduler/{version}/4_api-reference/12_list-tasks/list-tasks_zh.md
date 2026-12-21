@@ -1,58 +1,49 @@
-# 列出Tasks
+# 列出任务
 
-列出调度器的任务，已计划和运行中的任务分别分页。
+`GET /schedulers/{scheduler-id}/tasks`
 
-## 身份验证
-
-此端点为公开，无需身份验证。
-
-## 路径参数
-
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| id | string | 调度器的唯一标识符 |
+以两个分别分页的列表返回 scheduler 中已调度和进行中的任务。需要项目凭证（参见[认证](/zh/docs/scheduler/v1/api-reference/)）。
 
 ## 查询参数
 
-| 参数 | 类型 | 描述 |
-|------|------|------|
-| scheduled_page | integer | 已计划任务的页码（默认：1） |
-| scheduled_per_page | integer | 已计划任务每页条数（默认：20） |
-| inflight_page | integer | 运行中任务的页码（默认：1） |
-| inflight_per_page | integer | 运行中任务每页条数（默认：20） |
-| search | string | 按负载内容搜索任务 |
-| label | string | 按标签过滤（格式：key:value） |
+| 参数 | 默认值 | 说明 |
+|-----------|---------|-------------|
+| `scheduled_page` | 1 | `scheduled` 列表的页码 |
+| `scheduled_per_page` | 25 | `scheduled` 的每页条数（最多 100） |
+| `inflight_page` | 1 | `inflight` 列表的页码 |
+| `inflight_per_page` | 25 | `inflight` 的每页条数（最多 100） |
+| `label` | | 只保留带有该标签的任务（不区分大小写） |
+| `search` | | 只保留 id、标签或 payload 中包含该文本的任务（不区分大小写，最多 256 个字符） |
 
-## 请求示例
+## 示例
 
 ```bash
-curl "https://api.hola.cloud/schedulers/sched-a1b2c3d4-e5f6-7890-abcd-ef1234567890/tasks?label=priority:high"
+curl "https://scheduler.hola.cloud/schedulers/jobs/tasks?label=email" \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-## 响应示例
-
-```http
-HTTP/1.1 200 OK
-Content-Type: application/json
-```
+响应 `200 OK`：
 
 ```json
 {
   "scheduled": [
-      {
-        "id": "task-x1y2z3",      "future": "2025-06-21T12:01:01Z",
-        "labels": ["project:onboarding", "priority:high"]
-      }
+    {"id": "email-43", "future": "2026-12-20T10:20:00Z", "payload": {"to": "other@example.com"}, "labels": ["email"]}
   ],
-  "inflight": [],
-  "scheduled_meta": { "total": 1, "page": 1, "per_page": 25, "total_pages": 1 },
-  "inflight_meta": { "total": 0, "page": 1, "per_page": 25, "total_pages": 0 }
+  "inflight": [
+    {"id": "email-42", "future": "2026-12-20T10:10:00Z", "lease_expires_at": "2026-12-20T10:11:30Z", "payload": {"to": "user@example.com"}, "labels": ["email"]}
+  ],
+  "scheduled_meta": {"page": 1, "per_page": 25, "total": 1, "total_pages": 1},
+  "inflight_meta": {"page": 1, "per_page": 25, "total": 1, "total_pages": 1},
+  "applied_filters": {"label": "email"}
 }
 ```
 
-## 错误代码
+`future` 是任务变为（或将变为）可用的时间；`lease_expires_at` 只出现在进行中的任务上。`applied_filters` 只在使用了 `label` 或 `search` 时出现。
 
-| 状态 | 代码 | 描述 |
-|------|------|------|
-| 404 | not_found | 未找到调度器 |
-| 500 | internal_error | 服务器内部错误 |
+## 错误
+
+| 状态码 | Code | 含义 |
+|--------|------|---------|
+| 400 | `validation_error` | 某个分页参数不是正整数，或过滤条件过长 |
+| 404 | `not_found` | scheduler 不存在 |

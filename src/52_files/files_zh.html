@@ -3,11 +3,11 @@
     #0f172a;">
     <div class="hero-inner">
         <div class="hero-eyebrow">📁 Files</div>
-        <h1>安全对象存储服务</h1>
-        <p>Files 提供用于 bucket 以及文件上传、下载、列表、元数据和删除的 REST API。</p>
+        <h1>为你的项目提供文件存储</h1>
+        <p>Files 将文件存储在属于你的项目的 bucket 中，提供简单的 HTTP API，并可在你自己的域名上通过 bucket 提供网站。</p>
         <div class="hero-actions">
             <a class="button button-action" href="https://console.hola.cloud/">开始使用</a>
-            <a class="button button-secondary" href="/docs/files/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
+            <a class="button button-secondary" href="/zh/docs/files/" style="background: rgba(148, 163, 184, 0.2); border: 1px solid rgba(148, 163, 184, 0.35); color: #e2e8f0; padding: 16px 28px; border-radius: 999px; font-size: 16px;">文档中心</a>
         </div>
     </div>
 </section>
@@ -17,62 +17,64 @@
         <div class="section-header">
             <div class="section-kicker">Files</div>
             <h2>核心功能</h2>
-            <p>使用 bucket 组织文件，并通过简单的 HTTP endpoint 访问它们。</p>
+            <p>使用 bucket 组织文件，并通过普通的 HTTP 请求访问它们。</p>
         </div>
         <div class="feature-grid">
             <div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>Bucket API</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">创建、列出、读取和删除带名称与描述的 bucket。</p>
+            <h3>按项目划分的 bucket</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">bucket 属于创建它的凭证所在的项目；项目的任何身份都可以读取它们。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>文件操作</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">在 bucket 中上传、下载、列出、查看和删除文件。</p>
+            <h3>规范的 HTTP</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">下载带有 <code>ETag</code>、<code>Last-Modified</code> 和正确的 <code>Content-Type</code>，并支持条件请求和 <code>Range</code> 请求。</p>
           </div><div class="feature-card" style="background: var(--bg-surface); border-radius: 20px; padding: 28px; border: 1px solid var(--border-light); box-shadow: var(--card-shadow); display: grid; gap: 12px;">
-            <h3>存储的元数据</h3>
-            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">API 会返回大小、MIME 类型、时间戳和内容哈希。</p>
+            <h3>静态网站</h3>
+            <p style="margin: 0; color: var(--text-secondary); line-height: 1.6;">通过 <code>static</code> router 在你自己的 host 上将 bucket 发布为网站，也支持单页应用。</p>
           </div>
         </div>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Quick start</div>
+            <div class="section-kicker">快速开始</div>
             <h2>快速开始</h2>
-            <p>使用 API 在几秒内开始使用 Files。</p>
+            <p>使用项目 API 密钥创建 bucket。</p>
         </div>
         <pre><code>curl -X POST https://files.hola.cloud/v1/buckets \
-  -H 'X-Glue-Authentication: {"user":{"id":"user-123"}}' \
+  -H "Api-Key: $HOLA_API_KEY" \
+  -H "Api-Secret: $HOLA_API_SECRET" \
+  -H "Content-Type: application/json" \
   -d '{"name":"my-bucket","description":"Uploads for my app"}'</code></pre>
     </section>
 
     <section class="section">
         <div class="section-header">
-            <div class="section-kicker">Use cases</div>
+            <div class="section-kicker">用例</div>
             <h2>常见用例</h2>
         </div>
         <div class="solutions-grid" style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));">
             <div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">微服务编排</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">静态网站</h3>
+            <p style="margin: 0; line-height: 1.6;">上传网站的构建产物，并通过 <code>static</code> router 在你的域名上提供服务。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">数据管道自动化</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">用户上传</h3>
+            <p style="margin: 0; line-height: 1.6;">存储应用收到的图片和文档，并连同其哈希和类型一起提供下载。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">事件驱动架构</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">供 lambda 使用的文件</h3>
+            <p style="margin: 0; line-height: 1.6;">lambda 和容器使用其 workload 凭证读取所在项目的 bucket，无需 API 密钥。</p>
           </div><div class="solution-card" style="background: linear-gradient(160deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.04)); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 18px; padding: 24px; display: grid; gap: 12px;">
-            <h3 style="margin: 0; font-size: 20px;">后端 API 开发</h3>
-            <p style="margin: 0; line-height: 1.6;">Build and deploy with Files on HolaCloud's enterprise platform, designed for security, reliability, and scale.</p>
+            <h3 style="margin: 0; font-size: 20px;">从 CI 部署</h3>
+            <p style="margin: 0; line-height: 1.6;">在 CI 中使用项目 API 密钥上传文件；hola CLI 只上传发生变化的文件。</p>
           </div>
         </div>
     </section>
 
     <section class="section" style="padding-top: 48px;">
         <div class="cta-panel">
-            <h2>Ready to get started?</h2>
-            <p>Explore the documentation or launch the console to start building with Files.</p>
+            <h2>准备好开始了吗？</h2>
+            <p>浏览文档，或打开控制台创建你的第一个 bucket。</p>
             <div class="cta-actions">
                 <a class="button button-action" href="https://console.hola.cloud/">控制台</a>
-                <a class="button button-secondary" href="/docs/files/">文档中心</a>
+                <a class="button button-secondary" href="/zh/docs/files/">文档中心</a>
             </div>
         </div>
     </section>
