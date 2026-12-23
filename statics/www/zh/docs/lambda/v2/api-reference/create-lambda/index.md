@@ -14,7 +14,7 @@
 | `method` | string | 其路由的 HTTP 方法（`GET`、`POST`……），或用 `*` 表示任意方法 |
 | `path` | string | 其路由的 HTTP 路径，例如 `/api/items/{id}` |
 
-没有必填字段，但没有 `method` 或 `path` 的 lambda 不会在项目的 host 上提供。这里不检查代码：无法编译的 `javascript` lambda 会在其路由上返回 `500`（`PATCH` 会检查）。
+没有必填字段，但没有 `method` 或 `path` 的 lambda 不会在项目的 host 上提供。无法编译的 `javascript` 代码会被拒绝，返回 `400` `lambda_compile_error`。
 
 ## 示例
 

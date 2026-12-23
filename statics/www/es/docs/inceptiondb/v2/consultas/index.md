@@ -25,6 +25,8 @@ El cuerpo de la petición:
 | `skip` | `0` | Cuántos documentos que coinciden saltar primero, para paginar. |
 | `index` | ninguno | Responder la consulta con un [índice](/es/docs/inceptiondb/v2/indices/). |
 
+> **Envía siempre un `limit`.** Sin él, `:find` devuelve **un** documento y `:patch` y `:remove` cambian solo uno, aunque coincidan más.
+
 Cuando nada coincide, la respuesta es `204 No Content` con el cuerpo vacío.
 
 ## Filtros
@@ -48,14 +50,14 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 | `$eq` | es igual al valor | `{"plan": {"$eq": "pro"}}` |
 | `$ne` | no es igual | `{"plan": {"$ne": "free"}}` |
 | `$gt` | es mayor que | `{"mrr": {"$gt": 100}}` |
-| `$ge` | es mayor o igual que | `{"mrr": {"$ge": 100}}` |
+| `$gte`, `$ge` | es mayor o igual que | `{"mrr": {"$ge": 100}}` |
 | `$lt` | es menor que | `{"mrr": {"$lt": 100}}` |
-| `$le` | es menor o igual que | `{"mrr": {"$le": 100}}` |
+| `$lte`, `$le` | es menor o igual que | `{"mrr": {"$le": 100}}` |
 | `$in` | es uno de los valores | `{"plan": {"$in": ["pro", "team"]}}` |
 | `$nin` | no es ninguno de los valores | `{"country": {"$nin": ["US", "GB"]}}` |
 | `$contains` | es un texto que contiene el valor | `{"email": {"$contains": "@example.com"}}` |
 
-> **Copia los nombres de los operadores de esta tabla.** `$gte` y `$lte`, habituales en otras bases de datos, no existen en InceptionDB: usa `$ge` y `$le`. Hoy un operador desconocido no se notifica como error: el filtro no coincide con nada y la respuesta es `204 No Content`. Así, `{"mrr": {"$gte": 100}}` no devuelve ningún cliente, mientras que `{"mrr": {"$ge": 100}}` devuelve a Ada y Grace.
+> **Un operador que no existe es un error.** La respuesta es `400` `invalid_filter` con la lista de operadores válidos, también en `:patch` y `:remove`. `$gte` y `$ge` son el mismo operador, igual que `$lte` y `$le`.
 
 Las fechas escritas como texto en formato ISO (`"2026-10-28T09:30:00Z"`) se comparan en orden cronológico: `{"created_at": {"$gt": "2026-01-01"}}`.
 
@@ -128,7 +130,6 @@ Sin índice, los documentos no llegan en ningún orden concreto. Para recibirlos
 
 `204 No Content` significa que ningún documento coincide. Tiene el cuerpo vacío: comprueba el código de estado antes de decodificar nada. Las causas habituales:
 
-- **Un nombre de operador que no existe**, como `$gte` o `$lte` en lugar de `$ge` y `$le`.
 - **Un nombre de campo escrito de otra forma.** Los nombres distinguen mayúsculas y minúsculas: `Country` no es `country`.
 - **Un valor de otro tipo.** `{"mrr": "120"}` busca el texto `"120"`, no el número `120`.
 - **Un `skip` más allá de la última coincidencia**, como la segunda página de una colección con menos documentos que una página.

@@ -25,6 +25,8 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 | `skip` | `0` | 先跳过的匹配文档数，用于分页。 |
 | `index` | 无 | 使用 [索引](/zh/docs/inceptiondb/v2/indexes/) 响应查询。 |
 
+> **请始终发送 `limit`。** 不带它时，`:find` 只返回**一个**文档，`:patch` 和 `:remove` 也只修改一个，即使匹配的更多。
+
 没有任何匹配时，返回 `204 No Content`，响应体为空。
 
 ## 过滤器
@@ -48,14 +50,14 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 | `$eq` | 等于该值 | `{"plan": {"$eq": "pro"}}` |
 | `$ne` | 不等于 | `{"plan": {"$ne": "free"}}` |
 | `$gt` | 大于 | `{"mrr": {"$gt": 100}}` |
-| `$ge` | 大于或等于 | `{"mrr": {"$ge": 100}}` |
+| `$gte`, `$ge` | 大于或等于 | `{"mrr": {"$ge": 100}}` |
 | `$lt` | 小于 | `{"mrr": {"$lt": 100}}` |
-| `$le` | 小于或等于 | `{"mrr": {"$le": 100}}` |
+| `$lte`, `$le` | 小于或等于 | `{"mrr": {"$le": 100}}` |
 | `$in` | 是其中一个值 | `{"plan": {"$in": ["pro", "team"]}}` |
 | `$nin` | 不是其中任何一个值 | `{"country": {"$nin": ["US", "GB"]}}` |
 | `$contains` | 是包含该值的文本 | `{"email": {"$contains": "@example.com"}}` |
 
-> **请从这张表中复制运算符名称。** 其他数据库中常见的 `$gte` 和 `$lte` 在 InceptionDB 中不存在：请使用 `$ge` 和 `$le`。目前未知运算符不会报错：过滤器不匹配任何文档，响应为 `204 No Content`。因此 `{"mrr": {"$gte": 100}}` 不返回任何客户，而 `{"mrr": {"$ge": 100}}` 返回 Ada 和 Grace。
+> **不存在的运算符会报错。** 响应为 `400` `invalid_filter`，并列出有效的运算符；`:patch` 和 `:remove` 也一样。`$gte` 与 `$ge` 是同一个运算符，`$lte` 与 `$le` 也是。
 
 以 ISO 格式文本存储的日期（`"2026-10-28T09:30:00Z"`）按时间顺序比较：`{"created_at": {"$gt": "2026-01-01"}}`。
 
@@ -128,7 +130,6 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 
 `204 No Content` 表示没有文档匹配。它的响应体为空：解码之前请先检查状态码。常见原因：
 
-- **运算符名称不存在**，例如用了 `$gte` 或 `$lte`，而不是 `$ge` 和 `$le`。
 - **字段名拼写不同。** 名称区分大小写：`Country` 不是 `country`。
 - **值的类型不同。** `{"mrr": "120"}` 查找的是文本 `"120"`，而不是数字 `120`。
 - **`skip` 超过了最后一个匹配**，例如集合中的文档少于一页时请求第二页。

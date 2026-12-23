@@ -25,6 +25,8 @@ The body of the request:
 | `skip` | `0` | How many matching documents to skip first, for pagination. |
 | `index` | none | Answer the query with an [index](/docs/inceptiondb/v2/indexes/). |
 
+> **Always send a `limit`.** Without it, `:find` returns **one** document and `:patch` and `:remove` change only one, even when more match.
+
 When nothing matches, the answer is `204 No Content` with an empty body.
 
 ## Filters
@@ -48,14 +50,14 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 | `$eq` | is equal to the value | `{"plan": {"$eq": "pro"}}` |
 | `$ne` | is not equal | `{"plan": {"$ne": "free"}}` |
 | `$gt` | is greater than | `{"mrr": {"$gt": 100}}` |
-| `$ge` | is greater than or equal | `{"mrr": {"$ge": 100}}` |
+| `$gte`, `$ge` | is greater than or equal | `{"mrr": {"$ge": 100}}` |
 | `$lt` | is less than | `{"mrr": {"$lt": 100}}` |
-| `$le` | is less than or equal | `{"mrr": {"$le": 100}}` |
+| `$lte`, `$le` | is less than or equal | `{"mrr": {"$le": 100}}` |
 | `$in` | is one of the values | `{"plan": {"$in": ["pro", "team"]}}` |
 | `$nin` | is none of the values | `{"country": {"$nin": ["US", "GB"]}}` |
 | `$contains` | is a text that contains the value | `{"email": {"$contains": "@example.com"}}` |
 
-> **Copy the operator names from this table.** `$gte` and `$lte`, common in other databases, do not exist in InceptionDB: use `$ge` and `$le`. Today an unknown operator is not reported as an error: the filter matches nothing and the answer is `204 No Content`. So `{"mrr": {"$gte": 100}}` returns no customers, while `{"mrr": {"$ge": 100}}` returns Ada and Grace.
+> **An operator that does not exist is an error.** The answer is `400` `invalid_filter` with the list of valid operators, also in `:patch` and `:remove`. `$gte` and `$ge` are the same operator, and so are `$lte` and `$le`.
 
 Dates written as text in ISO format (`"2026-10-28T09:30:00Z"`) compare in time order: `{"created_at": {"$gt": "2026-01-01"}}`.
 
@@ -128,7 +130,6 @@ Without an index, documents come in no particular order. To get them sorted, or 
 
 `204 No Content` means that no document matched. It has an empty body: check the status code before decoding anything. The usual causes:
 
-- **An operator name that does not exist**, like `$gte` or `$lte` instead of `$ge` and `$le`.
 - **A field name with another spelling.** Names are case-sensitive: `Country` is not `country`.
 - **A value of another type.** `{"mrr": "120"}` looks for the text `"120"`, not the number `120`.
 - **`skip` beyond the last match**, like the second page of a collection with fewer documents than one page.

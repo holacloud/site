@@ -472,7 +472,7 @@ public class Main {
     }
 }</code></pre></div></div>
 <h2 id="Respuesta">Respuesta</h2>
-<p>La propia respuesta de la lambda. Si no coincide ninguna lambda, un <code>200</code> vacío; si el proyecto no tiene lambdas, <code>200</code> con el texto <code>Owner id &#39;&lt;project_id&gt;&#39; does not exist</code>.</p>
+<p>La propia respuesta de la lambda. Si ninguna lambda sirve la ruta, <code>404</code> <code>lambda_not_found</code>; si existe con otros métodos, <code>405</code> <code>method_not_allowed</code>. Ver <a href="/es/docs/lambda/v1/invocando-funciones/">Invocando funciones</a>.</p>
 <h2 id="Errores">Errores</h2>
 <table>
 <thead>

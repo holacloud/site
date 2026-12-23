@@ -509,6 +509,9 @@ public class Main {
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong>Always send a <code>limit</code>.</strong> Without it, <code>:find</code> returns <strong>one</strong> document and <code>:patch</code> and <code>:remove</code> change only one, even when more match.</p>
+</blockquote>
 <p>When nothing matches, the answer is <code>204 No Content</code> with an empty body.</p>
 <h2 id="Filters">Filters</h2>
 <p>A filter is a JSON object. Each field is a condition and all of them must be met.</p>
@@ -677,7 +680,7 @@ public class Main {
 <td><code>{&#34;mrr&#34;: {&#34;$gt&#34;: 100}}</code></td>
 </tr>
 <tr>
-<td><code>$ge</code></td>
+<td><code>$gte</code>, <code>$ge</code></td>
 <td>is greater than or equal</td>
 <td><code>{&#34;mrr&#34;: {&#34;$ge&#34;: 100}}</code></td>
 </tr>
@@ -687,7 +690,7 @@ public class Main {
 <td><code>{&#34;mrr&#34;: {&#34;$lt&#34;: 100}}</code></td>
 </tr>
 <tr>
-<td><code>$le</code></td>
+<td><code>$lte</code>, <code>$le</code></td>
 <td>is less than or equal</td>
 <td><code>{&#34;mrr&#34;: {&#34;$le&#34;: 100}}</code></td>
 </tr>
@@ -709,7 +712,7 @@ public class Main {
 </tbody>
 </table>
 <blockquote>
-<p><strong>Copy the operator names from this table.</strong> <code>$gte</code> and <code>$lte</code>, common in other databases, do not exist in InceptionDB: use <code>$ge</code> and <code>$le</code>. Today an unknown operator is not reported as an error: the filter matches nothing and the answer is <code>204 No Content</code>. So <code>{&#34;mrr&#34;: {&#34;$gte&#34;: 100}}</code> returns no customers, while <code>{&#34;mrr&#34;: {&#34;$ge&#34;: 100}}</code> returns Ada and Grace.</p>
+<p><strong>An operator that does not exist is an error.</strong> The answer is <code>400</code> <code>invalid_filter</code> with the list of valid operators, also in <code>:patch</code> and <code>:remove</code>. <code>$gte</code> and <code>$ge</code> are the same operator, and so are <code>$lte</code> and <code>$le</code>.</p>
 </blockquote>
 <p>Dates written as text in ISO format (<code>&#34;2026-10-28T09:30:00Z&#34;</code>) compare in time order: <code>{&#34;created_at&#34;: {&#34;$gt&#34;: &#34;2026-01-01&#34;}}</code>.</p>
 <h2 id="Combine%20conditions">Combine conditions</h2>
@@ -1284,7 +1287,6 @@ public class Main {
 <h2 id="A%20query%20answers%20204%20when%20you%20expected%20documents">A query answers 204 when you expected documents</h2>
 <p><code>204 No Content</code> means that no document matched. It has an empty body: check the status code before decoding anything. The usual causes:</p>
 <ul>
-<li><strong>An operator name that does not exist</strong>, like <code>$gte</code> or <code>$lte</code> instead of <code>$ge</code> and <code>$le</code>.</li>
 <li><strong>A field name with another spelling.</strong> Names are case-sensitive: <code>Country</code> is not <code>country</code>.</li>
 <li><strong>A value of another type.</strong> <code>{&#34;mrr&#34;: &#34;120&#34;}</code> looks for the text <code>&#34;120&#34;</code>, not the number <code>120</code>.</li>
 <li><strong><code>skip</code> beyond the last match</strong>, like the second page of a collection with fewer documents than one page.</li>

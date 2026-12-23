@@ -684,16 +684,16 @@
 <td>加上 <code>&#34;sparse&#34;: true</code>，或修正文档。</td>
 </tr>
 <tr>
-<td>500</td>
-<td><code>index &#39;…&#39; not found, available indexes […]</code></td>
+<td>400</td>
+<td><code>unknown_index</code></td>
 <td><code>:find</code> 使用了不存在的 <code>index</code>。</td>
-<td>使用消息中列出的索引之一。</td>
+<td>使用消息中列出的某个索引。</td>
 </tr>
 <tr>
-<td>204</td>
-<td>无</td>
-<td>过滤器使用了不存在的运算符，例如 <code>$gte</code>。</td>
-<td>使用 <code>$ge</code> 和 <code>$le</code>。见 <a href="/zh/docs/inceptiondb/v2/querying/">查询</a>。</td>
+<td>400</td>
+<td><code>invalid_filter</code></td>
+<td><code>:find</code>、<code>:patch</code> 或 <code>:remove</code> 的过滤器使用了不存在的运算符，或运算符的值类型不正确。</td>
+<td>使用 <code>hint</code> 中列出的运算符。见 <a href="/zh/docs/inceptiondb/v1/querying/">查询</a>。</td>
 </tr>
 </tbody>
 </table>

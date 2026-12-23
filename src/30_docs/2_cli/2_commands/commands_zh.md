@@ -81,6 +81,10 @@ CLI 通过 Glue 以 `<service>.<domain>`（`projects`、`lambda`、`inceptiondb`
 | 1 | 平台错误或意外错误（`routers_unavailable`、`pull` 冲突……） |
 | 2 | 用法错误或清单无效（`usage`、`invalid_manifest`、`invalid_template`、`unknown_env`、`missing_secrets`、`unknown_secret`、`no_containers`） |
 | 3 | 凭证问题（`missing_credentials`、`unauthenticated`、`forbidden`、`project_mismatch`） |
-| 4 | 需要确认（`confirmation_required`：添加 `--yes`） |
+| 4 | 需要确认（`confirmation_required`：添加 `--yes`；`app_mismatch`：`--replace-app`） |
 | 5 | 平台无响应（`network_error`、`dns_error`） |
 | 10 | `plan --exit-code` 存在待应用的变更 |
+
+## 项目中已有另一个应用
+
+每次部署都会把清单的 `project:` 记录在项目中。如果上次部署的是另一个应用，`hola plan` 会首先提示（`--json` 时为 `app.mismatch`），`hola deploy` 会以 `app_mismatch` 停止：通常是项目或 API 密钥不对。要替换那个应用，或在重命名 `project:` 之后，请写明它：`hola deploy --replace-app <已部署的应用>`。仅有 `--yes` 不够。

@@ -81,6 +81,10 @@ Errors are `{"code", "message", "hint"}`: on stdout with `--json`, on stderr oth
 | 1 | Platform or unexpected error (`routers_unavailable`, `pull` conflicts...) |
 | 2 | Wrong usage or invalid manifest (`usage`, `invalid_manifest`, `invalid_template`, `unknown_env`, `missing_secrets`, `unknown_secret`, `no_containers`) |
 | 3 | Credentials (`missing_credentials`, `unauthenticated`, `forbidden`, `project_mismatch`) |
-| 4 | Confirmation needed (`confirmation_required`: add `--yes`) |
+| 4 | Confirmation needed (`confirmation_required`: add `--yes`; `app_mismatch`: `--replace-app`) |
 | 5 | The platform does not answer (`network_error`, `dns_error`) |
 | 10 | `plan --exit-code` with pending changes |
+
+## The project has another app
+
+Every deploy records the `project:` of the manifest in the project. When the last app deployed there was a different one, `hola plan` says so first (`app.mismatch` with `--json`) and `hola deploy` stops with `app_mismatch`: it is usually the wrong project or API key. To replace that app, or after renaming `project:`, name it: `hola deploy --replace-app <deployed app>`. `--yes` alone is not enough.

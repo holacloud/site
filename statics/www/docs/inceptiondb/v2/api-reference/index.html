@@ -684,16 +684,16 @@
 <td>Add <code>&#34;sparse&#34;: true</code>, or fix the documents.</td>
 </tr>
 <tr>
-<td>500</td>
-<td><code>index &#39;…&#39; not found, available indexes […]</code></td>
+<td>400</td>
+<td><code>unknown_index</code></td>
 <td><code>:find</code> with an <code>index</code> that does not exist.</td>
 <td>Use one of the indexes the message lists.</td>
 </tr>
 <tr>
-<td>204</td>
-<td>none</td>
-<td>A filter with an operator that does not exist, like <code>$gte</code>.</td>
-<td>Use <code>$ge</code> and <code>$le</code>. See <a href="/docs/inceptiondb/v2/querying/">Querying</a>.</td>
+<td>400</td>
+<td><code>invalid_filter</code></td>
+<td>A filter of <code>:find</code>, <code>:patch</code> or <code>:remove</code> with an operator that does not exist, or with a value of the wrong type for its operator.</td>
+<td>Use one of the operators of the <code>hint</code>. See <a href="/docs/inceptiondb/v1/querying/">Querying</a>.</td>
 </tr>
 </tbody>
 </table>

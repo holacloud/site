@@ -39,6 +39,24 @@ func (p Platform) IsDefault() bool {
 
 var platformHost = regexp.MustCompile(`(https?://)?((?:[a-z0-9-]+\.)*)hola\.cloud`)
 
+// Commands and outputs of the hola CLI in the examples. Its default domain is
+// hola.cloud: elsewhere they need the domain, or the reader ends up in the
+// other installation.
+var (
+	cliLogin  = regexp.MustCompile(`(hola (?:login|whoami))( {2,}(?:<[^>]*>)*#)`)
+	cliDomain = regexp.MustCompile(`(HOLA_DOMAIN(?:<[^>]*>)*=(?:<[^>]*>)*)(?:&lt;domain&gt;|<domain>)`)
+	cliOutput = regexp.MustCompile(`(project-\.\.\. on )hola\.cloud`)
+)
+
+func (p Platform) rewriteCLI(b []byte) []byte {
+	if p.Domain == "" || p.Domain == DefaultDomain {
+		return b
+	}
+	b = cliLogin.ReplaceAll(b, []byte("${1} --domain "+p.Domain+"${2}"))
+	b = cliDomain.ReplaceAll(b, []byte("${1}"+p.Domain))
+	return cliOutput.ReplaceAll(b, []byte("${1}"+p.Domain))
+}
+
 func isHostByte(b byte) bool {
 	return b >= 'a' && b <= 'z' || b >= 'A' && b <= 'Z' || b >= '0' && b <= '9' || b == '-' || b == '_'
 }
@@ -52,6 +70,7 @@ func (p Platform) Rewrite(b []byte) []byte {
 	if p.IsDefault() {
 		return b
 	}
+	b = p.rewriteCLI(b)
 	domain := p.Domain
 	if domain == "" {
 		domain = DefaultDomain

@@ -29,6 +29,6 @@ Respuesta `200 OK`, los documentos como JSON Lines. `204 No Content` cuando nada
 {"id":"ada","name":"Ada Lovelace","plan":"pro","mrr":120}
 ```
 
-Operadores: `$eq`, `$ne`, `$gt`, `$ge`, `$lt`, `$le`, `$in`, `$nin`, `$contains`, `$and`, `$or`.
+Operadores: `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$nin`, `$contains`, `$and`, `$or`.
 
-> **`$gte` y `$lte` no existen:** usa `$ge` y `$le`. Un operador desconocido no se notifica como error: el filtro no coincide con nada y la respuesta es `204 No Content`.
+> Un operador desconocido responde `400` `invalid_filter` con la lista de los válidos. También se aceptan `$ge` y `$le`, como alias de `$gte` y `$lte`.

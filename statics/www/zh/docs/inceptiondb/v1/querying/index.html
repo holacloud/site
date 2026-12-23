@@ -509,6 +509,9 @@ public class Main {
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong>请始终发送 <code>limit</code>。</strong> 不带它时，<code>:find</code> 只返回<strong>一个</strong>文档，<code>:patch</code> 和 <code>:remove</code> 也只修改一个，即使匹配的更多。</p>
+</blockquote>
 <p>没有任何匹配时，返回 <code>204 No Content</code>，响应体为空。</p>
 <h2 id="%E8%BF%87%E6%BB%A4%E5%99%A8">过滤器</h2>
 <p>过滤器是一个 JSON 对象。每个字段是一个条件，所有条件都必须满足。</p>
@@ -677,7 +680,7 @@ public class Main {
 <td><code>{&#34;mrr&#34;: {&#34;$gt&#34;: 100}}</code></td>
 </tr>
 <tr>
-<td><code>$ge</code></td>
+<td><code>$gte</code>, <code>$ge</code></td>
 <td>大于或等于</td>
 <td><code>{&#34;mrr&#34;: {&#34;$ge&#34;: 100}}</code></td>
 </tr>
@@ -687,7 +690,7 @@ public class Main {
 <td><code>{&#34;mrr&#34;: {&#34;$lt&#34;: 100}}</code></td>
 </tr>
 <tr>
-<td><code>$le</code></td>
+<td><code>$lte</code>, <code>$le</code></td>
 <td>小于或等于</td>
 <td><code>{&#34;mrr&#34;: {&#34;$le&#34;: 100}}</code></td>
 </tr>
@@ -709,7 +712,7 @@ public class Main {
 </tbody>
 </table>
 <blockquote>
-<p><strong>请从这张表中复制运算符名称。</strong> 其他数据库中常见的 <code>$gte</code> 和 <code>$lte</code> 在 InceptionDB 中不存在：请使用 <code>$ge</code> 和 <code>$le</code>。目前未知运算符不会报错：过滤器不匹配任何文档，响应为 <code>204 No Content</code>。因此 <code>{&#34;mrr&#34;: {&#34;$gte&#34;: 100}}</code> 不返回任何客户，而 <code>{&#34;mrr&#34;: {&#34;$ge&#34;: 100}}</code> 返回 Ada 和 Grace。</p>
+<p><strong>不存在的运算符会报错。</strong> 响应为 <code>400</code> <code>invalid_filter</code>，并列出有效的运算符；<code>:patch</code> 和 <code>:remove</code> 也一样。<code>$gte</code> 与 <code>$ge</code> 是同一个运算符，<code>$lte</code> 与 <code>$le</code> 也是。</p>
 </blockquote>
 <p>以 ISO 格式文本存储的日期（<code>&#34;2026-10-28T09:30:00Z&#34;</code>）按时间顺序比较：<code>{&#34;created_at&#34;: {&#34;$gt&#34;: &#34;2026-01-01&#34;}}</code>。</p>
 <h2 id="%E7%BB%84%E5%90%88%E6%9D%A1%E4%BB%B6">组合条件</h2>
@@ -1284,7 +1287,6 @@ public class Main {
 <h2 id="%E6%9F%A5%E8%AF%A2%E8%BF%94%E5%9B%9E%20204%EF%BC%8C%E4%BD%86%E4%BD%A0%E9%A2%84%E6%9C%9F%E6%9C%89%E6%96%87%E6%A1%A3">查询返回 204，但你预期有文档</h2>
 <p><code>204 No Content</code> 表示没有文档匹配。它的响应体为空：解码之前请先检查状态码。常见原因：</p>
 <ul>
-<li><strong>运算符名称不存在</strong>，例如用了 <code>$gte</code> 或 <code>$lte</code>，而不是 <code>$ge</code> 和 <code>$le</code>。</li>
 <li><strong>字段名拼写不同。</strong> 名称区分大小写：<code>Country</code> 不是 <code>country</code>。</li>
 <li><strong>值的类型不同。</strong> <code>{&#34;mrr&#34;: &#34;120&#34;}</code> 查找的是文本 <code>&#34;120&#34;</code>，而不是数字 <code>120</code>。</li>
 <li><strong><code>skip</code> 超过了最后一个匹配</strong>，例如集合中的文档少于一页时请求第二页。</li>

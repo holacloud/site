@@ -40,7 +40,7 @@ curl -X PATCH "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-
 
 | 状态 | 响应体 | 原因 |
 |--------|------|-------|
-| 400 | `{"error": "SyntaxError: (anonymous): Line 1:25 Unexpected token ;"}` | `code` 无法编译；不做任何修改 |
+| 400 | `{"error": {"code": "lambda_compile_error", "message": "the code does not compile: SyntaxError: ...", ...}}` | `code` 无法编译；不做任何修改 |
 | 401 | `{"error": {"code": "unauthenticated", ...}}` | 没有凭证 |
 | 403 | `{"error": {"code": "forbidden", ...}}` | Lambda 属于其他项目，或缺少 owner 角色 |
 | 404 | `{"error": "Lambda '<id>' not found"}` | 没有该 id 的 lambda |

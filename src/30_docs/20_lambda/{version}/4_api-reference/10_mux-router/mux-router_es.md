@@ -25,7 +25,7 @@ curl "https://lambda.hola.cloud/mux/project-123/api/hello?name=Ana" \
 
 ## Respuesta
 
-La propia respuesta de la lambda. Si no coincide ninguna lambda, un `200` vacío; si el proyecto no tiene lambdas, `200` con el texto `Owner id '<project_id>' does not exist`.
+La propia respuesta de la lambda. Si ninguna lambda sirve la ruta, `404` `lambda_not_found`; si existe con otros métodos, `405` `method_not_allowed`. Ver [Invocando funciones](/es/docs/lambda/v1/invocando-funciones/).
 
 ## Errores
 

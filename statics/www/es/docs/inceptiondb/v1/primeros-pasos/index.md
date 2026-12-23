@@ -126,7 +126,7 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 {"id":"grace","name":"Grace Hopper","email":"grace@example.com","plan":"team","country":"US","mrr":480,"tags":["vip"],"address":{"city":"New York","zip":"10001"}}
 ```
 
-> **Nombres de operadores:** InceptionDB usa `$ge` (mayor o igual) y `$le` (menor o igual). `$gte` y `$lte` no son válidos: un filtro con ellos no coincide con nada y la respuesta es `204 No Content`, sin error.
+> **Nombres de operadores:** `$gte` (mayor o igual) y `$lte` (menor o igual) también se pueden escribir `$ge` y `$le`. Un operador que no existe responde `400` `invalid_filter`.
 
 En [Consultas](/es/docs/inceptiondb/v2/consultas/) están todos los operadores.
 

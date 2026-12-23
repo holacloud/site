@@ -28,7 +28,14 @@ Estas rutas son **públicas**: no hacen falta credenciales. Cuando el llamante t
 - La query string no forma parte de la ruta: léela con `query(name)`.
 - Si dos lambdas del proyecto tienen el mismo método y la misma ruta, responde la más reciente.
 - Una lambda sin `method` o sin `path` no se sirve.
-- Cuando no coincide ninguna lambda, la respuesta está vacía, con estado `200`. Una lambda cuyo código no compila responde `500`.
+- Cuando ninguna lambda sirve la ruta, la respuesta es `404` `lambda_not_found`; cuando la ruta existe con otros métodos, `405` `method_not_allowed` con la cabecera `Allow`. Una petición `HEAD` la sirve la lambda de `GET`.
+- Una lambda que falla antes de escribir la respuesta responde `500` `lambda_error`, o `504` `lambda_timeout`; una cuyo código no compila, `500` `lambda_compile_error`.
+
+Estos errores son JSON, con el `request_id` para encontrar los detalles en los logs del proyecto:
+
+```json
+{"error": {"code": "lambda_not_found", "message": "no lambda of this project serves GET /api/helo", "hint": "...", "docs_url": "...", "request_id": "req-..."}}
+```
 
 ### Webhooks
 

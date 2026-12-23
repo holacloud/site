@@ -57,7 +57,7 @@ claude mcp add hola -- hola mcp
 | `hola_whoami {env?}` | API 密钥所属的项目，以及它是否与环境匹配（不包含密钥本身）。 |
 | `hola_open {env?}` | 项目的 URL（不会打开浏览器）。 |
 | `hola_resources {env?}` | Lambda、包含集合和索引的数据库、bucket、容器（状态、tag、`env` 的键和 secret 名称，绝不包含值）、router 和 host。 |
-| `hola_db_find {env?, database, collection, filter?, limit?}` | 对某个集合的只读查询（默认 20 个文档，最多 200 个）。`filter` 是一个过滤条件（`{"name": "Ana"}`）或 InceptionDB 的 `find` 请求体（`{"index": "by-id", "value": "x"}`）。 |
+| `hola_db_find {env?, database, collection, filter?, limit?}` | 对某个集合的只读查询（默认 1 个文档，最多 200 个）。`filter` 是一个过滤条件（`{"name": "Ana"}`）或 InceptionDB 的 `find` 请求体（`{"index": "by-id", "value": "x"}`）。 |
 | `hola_pull {dir, env?, force?, skip_routers?}` | `hola pull --dir`。 |
 
 资源：`hola://manifest`（`hola.yaml`）和 `hola://docs`（面向智能体的指南）。

@@ -476,6 +476,9 @@
 <p>Con la clave <code>containers</code> presente (aunque sea <code>[]</code>), los demás servicios de Run del proyecto son huérfanos. Run no tiene API para borrar servicios, así que <code>--prune</code> los <strong>detiene</strong> y quita sus routers de contenedores. Un contenedor del manifiesto que está detenido se reanuda en el siguiente deploy.</p>
 <h2 id="Schedules%20%28solo%20validaci%C3%B3n%29">Schedules (solo validación)</h2>
 <p><code>schedules: [{name, cron, call: lambda:&lt;name&gt; | http: &lt;path&gt;}]</code> se valida (cron de 5 campos o <code>@daily</code>..., la lambda debe existir) pero <strong>no se despliega</strong>: la plataforma todavía no tiene tareas recurrentes (el <a href="/es/docs/scheduler/">Scheduler</a> es una cola de tareas diferidas de una sola vez). El plan muestra cada schedule como <code>skip</code>, que no cuenta como cambio.</p>
+<blockquote>
+<p><strong>Los schedules no se ejecutan.</strong> <code>hola validate</code>, <code>hola plan</code> y <code>hola deploy</code> muestran un aviso cuando <code>hola.yaml</code> tiene <code>schedules:</code>. Hasta que la plataforma tenga cron, llama a la lambda desde uno externo.</p>
+</blockquote>
 <h2 id="Ejemplos">Ejemplos</h2>
 <p><a href="https://github.com/holacloud/hola-starter">hola-starter</a> usa todas las secciones salvo <code>schedules</code>; <a href="/es/docs/cli/primera-app/">Despliega tu primera app</a> lo recorre paso a paso.</p>
 <p>El directorio <code>examples/</code> del repositorio de <code>hola</code> (próximamente) tiene tres proyectos completos:</p>

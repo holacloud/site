@@ -476,6 +476,9 @@
 <p>当存在 <code>containers</code> 键时（即使是 <code>[]</code>），项目中的其他 Run 服务都视为孤立资源。Run 没有删除服务的 API，因此 <code>--prune</code> 会<strong>停止</strong>它们并移除其容器 router。清单中已停止的容器会在下一次部署时恢复。</p>
 <h2 id="Schedule%EF%BC%88%E4%BB%85%E9%AA%8C%E8%AF%81%EF%BC%89">Schedule（仅验证）</h2>
 <p><code>schedules: [{name, cron, call: lambda:&lt;name&gt; | http: &lt;path&gt;}]</code> 会被验证（5 字段 cron 或 <code>@daily</code>……，lambda 必须存在），但<strong>不会被部署</strong>：平台目前还没有周期性任务（<a href="/zh/docs/scheduler/">Scheduler</a> 是一次性延迟任务的队列）。计划中每个 schedule 显示为 <code>skip</code>，它不算作变更。</p>
+<blockquote>
+<p><strong>schedule 不会运行。</strong> 当 <code>hola.yaml</code> 含有 <code>schedules:</code> 时，<code>hola validate</code>、<code>hola plan</code> 和 <code>hola deploy</code> 会显示警告。在平台提供 cron 之前，请用外部 cron 调用 lambda。</p>
+</blockquote>
 <h2 id="%E7%A4%BA%E4%BE%8B">示例</h2>
 <p><a href="https://github.com/holacloud/hola-starter">hola-starter</a> 使用了除 <code>schedules</code> 之外的所有部分；<a href="/zh/docs/cli/starter/">部署你的第一个应用</a>会一步步带你走一遍。</p>
 <p><code>hola</code> repository（即将推出）的 <code>examples/</code> 目录包含三个完整项目：</p>

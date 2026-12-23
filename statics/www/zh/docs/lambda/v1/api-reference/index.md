@@ -60,5 +60,6 @@ Lambda 的公开路由不属于此 API：它们在项目的 host 上提供（参
 | 403 | `project_required` | 没有项目的 API 密钥或 workload |
 | 403 | `forbidden` | Lambda 属于其他项目，或缺少 owner 角色 |
 | 404 | | `{"error": "Lambda '<id>' not found"}` |
-| 400 | | 代码无法编译（`PATCH`、运行端点）：`{"error": "<message>"}` |
+| 400 | `lambda_compile_error` | 代码无法编译（创建和修改） |
+| 400 | | 代码无法编译（运行端点）：`{"error": "<message>"}` |
 | 502 | | 无法读取或保存 lambda：`{"error": "<message>"}` |

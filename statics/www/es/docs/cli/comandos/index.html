@@ -516,7 +516,7 @@
 </tr>
 <tr>
 <td>4</td>
-<td>Hace falta confirmación (<code>confirmation_required</code>: añade <code>--yes</code>)</td>
+<td>Hace falta confirmación (<code>confirmation_required</code>: añade <code>--yes</code>; <code>app_mismatch</code>: <code>--replace-app</code>)</td>
 </tr>
 <tr>
 <td>5</td>
@@ -528,6 +528,8 @@
 </tr>
 </tbody>
 </table>
+<h2 id="El%20proyecto%20tiene%20otra%20app">El proyecto tiene otra app</h2>
+<p>Cada despliegue guarda en el proyecto el <code>project:</code> del manifiesto. Cuando la última app desplegada allí era otra, <code>hola plan</code> lo dice al principio (<code>app.mismatch</code> con <code>--json</code>) y <code>hola deploy</code> se detiene con <code>app_mismatch</code>: normalmente es un proyecto o una API key equivocados. Para reemplazar esa app, o tras renombrar <code>project:</code>, nómbrala: <code>hola deploy --replace-app &lt;app desplegada&gt;</code>. <code>--yes</code> no basta.</p>
 
 
     <div id="comments-section">
@@ -564,6 +566,9 @@
 </div>
 <div class="index-h2">
 <a href="#C%C3%B3digos%20de%20salida%20y%20errores">Códigos de salida y errores</a>
+</div>
+<div class="index-h2">
+<a href="#El%20proyecto%20tiene%20otra%20app">El proyecto tiene otra app</a>
 </div>
 </div>
 </div>

@@ -29,6 +29,6 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 {"id":"ada","name":"Ada Lovelace","plan":"pro","mrr":120}
 ```
 
-运算符：`$eq`、`$ne`、`$gt`、`$ge`、`$lt`、`$le`、`$in`、`$nin`、`$contains`、`$and`、`$or`。
+运算符：`$eq`、`$ne`、`$gt`、`$gte`、`$lt`、`$lte`、`$in`、`$nin`、`$contains`、`$and`、`$or`。
 
-> **`$gte` 和 `$lte` 不存在：** 请使用 `$ge` 和 `$le`。未知运算符不会报错：过滤器不匹配任何文档，响应为 `204 No Content`。
+> 未知运算符返回 `400` `invalid_filter`，并列出有效的运算符。也接受 `$ge` 和 `$le`，它们是 `$gte` 和 `$lte` 的别名。

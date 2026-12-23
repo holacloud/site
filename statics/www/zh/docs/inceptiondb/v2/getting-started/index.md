@@ -126,7 +126,7 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 {"id":"grace","name":"Grace Hopper","email":"grace@example.com","plan":"team","country":"US","mrr":480,"tags":["vip"],"address":{"city":"New York","zip":"10001"}}
 ```
 
-> **运算符名称：** InceptionDB 使用 `$ge`（大于或等于）和 `$le`（小于或等于）。`$gte` 和 `$lte` 无效：使用它们的过滤器不会匹配任何文档，响应为 `204 No Content`，不会报错。
+> **运算符名称：** `$gte`（大于或等于）和 `$lte`（小于或等于）也可以写作 `$ge` 和 `$le`。不存在的运算符返回 `400` `invalid_filter`。
 
 [查询](/zh/docs/inceptiondb/v2/querying/) 中列出了所有运算符。
 

@@ -52,12 +52,10 @@ try {
 
 Without `Content-Type`, the type is guessed from the first bytes written (`text/plain; charset=utf-8` for plain text). Set it explicitly for JSON.
 
+`json(status, data)` writes a whole JSON response: the status, the `Content-Type` and the serialized data.
+
 ```javascript
-function reply(status, data) {
-  setHeader("Content-Type", "application/json; charset=utf-8");
-  writeStatus(status);
-  write(JSON.stringify(data));
-}
+json(200, { message: "Hello" });
 ```
 
 ## Calling HTTP services: `fetch`
@@ -95,6 +93,28 @@ write(r.body);
 ```
 
 The project is always the lambda's, never the caller's. `hola.token()` and `hola.fetch` throw a JavaScript error when there is no credential (for example, for a lambda created before projects). The details are in [Workload identity](/docs/platform/workload-identity/).
+
+## The database: `hola.db`
+
+`hola.db(name).collection(name)` reads and writes [InceptionDB](/docs/inceptiondb/) with the credential of the lambda's project. `name` is the name of a database of the project (`databases:` in `hola.yaml`) or its id.
+
+```javascript
+var customers = hola.db("main").collection("customers");
+
+customers.insert({ id: uuid(), name: "Ada", mrr: 120 });
+var best = customers.find({ filter: { mrr: { $gte: 100 } }, limit: 50 });
+json(200, { customers: best });
+```
+
+| Function | Returns |
+|---|---|
+| `insert(doc)`, `insert([doc, ...])` | The stored document, or an array of them |
+| `find(query)` | An array of documents, `[]` when nothing matches. `query` is the body of [`:find`](/docs/inceptiondb/v1/querying/): `filter`, `index`, `reverse`, `skip`, `limit`... **`limit` is 1 unless you give one, as in the API** (`-1`: all) |
+| `findOne(query)` | The first document, or `null` |
+| `patch({filter, patch, limit})` | The documents changed. **Only 1 unless you give a `limit`** (`-1`: all) |
+| `remove({filter, limit})` | The documents deleted. **Only 1 unless you give a `limit`** (`-1`: all) |
+
+When the call fails they throw an error with `code` (such as `database_not_found` or `invalid_filter`) and `status`. If you do not catch it, the client gets a `500` and the error is in the project logs. A response over 1 MiB throws `response_too_big`: use a smaller `limit`.
 
 ## Configuration and secrets: `hola.config` and `hola.secret`
 
@@ -163,5 +183,6 @@ The signed identity token is never visible to the lambda.
 ## Limits and errors
 
 - An invocation can run for **10 seconds**; then it is interrupted. It is also interrupted when the client closes the connection.
-- An uncaught exception or a timeout ends the script: what was already written is sent, and an empty response is a `200`. Write the error responses you need yourself (`writeStatus(500)`), and look at the project logs for the exception.
-- A script that does not compile answers `500` with an empty body on its route; the compilation error goes to the project logs. `PATCH` rejects code that does not compile, `POST` does not check it.
+- If the script fails before writing anything, the client gets a JSON error: `500` `lambda_error` for an uncaught exception, `504` `lambda_timeout` for a timeout. It never includes the exception, only a `request_id`: `hola logs --request-id <id>` shows it. If something was already written, that is what the client gets.
+- A script that ends without writing anything answers an empty `200`.
+- A script that does not compile answers `500` `lambda_compile_error` on its route; the compilation error goes to the project logs. Creating or changing a lambda with code that does not compile is refused with `400` `lambda_compile_error`, and `hola validate` finds it before deploying.

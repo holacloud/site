@@ -432,11 +432,8 @@
 </tbody>
 </table>
 <p>Sin <code>Content-Type</code>, el tipo se deduce de los primeros bytes escritos (<code>text/plain; charset=utf-8</code> para texto plano). Fíjalo explícitamente para JSON.</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">function</span> reply(status, data) {
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  setHeader(<span style="color:#2aa198">&#34;Content-Type&#34;</span>, <span style="color:#2aa198">&#34;application/json; charset=utf-8&#34;</span>);
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  writeStatus(status);
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  write(JSON.stringify(data));
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>}
+<p><code>json(status, data)</code> escribe una respuesta JSON completa: el estado, el <code>Content-Type</code> y los datos serializados.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>json(<span style="color:#2aa198">200</span>, { message<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;Hola&#34;</span> });
 </span></span></code></pre>
 <h2 id="Llamar%20a%20servicios%20HTTP:%20">Llamar a servicios HTTP: <code>fetch</code></h2>
 <p><code>fetch(url, options)</code> hace una petición HTTP y vuelve cuando llega la respuesta:</p>
@@ -483,6 +480,45 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>write(r.body);
 </span></span></code></pre>
 <p>El proyecto es siempre el de la lambda, nunca el del llamante. <code>hola.token()</code> y <code>hola.fetch</code> lanzan un error JavaScript cuando no hay credencial (por ejemplo, en una lambda creada antes de los proyectos). Los detalles están en <a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a>.</p>
+<h2 id="La%20base%20de%20datos:%20">La base de datos: <code>hola.db</code></h2>
+<p><code>hola.db(name).collection(name)</code> lee y escribe en <a href="/es/docs/inceptiondb/">InceptionDB</a> con la credencial del proyecto de la lambda. <code>name</code> es el nombre de una base de datos del proyecto (<code>databases:</code> en <code>hola.yaml</code>) o su id.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> customers <span style="color:#719e07">=</span> hola.db(<span style="color:#2aa198">&#34;main&#34;</span>).collection(<span style="color:#2aa198">&#34;customers&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>customers.insert({ id<span style="color:#719e07">:</span> uuid(), name<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;Ada&#34;</span>, mrr<span style="color:#719e07">:</span> <span style="color:#2aa198">120</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span><span style="color:#268bd2">var</span> best <span style="color:#719e07">=</span> customers.find({ filter<span style="color:#719e07">:</span> { mrr<span style="color:#719e07">:</span> { $gte<span style="color:#719e07">:</span> <span style="color:#2aa198">100</span> } }, limit<span style="color:#719e07">:</span> <span style="color:#2aa198">50</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>json(<span style="color:#2aa198">200</span>, { customers<span style="color:#719e07">:</span> best });
+</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Devuelve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>insert(doc)</code>, <code>insert([doc, ...])</code></td>
+<td>El documento guardado, o un array de ellos</td>
+</tr>
+<tr>
+<td><code>find(query)</code></td>
+<td>Un array de documentos, <code>[]</code> si nada coincide. <code>query</code> es el cuerpo de <a href="/es/docs/inceptiondb/v1/consultas/"><code>:find</code></a>: <code>filter</code>, <code>index</code>, <code>reverse</code>, <code>skip</code>, <code>limit</code>... <strong><code>limit</code> es 1 si no lo indicas, como en la API</strong> (<code>-1</code>: todos)</td>
+</tr>
+<tr>
+<td><code>findOne(query)</code></td>
+<td>El primer documento, o <code>null</code></td>
+</tr>
+<tr>
+<td><code>patch({filter, patch, limit})</code></td>
+<td>Los documentos cambiados. <strong>Solo 1 si no indicas <code>limit</code></strong> (<code>-1</code>: todos)</td>
+</tr>
+<tr>
+<td><code>remove({filter, limit})</code></td>
+<td>Los documentos borrados. <strong>Solo 1 si no indicas <code>limit</code></strong> (<code>-1</code>: todos)</td>
+</tr>
+</tbody>
+</table>
+<p>Si la llamada falla, lanzan un error con <code>code</code> (como <code>database_not_found</code> o <code>invalid_filter</code>) y <code>status</code>. Si no lo capturas, el cliente recibe un <code>500</code> y el error queda en los logs del proyecto. Una respuesta de más de 1 MiB lanza <code>response_too_big</code>: usa un <code>limit</code> menor.</p>
 <h2 id="Configuraci%C3%B3n%20y%20secretos:%20">Configuración y secretos: <code>hola.config</code> y <code>hola.secret</code></h2>
 <p>Cada proyecto tiene una configuración y unos secretos, que guarda Glue. Las lambdas los leen en ejecución:</p>
 <table>
@@ -569,8 +605,9 @@
 <h2 id="L%C3%ADmites%20y%20errores">Límites y errores</h2>
 <ul>
 <li>Una invocación puede durar <strong>10 segundos</strong>; después se interrumpe. También se interrumpe cuando el cliente cierra la conexión.</li>
-<li>Una excepción no capturada o un timeout terminan el script: se envía lo que ya se había escrito, y una respuesta vacía es un <code>200</code>. Escribe tú las respuestas de error que necesites (<code>writeStatus(500)</code>) y consulta la excepción en los logs del proyecto.</li>
-<li>Un script que no compila responde <code>500</code> con el cuerpo vacío en su ruta; el error de compilación va a los logs del proyecto. <code>PATCH</code> rechaza el código que no compila, <code>POST</code> no lo comprueba.</li>
+<li>Si el script falla antes de escribir nada, el cliente recibe un error JSON: <code>500</code> <code>lambda_error</code> si hay una excepción no capturada, <code>504</code> <code>lambda_timeout</code> si se agota el tiempo. Nunca incluye la excepción, solo un <code>request_id</code>: <code>hola logs --request-id &lt;id&gt;</code> la muestra. Si ya se había escrito algo, eso es lo que recibe el cliente.</li>
+<li>Un script que termina sin escribir nada responde un <code>200</code> vacío.</li>
+<li>Un script que no compila responde <code>500</code> <code>lambda_compile_error</code> en su ruta; el error de compilación va a los logs del proyecto. Crear o cambiar una lambda con código que no compila se rechaza con <code>400</code> <code>lambda_compile_error</code>, y <code>hola validate</code> lo detecta antes de desplegar.</li>
 </ul>
 
 
@@ -608,6 +645,9 @@
 </div>
 <div class="index-h2">
 <a href="#Llamar%20a%20la%20plataforma:%20">Llamar a la plataforma: </a>
+</div>
+<div class="index-h2">
+<a href="#La%20base%20de%20datos:%20">La base de datos: </a>
 </div>
 <div class="index-h2">
 <a href="#Configuraci%C3%B3n%20y%20secretos:%20">Configuración y secretos: </a>

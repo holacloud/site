@@ -46,7 +46,7 @@ curl "https://instantlogs.hola.cloud/v1/project/logger" \
 Authentication and project errors have the same JSON shape in every service:
 
 ```json
-{"error": {"code": "project_required", "message": "...", "hint": "...", "docs_url": "..."}}
+{"error": {"code": "project_required", "message": "...", "hint": "...", "docs_url": "...", "request_id": "..."}}
 ```
 
 | Status | Code | Meaning |

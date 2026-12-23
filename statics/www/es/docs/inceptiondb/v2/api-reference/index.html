@@ -684,16 +684,16 @@
 <td>Añade <code>&#34;sparse&#34;: true</code>, o corrige los documentos.</td>
 </tr>
 <tr>
-<td>500</td>
-<td><code>index &#39;…&#39; not found, available indexes […]</code></td>
+<td>400</td>
+<td><code>unknown_index</code></td>
 <td><code>:find</code> con un <code>index</code> que no existe.</td>
 <td>Usa uno de los índices que lista el mensaje.</td>
 </tr>
 <tr>
-<td>204</td>
-<td>ninguno</td>
-<td>Un filtro con un operador que no existe, como <code>$gte</code>.</td>
-<td>Usa <code>$ge</code> y <code>$le</code>. Ver <a href="/es/docs/inceptiondb/v2/consultas/">Consultas</a>.</td>
+<td>400</td>
+<td><code>invalid_filter</code></td>
+<td>Un filtro de <code>:find</code>, <code>:patch</code> o <code>:remove</code> con un operador que no existe, o con un valor de un tipo que su operador no admite.</td>
+<td>Usa uno de los operadores del <code>hint</code>. Ver <a href="/es/docs/inceptiondb/v1/consultas/">Consultas</a>.</td>
 </tr>
 </tbody>
 </table>

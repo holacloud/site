@@ -52,12 +52,10 @@ try {
 
 Sin `Content-Type`, el tipo se deduce de los primeros bytes escritos (`text/plain; charset=utf-8` para texto plano). Fíjalo explícitamente para JSON.
 
+`json(status, data)` escribe una respuesta JSON completa: el estado, el `Content-Type` y los datos serializados.
+
 ```javascript
-function reply(status, data) {
-  setHeader("Content-Type", "application/json; charset=utf-8");
-  writeStatus(status);
-  write(JSON.stringify(data));
-}
+json(200, { message: "Hola" });
 ```
 
 ## Llamar a servicios HTTP: `fetch`
@@ -95,6 +93,28 @@ write(r.body);
 ```
 
 El proyecto es siempre el de la lambda, nunca el del llamante. `hola.token()` y `hola.fetch` lanzan un error JavaScript cuando no hay credencial (por ejemplo, en una lambda creada antes de los proyectos). Los detalles están en [Identidad de workloads](/es/docs/plataforma/identidad-de-workloads/).
+
+## La base de datos: `hola.db`
+
+`hola.db(name).collection(name)` lee y escribe en [InceptionDB](/es/docs/inceptiondb/) con la credencial del proyecto de la lambda. `name` es el nombre de una base de datos del proyecto (`databases:` en `hola.yaml`) o su id.
+
+```javascript
+var customers = hola.db("main").collection("customers");
+
+customers.insert({ id: uuid(), name: "Ada", mrr: 120 });
+var best = customers.find({ filter: { mrr: { $gte: 100 } }, limit: 50 });
+json(200, { customers: best });
+```
+
+| Función | Devuelve |
+|---|---|
+| `insert(doc)`, `insert([doc, ...])` | El documento guardado, o un array de ellos |
+| `find(query)` | Un array de documentos, `[]` si nada coincide. `query` es el cuerpo de [`:find`](/es/docs/inceptiondb/v1/consultas/): `filter`, `index`, `reverse`, `skip`, `limit`... **`limit` es 1 si no lo indicas, como en la API** (`-1`: todos) |
+| `findOne(query)` | El primer documento, o `null` |
+| `patch({filter, patch, limit})` | Los documentos cambiados. **Solo 1 si no indicas `limit`** (`-1`: todos) |
+| `remove({filter, limit})` | Los documentos borrados. **Solo 1 si no indicas `limit`** (`-1`: todos) |
+
+Si la llamada falla, lanzan un error con `code` (como `database_not_found` o `invalid_filter`) y `status`. Si no lo capturas, el cliente recibe un `500` y el error queda en los logs del proyecto. Una respuesta de más de 1 MiB lanza `response_too_big`: usa un `limit` menor.
 
 ## Configuración y secretos: `hola.config` y `hola.secret`
 
@@ -163,5 +183,6 @@ El token de identidad firmado nunca es visible para la lambda.
 ## Límites y errores
 
 - Una invocación puede durar **10 segundos**; después se interrumpe. También se interrumpe cuando el cliente cierra la conexión.
-- Una excepción no capturada o un timeout terminan el script: se envía lo que ya se había escrito, y una respuesta vacía es un `200`. Escribe tú las respuestas de error que necesites (`writeStatus(500)`) y consulta la excepción en los logs del proyecto.
-- Un script que no compila responde `500` con el cuerpo vacío en su ruta; el error de compilación va a los logs del proyecto. `PATCH` rechaza el código que no compila, `POST` no lo comprueba.
+- Si el script falla antes de escribir nada, el cliente recibe un error JSON: `500` `lambda_error` si hay una excepción no capturada, `504` `lambda_timeout` si se agota el tiempo. Nunca incluye la excepción, solo un `request_id`: `hola logs --request-id <id>` la muestra. Si ya se había escrito algo, eso es lo que recibe el cliente.
+- Un script que termina sin escribir nada responde un `200` vacío.
+- Un script que no compila responde `500` `lambda_compile_error` en su ruta; el error de compilación va a los logs del proyecto. Crear o cambiar una lambda con código que no compila se rechaza con `400` `lambda_compile_error`, y `hola validate` lo detecta antes de desplegar.

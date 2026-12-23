@@ -105,7 +105,7 @@ export INCEPTIONDB_API_SECRET="your-api-secret"
 | 500 | ``collection `…` not found in database `…` `` | `:dropCollection` 一个不存在的集合。 | 没有需要删除的内容。 |
 | 500 | ``index '…' already exists`` | 用已存在索引的名称 `:createIndex`。 | 换一个名称，或先删除旧索引。 |
 | 500 | ``error indexing existing data: …`` | 在部分文档没有的字段上创建 `map` 或 `btree` 索引，或在重复的值上创建唯一索引。 | 加上 `"sparse": true`，或修正文档。 |
-| 500 | ``index '…' not found, available indexes […]`` | `:find` 使用了不存在的 `index`。 | 使用消息中列出的索引之一。 |
-| 204 | 无 | 过滤器使用了不存在的运算符，例如 `$gte`。 | 使用 `$ge` 和 `$le`。见 [查询](/zh/docs/inceptiondb/v2/querying/)。 |
+| 400 | `unknown_index` | `:find` 使用了不存在的 `index`。 | 使用消息中列出的某个索引。 |
+| 400 | `invalid_filter` | `:find`、`:patch` 或 `:remove` 的过滤器使用了不存在的运算符，或运算符的值类型不正确。 | 使用 `hint` 中列出的运算符。见 [查询](/zh/docs/inceptiondb/v1/querying/)。 |
 
 上面的 `500` 响应是已知的请求错误，而不是服务故障。任何其他 `500` 都是我们这边的问题。

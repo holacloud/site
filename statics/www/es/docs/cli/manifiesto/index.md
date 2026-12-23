@@ -147,6 +147,8 @@ Con la clave `containers` presente (aunque sea `[]`), los demás servicios de Ru
 
 `schedules: [{name, cron, call: lambda:<name> | http: <path>}]` se valida (cron de 5 campos o `@daily`..., la lambda debe existir) pero **no se despliega**: la plataforma todavía no tiene tareas recurrentes (el [Scheduler](/es/docs/scheduler/) es una cola de tareas diferidas de una sola vez). El plan muestra cada schedule como `skip`, que no cuenta como cambio.
 
+> **Los schedules no se ejecutan.** `hola validate`, `hola plan` y `hola deploy` muestran un aviso cuando `hola.yaml` tiene `schedules:`. Hasta que la plataforma tenga cron, llama a la lambda desde uno externo.
+
 ## Ejemplos
 
 [hola-starter](https://github.com/holacloud/hola-starter) usa todas las secciones salvo `schedules`; [Despliega tu primera app](/es/docs/cli/primera-app/) lo recorre paso a paso.

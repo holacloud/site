@@ -516,7 +516,7 @@
 </tr>
 <tr>
 <td>4</td>
-<td>需要确认（<code>confirmation_required</code>：添加 <code>--yes</code>）</td>
+<td>需要确认（<code>confirmation_required</code>：添加 <code>--yes</code>；<code>app_mismatch</code>：<code>--replace-app</code>）</td>
 </tr>
 <tr>
 <td>5</td>
@@ -528,6 +528,8 @@
 </tr>
 </tbody>
 </table>
+<h2 id="%E9%A1%B9%E7%9B%AE%E4%B8%AD%E5%B7%B2%E6%9C%89%E5%8F%A6%E4%B8%80%E4%B8%AA%E5%BA%94%E7%94%A8">项目中已有另一个应用</h2>
+<p>每次部署都会把清单的 <code>project:</code> 记录在项目中。如果上次部署的是另一个应用，<code>hola plan</code> 会首先提示（<code>--json</code> 时为 <code>app.mismatch</code>），<code>hola deploy</code> 会以 <code>app_mismatch</code> 停止：通常是项目或 API 密钥不对。要替换那个应用，或在重命名 <code>project:</code> 之后，请写明它：<code>hola deploy --replace-app &lt;已部署的应用&gt;</code>。仅有 <code>--yes</code> 不够。</p>
 
 
     <div id="comments-section">
@@ -564,6 +566,9 @@
 </div>
 <div class="index-h2">
 <a href="#%E9%80%80%E5%87%BA%E7%A0%81%E5%92%8C%E9%94%99%E8%AF%AF">退出码和错误</a>
+</div>
+<div class="index-h2">
+<a href="#%E9%A1%B9%E7%9B%AE%E4%B8%AD%E5%B7%B2%E6%9C%89%E5%8F%A6%E4%B8%80%E4%B8%AA%E5%BA%94%E7%94%A8">项目中已有另一个应用</a>
 </div>
 </div>
 </div>

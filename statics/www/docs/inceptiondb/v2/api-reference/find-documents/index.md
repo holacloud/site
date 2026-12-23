@@ -29,6 +29,6 @@ Response `200 OK`, the documents as JSON Lines. `204 No Content` when nothing ma
 {"id":"ada","name":"Ada Lovelace","plan":"pro","mrr":120}
 ```
 
-Operators: `$eq`, `$ne`, `$gt`, `$ge`, `$lt`, `$le`, `$in`, `$nin`, `$contains`, `$and`, `$or`.
+Operators: `$eq`, `$ne`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$nin`, `$contains`, `$and`, `$or`.
 
-> **`$gte` and `$lte` do not exist:** use `$ge` and `$le`. An unknown operator is not reported as an error: the filter matches nothing and the answer is `204 No Content`.
+> An unknown operator answers `400` `invalid_filter` with the list of valid ones. `$ge` and `$le` are also accepted, as aliases of `$gte` and `$lte`.

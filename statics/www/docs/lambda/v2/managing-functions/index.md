@@ -49,7 +49,7 @@ curl -X PATCH "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-
 The response is the updated lambda. The change is served at once: the old method and path stop answering. If the new `code` does not compile, the lambda is not changed and the response is `400` with the error, for example:
 
 ```json
-{"error": "SyntaxError: (anonymous): Line 1:25 Unexpected token ;"}
+{"error": {"code": "lambda_compile_error", "message": "the code does not compile: SyntaxError: (anonymous): Line 1:25 Unexpected token ;", "hint": "...", "docs_url": "..."}}
 ```
 
 ## Viewing Lambda Details

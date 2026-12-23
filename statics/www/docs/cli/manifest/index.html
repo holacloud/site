@@ -476,6 +476,9 @@
 <p>With the <code>containers</code> key present (even <code>[]</code>), the project&#39;s other Run services are orphans. Run has no API to delete services, so <code>--prune</code> <strong>stops</strong> them and removes their container routers. A stopped container of the manifest is resumed on the next deploy.</p>
 <h2 id="Schedules%20%28validation%20only%29">Schedules (validation only)</h2>
 <p><code>schedules: [{name, cron, call: lambda:&lt;name&gt; | http: &lt;path&gt;}]</code> is validated (5-field cron or <code>@daily</code>..., the lambda must exist) but <strong>not deployed</strong>: the platform has no recurring tasks yet (the <a href="/docs/scheduler/">Scheduler</a> is a queue of delayed one-off tasks). The plan shows each schedule as <code>skip</code>, which does not count as a change.</p>
+<blockquote>
+<p><strong>Schedules do not run.</strong> <code>hola validate</code>, <code>hola plan</code> and <code>hola deploy</code> print a warning when <code>hola.yaml</code> has <code>schedules:</code>. Until the platform has a cron, call the lambda from an external one.</p>
+</blockquote>
 <h2 id="Examples">Examples</h2>
 <p><a href="https://github.com/holacloud/hola-starter">hola-starter</a> uses every section but <code>schedules</code>; <a href="/docs/cli/starter/">Deploy your first app</a> walks through it.</p>
 <p>The <code>examples/</code> directory of the <code>hola</code> repository (coming soon) has three complete projects:</p>

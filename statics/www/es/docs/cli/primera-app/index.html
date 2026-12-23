@@ -456,8 +456,9 @@
 </ol>
 <p>La key actúa solo sobre ese proyecto. Consulta <a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a>.</p>
 <h2 id="4.%20Inicia%20sesi%C3%B3n">4. Inicia sesión</h2>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login            <span style="color:#586e75"># asks for the API key and the secret (the secret without echo)</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola whoami           <span style="color:#586e75"># project-... on hola.cloud (apikey, key from file)</span>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75"># ¿no usas hola.cloud? antes: export HOLA_DOMAIN=&lt;domain&gt;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login            <span style="color:#586e75"># pide la API key y el secreto (el secreto sin eco)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola whoami           <span style="color:#586e75"># project-... on hola.cloud (apikey, key from file)</span>
 </span></span></code></pre>
 <p><code>hola login</code> comprueba la key y la guarda en <code>~/.config/hola/credentials.json</code> (permisos 0600). Nunca la subas a git. En CI, usa en su lugar las variables <code>HOLA_API_KEY</code> y <code>HOLA_API_SECRET</code>.</p>
 <h2 id="5.%20Guarda%20el%20secreto">5. Guarda el secreto</h2>
@@ -591,7 +592,7 @@
 <tbody>
 <tr>
 <td><code>missing_credentials</code></td>
-<td><code>hola login</code>, o define <code>HOLA_API_KEY</code> y <code>HOLA_API_SECRET</code></td>
+<td><code>hola login</code>, o define <code>HOLA_API_KEY</code> y <code>HOLA_API_SECRET</code>. Una key de otra instalación necesita su dominio: <code>hola login --domain &lt;dominio&gt;</code> y <code>domain: &lt;dominio&gt;</code> en el entorno</td>
 </tr>
 <tr>
 <td><code>project_mismatch</code></td>
@@ -614,8 +615,16 @@
 <td><code>hola logs --source lambda</code>, y <code>hola plan</code> no debe mostrar cambios</td>
 </tr>
 <tr>
-<td><code>/api/...</code> responde un <code>200</code> vacío</td>
-<td>Esa lambda no existe (aún no desplegada, o borrada): <code>hola plan</code></td>
+<td><code>/api/...</code> responde <code>404</code> <code>lambda_not_found</code></td>
+<td>Ninguna lambda sirve esa ruta (una errata, aún no desplegada, o borrada): <code>hola plan</code></td>
+</tr>
+<tr>
+<td><code>/api/...</code> responde <code>500</code> <code>lambda_error</code></td>
+<td>La lambda lanzó una excepción: <code>hola logs --request-id &lt;request_id&gt;</code></td>
+</tr>
+<tr>
+<td><code>app_mismatch</code></td>
+<td>El proyecto tiene otra app: comprueba el proyecto y la key. Para reemplazarla a propósito, <code>hola deploy --replace-app &lt;su nombre&gt;</code></td>
 </tr>
 <tr>
 <td><code>secrets_disabled</code>, <code>secrets_unavailable</code></td>

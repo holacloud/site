@@ -28,7 +28,14 @@ curl -X POST "https://app.example.com/api/calc" \
 - 查询字符串不属于路径：用 `query(name)` 读取。
 - 如果项目中有两个 lambda 的 method 和 path 相同，由最新的那个响应。
 - 没有 `method` 或 `path` 的 lambda 不会被提供。
-- 没有 lambda 匹配时，响应为空，状态为 `200`。代码无法编译的 lambda 返回 `500`。
+- 没有 lambda 提供该路径时，返回 `404` `lambda_not_found`；路径存在但方法不同时，返回 `405` `method_not_allowed` 和 `Allow` 响应头。`HEAD` 请求由 `GET` 的 lambda 处理。
+- 在写出响应之前失败的 lambda 返回 `500` `lambda_error` 或 `504` `lambda_timeout`；代码无法编译的 lambda 返回 `500` `lambda_compile_error`。
+
+这些错误是 JSON，带有 `request_id`，可用来在项目日志中查找详情：
+
+```json
+{"error": {"code": "lambda_not_found", "message": "no lambda of this project serves GET /api/helo", "hint": "...", "docs_url": "...", "request_id": "req-..."}}
+```
 
 ### Webhooks
 

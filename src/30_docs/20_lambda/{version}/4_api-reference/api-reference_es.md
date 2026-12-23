@@ -60,5 +60,6 @@ Los errores de autenticación y de permisos tienen este cuerpo:
 | 403 | `project_required` | Una API key o un workload sin proyecto |
 | 403 | `forbidden` | La lambda pertenece a otro proyecto, o falta el rol owner |
 | 404 | | `{"error": "Lambda '<id>' not found"}` |
-| 400 | | El código no compila (`PATCH`, endpoints de ejecución): `{"error": "<message>"}` |
+| 400 | `lambda_compile_error` | El código no compila (crear y modificar) |
+| 400 | | El código no compila (endpoints de ejecución): `{"error": "<message>"}` |
 | 502 | | No se pudo leer o guardar la lambda: `{"error": "<message>"}` |

@@ -28,7 +28,14 @@ These routes are **public**: no credentials are needed. When the caller has a se
 - The query string is not part of the path: read it with `query(name)`.
 - If two lambdas of the project have the same method and path, the newest one answers.
 - A lambda without `method` or `path` is not served.
-- When no lambda matches, the response is empty, with status `200`. A lambda whose code does not compile answers `500`.
+- When no lambda serves the path, the answer is `404` `lambda_not_found`; when the path exists with other methods, `405` `method_not_allowed` with an `Allow` header. A `HEAD` request is served by the `GET` lambda.
+- A lambda that fails before writing a response answers `500` `lambda_error`, or `504` `lambda_timeout`; one whose code does not compile, `500` `lambda_compile_error`.
+
+These errors are JSON, with the `request_id` to find the details in the project logs:
+
+```json
+{"error": {"code": "lambda_not_found", "message": "no lambda of this project serves GET /api/helo", "hint": "...", "docs_url": "...", "request_id": "req-..."}}
+```
 
 ### Webhooks
 
