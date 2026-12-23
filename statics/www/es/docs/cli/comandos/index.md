@@ -9,7 +9,7 @@ Flags comunes: `--json`, `--env <name>`, `-m <file>` (por defecto `hola.yaml`). 
 | `hola login [--domain d] [--browser] [--new-key] [--no-browser]` | Autoriza este terminal [en el navegador](#Iniciar%20sesi%C3%B3n) y guarda una API key del proyecto que elijas en `~/.config/hola/credentials.json` (permisos 0600). |
 | `hola login --api-key k --api-secret-stdin`, `--with-key` | Sin navegador, para CI y scripts: comprueba una key creada en la consola y la guarda. `--with-key` la pide en el terminal. |
 | `hola projects create <name> [--domain d] [--no-browser]` | Crea un proyecto, que apruebas en el navegador, y guarda una API key suya. |
-| `hola logout [--domain d] [--project-id id]` | Borra las keys guardadas y olvida las carpetas de sus proyectos. Las keys que creó `hola login` en el navegador también se revocan. |
+| `hola logout [--domain d] [--project-id id \| --all]` | Cierra el proyecto de la carpeta, el que indiques o todos los del dominio (`--all`): borra su key y olvida sus carpetas. Las keys que creó `hola login` en el navegador también se revocan. |
 | `hola whoami` | El proyecto y el tipo de credencial que ve la plataforma; dice quién ha decidido el proyecto y avisa (código de salida 3) si la key no es del proyecto del entorno. |
 | `hola plan [--prune] [--skip-routers] [--verbose] [--exit-code]` | Lee el estado actual y muestra el diff. Con `--exit-code` sale con 10 si hay cambios. |
 | `hola deploy [--prune] [--yes] [--skip-routers]` | Aplica el plan. Idempotente. |
@@ -49,7 +49,7 @@ El código caduca en 10 minutos y sirve una vez. Autoriza solo si acabas de ejec
 
 `hola plan`, `hola deploy` y `hola whoami` muestran el proyecto y de dónde sale.
 
-**`hola logout`** revoca las keys creadas en el navegador y las borra del equipo. Sin conexión solo las borra, y te dice dónde revocarlas. Una key que escribiste tú solo se borra del equipo, porque puede estar en uso en otro sitio, como en CI.
+**`hola logout`** cierra solo el proyecto de la carpeta (el de `hola.yaml` o el de `hola login`). En una carpeta sin proyecto no cierra nada y te lo dice. Revoca las keys creadas en el navegador y las borra del equipo. Sin conexión solo las borra, y te dice dónde revocarlas. Una key que escribiste tú solo se borra del equipo, porque puede estar en uso en otro sitio, como en CI.
 
 En CI (variable `CI`), `hola login` nunca espera a una persona: usa `HOLA_API_KEY` y `HOLA_API_SECRET`.
 

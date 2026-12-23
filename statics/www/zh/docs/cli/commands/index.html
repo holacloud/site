@@ -365,8 +365,8 @@
 <td>创建一个由你在浏览器中批准的项目，并保存它的 API 密钥。</td>
 </tr>
 <tr>
-<td><code>hola logout [--domain d] [--project-id id]</code></td>
-<td>删除已保存的密钥，并忘记其项目对应的文件夹。由 <code>hola login</code> 在浏览器中创建的密钥也会被吊销。</td>
+<td><code>hola logout [--domain d] [--project-id id | --all]</code></td>
+<td>关闭当前文件夹的项目、你指定的项目，或该域名下的所有项目（<code>--all</code>）：删除其密钥，并忘记其对应的文件夹。由 <code>hola login</code> 在浏览器中创建的密钥也会被吊销。</td>
 </tr>
 <tr>
 <td><code>hola whoami</code></td>
@@ -438,7 +438,7 @@
 <li>该域名最近一次 <code>hola login</code>。</li>
 </ol>
 <p><code>hola plan</code>、<code>hola deploy</code> 和 <code>hola whoami</code> 会显示项目及其来源。</p>
-<p><strong><code>hola logout</code></strong> 会吊销在浏览器中创建的密钥，并将其从机器上删除。没有网络连接时只会在本地删除，并告诉你在哪里吊销。你手动输入的密钥只会从机器上删除，因为它可能正在别处使用，例如 CI。</p>
+<p><strong><code>hola logout</code></strong> 只关闭当前文件夹的项目（来自 <code>hola.yaml</code> 或 <code>hola login</code>）。如果文件夹没有项目，则不会关闭任何项目，并会给出提示。它会吊销在浏览器中创建的密钥，并将其从机器上删除。没有网络连接时只会在本地删除，并告诉你在哪里吊销。你手动输入的密钥只会从机器上删除，因为它可能正在别处使用，例如 CI。</p>
 <p>在 CI 中（变量 <code>CI</code>），<code>hola login</code> 从不等待人工操作：请使用 <code>HOLA_API_KEY</code> 和 <code>HOLA_API_SECRET</code>。</p>
 <h2 id="plan%20%E5%92%8C%20deploy">plan 和 deploy</h2>
 <p>顺序：数据库 → 集合 → 索引 → bucket → 静态文件 → 其他 bucket → lambda → secret（孤立资源）→ 容器 → router。</p>
