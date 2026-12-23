@@ -96,8 +96,8 @@ make check        # hola validate + the unit tests of the lambdas and the contai
 ## 4. 登录
 
 ```sh
+# 不是 hola.cloud？请先运行：export HOLA_DOMAIN=<domain>
 hola login            # 询问 API 密钥和 secret（输入 secret 时不回显）
-                      # 其他安装：hola login --domain <域名>
 hola whoami           # project-... on hola.cloud (apikey, key from file)
 ```
 

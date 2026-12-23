@@ -456,8 +456,8 @@
 </ol>
 <p>该密钥只作用于这个项目。参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。</p>
 <h2 id="4.%20%E7%99%BB%E5%BD%95">4. 登录</h2>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login            <span style="color:#586e75"># 询问 API 密钥和 secret（输入 secret 时不回显）</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>                      <span style="color:#586e75"># 其他安装：hola login --domain &lt;域名&gt;</span>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75"># 不是 hola.cloud？请先运行：export HOLA_DOMAIN=&lt;domain&gt;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login            <span style="color:#586e75"># 询问 API 密钥和 secret（输入 secret 时不回显）</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola whoami           <span style="color:#586e75"># project-... on hola.cloud (apikey, key from file)</span>
 </span></span></code></pre>
 <p><code>hola login</code> 会检查密钥并将其保存在 <code>~/.config/hola/credentials.json</code>（权限 0600）中。永远不要把它提交到 git。在 CI 中，请改用变量 <code>HOLA_API_KEY</code> 和 <code>HOLA_API_SECRET</code>。</p>

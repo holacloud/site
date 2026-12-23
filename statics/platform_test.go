@@ -36,7 +36,15 @@ func TestRewrite(t *testing.T) {
 		{local, `curl https://inceptiondb.hola.cloud/v1/databases`, `curl http://inceptiondb.localhost:19000/v1/databases`},
 		{local, `"https://hola.cloud/"`, `"http://localhost:19000/"`},
 		{local, `run.hola.cloud/<project-id>/app`, `run.localhost:19000/<project-id>/app`},
+		// commands of the CLI, whose default domain is hola.cloud
+		{staging, "hola login            # asks", "hola login --domain fulldump.net            # asks"},
+		{staging, `hola login   <span style="x"># asks`, `hola login --domain fulldump.net   <span style="x"># asks`},
+		{staging, "`hola login` keeps the keys", "`hola login` keeps the keys"},
+		{staging, "export HOLA_DOMAIN=<domain>", "export HOLA_DOMAIN=fulldump.net"},
+		{staging, "export HOLA_DOMAIN=&lt;domain&gt;", "export HOLA_DOMAIN=fulldump.net"},
+		{staging, "Plan for app: project-... on hola.cloud", "Plan for app: project-... on fulldump.net"},
 		// default: untouched
+		{Platform{}, "hola login   # asks", "hola login   # asks"},
 		{Platform{}, `https://console.hola.cloud/`, `https://console.hola.cloud/`},
 		{Platform{Domain: "hola.cloud"}, `https://console.hola.cloud/`, `https://console.hola.cloud/`},
 	}

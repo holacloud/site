@@ -96,8 +96,8 @@ La key actúa solo sobre ese proyecto. Consulta [Proyectos, API keys e identidad
 ## 4. Inicia sesión
 
 ```sh
+# ¿no usas hola.cloud? antes: export HOLA_DOMAIN=<domain>
 hola login            # pide la API key y el secreto (el secreto sin eco)
-                      # otra instalación: hola login --domain <dominio>
 hola whoami           # project-... on hola.cloud (apikey, key from file)
 ```
 

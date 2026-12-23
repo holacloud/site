@@ -96,8 +96,8 @@ The key acts on that project only. See [Projects, API keys and identity](/docs/p
 ## 4. Log in
 
 ```sh
+# not on hola.cloud? first: export HOLA_DOMAIN=<domain>
 hola login            # asks for the API key and the secret (the secret without echo)
-                      # another installation: hola login --domain <domain>
 hola whoami           # project-... on hola.cloud (apikey, key from file)
 ```
 
