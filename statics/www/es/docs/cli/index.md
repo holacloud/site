@@ -6,7 +6,7 @@ Está pensada tanto para personas como para **agentes de IA**: `--json` en todos
 
 ```sh
 hola init                 # escribe un hola.yaml mínimo
-hola login                # guarda la API key del proyecto
+hola login                # autoriza este terminal en el navegador
 hola plan                 # qué cambiaría
 hola deploy               # aplica hola.yaml
 hola open                 # URL del proyecto
@@ -29,12 +29,16 @@ hola version
 
 La forma más rápida de empezar es [Despliega tu primera app](/es/docs/cli/primera-app/): clona [hola-starter](https://github.com/holacloud/hola-starter), una app pequeña que usa todos los servicios, y despliégala en tu proyecto paso a paso. Para empezar de cero:
 
-1. Crea un proyecto en la [consola](https://console.hola.cloud/) y una **API key del proyecto** (**proyecto > API keys**).
-2. En el directorio de tu aplicación:
+1. En el directorio de tu aplicación, autoriza el terminal. El comando muestra una página y un código; en el navegador, comprueba que el código es el mismo, elige un proyecto o crea uno, y autoriza:
 
    ```sh
-   hola init --project my-site       # usa el proyecto de la key guardada, si la hay
-   hola login --api-key <key> --api-secret-stdin <<<"<secret>"
+   hola login
+   ```
+
+2. Escribe el manifiesto:
+
+   ```sh
+   hola init --project my-site       # usa el proyecto que has elegido
    ```
 
 3. Edita `hola.yaml`, compruébalo y despliega:

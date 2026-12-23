@@ -353,16 +353,24 @@
 <td>Checks the manifest, the files and the placeholders. <code>{&#34;valid&#34;,&#34;errors&#34;,&#34;warnings&#34;}</code> with <code>--json</code>.</td>
 </tr>
 <tr>
-<td><code>hola login [--domain d] [--api-key k] [--api-secret-stdin]</code></td>
-<td>Checks the key and stores it in <code>~/.config/hola/credentials.json</code> (permissions 0600), by domain and project. Without flags it asks for it when there is a terminal.</td>
+<td><code>hola login [--domain d] [--browser] [--new-key] [--no-browser]</code></td>
+<td>Authorizes this terminal <a href="#Log%20in">in the browser</a> and stores an API key of the project you choose in <code>~/.config/hola/credentials.json</code> (permissions 0600).</td>
+</tr>
+<tr>
+<td><code>hola login --api-key k --api-secret-stdin</code>, <code>--with-key</code></td>
+<td>Without a browser, for CI and scripts: checks a key created in the console and stores it. <code>--with-key</code> asks for it in the terminal.</td>
+</tr>
+<tr>
+<td><code>hola projects create &lt;name&gt; [--domain d] [--no-browser]</code></td>
+<td>Creates a project, which you approve in the browser, and stores an API key of it.</td>
 </tr>
 <tr>
 <td><code>hola logout [--domain d] [--project-id id]</code></td>
-<td>Deletes the stored keys.</td>
+<td>Deletes the stored keys and forgets the folders of their projects. Keys created by <code>hola login</code> in the browser are also revoked.</td>
 </tr>
 <tr>
 <td><code>hola whoami</code></td>
-<td>The project and kind of credential the platform sees; warns (exit code 3) if the key is not of the environment&#39;s project.</td>
+<td>The project and kind of credential the platform sees; says who decided the project, and warns (exit code 3) if the key is not of the environment&#39;s project.</td>
 </tr>
 <tr>
 <td><code>hola plan [--prune] [--skip-routers] [--verbose] [--exit-code]</code></td>
@@ -410,6 +418,28 @@
 </tr>
 </tbody>
 </table>
+<h2 id="Log%20in">Log in</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>$ hola login
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>Your browser is opening this page to authorize this terminal on hola.cloud:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  https://auth.hola.cloud/device#code=BCDF-GHJK
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>It must show this code:
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>  BCDF-GHJK
+</span></span></code></pre>
+<p>The code expires in 10 minutes and works once. Authorize only if you have just run the command yourself and the code is the same. Over SSH, open the page on any device. With <code>--json</code> there is one event per line: <code>authorize</code> (URL and code), <code>notice</code>, <code>logged_in</code> or <code>created</code>, and <code>error</code>.</p>
+<p><strong>One key per machine and project.</strong> The key is called <code>hola CLI · &lt;host&gt;</code> and is listed with the other API keys of the project, where you can delete it. A login reuses the key this machine has while it works. If the folder already has a project with a working key, there is nothing to do: <code>hola login --browser</code> chooses another project and <code>hola login --new-key</code> creates a new key and revokes the previous one of this machine.</p>
+<p><strong>Each folder remembers its project.</strong> <code>hola login</code> associates the folder of <code>hola.yaml</code>, or the current one, with the project. Its subfolders inherit it and the closest folder wins. Your home directory is never associated. The project of a command is, in this order:</p>
+<ol>
+<li>The flags, <code>HOLA_API_KEY</code> and <code>HOLA_API_SECRET</code>, and <code>HOLA_DOMAIN</code>.</li>
+<li><code>hola.yaml</code>. If it names a project other than the one of the folder, <code>hola.yaml</code> wins, with a warning. Without <code>project_id</code>, <code>HOLA_PROJECT_ID</code>.</li>
+<li>The closest associated folder.</li>
+<li>The last <code>hola login</code> of the domain.</li>
+</ol>
+<p><code>hola plan</code>, <code>hola deploy</code> and <code>hola whoami</code> show the project and where it comes from.</p>
+<p><strong><code>hola logout</code></strong> revokes the keys created in the browser and deletes them from the machine. Without a connection it only deletes them, and tells you where to revoke them. A key you typed is only deleted from the machine, because it may be in use elsewhere, such as in CI.</p>
+<p>In CI (variable <code>CI</code>), <code>hola login</code> never waits for a person: use <code>HOLA_API_KEY</code> and <code>HOLA_API_SECRET</code>.</p>
 <h2 id="plan%20and%20deploy">plan and deploy</h2>
 <p>Order: databases → collections → indexes → bucket → static files → buckets → lambdas → secrets (orphans) → containers → routers.</p>
 <p>Plan actions: <code>create</code>, <code>update</code>, <code>delete</code>, <code>noop</code>, <code>orphan</code>, <code>missing</code> (a secret without value) and <code>skip</code> (schedules, <code>--skip-routers</code>, containers in <code>hola dev</code>).</p>
@@ -512,7 +542,7 @@
 </tr>
 <tr>
 <td>3</td>
-<td>Credentials (<code>missing_credentials</code>, <code>unauthenticated</code>, <code>forbidden</code>, <code>project_mismatch</code>)</td>
+<td>Credentials (<code>missing_credentials</code>, <code>unauthenticated</code>, <code>forbidden</code>, <code>project_mismatch</code>, <code>access_denied</code>, <code>expired_token</code>, <code>device_login_unavailable</code>, <code>person_required</code>)</td>
 </tr>
 <tr>
 <td>4</td>
@@ -525,6 +555,10 @@
 <tr>
 <td>10</td>
 <td><code>plan --exit-code</code> with pending changes</td>
+</tr>
+<tr>
+<td>130</td>
+<td>login interrupted with Ctrl+C (<code>interrupted</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -553,6 +587,9 @@
 </div>
 </div>
 <div class="index"><div class="index-h2">
+<a href="#Log%20in">Log in</a>
+</div>
+<div class="index-h2">
 <a href="#plan%20and%20deploy">plan and deploy</a>
 </div>
 <div class="index-h2">

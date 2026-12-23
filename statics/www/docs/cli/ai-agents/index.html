@@ -348,6 +348,7 @@
 <li>Errors are <code>{&#34;code&#34;, &#34;message&#34;, &#34;hint&#34;}</code>; follow the <code>hint</code>. Exit codes are stable (see <a href="/docs/cli/commands/">Commands</a>).</li>
 <li>Without a terminal there are no questions: <code>deploy</code> applies directly and only requires <code>--yes</code> when the plan deletes something.</li>
 <li>Credentials from <code>HOLA_API_KEY</code>/<code>HOLA_API_SECRET</code> never touch the disk.</li>
+<li>There is no tool to log in or to create projects: a person decides which project the server works on. An agent that can run commands can run <code>hola login --json</code> in the background and give you the URL and the code. The server uses the new key without a restart.</li>
 </ul>
 <p>Recommended workflow:</p>
 <ol>
@@ -446,7 +447,7 @@
 </tr>
 <tr>
 <td><code>missing_credentials</code></td>
-<td>The user runs <code>hola login</code> or sets <code>HOLA_API_KEY</code>/<code>HOLA_API_SECRET</code></td>
+<td><code>hola login</code> (a person approves it in the browser) or <code>HOLA_API_KEY</code>/<code>HOLA_API_SECRET</code></td>
 </tr>
 <tr>
 <td><code>unauthenticated</code>, <code>forbidden</code></td>

@@ -69,12 +69,12 @@ schedules:                            # 仅做验证（平台尚无 cron）
 
 ### 一个 repository，多个项目
 
-`project_id` 是可选的。没有它的环境（`app: {}`）在设置了 `HOLA_PROJECT_ID` 时指向该变量的项目（使用 `hola login` 为其保存的密钥），否则指向当前所用 API 密钥的项目（`HOLA_API_KEY`，或该域名最近一次 `hola login`）。这样，同一个不含 id 的 `hola.yaml` 就可以部署到任何项目：
+`project_id` 是可选的。没有它的环境（`app: {}`）在设置了 `HOLA_PROJECT_ID` 时指向该变量的项目（使用 `hola login` 为其保存的密钥），否则依次指向 `HOLA_API_KEY` 的项目、你运行 `hola login` 的文件夹的项目，或该域名最近一次 `hola login` 的项目。这样，同一个不含 id 的 `hola.yaml` 就可以部署到任何项目：
 
 ```sh
-hola login                                # key of project 1 (it becomes the default)
+hola login                                # choose project 1: this folder uses it
 hola deploy
-hola login                                # key of project 2 (now the default)
+hola login --browser                      # choose project 2: now it uses this one
 hola deploy
 HOLA_PROJECT_ID=project-<1> hola deploy   # back to project 1, with its stored key
 ```

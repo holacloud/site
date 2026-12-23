@@ -6,9 +6,11 @@
 |---|---|
 | `hola init [--project n] [--env prod] [--project-id id] [--domain d] [--force]` | 写入一个最小的 `hola.yaml`。未指定 `--project-id` 时，如果已保存 API 密钥，则使用该密钥所属的项目。没有 `--force` 时不会覆盖现有文件。 |
 | `hola validate` | 检查清单、文件和占位符。使用 `--json` 时输出 `{"valid","errors","warnings"}`。 |
-| `hola login [--domain d] [--api-key k] [--api-secret-stdin]` | 检查密钥并将其按域名和项目保存到 `~/.config/hola/credentials.json`（权限 0600）。不带 flag 时，如果存在终端会提示输入。 |
-| `hola logout [--domain d] [--project-id id]` | 删除已保存的密钥。 |
-| `hola whoami` | 平台所看到的项目和凭证类型；如果密钥不属于该环境的项目，会发出警告（退出码 3）。 |
+| `hola login [--domain d] [--browser] [--new-key] [--no-browser]` | [在浏览器中](#%E7%99%BB%E5%BD%95)授权此终端，并将所选项目的 API 密钥保存到 `~/.config/hola/credentials.json`（权限 0600）。 |
+| `hola login --api-key k --api-secret-stdin`、`--with-key` | 不使用浏览器，适用于 CI 和脚本：检查在控制台中创建的密钥并保存。`--with-key` 会在终端中询问密钥。 |
+| `hola projects create <name> [--domain d] [--no-browser]` | 创建一个由你在浏览器中批准的项目，并保存它的 API 密钥。 |
+| `hola logout [--domain d] [--project-id id]` | 删除已保存的密钥，并忘记其项目对应的文件夹。由 `hola login` 在浏览器中创建的密钥也会被吊销。 |
+| `hola whoami` | 平台所看到的项目和凭证类型，以及项目由什么决定；如果密钥不属于该环境的项目，会发出警告（退出码 3）。 |
 | `hola plan [--prune] [--skip-routers] [--verbose] [--exit-code]` | 读取当前状态并显示差异。使用 `--exit-code` 时，如果有变更则以 10 退出。 |
 | `hola deploy [--prune] [--yes] [--skip-routers]` | 应用计划。幂等。 |
 | `hola logs [-f] [--source lambda\|run\|glue] [--tail 100] [--since 10m] [--grep re] [--request-id id]` | [项目日志](/zh/docs/platform/project-logs/)。`--json` 每行输出一个 JSON 事件。 |
@@ -20,6 +22,36 @@
 | `hola mcp` | 面向 AI 智能体、基于 stdio 的 MCP 服务器（参见 [AI 智能体和 MCP](/zh/docs/cli/ai-agents/)）。 |
 | `hola docs` | 打印面向 AI 智能体的指南。 |
 | `hola version` | 版本号。 |
+
+## 登录
+
+```
+$ hola login
+Your browser is opening this page to authorize this terminal on hola.cloud:
+
+  https://auth.hola.cloud/device#code=BCDF-GHJK
+
+It must show this code:
+
+  BCDF-GHJK
+```
+
+代码在 10 分钟后过期，且只能使用一次。只有当你自己刚刚运行了该命令并且代码一致时才授权。通过 SSH 使用时，可以在任何设备上打开该页面。使用 `--json` 时每行输出一个事件：`authorize`（URL 和代码）、`notice`、`logged_in` 或 `created`，以及 `error`。
+
+**每台机器、每个项目一个密钥。** 密钥名为 `hola CLI · <主机名>`，与项目的其他 API 密钥列在一起，你可以在那里删除它。只要这台机器已有的密钥仍然有效，登录就会复用它。如果文件夹已有项目且密钥有效，则无需任何操作：`hola login --browser` 可选择另一个项目，`hola login --new-key` 会创建新密钥并吊销这台机器之前的密钥。
+
+**每个文件夹都会记住自己的项目。** `hola login` 将 `hola.yaml` 所在的文件夹（没有则为当前文件夹）与项目关联。子文件夹会继承该关联，最近的文件夹优先。你的主目录永远不会被关联。命令所用的项目按以下顺序决定：
+
+1. flag、`HOLA_API_KEY` 和 `HOLA_API_SECRET`，以及 `HOLA_DOMAIN`。
+2. `hola.yaml`。如果它指定的项目与文件夹的项目不同，则以 `hola.yaml` 为准并发出警告。没有 `project_id` 时使用 `HOLA_PROJECT_ID`。
+3. 最近的已关联文件夹。
+4. 该域名最近一次 `hola login`。
+
+`hola plan`、`hola deploy` 和 `hola whoami` 会显示项目及其来源。
+
+**`hola logout`** 会吊销在浏览器中创建的密钥，并将其从机器上删除。没有网络连接时只会在本地删除，并告诉你在哪里吊销。你手动输入的密钥只会从机器上删除，因为它可能正在别处使用，例如 CI。
+
+在 CI 中（变量 `CI`），`hola login` 从不等待人工操作：请使用 `HOLA_API_KEY` 和 `HOLA_API_SECRET`。
 
 ## plan 和 deploy
 
@@ -80,10 +112,11 @@ CLI 通过 Glue 以 `<service>.<domain>`（`projects`、`lambda`、`inceptiondb`
 | 0 | 成功 |
 | 1 | 平台错误或意外错误（`routers_unavailable`、`pull` 冲突……） |
 | 2 | 用法错误或清单无效（`usage`、`invalid_manifest`、`invalid_template`、`unknown_env`、`missing_secrets`、`unknown_secret`、`no_containers`） |
-| 3 | 凭证问题（`missing_credentials`、`unauthenticated`、`forbidden`、`project_mismatch`） |
+| 3 | 凭证问题（`missing_credentials`、`unauthenticated`、`forbidden`、`project_mismatch`, `access_denied`, `expired_token`, `device_login_unavailable`, `person_required`） |
 | 4 | 需要确认（`confirmation_required`：添加 `--yes`；`app_mismatch`：`--replace-app`） |
 | 5 | 平台无响应（`network_error`、`dns_error`） |
 | 10 | `plan --exit-code` 存在待应用的变更 |
+| 130 | 登录被 Ctrl+C 中断 (`interrupted`) |
 
 ## 项目中已有另一个应用
 

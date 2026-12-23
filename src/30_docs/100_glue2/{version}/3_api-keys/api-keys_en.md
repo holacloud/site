@@ -61,7 +61,7 @@ curl "https://files.hola.cloud/v1/buckets" \
   -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-The `hola` CLI reads them from `HOLA_API_KEY` and `HOLA_API_SECRET`, or stores them with `hola login`.
+The `hola` CLI reads them from `HOLA_API_KEY` and `HOLA_API_SECRET`, or gets one with `hola login`, which you approve in the browser. It is named `hola CLI · <host>`.
 
 ## Listing API Keys
 

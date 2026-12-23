@@ -86,22 +86,22 @@ make check        # hola validate + the unit tests of the lambdas and the contai
 
 `make check` 可离线运行。没有 Node.js 或 Go 时会跳过相应测试。
 
-## 3. 创建项目和 API 密钥
-
-1. 在[控制台](https://console.hola.cloud/)中点击 **New project**（新建项目），并为它命名，例如 `starter`。新项目会获得一个免费 host（例如 `bright-otter.holacloud.app`），并已启用用户登录。
-2. 创建一个**项目 API 密钥**：打开该项目的 **Projects API** 页面（[projects.hola.cloud](https://projects.hola.cloud/)），然后点击 **API Keys** 和 **Generate API Key**。复制 key 和 secret：**secret 只显示一次**。
-
-该密钥只作用于这个项目。参见[项目、API 密钥和身份](/zh/docs/platform/identity/)。
-
-## 4. 登录
+## 3. 登录并创建项目
 
 ```sh
 # 不是 hola.cloud？请先运行：export HOLA_DOMAIN=<domain>
-hola login            # 询问 API 密钥和 secret（输入 secret 时不回显）
-hola whoami           # project-... on hola.cloud (apikey, key from file)
+hola projects create starter      # 或使用 hola login 选择已有的项目
 ```
 
-`hola login` 会检查密钥并将其保存在 `~/.config/hola/credentials.json`（权限 0600）中。永远不要把它提交到 git。在 CI 中，请改用变量 `HOLA_API_KEY` 和 `HOLA_API_SECRET`。
+命令会显示一个页面和一个代码。在浏览器中登录，确认代码与终端中的一致，然后授权。新项目会获得一个免费 host（例如 `bright-otter.holacloud.app`），并已启用用户登录。
+
+## 4. 检查项目
+
+```sh
+hola whoami           # project-... on hola.cloud
+```
+
+该 API 密钥只作用于这个项目，保存在 `~/.config/hola/credentials.json`（权限 0600）中：永远不要把它提交到 git。此文件夹现在已与该项目关联。参见[登录](/zh/docs/cli/commands/#%E7%99%BB%E5%BD%95)和[项目、API 密钥和身份](/zh/docs/platform/identity/)。在 CI 中，请在控制台（**project > API keys**）创建密钥，并使用变量 `HOLA_API_KEY` 和 `HOLA_API_SECRET`。
 
 ## 5. 保存 secret
 
@@ -223,10 +223,10 @@ hola logs --source glue        # access log of the project's hosts
 
 ## 10. 把同一个 repository 部署到第二个项目
 
-创建另一个项目及其 API 密钥（第 3 步）。然后在同一份代码中，不修改任何文件：
+在同一份代码中，不修改任何文件：
 
 ```sh
-hola login                     # the key of the second project: it becomes the default
+hola projects create second    # 文件夹改用该项目（hola login --browser：选择已有项目）
 hola secrets set ADMIN_TOKEN   # secrets are per project
 hola deploy
 hola open                      # another host, with its own database, buckets and container

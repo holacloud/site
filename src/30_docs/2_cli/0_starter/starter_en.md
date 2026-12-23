@@ -86,22 +86,22 @@ make check        # hola validate + the unit tests of the lambdas and the contai
 
 `make check` works offline. Without Node.js or Go it skips those tests.
 
-## 3. Create a project and an API key
-
-1. In the [console](https://console.hola.cloud/), click **New project** and give it a name, such as `starter`. A new project gets a free host (such as `bright-otter.holacloud.app`) and has the login of users enabled.
-2. Create an **API key of the project**: open the project's **Projects API** page ([projects.hola.cloud](https://projects.hola.cloud/)), then **API Keys** and **Generate API Key**. Copy the key and the secret: **the secret is shown only once**.
-
-The key acts on that project only. See [Projects, API keys and identity](/docs/platform/identity/).
-
-## 4. Log in
+## 3. Log in and create the project
 
 ```sh
 # not on hola.cloud? first: export HOLA_DOMAIN=<domain>
-hola login            # asks for the API key and the secret (the secret without echo)
-hola whoami           # project-... on hola.cloud (apikey, key from file)
+hola projects create starter      # or hola login, to choose a project you already have
 ```
 
-`hola login` checks the key and stores it in `~/.config/hola/credentials.json` (permissions 0600). Never commit it. In CI, use the variables `HOLA_API_KEY` and `HOLA_API_SECRET` instead.
+The command shows a page and a code. In the browser, sign in, check that the code is the same as in your terminal, and authorize. A new project gets a free host (such as `bright-otter.holacloud.app`) and has the login of users enabled.
+
+## 4. Check the project
+
+```sh
+hola whoami           # project-... on hola.cloud
+```
+
+The API key acts on that project only, and is stored in `~/.config/hola/credentials.json` (permissions 0600): never commit it. This folder is now associated with the project. See [Log in](/docs/cli/commands/#Log%20in) and [Projects, API keys and identity](/docs/platform/identity/). In CI, create a key in the console (**project > API keys**) and use the variables `HOLA_API_KEY` and `HOLA_API_SECRET`.
 
 ## 5. Store the secret
 
@@ -223,10 +223,10 @@ See [Project logs](/docs/platform/project-logs/).
 
 ## 10. Deploy the same repository to a second project
 
-Create another project and its API key (step 3). Then, in the same checkout, without changing any file:
+In the same checkout, without changing any file:
 
 ```sh
-hola login                     # the key of the second project: it becomes the default
+hola projects create second    # the folder now uses it (hola login --browser: one you already have)
 hola secrets set ADMIN_TOKEN   # secrets are per project
 hola deploy
 hola open                      # another host, with its own database, buckets and container

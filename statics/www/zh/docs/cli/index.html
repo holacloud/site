@@ -338,7 +338,7 @@
 <p><code>hola</code> 是 HolaCloud 的命令行工具。它在 <code>hola.yaml</code> 文件中描述一个项目（数据库、静态网站、lambda、bucket、配置、secret 和容器），并以<strong>确定且幂等</strong>的方式将其部署到某个环境：第二次执行 <code>hola deploy</code> 不会做任何更改。</p>
 <p>它同时面向人和 <strong>AI 智能体</strong>：每个命令都支持 <code>--json</code>，JSON 错误包含 <code>code</code>、<code>message</code> 和 <code>hint</code>，退出码稳定，除非存在终端且未指定 <code>--yes</code>，否则不会提出交互式问题，并且提供一个 MCP 服务器（<code>hola mcp</code>）。</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola init                 <span style="color:#586e75"># 写入一个最小的 hola.yaml</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login                <span style="color:#586e75"># 保存项目 API 密钥</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login                <span style="color:#586e75"># 在浏览器中授权此终端</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola plan                 <span style="color:#586e75"># 将会发生哪些变更</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola deploy               <span style="color:#586e75"># 应用 hola.yaml</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>hola open                 <span style="color:#586e75"># 项目的 URL</span>
@@ -357,12 +357,13 @@
 <p>最快的入门方式是<a href="/zh/docs/cli/starter/">部署你的第一个应用</a>：克隆 <a href="https://github.com/holacloud/hola-starter">hola-starter</a>（一个使用所有服务的小应用），然后一步步把它部署到你的项目。如果想从零开始：</p>
 <ol>
 <li>
-<p>在<a href="https://console.hola.cloud/">控制台</a>中创建一个项目以及一个<strong>项目 API 密钥</strong>（<strong>project &gt; API keys</strong>）。</p>
+<p>在你的应用目录中授权终端。命令会显示一个页面和一个代码；在浏览器中确认代码一致，选择或创建一个项目，然后授权：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login
+</span></span></code></pre>
 </li>
 <li>
-<p>在你的应用目录中：</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola init --project my-site       <span style="color:#586e75"># 如果已保存密钥，则使用该密钥所属的项目</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login --api-key &lt;key&gt; --api-secret-stdin <span style="color:#719e07">&lt;&lt;&lt;</span><span style="color:#2aa198">&#34;&lt;secret&gt;&#34;</span>
+<p>写入清单：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola init --project my-site       <span style="color:#586e75"># 使用你选择的项目</span>
 </span></span></code></pre>
 </li>
 <li>

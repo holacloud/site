@@ -338,7 +338,7 @@
 <p><code>hola</code> is the command line tool of HolaCloud. It describes a project in a <code>hola.yaml</code> file (databases, a static website, lambdas, buckets, configuration, secrets and containers) and deploys it to an environment <strong>deterministically and idempotently</strong>: a second <code>hola deploy</code> changes nothing.</p>
 <p>It is made for people and for <strong>AI agents</strong> alike: <code>--json</code> in every command, JSON errors with <code>code</code>, <code>message</code> and <code>hint</code>, stable exit codes, no interactive questions unless there is a terminal and no <code>--yes</code>, and an MCP server (<code>hola mcp</code>).</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola init                 <span style="color:#586e75"># writes a minimal hola.yaml</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login                <span style="color:#586e75"># stores the project API key</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login                <span style="color:#586e75"># authorizes this terminal in the browser</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola plan                 <span style="color:#586e75"># what would change</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola deploy               <span style="color:#586e75"># applies hola.yaml</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>hola open                 <span style="color:#586e75"># the project&#39;s URL</span>
@@ -357,12 +357,13 @@
 <p>The fastest way to start is <a href="/docs/cli/starter/">Deploy your first app</a>: clone <a href="https://github.com/holacloud/hola-starter">hola-starter</a>, a small app that uses every service, and deploy it to your project step by step. To start from scratch instead:</p>
 <ol>
 <li>
-<p>Create a project in the <a href="https://console.hola.cloud/">console</a> and an <strong>API key of the project</strong> (<strong>project &gt; API keys</strong>).</p>
+<p>In the directory of your application, authorize the terminal. The command shows a page and a code; in the browser, check that the code is the same, choose a project or create one, and authorize:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login
+</span></span></code></pre>
 </li>
 <li>
-<p>In the directory of your application:</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola init --project my-site       <span style="color:#586e75"># uses the project of the stored key, if there is one</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login --api-key &lt;key&gt; --api-secret-stdin <span style="color:#719e07">&lt;&lt;&lt;</span><span style="color:#2aa198">&#34;&lt;secret&gt;&#34;</span>
+<p>Write the manifest:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola init --project my-site       <span style="color:#586e75"># uses the project you chose</span>
 </span></span></code></pre>
 </li>
 <li>

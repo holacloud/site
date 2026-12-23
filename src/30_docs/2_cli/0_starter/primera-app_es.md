@@ -86,22 +86,22 @@ make check        # hola validate + the unit tests of the lambdas and the contai
 
 `make check` funciona sin conexión. Sin Node.js o Go se salta esos tests.
 
-## 3. Crea un proyecto y una API key
-
-1. En la [consola](https://console.hola.cloud/), pulsa **Nuevo proyecto** y dale un nombre, por ejemplo `starter`. Un proyecto nuevo recibe un host gratuito (como `bright-otter.holacloud.app`) y tiene activado el login de usuarios.
-2. Crea una **API key del proyecto**: abre la página **Projects API** del proyecto ([projects.hola.cloud](https://projects.hola.cloud/)), después **API Keys** y **Generate API Key**. Copia la key y el secret: **el secret solo se muestra una vez**.
-
-La key actúa solo sobre ese proyecto. Consulta [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/).
-
-## 4. Inicia sesión
+## 3. Inicia sesión y crea el proyecto
 
 ```sh
 # ¿no usas hola.cloud? antes: export HOLA_DOMAIN=<domain>
-hola login            # pide la API key y el secreto (el secreto sin eco)
-hola whoami           # project-... on hola.cloud (apikey, key from file)
+hola projects create starter      # o hola login, para elegir un proyecto que ya tienes
 ```
 
-`hola login` comprueba la key y la guarda en `~/.config/hola/credentials.json` (permisos 0600). Nunca la subas a git. En CI, usa en su lugar las variables `HOLA_API_KEY` y `HOLA_API_SECRET`.
+El comando muestra una página y un código. En el navegador, inicia sesión, comprueba que el código es el mismo de tu terminal y autoriza. Un proyecto nuevo recibe un host gratuito (como `bright-otter.holacloud.app`) y tiene activado el login de usuarios.
+
+## 4. Comprueba el proyecto
+
+```sh
+hola whoami           # project-... on hola.cloud
+```
+
+La API key actúa solo sobre ese proyecto y se guarda en `~/.config/hola/credentials.json` (permisos 0600): nunca la subas a git. Esta carpeta queda asociada al proyecto. Consulta [Iniciar sesión](/es/docs/cli/comandos/#Iniciar%20sesi%C3%B3n) y [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/). En CI, crea una key en la consola (**proyecto > API keys**) y usa las variables `HOLA_API_KEY` y `HOLA_API_SECRET`.
 
 ## 5. Guarda el secreto
 
@@ -223,10 +223,10 @@ Consulta [Logs del proyecto](/es/docs/plataforma/logs-del-proyecto/).
 
 ## 10. Despliega el mismo repositorio en un segundo proyecto
 
-Crea otro proyecto y su API key (paso 3). Después, en la misma copia del repositorio y sin cambiar ningún fichero:
+En la misma copia del repositorio y sin cambiar ningún fichero:
 
 ```sh
-hola login                     # the key of the second project: it becomes the default
+hola projects create second    # la carpeta pasa a usarlo (hola login --browser: uno que ya tienes)
 hola secrets set ADMIN_TOKEN   # secrets are per project
 hola deploy
 hola open                      # another host, with its own database, buckets and container

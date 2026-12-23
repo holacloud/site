@@ -6,7 +6,7 @@
 
 ```sh
 hola init                 # 写入一个最小的 hola.yaml
-hola login                # 保存项目 API 密钥
+hola login                # 在浏览器中授权此终端
 hola plan                 # 将会发生哪些变更
 hola deploy               # 应用 hola.yaml
 hola open                 # 项目的 URL
@@ -29,12 +29,16 @@ hola version
 
 最快的入门方式是[部署你的第一个应用](/zh/docs/cli/starter/)：克隆 [hola-starter](https://github.com/holacloud/hola-starter)（一个使用所有服务的小应用），然后一步步把它部署到你的项目。如果想从零开始：
 
-1. 在[控制台](https://console.hola.cloud/)中创建一个项目以及一个**项目 API 密钥**（**project > API keys**）。
-2. 在你的应用目录中：
+1. 在你的应用目录中授权终端。命令会显示一个页面和一个代码；在浏览器中确认代码一致，选择或创建一个项目，然后授权：
 
    ```sh
-   hola init --project my-site       # 如果已保存密钥，则使用该密钥所属的项目
-   hola login --api-key <key> --api-secret-stdin <<<"<secret>"
+   hola login
+   ```
+
+2. 写入清单：
+
+   ```sh
+   hola init --project my-site       # 使用你选择的项目
    ```
 
 3. 编辑 `hola.yaml`，检查并部署：

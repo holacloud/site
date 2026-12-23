@@ -6,9 +6,11 @@ Flags comunes: `--json`, `--env <name>`, `-m <file>` (por defecto `hola.yaml`). 
 |---|---|
 | `hola init [--project n] [--env prod] [--project-id id] [--domain d] [--force]` | Escribe un `hola.yaml` mínimo. Sin `--project-id` usa el proyecto de la API key guardada, si la hay. No sobrescribe sin `--force`. |
 | `hola validate` | Comprueba el manifiesto, los ficheros y los marcadores. `{"valid","errors","warnings"}` con `--json`. |
-| `hola login [--domain d] [--api-key k] [--api-secret-stdin]` | Comprueba la key y la guarda en `~/.config/hola/credentials.json` (permisos 0600), por dominio y proyecto. Sin flags la pide si hay terminal. |
-| `hola logout [--domain d] [--project-id id]` | Borra las keys guardadas. |
-| `hola whoami` | El proyecto y el tipo de credencial que ve la plataforma; avisa (código de salida 3) si la key no es del proyecto del entorno. |
+| `hola login [--domain d] [--browser] [--new-key] [--no-browser]` | Autoriza este terminal [en el navegador](#Iniciar%20sesi%C3%B3n) y guarda una API key del proyecto que elijas en `~/.config/hola/credentials.json` (permisos 0600). |
+| `hola login --api-key k --api-secret-stdin`, `--with-key` | Sin navegador, para CI y scripts: comprueba una key creada en la consola y la guarda. `--with-key` la pide en el terminal. |
+| `hola projects create <name> [--domain d] [--no-browser]` | Crea un proyecto, que apruebas en el navegador, y guarda una API key suya. |
+| `hola logout [--domain d] [--project-id id]` | Borra las keys guardadas y olvida las carpetas de sus proyectos. Las keys que creó `hola login` en el navegador también se revocan. |
+| `hola whoami` | El proyecto y el tipo de credencial que ve la plataforma; dice quién ha decidido el proyecto y avisa (código de salida 3) si la key no es del proyecto del entorno. |
 | `hola plan [--prune] [--skip-routers] [--verbose] [--exit-code]` | Lee el estado actual y muestra el diff. Con `--exit-code` sale con 10 si hay cambios. |
 | `hola deploy [--prune] [--yes] [--skip-routers]` | Aplica el plan. Idempotente. |
 | `hola logs [-f] [--source lambda\|run\|glue] [--tail 100] [--since 10m] [--grep re] [--request-id id]` | Los [logs del proyecto](/es/docs/plataforma/logs-del-proyecto/). `--json` da un evento JSON por línea. |
@@ -20,6 +22,36 @@ Flags comunes: `--json`, `--env <name>`, `-m <file>` (por defecto `hola.yaml`). 
 | `hola mcp` | Servidor MCP por stdio para agentes de IA (consulta [Agentes de IA y MCP](/es/docs/cli/agentes-ia/)). |
 | `hola docs` | Imprime la guía para agentes de IA. |
 | `hola version` | La versión. |
+
+## Iniciar sesión
+
+```
+$ hola login
+Your browser is opening this page to authorize this terminal on hola.cloud:
+
+  https://auth.hola.cloud/device#code=BCDF-GHJK
+
+It must show this code:
+
+  BCDF-GHJK
+```
+
+El código caduca en 10 minutos y sirve una vez. Autoriza solo si acabas de ejecutar tú el comando y el código es el mismo. Por SSH, abre la página en cualquier dispositivo. Con `--json` hay un evento por línea: `authorize` (URL y código), `notice`, `logged_in` o `created`, y `error`.
+
+**Una key por equipo y proyecto.** La key se llama `hola CLI · <equipo>` y aparece con las demás API keys del proyecto, donde puedes borrarla. Al iniciar sesión se reutiliza la key que ya tiene el equipo mientras funcione. Si la carpeta ya tiene un proyecto con una key que funciona, no hay nada que hacer: `hola login --browser` elige otro proyecto y `hola login --new-key` crea una key nueva y revoca la anterior de este equipo.
+
+**Cada carpeta recuerda su proyecto.** `hola login` asocia la carpeta de `hola.yaml`, o la actual, con el proyecto. Las subcarpetas lo heredan y gana la carpeta más cercana. Tu directorio personal nunca se asocia. El proyecto de un comando es, en este orden:
+
+1. Las flags, `HOLA_API_KEY` y `HOLA_API_SECRET`, y `HOLA_DOMAIN`.
+2. `hola.yaml`. Si nombra un proyecto distinto del de la carpeta, gana `hola.yaml`, con un aviso. Sin `project_id`, `HOLA_PROJECT_ID`.
+3. La carpeta asociada más cercana.
+4. El último `hola login` del dominio.
+
+`hola plan`, `hola deploy` y `hola whoami` muestran el proyecto y de dónde sale.
+
+**`hola logout`** revoca las keys creadas en el navegador y las borra del equipo. Sin conexión solo las borra, y te dice dónde revocarlas. Una key que escribiste tú solo se borra del equipo, porque puede estar en uso en otro sitio, como en CI.
+
+En CI (variable `CI`), `hola login` nunca espera a una persona: usa `HOLA_API_KEY` y `HOLA_API_SECRET`.
 
 ## plan y deploy
 
@@ -80,10 +112,11 @@ Los errores son `{"code", "message", "hint"}`: en stdout con `--json`, si no en 
 | 0 | Bien |
 | 1 | Error de la plataforma o inesperado (`routers_unavailable`, conflictos de `pull`...) |
 | 2 | Uso incorrecto o manifiesto no válido (`usage`, `invalid_manifest`, `invalid_template`, `unknown_env`, `missing_secrets`, `unknown_secret`, `no_containers`) |
-| 3 | Credenciales (`missing_credentials`, `unauthenticated`, `forbidden`, `project_mismatch`) |
+| 3 | Credenciales (`missing_credentials`, `unauthenticated`, `forbidden`, `project_mismatch`, `access_denied`, `expired_token`, `device_login_unavailable`, `person_required`) |
 | 4 | Hace falta confirmación (`confirmation_required`: añade `--yes`; `app_mismatch`: `--replace-app`) |
 | 5 | La plataforma no responde (`network_error`, `dns_error`) |
 | 10 | `plan --exit-code` con cambios pendientes |
+| 130 | inicio de sesión interrumpido con Ctrl+C (`interrupted`) |
 
 ## El proyecto tiene otra app
 

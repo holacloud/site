@@ -348,6 +348,7 @@
 <li>错误格式为 <code>{&#34;code&#34;, &#34;message&#34;, &#34;hint&#34;}</code>；请按照 <code>hint</code> 操作。退出码是稳定的（参见<a href="/zh/docs/cli/commands/">命令</a>）。</li>
 <li>没有终端时不会提出任何问题：<code>deploy</code> 会直接应用，只有当计划要删除某些内容时才需要 <code>--yes</code>。</li>
 <li>来自 <code>HOLA_API_KEY</code>/<code>HOLA_API_SECRET</code> 的凭证永远不会写入磁盘。</li>
+<li>没有用于登录或创建项目的工具：服务器使用哪个项目由人来决定。能够运行命令的智能体可以在后台运行 <code>hola login --json</code>，并把 URL 和代码交给你。服务器无需重启即可使用新密钥。</li>
 </ul>
 <p>推荐的工作流程：</p>
 <ol>
@@ -446,7 +447,7 @@
 </tr>
 <tr>
 <td><code>missing_credentials</code></td>
-<td>由用户运行 <code>hola login</code> 或设置 <code>HOLA_API_KEY</code>/<code>HOLA_API_SECRET</code></td>
+<td><code>hola login</code>（由人在浏览器中批准）或 <code>HOLA_API_KEY</code>/<code>HOLA_API_SECRET</code></td>
 </tr>
 <tr>
 <td><code>unauthenticated</code>, <code>forbidden</code></td>
