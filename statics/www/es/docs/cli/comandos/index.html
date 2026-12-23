@@ -365,8 +365,8 @@
 <td>Crea un proyecto, que apruebas en el navegador, y guarda una API key suya.</td>
 </tr>
 <tr>
-<td><code>hola logout [--domain d] [--project-id id]</code></td>
-<td>Borra las keys guardadas y olvida las carpetas de sus proyectos. Las keys que creó <code>hola login</code> en el navegador también se revocan.</td>
+<td><code>hola logout [--domain d] [--project-id id | --all]</code></td>
+<td>Cierra el proyecto de la carpeta, el que indiques o todos los del dominio (<code>--all</code>): borra su key y olvida sus carpetas. Las keys que creó <code>hola login</code> en el navegador también se revocan.</td>
 </tr>
 <tr>
 <td><code>hola whoami</code></td>
@@ -438,7 +438,7 @@
 <li>El último <code>hola login</code> del dominio.</li>
 </ol>
 <p><code>hola plan</code>, <code>hola deploy</code> y <code>hola whoami</code> muestran el proyecto y de dónde sale.</p>
-<p><strong><code>hola logout</code></strong> revoca las keys creadas en el navegador y las borra del equipo. Sin conexión solo las borra, y te dice dónde revocarlas. Una key que escribiste tú solo se borra del equipo, porque puede estar en uso en otro sitio, como en CI.</p>
+<p><strong><code>hola logout</code></strong> cierra solo el proyecto de la carpeta (el de <code>hola.yaml</code> o el de <code>hola login</code>). En una carpeta sin proyecto no cierra nada y te lo dice. Revoca las keys creadas en el navegador y las borra del equipo. Sin conexión solo las borra, y te dice dónde revocarlas. Una key que escribiste tú solo se borra del equipo, porque puede estar en uso en otro sitio, como en CI.</p>
 <p>En CI (variable <code>CI</code>), <code>hola login</code> nunca espera a una persona: usa <code>HOLA_API_KEY</code> y <code>HOLA_API_SECRET</code>.</p>
 <h2 id="plan%20y%20deploy">plan y deploy</h2>
 <p>Orden: bases de datos → colecciones → índices → bucket → ficheros estáticos → buckets → lambdas → secretos (huérfanos) → contenedores → routers.</p>

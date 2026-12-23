@@ -9,7 +9,7 @@
 | `hola login [--domain d] [--browser] [--new-key] [--no-browser]` | [在浏览器中](#%E7%99%BB%E5%BD%95)授权此终端，并将所选项目的 API 密钥保存到 `~/.config/hola/credentials.json`（权限 0600）。 |
 | `hola login --api-key k --api-secret-stdin`、`--with-key` | 不使用浏览器，适用于 CI 和脚本：检查在控制台中创建的密钥并保存。`--with-key` 会在终端中询问密钥。 |
 | `hola projects create <name> [--domain d] [--no-browser]` | 创建一个由你在浏览器中批准的项目，并保存它的 API 密钥。 |
-| `hola logout [--domain d] [--project-id id]` | 删除已保存的密钥，并忘记其项目对应的文件夹。由 `hola login` 在浏览器中创建的密钥也会被吊销。 |
+| `hola logout [--domain d] [--project-id id \| --all]` | 关闭当前文件夹的项目、你指定的项目，或该域名下的所有项目（`--all`）：删除其密钥，并忘记其对应的文件夹。由 `hola login` 在浏览器中创建的密钥也会被吊销。 |
 | `hola whoami` | 平台所看到的项目和凭证类型，以及项目由什么决定；如果密钥不属于该环境的项目，会发出警告（退出码 3）。 |
 | `hola plan [--prune] [--skip-routers] [--verbose] [--exit-code]` | 读取当前状态并显示差异。使用 `--exit-code` 时，如果有变更则以 10 退出。 |
 | `hola deploy [--prune] [--yes] [--skip-routers]` | 应用计划。幂等。 |
@@ -49,7 +49,7 @@ It must show this code:
 
 `hola plan`、`hola deploy` 和 `hola whoami` 会显示项目及其来源。
 
-**`hola logout`** 会吊销在浏览器中创建的密钥，并将其从机器上删除。没有网络连接时只会在本地删除，并告诉你在哪里吊销。你手动输入的密钥只会从机器上删除，因为它可能正在别处使用，例如 CI。
+**`hola logout`** 只关闭当前文件夹的项目（来自 `hola.yaml` 或 `hola login`）。如果文件夹没有项目，则不会关闭任何项目，并会给出提示。它会吊销在浏览器中创建的密钥，并将其从机器上删除。没有网络连接时只会在本地删除，并告诉你在哪里吊销。你手动输入的密钥只会从机器上删除，因为它可能正在别处使用，例如 CI。
 
 在 CI 中（变量 `CI`），`hola login` 从不等待人工操作：请使用 `HOLA_API_KEY` 和 `HOLA_API_SECRET`。
 

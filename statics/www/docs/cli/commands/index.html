@@ -365,8 +365,8 @@
 <td>Creates a project, which you approve in the browser, and stores an API key of it.</td>
 </tr>
 <tr>
-<td><code>hola logout [--domain d] [--project-id id]</code></td>
-<td>Deletes the stored keys and forgets the folders of their projects. Keys created by <code>hola login</code> in the browser are also revoked.</td>
+<td><code>hola logout [--domain d] [--project-id id | --all]</code></td>
+<td>Closes the project of the folder, the one you name, or every project of the domain (<code>--all</code>): deletes its key and forgets its folders. Keys created by <code>hola login</code> in the browser are also revoked.</td>
 </tr>
 <tr>
 <td><code>hola whoami</code></td>
@@ -438,7 +438,7 @@
 <li>The last <code>hola login</code> of the domain.</li>
 </ol>
 <p><code>hola plan</code>, <code>hola deploy</code> and <code>hola whoami</code> show the project and where it comes from.</p>
-<p><strong><code>hola logout</code></strong> revokes the keys created in the browser and deletes them from the machine. Without a connection it only deletes them, and tells you where to revoke them. A key you typed is only deleted from the machine, because it may be in use elsewhere, such as in CI.</p>
+<p><strong><code>hola logout</code></strong> closes only the project of the folder (from <code>hola.yaml</code> or <code>hola login</code>). In a folder without a project it closes nothing and says so. It revokes the keys created in the browser and deletes them from the machine. Without a connection it only deletes them, and tells you where to revoke them. A key you typed is only deleted from the machine, because it may be in use elsewhere, such as in CI.</p>
 <p>In CI (variable <code>CI</code>), <code>hola login</code> never waits for a person: use <code>HOLA_API_KEY</code> and <code>HOLA_API_SECRET</code>.</p>
 <h2 id="plan%20and%20deploy">plan and deploy</h2>
 <p>Order: databases → collections → indexes → bucket → static files → buckets → lambdas → secrets (orphans) → containers → routers.</p>

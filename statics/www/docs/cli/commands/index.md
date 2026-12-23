@@ -9,7 +9,7 @@ Common flags: `--json`, `--env <name>`, `-m <file>` (`hola.yaml` by default). `h
 | `hola login [--domain d] [--browser] [--new-key] [--no-browser]` | Authorizes this terminal [in the browser](#Log%20in) and stores an API key of the project you choose in `~/.config/hola/credentials.json` (permissions 0600). |
 | `hola login --api-key k --api-secret-stdin`, `--with-key` | Without a browser, for CI and scripts: checks a key created in the console and stores it. `--with-key` asks for it in the terminal. |
 | `hola projects create <name> [--domain d] [--no-browser]` | Creates a project, which you approve in the browser, and stores an API key of it. |
-| `hola logout [--domain d] [--project-id id]` | Deletes the stored keys and forgets the folders of their projects. Keys created by `hola login` in the browser are also revoked. |
+| `hola logout [--domain d] [--project-id id \| --all]` | Closes the project of the folder, the one you name, or every project of the domain (`--all`): deletes its key and forgets its folders. Keys created by `hola login` in the browser are also revoked. |
 | `hola whoami` | The project and kind of credential the platform sees; says who decided the project, and warns (exit code 3) if the key is not of the environment's project. |
 | `hola plan [--prune] [--skip-routers] [--verbose] [--exit-code]` | Reads the current state and shows the diff. With `--exit-code` it exits with 10 when there are changes. |
 | `hola deploy [--prune] [--yes] [--skip-routers]` | Applies the plan. Idempotent. |
@@ -49,7 +49,7 @@ The code expires in 10 minutes and works once. Authorize only if you have just r
 
 `hola plan`, `hola deploy` and `hola whoami` show the project and where it comes from.
 
-**`hola logout`** revokes the keys created in the browser and deletes them from the machine. Without a connection it only deletes them, and tells you where to revoke them. A key you typed is only deleted from the machine, because it may be in use elsewhere, such as in CI.
+**`hola logout`** closes only the project of the folder (from `hola.yaml` or `hola login`). In a folder without a project it closes nothing and says so. It revokes the keys created in the browser and deletes them from the machine. Without a connection it only deletes them, and tells you where to revoke them. A key you typed is only deleted from the machine, because it may be in use elsewhere, such as in CI.
 
 In CI (variable `CI`), `hola login` never waits for a person: use `HOLA_API_KEY` and `HOLA_API_SECRET`.
 
