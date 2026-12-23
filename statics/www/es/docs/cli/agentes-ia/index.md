@@ -14,6 +14,7 @@ HolaCloud está diseñado para que lo operen tanto agentes de IA como personas: 
 - Los errores son `{"code", "message", "hint"}`; sigue el `hint`. Los códigos de salida son estables (consulta [Comandos](/es/docs/cli/comandos/)).
 - Sin terminal no hay preguntas: `deploy` aplica directamente y solo exige `--yes` si el plan borra algo.
 - Las credenciales de `HOLA_API_KEY`/`HOLA_API_SECRET` nunca tocan el disco.
+- No hay herramienta para iniciar sesión ni crear proyectos: con qué proyecto trabaja el servidor lo decide una persona. Un agente que puede ejecutar comandos puede lanzar `hola login --json` en segundo plano y darte la URL y el código. El servidor usa la key nueva sin reiniciarse.
 
 Flujo recomendado:
 
@@ -76,7 +77,7 @@ Recursos: `hola://manifest` (el `hola.yaml`) y `hola://docs` (la guía para agen
 |---|---|
 | `invalid_manifest` | Ejecuta `hola_validate` y corrige todos los errores (con números de línea para las erratas) |
 | `invalid_template` | `${db.x}` nombra una base de datos que no está en `databases:` |
-| `missing_credentials` | El usuario ejecuta `hola login` o define `HOLA_API_KEY`/`HOLA_API_SECRET` |
+| `missing_credentials` | `hola login` (lo aprueba una persona en el navegador) o `HOLA_API_KEY`/`HOLA_API_SECRET` |
 | `unauthenticated`, `forbidden` | Key incorrecta o revocada: crea una nueva en consola > proyecto > API keys |
 | `project_mismatch` | La key es de otro proyecto: corrige `project_id` o la key (`hola_whoami`) |
 | `confirmation_required` | El deploy necesita `confirm: true` (CLI: `--yes` para borrar sin terminal) |

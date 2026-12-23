@@ -69,12 +69,12 @@ Con un `project_id`, la API key que se usa debe pertenecer a ese proyecto: si no
 
 ### Un repositorio, varios proyectos
 
-`project_id` es opcional. Un entorno sin él (`app: {}`) apunta al proyecto de `HOLA_PROJECT_ID` cuando esa variable está definida (con la key que `hola login` guardó para él) y, si no, al proyecto de la API key que se use (`HOLA_API_KEY`, o el último `hola login` de ese dominio). Así el mismo `hola.yaml`, sin ids, despliega en cualquier proyecto:
+`project_id` es opcional. Un entorno sin él (`app: {}`) apunta al proyecto de `HOLA_PROJECT_ID` cuando esa variable está definida (con la key que `hola login` guardó para él) y, si no, al proyecto de `HOLA_API_KEY`, de la carpeta donde ejecutaste `hola login` o del último `hola login` de ese dominio. Así el mismo `hola.yaml`, sin ids, despliega en cualquier proyecto:
 
 ```sh
-hola login                                # key of project 1 (it becomes the default)
+hola login                                # choose project 1: this folder uses it
 hola deploy
-hola login                                # key of project 2 (now the default)
+hola login --browser                      # choose project 2: now it uses this one
 hola deploy
 HOLA_PROJECT_ID=project-<1> hola deploy   # back to project 1, with its stored key
 ```

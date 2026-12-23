@@ -61,7 +61,7 @@ curl "https://files.hola.cloud/v1/buckets" \
   -H "Api-Secret: $HOLA_API_SECRET"
 ```
 
-`hola` CLI 从 `HOLA_API_KEY` 和 `HOLA_API_SECRET` 读取它们，或通过 `hola login` 保存它们。
+`hola` CLI 从 `HOLA_API_KEY` 和 `HOLA_API_SECRET` 读取它们，或通过 `hola login` 获取一个由你在浏览器中批准的密钥，名为 `hola CLI · <主机名>`。
 
 ## 列出 API 密钥
 

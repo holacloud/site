@@ -6,7 +6,7 @@ It is made for people and for **AI agents** alike: `--json` in every command, JS
 
 ```sh
 hola init                 # writes a minimal hola.yaml
-hola login                # stores the project API key
+hola login                # authorizes this terminal in the browser
 hola plan                 # what would change
 hola deploy               # applies hola.yaml
 hola open                 # the project's URL
@@ -29,12 +29,16 @@ hola version
 
 The fastest way to start is [Deploy your first app](/docs/cli/starter/): clone [hola-starter](https://github.com/holacloud/hola-starter), a small app that uses every service, and deploy it to your project step by step. To start from scratch instead:
 
-1. Create a project in the [console](https://console.hola.cloud/) and an **API key of the project** (**project > API keys**).
-2. In the directory of your application:
+1. In the directory of your application, authorize the terminal. The command shows a page and a code; in the browser, check that the code is the same, choose a project or create one, and authorize:
 
    ```sh
-   hola init --project my-site       # uses the project of the stored key, if there is one
-   hola login --api-key <key> --api-secret-stdin <<<"<secret>"
+   hola login
+   ```
+
+2. Write the manifest:
+
+   ```sh
+   hola init --project my-site       # uses the project you chose
    ```
 
 3. Edit `hola.yaml`, check it and deploy:

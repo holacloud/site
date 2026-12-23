@@ -449,18 +449,15 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>make check        <span style="color:#586e75"># hola validate + the unit tests of the lambdas and the container</span>
 </span></span></code></pre>
 <p><code>make check</code> funciona sin conexión. Sin Node.js o Go se salta esos tests.</p>
-<h2 id="3.%20Crea%20un%20proyecto%20y%20una%20API%20key">3. Crea un proyecto y una API key</h2>
-<ol>
-<li>En la <a href="https://console.hola.cloud/">consola</a>, pulsa <strong>Nuevo proyecto</strong> y dale un nombre, por ejemplo <code>starter</code>. Un proyecto nuevo recibe un host gratuito (como <code>bright-otter.holacloud.app</code>) y tiene activado el login de usuarios.</li>
-<li>Crea una <strong>API key del proyecto</strong>: abre la página <strong>Projects API</strong> del proyecto (<a href="https://projects.hola.cloud/">projects.hola.cloud</a>), después <strong>API Keys</strong> y <strong>Generate API Key</strong>. Copia la key y el secret: <strong>el secret solo se muestra una vez</strong>.</li>
-</ol>
-<p>La key actúa solo sobre ese proyecto. Consulta <a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a>.</p>
-<h2 id="4.%20Inicia%20sesi%C3%B3n">4. Inicia sesión</h2>
+<h2 id="3.%20Inicia%20sesi%C3%B3n%20y%20crea%20el%20proyecto">3. Inicia sesión y crea el proyecto</h2>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75"># ¿no usas hola.cloud? antes: export HOLA_DOMAIN=&lt;domain&gt;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login            <span style="color:#586e75"># pide la API key y el secreto (el secreto sin eco)</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola whoami           <span style="color:#586e75"># project-... on hola.cloud (apikey, key from file)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola projects create starter      <span style="color:#586e75"># o hola login, para elegir un proyecto que ya tienes</span>
 </span></span></code></pre>
-<p><code>hola login</code> comprueba la key y la guarda en <code>~/.config/hola/credentials.json</code> (permisos 0600). Nunca la subas a git. En CI, usa en su lugar las variables <code>HOLA_API_KEY</code> y <code>HOLA_API_SECRET</code>.</p>
+<p>El comando muestra una página y un código. En el navegador, inicia sesión, comprueba que el código es el mismo de tu terminal y autoriza. Un proyecto nuevo recibe un host gratuito (como <code>bright-otter.holacloud.app</code>) y tiene activado el login de usuarios.</p>
+<h2 id="4.%20Comprueba%20el%20proyecto">4. Comprueba el proyecto</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola whoami           <span style="color:#586e75"># project-... on hola.cloud</span>
+</span></span></code></pre>
+<p>La API key actúa solo sobre ese proyecto y se guarda en <code>~/.config/hola/credentials.json</code> (permisos 0600): nunca la subas a git. Esta carpeta queda asociada al proyecto. Consulta <a href="/es/docs/cli/comandos/#Iniciar%20sesi%C3%B3n">Iniciar sesión</a> y <a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a>. En CI, crea una key en la consola (<strong>proyecto &gt; API keys</strong>) y usa las variables <code>HOLA_API_KEY</code> y <code>HOLA_API_SECRET</code>.</p>
 <h2 id="5.%20Guarda%20el%20secreto">5. Guarda el secreto</h2>
 <p>La app necesita un secreto, <code>ADMIN_TOKEN</code>. <code>hola.yaml</code> solo tiene su nombre; el valor lo guardas tú:</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>cp .env.example .env              <span style="color:#586e75"># .env is git-ignored</span>
@@ -544,8 +541,8 @@
 </span></span></code></pre>
 <p>Consulta <a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a>.</p>
 <h2 id="10.%20Despliega%20el%20mismo%20repositorio%20en%20un%20segundo%20proyecto">10. Despliega el mismo repositorio en un segundo proyecto</h2>
-<p>Crea otro proyecto y su API key (paso 3). Después, en la misma copia del repositorio y sin cambiar ningún fichero:</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login                     <span style="color:#586e75"># the key of the second project: it becomes the default</span>
+<p>En la misma copia del repositorio y sin cambiar ningún fichero:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola projects create second    <span style="color:#586e75"># la carpeta pasa a usarlo (hola login --browser: uno que ya tienes)</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola secrets <span style="color:#b58900">set</span> ADMIN_TOKEN   <span style="color:#586e75"># secrets are per project</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola deploy
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola open                      <span style="color:#586e75"># another host, with its own database, buckets and container</span>
@@ -694,10 +691,10 @@
 <a href="#2.%20Clona%20el%20starter">2. Clona el starter</a>
 </div>
 <div class="index-h2">
-<a href="#3.%20Crea%20un%20proyecto%20y%20una%20API%20key">3. Crea un proyecto y una API key</a>
+<a href="#3.%20Inicia%20sesi%C3%B3n%20y%20crea%20el%20proyecto">3. Inicia sesión y crea el proyecto</a>
 </div>
 <div class="index-h2">
-<a href="#4.%20Inicia%20sesi%C3%B3n">4. Inicia sesión</a>
+<a href="#4.%20Comprueba%20el%20proyecto">4. Comprueba el proyecto</a>
 </div>
 <div class="index-h2">
 <a href="#5.%20Guarda%20el%20secreto">5. Guarda el secreto</a>

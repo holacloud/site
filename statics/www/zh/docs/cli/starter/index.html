@@ -449,18 +449,15 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>make check        <span style="color:#586e75"># hola validate + the unit tests of the lambdas and the container</span>
 </span></span></code></pre>
 <p><code>make check</code> 可离线运行。没有 Node.js 或 Go 时会跳过相应测试。</p>
-<h2 id="3.%20%E5%88%9B%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%92%8C%20API%20%E5%AF%86%E9%92%A5">3. 创建项目和 API 密钥</h2>
-<ol>
-<li>在<a href="https://console.hola.cloud/">控制台</a>中点击 <strong>New project</strong>（新建项目），并为它命名，例如 <code>starter</code>。新项目会获得一个免费 host（例如 <code>bright-otter.holacloud.app</code>），并已启用用户登录。</li>
-<li>创建一个<strong>项目 API 密钥</strong>：打开该项目的 <strong>Projects API</strong> 页面（<a href="https://projects.hola.cloud/">projects.hola.cloud</a>），然后点击 <strong>API Keys</strong> 和 <strong>Generate API Key</strong>。复制 key 和 secret：<strong>secret 只显示一次</strong>。</li>
-</ol>
-<p>该密钥只作用于这个项目。参见<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。</p>
-<h2 id="4.%20%E7%99%BB%E5%BD%95">4. 登录</h2>
+<h2 id="3.%20%E7%99%BB%E5%BD%95%E5%B9%B6%E5%88%9B%E5%BB%BA%E9%A1%B9%E7%9B%AE">3. 登录并创建项目</h2>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75"># 不是 hola.cloud？请先运行：export HOLA_DOMAIN=&lt;domain&gt;</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola login            <span style="color:#586e75"># 询问 API 密钥和 secret（输入 secret 时不回显）</span>
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola whoami           <span style="color:#586e75"># project-... on hola.cloud (apikey, key from file)</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola projects create starter      <span style="color:#586e75"># 或使用 hola login 选择已有的项目</span>
 </span></span></code></pre>
-<p><code>hola login</code> 会检查密钥并将其保存在 <code>~/.config/hola/credentials.json</code>（权限 0600）中。永远不要把它提交到 git。在 CI 中，请改用变量 <code>HOLA_API_KEY</code> 和 <code>HOLA_API_SECRET</code>。</p>
+<p>命令会显示一个页面和一个代码。在浏览器中登录，确认代码与终端中的一致，然后授权。新项目会获得一个免费 host（例如 <code>bright-otter.holacloud.app</code>），并已启用用户登录。</p>
+<h2 id="4.%20%E6%A3%80%E6%9F%A5%E9%A1%B9%E7%9B%AE">4. 检查项目</h2>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola whoami           <span style="color:#586e75"># project-... on hola.cloud</span>
+</span></span></code></pre>
+<p>该 API 密钥只作用于这个项目，保存在 <code>~/.config/hola/credentials.json</code>（权限 0600）中：永远不要把它提交到 git。此文件夹现在已与该项目关联。参见<a href="/zh/docs/cli/commands/#%E7%99%BB%E5%BD%95">登录</a>和<a href="/zh/docs/platform/identity/">项目、API 密钥和身份</a>。在 CI 中，请在控制台（<strong>project &gt; API keys</strong>）创建密钥，并使用变量 <code>HOLA_API_KEY</code> 和 <code>HOLA_API_SECRET</code>。</p>
 <h2 id="5.%20%E4%BF%9D%E5%AD%98%20secret">5. 保存 secret</h2>
 <p>应用需要一个 secret：<code>ADMIN_TOKEN</code>。<code>hola.yaml</code> 中只有它的名称；值由你来保存：</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>cp .env.example .env              <span style="color:#586e75"># .env is git-ignored</span>
@@ -544,8 +541,8 @@
 </span></span></code></pre>
 <p>参见<a href="/zh/docs/platform/project-logs/">项目日志</a>。</p>
 <h2 id="10.%20%E6%8A%8A%E5%90%8C%E4%B8%80%E4%B8%AA%20repository%20%E9%83%A8%E7%BD%B2%E5%88%B0%E7%AC%AC%E4%BA%8C%E4%B8%AA%E9%A1%B9%E7%9B%AE">10. 把同一个 repository 部署到第二个项目</h2>
-<p>创建另一个项目及其 API 密钥（第 3 步）。然后在同一份代码中，不修改任何文件：</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola login                     <span style="color:#586e75"># the key of the second project: it becomes the default</span>
+<p>在同一份代码中，不修改任何文件：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>hola projects create second    <span style="color:#586e75"># 文件夹改用该项目（hola login --browser：选择已有项目）</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola secrets <span style="color:#b58900">set</span> ADMIN_TOKEN   <span style="color:#586e75"># secrets are per project</span>
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>hola deploy
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>hola open                      <span style="color:#586e75"># another host, with its own database, buckets and container</span>
@@ -694,10 +691,10 @@
 <a href="#2.%20%E5%85%8B%E9%9A%86%20starter">2. 克隆 starter</a>
 </div>
 <div class="index-h2">
-<a href="#3.%20%E5%88%9B%E5%BB%BA%E9%A1%B9%E7%9B%AE%E5%92%8C%20API%20%E5%AF%86%E9%92%A5">3. 创建项目和 API 密钥</a>
+<a href="#3.%20%E7%99%BB%E5%BD%95%E5%B9%B6%E5%88%9B%E5%BB%BA%E9%A1%B9%E7%9B%AE">3. 登录并创建项目</a>
 </div>
 <div class="index-h2">
-<a href="#4.%20%E7%99%BB%E5%BD%95">4. 登录</a>
+<a href="#4.%20%E6%A3%80%E6%9F%A5%E9%A1%B9%E7%9B%AE">4. 检查项目</a>
 </div>
 <div class="index-h2">
 <a href="#5.%20%E4%BF%9D%E5%AD%98%20secret">5. 保存 secret</a>

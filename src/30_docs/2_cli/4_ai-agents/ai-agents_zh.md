@@ -14,6 +14,7 @@ HolaCloud 的设计目标是既能由人操作，也能由 AI 智能体操作：
 - 错误格式为 `{"code", "message", "hint"}`；请按照 `hint` 操作。退出码是稳定的（参见[命令](/zh/docs/cli/commands/)）。
 - 没有终端时不会提出任何问题：`deploy` 会直接应用，只有当计划要删除某些内容时才需要 `--yes`。
 - 来自 `HOLA_API_KEY`/`HOLA_API_SECRET` 的凭证永远不会写入磁盘。
+- 没有用于登录或创建项目的工具：服务器使用哪个项目由人来决定。能够运行命令的智能体可以在后台运行 `hola login --json`，并把 URL 和代码交给你。服务器无需重启即可使用新密钥。
 
 推荐的工作流程：
 
@@ -76,7 +77,7 @@ claude mcp add hola -- hola mcp
 |---|---|
 | `invalid_manifest` | 运行 `hola_validate` 并修复每一个错误（拼写错误会附带行号） |
 | `invalid_template` | `${db.x}` 指定的数据库不在 `databases:` 中 |
-| `missing_credentials` | 由用户运行 `hola login` 或设置 `HOLA_API_KEY`/`HOLA_API_SECRET` |
+| `missing_credentials` | `hola login`（由人在浏览器中批准）或 `HOLA_API_KEY`/`HOLA_API_SECRET` |
 | `unauthenticated`, `forbidden` | 密钥错误或已被吊销：在 console > project > API keys 中创建一个新密钥 |
 | `project_mismatch` | 密钥属于其他项目：修正 `project_id` 或密钥（`hola_whoami`） |
 | `confirmation_required` | 部署需要 `confirm: true`（CLI：没有终端时删除需要 `--yes`） |
