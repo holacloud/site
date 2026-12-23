@@ -57,7 +57,7 @@ Herramientas (el resultado es el mismo JSON que `--json`; los errores llevan `is
 | `hola_whoami {env?}` | El proyecto de la API key y si coincide con el entorno (sin la key). |
 | `hola_open {env?}` | La URL del proyecto (no abre el navegador). |
 | `hola_resources {env?}` | Lambdas, bases de datos con colecciones e índices, buckets, contenedores (estado, tag, claves de `env` y nombres de secretos, nunca valores), routers y hosts. |
-| `hola_db_find {env?, database, collection, filter?, limit?}` | Consulta de solo lectura de una colección (20 documentos por defecto, 200 como mucho). `filter` es un filtro (`{"name": "Ana"}`) o un cuerpo de `find` de InceptionDB (`{"index": "by-id", "value": "x"}`). |
+| `hola_db_find {env?, database, collection, filter?, limit?}` | Consulta de solo lectura de una colección (1 documento por defecto, 200 como mucho). `filter` es un filtro (`{"name": "Ana"}`) o un cuerpo de `find` de InceptionDB (`{"index": "by-id", "value": "x"}`). |
 | `hola_pull {dir, env?, force?, skip_routers?}` | `hola pull --dir`. |
 
 Recursos: `hola://manifest` (el `hola.yaml`) y `hola://docs` (la guía para agentes).

@@ -57,7 +57,7 @@ Tools (the result is the same JSON as `--json`; errors carry `isError` and `{cod
 | `hola_whoami {env?}` | The project of the API key and whether it matches the environment (without the key). |
 | `hola_open {env?}` | The project's URL (does not open a browser). |
 | `hola_resources {env?}` | Lambdas, databases with collections and indexes, buckets, containers (state, tag, `env` keys and secret names, never values), routers and hosts. |
-| `hola_db_find {env?, database, collection, filter?, limit?}` | Read-only query of a collection (20 documents by default, at most 200). `filter` is a filter (`{"name": "Ana"}`) or an InceptionDB `find` body (`{"index": "by-id", "value": "x"}`). |
+| `hola_db_find {env?, database, collection, filter?, limit?}` | Read-only query of a collection (1 document by default, at most 200). `filter` is a filter (`{"name": "Ana"}`) or an InceptionDB `find` body (`{"index": "by-id", "value": "x"}`). |
 | `hola_pull {dir, env?, force?, skip_routers?}` | `hola pull --dir`. |
 
 Resources: `hola://manifest` (the `hola.yaml`) and `hola://docs` (the guide for agents).

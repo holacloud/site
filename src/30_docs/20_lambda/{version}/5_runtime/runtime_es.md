@@ -109,7 +109,7 @@ json(200, { customers: best });
 | Función | Devuelve |
 |---|---|
 | `insert(doc)`, `insert([doc, ...])` | El documento guardado, o un array de ellos |
-| `find(query)` | Un array de documentos, `[]` si nada coincide. `query` es el cuerpo de [`:find`](/es/docs/inceptiondb/v1/consultas/): `filter`, `index`, `reverse`, `skip`, `limit`... **`limit` es 20 si no lo indicas** (`-1`: todos) |
+| `find(query)` | Un array de documentos, `[]` si nada coincide. `query` es el cuerpo de [`:find`](/es/docs/inceptiondb/v1/consultas/): `filter`, `index`, `reverse`, `skip`, `limit`... **`limit` es 1 si no lo indicas, como en la API** (`-1`: todos) |
 | `findOne(query)` | El primer documento, o `null` |
 | `patch({filter, patch, limit})` | Los documentos cambiados. **Solo 1 si no indicas `limit`** (`-1`: todos) |
 | `remove({filter, limit})` | Los documentos borrados. **Solo 1 si no indicas `limit`** (`-1`: todos) |

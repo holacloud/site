@@ -109,7 +109,7 @@ json(200, { customers: best });
 | Function | Returns |
 |---|---|
 | `insert(doc)`, `insert([doc, ...])` | The stored document, or an array of them |
-| `find(query)` | An array of documents, `[]` when nothing matches. `query` is the body of [`:find`](/docs/inceptiondb/v1/querying/): `filter`, `index`, `reverse`, `skip`, `limit`... **`limit` is 20 unless you give one** (`-1`: all) |
+| `find(query)` | An array of documents, `[]` when nothing matches. `query` is the body of [`:find`](/docs/inceptiondb/v1/querying/): `filter`, `index`, `reverse`, `skip`, `limit`... **`limit` is 1 unless you give one, as in the API** (`-1`: all) |
 | `findOne(query)` | The first document, or `null` |
 | `patch({filter, patch, limit})` | The documents changed. **Only 1 unless you give a `limit`** (`-1`: all) |
 | `remove({filter, limit})` | The documents deleted. **Only 1 unless you give a `limit`** (`-1`: all) |

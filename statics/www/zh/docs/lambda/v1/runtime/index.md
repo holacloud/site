@@ -109,7 +109,7 @@ json(200, { customers: best });
 | 函数 | 返回 |
 |---|---|
 | `insert(doc)`、`insert([doc, ...])` | 保存的文档，或文档数组 |
-| `find(query)` | 文档数组，没有匹配时为 `[]`。`query` 是 [`:find`](/zh/docs/inceptiondb/v1/querying/) 的请求体：`filter`、`index`、`reverse`、`skip`、`limit`……**不指定时 `limit` 为 20**（`-1`：全部） |
+| `find(query)` | 文档数组，没有匹配时为 `[]`。`query` 是 [`:find`](/zh/docs/inceptiondb/v1/querying/) 的请求体：`filter`、`index`、`reverse`、`skip`、`limit`……**与 API 相同，不指定时 `limit` 为 1**（`-1`：全部） |
 | `findOne(query)` | 第一个文档，或 `null` |
 | `patch({filter, patch, limit})` | 被修改的文档。**不指定 `limit` 时只修改 1 个**（`-1`：全部） |
 | `remove({filter, limit})` | 被删除的文档。**不指定 `limit` 时只删除 1 个**（`-1`：全部） |
