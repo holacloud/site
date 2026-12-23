@@ -529,9 +529,9 @@ public class Main {
 <p>响应 <code>200 OK</code>，以 JSON Lines 返回文档。没有匹配时返回 <code>204 No Content</code>。</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{&#34;id&#34;:&#34;ada&#34;,&#34;name&#34;:&#34;Ada Lovelace&#34;,&#34;plan&#34;:&#34;pro&#34;,&#34;mrr&#34;:120}
 </span></span></code></pre>
-<p>运算符：<code>$eq</code>、<code>$ne</code>、<code>$gt</code>、<code>$ge</code>、<code>$lt</code>、<code>$le</code>、<code>$in</code>、<code>$nin</code>、<code>$contains</code>、<code>$and</code>、<code>$or</code>。</p>
+<p>运算符：<code>$eq</code>、<code>$ne</code>、<code>$gt</code>、<code>$gte</code>、<code>$lt</code>、<code>$lte</code>、<code>$in</code>、<code>$nin</code>、<code>$contains</code>、<code>$and</code>、<code>$or</code>。</p>
 <blockquote>
-<p><strong><code>$gte</code> 和 <code>$lte</code> 不存在：</strong> 请使用 <code>$ge</code> 和 <code>$le</code>。未知运算符不会报错：过滤器不匹配任何文档，响应为 <code>204 No Content</code>。</p>
+<p>未知运算符返回 <code>400</code> <code>invalid_filter</code>，并列出有效的运算符。也接受 <code>$ge</code> 和 <code>$le</code>，它们是 <code>$gte</code> 和 <code>$lte</code> 的别名。</p>
 </blockquote>
 
 

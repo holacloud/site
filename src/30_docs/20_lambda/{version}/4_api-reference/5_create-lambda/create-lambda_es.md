@@ -14,7 +14,7 @@ Requiere el rol owner en el proyecto (las API keys del proyecto lo tienen). Cons
 | `method` | string | Método HTTP de su ruta (`GET`, `POST`...), o `*` para cualquier método |
 | `path` | string | Ruta HTTP, como `/api/items/{id}` |
 
-Ningún campo es obligatorio, pero una lambda sin `method` o sin `path` no se sirve en los hosts del proyecto. El código no se comprueba aquí: una lambda `javascript` que no compila responde `500` en su ruta (`PATCH` sí lo comprueba).
+Ningún campo es obligatorio, pero una lambda sin `method` o sin `path` no se sirve en los hosts del proyecto. El código `javascript` que no compila se rechaza con `400` `lambda_compile_error`.
 
 ## Ejemplo
 

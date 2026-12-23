@@ -1180,7 +1180,7 @@ public class Main {
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>{&#34;id&#34;:&#34;grace&#34;,&#34;name&#34;:&#34;Grace Hopper&#34;,&#34;email&#34;:&#34;grace@example.com&#34;,&#34;plan&#34;:&#34;team&#34;,&#34;country&#34;:&#34;US&#34;,&#34;mrr&#34;:480,&#34;tags&#34;:[&#34;vip&#34;],&#34;address&#34;:{&#34;city&#34;:&#34;New York&#34;,&#34;zip&#34;:&#34;10001&#34;}}
 </span></span></code></pre>
 <blockquote>
-<p><strong>Nombres de operadores:</strong> InceptionDB usa <code>$ge</code> (mayor o igual) y <code>$le</code> (menor o igual). <code>$gte</code> y <code>$lte</code> no son válidos: un filtro con ellos no coincide con nada y la respuesta es <code>204 No Content</code>, sin error.</p>
+<p><strong>Nombres de operadores:</strong> <code>$gte</code> (mayor o igual) y <code>$lte</code> (menor o igual) también se pueden escribir <code>$ge</code> y <code>$le</code>. Un operador que no existe responde <code>400</code> <code>invalid_filter</code>.</p>
 </blockquote>
 <p>En <a href="/es/docs/inceptiondb/v2/consultas/">Consultas</a> están todos los operadores.</p>
 <h2 id="5.%20Lee%20un%20documento">5. Lee un documento</h2>

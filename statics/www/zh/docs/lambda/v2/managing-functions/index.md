@@ -49,7 +49,7 @@ curl -X PATCH "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-
 响应是更新后的 lambda。修改立即生效：旧的 method 和 path 不再响应。如果新的 `code` 无法编译，lambda 不会被修改，响应为 `400` 并附带错误，例如：
 
 ```json
-{"error": "SyntaxError: (anonymous): Line 1:25 Unexpected token ;"}
+{"error": {"code": "lambda_compile_error", "message": "the code does not compile: SyntaxError: (anonymous): Line 1:25 Unexpected token ;", "hint": "...", "docs_url": "..."}}
 ```
 
 ## 查看 Lambda 详情

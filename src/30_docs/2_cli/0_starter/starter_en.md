@@ -97,6 +97,7 @@ The key acts on that project only. See [Projects, API keys and identity](/docs/p
 
 ```sh
 hola login            # asks for the API key and the secret (the secret without echo)
+                      # another installation: hola login --domain <domain>
 hola whoami           # project-... on hola.cloud (apikey, key from file)
 ```
 
@@ -282,13 +283,15 @@ NO_CONTAINER=1 scripts/smoke.sh http://hola-starter.localhost:18000/
 
 | Symptom | Fix |
 |---|---|
-| `missing_credentials` | `hola login`, or set `HOLA_API_KEY` and `HOLA_API_SECRET` |
+| `missing_credentials` | `hola login`, or set `HOLA_API_KEY` and `HOLA_API_SECRET`. A key of another installation needs its domain: `hola login --domain <domain>` and `domain: <domain>` in the environment |
 | `project_mismatch` | The key is of another project than `HOLA_PROJECT_ID` or `project_id`: check with `hola whoami` |
 | `missing_secrets` | `hola secrets set ADMIN_TOKEN`, then deploy again |
 | `docker_not_found`, `docker_failed` | Start Docker (25 or later); the error has the output of docker |
 | `deploy_failed` | The container exited or did not answer: `hola logs --source run`, fix `svc/`, deploy again |
 | A row of the page says `failed` | `hola logs --source lambda`, and `hola plan` must show no changes |
-| `/api/...` answers an empty `200` | That lambda does not exist (not deployed yet, or deleted): `hola plan` |
+| `/api/...` answers `404` `lambda_not_found` | No lambda serves that path (a typo, not deployed yet, or deleted): `hola plan` |
+| `/api/...` answers `500` `lambda_error` | The lambda threw an exception: `hola logs --request-id <request_id>` |
+| `app_mismatch` | The project has another app: check the project and the key. To replace that app on purpose, `hola deploy --replace-app <its name>` |
 | `secrets_disabled`, `secrets_unavailable` | The installation of the platform has no key for secrets: tell its operator |
 | `hola plan` shows changes you did not make | Someone changed the project by hand (console or API): `hola deploy` puts it back as `hola.yaml` says |
 

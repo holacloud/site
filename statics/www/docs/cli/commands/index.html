@@ -516,7 +516,7 @@
 </tr>
 <tr>
 <td>4</td>
-<td>Confirmation needed (<code>confirmation_required</code>: add <code>--yes</code>)</td>
+<td>Confirmation needed (<code>confirmation_required</code>: add <code>--yes</code>; <code>app_mismatch</code>: <code>--replace-app</code>)</td>
 </tr>
 <tr>
 <td>5</td>
@@ -528,6 +528,8 @@
 </tr>
 </tbody>
 </table>
+<h2 id="The%20project%20has%20another%20app">The project has another app</h2>
+<p>Every deploy records the <code>project:</code> of the manifest in the project. When the last app deployed there was a different one, <code>hola plan</code> says so first (<code>app.mismatch</code> with <code>--json</code>) and <code>hola deploy</code> stops with <code>app_mismatch</code>: it is usually the wrong project or API key. To replace that app, or after renaming <code>project:</code>, name it: <code>hola deploy --replace-app &lt;deployed app&gt;</code>. <code>--yes</code> alone is not enough.</p>
 
 
     <div id="comments-section">
@@ -564,6 +566,9 @@
 </div>
 <div class="index-h2">
 <a href="#Exit%20codes%20and%20errors">Exit codes and errors</a>
+</div>
+<div class="index-h2">
+<a href="#The%20project%20has%20another%20app">The project has another app</a>
 </div>
 </div>
 </div>

@@ -96,7 +96,8 @@ La key actúa solo sobre ese proyecto. Consulta [Proyectos, API keys e identidad
 ## 4. Inicia sesión
 
 ```sh
-hola login            # asks for the API key and the secret (the secret without echo)
+hola login            # pide la API key y el secreto (el secreto sin eco)
+                      # otra instalación: hola login --domain <dominio>
 hola whoami           # project-... on hola.cloud (apikey, key from file)
 ```
 
@@ -282,13 +283,15 @@ NO_CONTAINER=1 scripts/smoke.sh http://hola-starter.localhost:18000/
 
 | Síntoma | Solución |
 |---|---|
-| `missing_credentials` | `hola login`, o define `HOLA_API_KEY` y `HOLA_API_SECRET` |
+| `missing_credentials` | `hola login`, o define `HOLA_API_KEY` y `HOLA_API_SECRET`. Una key de otra instalación necesita su dominio: `hola login --domain <dominio>` y `domain: <dominio>` en el entorno |
 | `project_mismatch` | La key es de otro proyecto distinto de `HOLA_PROJECT_ID` o `project_id`: compruébalo con `hola whoami` |
 | `missing_secrets` | `hola secrets set ADMIN_TOKEN` y vuelve a desplegar |
 | `docker_not_found`, `docker_failed` | Arranca Docker (25 o posterior); el error incluye la salida de docker |
 | `deploy_failed` | El contenedor terminó o no respondió: `hola logs --source run`, corrige `svc/` y vuelve a desplegar |
 | Una fila de la página dice `failed` | `hola logs --source lambda`, y `hola plan` no debe mostrar cambios |
-| `/api/...` responde un `200` vacío | Esa lambda no existe (aún no desplegada, o borrada): `hola plan` |
+| `/api/...` responde `404` `lambda_not_found` | Ninguna lambda sirve esa ruta (una errata, aún no desplegada, o borrada): `hola plan` |
+| `/api/...` responde `500` `lambda_error` | La lambda lanzó una excepción: `hola logs --request-id <request_id>` |
+| `app_mismatch` | El proyecto tiene otra app: comprueba el proyecto y la key. Para reemplazarla a propósito, `hola deploy --replace-app <su nombre>` |
 | `secrets_disabled`, `secrets_unavailable` | La instalación de la plataforma no tiene clave para los secretos: avisa a quien la opera |
 | `hola plan` muestra cambios que no has hecho | Alguien cambió el proyecto a mano (consola o API): `hola deploy` lo deja como dice `hola.yaml` |
 

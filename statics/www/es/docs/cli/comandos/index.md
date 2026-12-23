@@ -81,6 +81,10 @@ Los errores son `{"code", "message", "hint"}`: en stdout con `--json`, si no en 
 | 1 | Error de la plataforma o inesperado (`routers_unavailable`, conflictos de `pull`...) |
 | 2 | Uso incorrecto o manifiesto no válido (`usage`, `invalid_manifest`, `invalid_template`, `unknown_env`, `missing_secrets`, `unknown_secret`, `no_containers`) |
 | 3 | Credenciales (`missing_credentials`, `unauthenticated`, `forbidden`, `project_mismatch`) |
-| 4 | Hace falta confirmación (`confirmation_required`: añade `--yes`) |
+| 4 | Hace falta confirmación (`confirmation_required`: añade `--yes`; `app_mismatch`: `--replace-app`) |
 | 5 | La plataforma no responde (`network_error`, `dns_error`) |
 | 10 | `plan --exit-code` con cambios pendientes |
+
+## El proyecto tiene otra app
+
+Cada despliegue guarda en el proyecto el `project:` del manifiesto. Cuando la última app desplegada allí era otra, `hola plan` lo dice al principio (`app.mismatch` con `--json`) y `hola deploy` se detiene con `app_mismatch`: normalmente es un proyecto o una API key equivocados. Para reemplazar esa app, o tras renombrar `project:`, nómbrala: `hola deploy --replace-app <app desplegada>`. `--yes` no basta.

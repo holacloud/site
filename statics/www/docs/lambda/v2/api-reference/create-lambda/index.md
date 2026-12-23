@@ -14,7 +14,7 @@ Needs the owner role on the project (project API keys have it). See [Authenticat
 | `method` | string | HTTP method of its route (`GET`, `POST`...), or `*` for any method |
 | `path` | string | HTTP path of its route, such as `/api/items/{id}` |
 
-No field is required, but a lambda without `method` or `path` is not served on the project's hosts. The code is not checked here: a `javascript` lambda that does not compile answers `500` on its route (`PATCH` does check it).
+No field is required, but a lambda without `method` or `path` is not served on the project's hosts. `javascript` code that does not compile is refused with `400` `lambda_compile_error`.
 
 ## Example
 

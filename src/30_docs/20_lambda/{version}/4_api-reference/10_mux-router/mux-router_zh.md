@@ -25,7 +25,7 @@ curl "https://lambda.hola.cloud/mux/project-123/api/hello?name=Ana" \
 
 ## 响应
 
-Lambda 自身的响应。没有 lambda 匹配时，返回空的 `200`；项目没有任何 lambda 时，返回 `200` 和文本 `Owner id '<project_id>' does not exist`。
+Lambda 自身的响应。没有 lambda 提供该路径时，返回 `404` `lambda_not_found`；路径存在但方法不同时，返回 `405` `method_not_allowed`。见[调用函数](/zh/docs/lambda/v1/invoking-functions/)。
 
 ## 错误
 

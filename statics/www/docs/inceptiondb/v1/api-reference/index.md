@@ -105,7 +105,7 @@ The `message` of the error tells the cause. These are the ones you can meet, wit
 | 500 | ``collection `…` not found in database `…` `` | `:dropCollection` of a collection that does not exist. | Nothing to delete. |
 | 500 | ``index '…' already exists`` | `:createIndex` with the name of an existing index. | Use another name, or delete the old index first. |
 | 500 | ``error indexing existing data: …`` | A `map` or `btree` index on a field that some documents do not have, or a unique index on values that repeat. | Add `"sparse": true`, or fix the documents. |
-| 500 | ``index '…' not found, available indexes […]`` | `:find` with an `index` that does not exist. | Use one of the indexes the message lists. |
-| 204 | none | A filter with an operator that does not exist, like `$gte`. | Use `$ge` and `$le`. See [Querying](/docs/inceptiondb/v2/querying/). |
+| 400 | `unknown_index` | `:find` with an `index` that does not exist. | Use one of the indexes the message lists. |
+| 400 | `invalid_filter` | A filter of `:find`, `:patch` or `:remove` with an operator that does not exist, or with a value of the wrong type for its operator. | Use one of the operators of the `hint`. See [Querying](/docs/inceptiondb/v1/querying/). |
 
 The `500` answers above are known mistakes of the request, not failures of the service. Any other `500` is a problem on our side.

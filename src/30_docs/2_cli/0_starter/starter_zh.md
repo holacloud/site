@@ -96,7 +96,8 @@ make check        # hola validate + the unit tests of the lambdas and the contai
 ## 4. 登录
 
 ```sh
-hola login            # asks for the API key and the secret (the secret without echo)
+hola login            # 询问 API 密钥和 secret（输入 secret 时不回显）
+                      # 其他安装：hola login --domain <域名>
 hola whoami           # project-... on hola.cloud (apikey, key from file)
 ```
 
@@ -282,13 +283,15 @@ NO_CONTAINER=1 scripts/smoke.sh http://hola-starter.localhost:18000/
 
 | 现象 | 解决方法 |
 |---|---|
-| `missing_credentials` | 运行 `hola login`，或设置 `HOLA_API_KEY` 和 `HOLA_API_SECRET` |
+| `missing_credentials` | `hola login`，或设置 `HOLA_API_KEY` 和 `HOLA_API_SECRET`。其他安装的密钥需要指定域名：`hola login --domain <域名>`，并在环境中写 `domain: <域名>` |
 | `project_mismatch` | 密钥属于 `HOLA_PROJECT_ID` 或 `project_id` 之外的另一个项目：用 `hola whoami` 检查 |
 | `missing_secrets` | 运行 `hola secrets set ADMIN_TOKEN`，然后重新部署 |
 | `docker_not_found`、`docker_failed` | 启动 Docker（25 或更高版本）；错误中包含 docker 的输出 |
 | `deploy_failed` | 容器已退出或没有响应：`hola logs --source run`，修复 `svc/` 后重新部署 |
 | 页面上某一行显示 `failed` | `hola logs --source lambda`，并且 `hola plan` 必须显示没有变更 |
-| `/api/...` 返回空的 `200` | 该 lambda 不存在（尚未部署或已被删除）：`hola plan` |
+| `/api/...` 返回 `404` `lambda_not_found` | 没有 lambda 提供该路径（拼写错误、尚未部署或已被删除）：`hola plan` |
+| `/api/...` 返回 `500` `lambda_error` | lambda 抛出了异常：`hola logs --request-id <request_id>` |
+| `app_mismatch` | 项目中已有另一个应用：检查项目和密钥。若确实要替换它，运行 `hola deploy --replace-app <它的名称>` |
 | `secrets_disabled`、`secrets_unavailable` | 该平台安装没有用于 secret 的密钥：请告知其运维人员 |
 | `hola plan` 显示了你没有做的变更 | 有人手动修改了项目（控制台或 API）：`hola deploy` 会把它恢复为 `hola.yaml` 所描述的状态 |
 

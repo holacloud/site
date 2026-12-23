@@ -472,7 +472,7 @@ public class Main {
     }
 }</code></pre></div></div>
 <h2 id="%E5%93%8D%E5%BA%94">响应</h2>
-<p>Lambda 自身的响应。没有 lambda 匹配时，返回空的 <code>200</code>；项目没有任何 lambda 时，返回 <code>200</code> 和文本 <code>Owner id &#39;&lt;project_id&gt;&#39; does not exist</code>。</p>
+<p>Lambda 自身的响应。没有 lambda 提供该路径时，返回 <code>404</code> <code>lambda_not_found</code>；路径存在但方法不同时，返回 <code>405</code> <code>method_not_allowed</code>。见<a href="/zh/docs/lambda/v1/invoking-functions/">调用函数</a>。</p>
 <h2 id="%E9%94%99%E8%AF%AF">错误</h2>
 <table>
 <thead>

@@ -147,6 +147,8 @@ hola.fetch("inceptiondb", "/v1/databases/" + DB + "/collections/patterns:insert"
 
 `schedules: [{name, cron, call: lambda:<name> | http: <path>}]` 会被验证（5 字段 cron 或 `@daily`……，lambda 必须存在），但**不会被部署**：平台目前还没有周期性任务（[Scheduler](/zh/docs/scheduler/) 是一次性延迟任务的队列）。计划中每个 schedule 显示为 `skip`，它不算作变更。
 
+> **schedule 不会运行。** 当 `hola.yaml` 含有 `schedules:` 时，`hola validate`、`hola plan` 和 `hola deploy` 会显示警告。在平台提供 cron 之前，请用外部 cron 调用 lambda。
+
 ## 示例
 
 [hola-starter](https://github.com/holacloud/hola-starter) 使用了除 `schedules` 之外的所有部分；[部署你的第一个应用](/zh/docs/cli/starter/)会一步步带你走一遍。

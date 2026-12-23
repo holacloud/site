@@ -507,8 +507,12 @@ public class Main {
 <li>The query string is not part of the path: read it with <code>query(name)</code>.</li>
 <li>If two lambdas of the project have the same method and path, the newest one answers.</li>
 <li>A lambda without <code>method</code> or <code>path</code> is not served.</li>
-<li>When no lambda matches, the response is empty, with status <code>200</code>. A lambda whose code does not compile answers <code>500</code>.</li>
+<li>When no lambda serves the path, the answer is <code>404</code> <code>lambda_not_found</code>; when the path exists with other methods, <code>405</code> <code>method_not_allowed</code> with an <code>Allow</code> header. A <code>HEAD</code> request is served by the <code>GET</code> lambda.</li>
+<li>A lambda that fails before writing a response answers <code>500</code> <code>lambda_error</code>, or <code>504</code> <code>lambda_timeout</code>; one whose code does not compile, <code>500</code> <code>lambda_compile_error</code>.</li>
 </ul>
+<p>These errors are JSON, with the <code>request_id</code> to find the details in the project logs:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{<span style="color:#268bd2">&#34;error&#34;</span>: {<span style="color:#268bd2">&#34;code&#34;</span>: <span style="color:#2aa198">&#34;lambda_not_found&#34;</span>, <span style="color:#268bd2">&#34;message&#34;</span>: <span style="color:#2aa198">&#34;no lambda of this project serves GET /api/helo&#34;</span>, <span style="color:#268bd2">&#34;hint&#34;</span>: <span style="color:#2aa198">&#34;...&#34;</span>, <span style="color:#268bd2">&#34;docs_url&#34;</span>: <span style="color:#2aa198">&#34;...&#34;</span>, <span style="color:#268bd2">&#34;request_id&#34;</span>: <span style="color:#2aa198">&#34;req-...&#34;</span>}}
+</span></span></code></pre>
 <h3 id="Webhooks">Webhooks</h3>
 <p>Point the third-party service at a route of your host, for example <code>https://app.example.com/webhooks/github</code> for a lambda with method <code>POST</code> and path <code>/webhooks/github</code>. Verify the request inside the lambda (for example, a shared secret in a header), because the route is public.</p>
 <h2 id="Testing%20a%20Lambda%20by%20Id">Testing a Lambda by Id</h2>

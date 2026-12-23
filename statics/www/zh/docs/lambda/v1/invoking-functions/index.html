@@ -507,8 +507,12 @@ public class Main {
 <li>查询字符串不属于路径：用 <code>query(name)</code> 读取。</li>
 <li>如果项目中有两个 lambda 的 method 和 path 相同，由最新的那个响应。</li>
 <li>没有 <code>method</code> 或 <code>path</code> 的 lambda 不会被提供。</li>
-<li>没有 lambda 匹配时，响应为空，状态为 <code>200</code>。代码无法编译的 lambda 返回 <code>500</code>。</li>
+<li>没有 lambda 提供该路径时，返回 <code>404</code> <code>lambda_not_found</code>；路径存在但方法不同时，返回 <code>405</code> <code>method_not_allowed</code> 和 <code>Allow</code> 响应头。<code>HEAD</code> 请求由 <code>GET</code> 的 lambda 处理。</li>
+<li>在写出响应之前失败的 lambda 返回 <code>500</code> <code>lambda_error</code> 或 <code>504</code> <code>lambda_timeout</code>；代码无法编译的 lambda 返回 <code>500</code> <code>lambda_compile_error</code>。</li>
 </ul>
+<p>这些错误是 JSON，带有 <code>request_id</code>，可用来在项目日志中查找详情：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{<span style="color:#268bd2">&#34;error&#34;</span>: {<span style="color:#268bd2">&#34;code&#34;</span>: <span style="color:#2aa198">&#34;lambda_not_found&#34;</span>, <span style="color:#268bd2">&#34;message&#34;</span>: <span style="color:#2aa198">&#34;no lambda of this project serves GET /api/helo&#34;</span>, <span style="color:#268bd2">&#34;hint&#34;</span>: <span style="color:#2aa198">&#34;...&#34;</span>, <span style="color:#268bd2">&#34;docs_url&#34;</span>: <span style="color:#2aa198">&#34;...&#34;</span>, <span style="color:#268bd2">&#34;request_id&#34;</span>: <span style="color:#2aa198">&#34;req-...&#34;</span>}}
+</span></span></code></pre>
 <h3 id="Webhooks">Webhooks</h3>
 <p>让第三方服务指向你 host 上的某个路由，例如对 method 为 <code>POST</code>、path 为 <code>/webhooks/github</code> 的 lambda 使用 <code>https://app.example.com/webhooks/github</code>。由于该路由是公开的，请在 lambda 内部验证请求（例如检查请求头中的共享密钥）。</p>
 <h2 id="%E6%8C%89%20id%20%E6%B5%8B%E8%AF%95%20Lambda">按 id 测试 Lambda</h2>

@@ -48,6 +48,12 @@ func BuildWithComments(staticsDir, version, commentsDir string, platform statics
 		w.WriteHeader(http.StatusFound)
 	})
 
+	// The lambda docs are generated as v1 and v2 with the same text, but
+	// there is only one runtime: v1 is the one linked everywhere.
+	for _, lang := range []string{"", "/es", "/zh"} {
+		b.Handle("GET", lang+"/docs/lambda/v2/*", redirectLambdaV2)
+	}
+
 	// Comments API
 	commentsAPI, err := NewCommentsAPI(commentsDir)
 	if err != nil {

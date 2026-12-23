@@ -52,12 +52,10 @@ try {
 
 如果没有 `Content-Type`，类型会根据写出的前几个字节推断（纯文本为 `text/plain; charset=utf-8`）。返回 JSON 时请显式设置。
 
+`json(status, data)` 写出完整的 JSON 响应：状态码、`Content-Type` 和序列化后的数据。
+
 ```javascript
-function reply(status, data) {
-  setHeader("Content-Type", "application/json; charset=utf-8");
-  writeStatus(status);
-  write(JSON.stringify(data));
-}
+json(200, { message: "你好" });
 ```
 
 ## 调用 HTTP 服务：`fetch`
@@ -95,6 +93,28 @@ write(r.body);
 ```
 
 项目始终是 lambda 所属的项目，绝不是调用方的项目。没有凭证时（例如在项目功能出现之前创建的 lambda），`hola.token()` 和 `hola.fetch` 会抛出 JavaScript 错误。详情参见 [Workload 身份](/zh/docs/platform/workload-identity/)。
+
+## 数据库：`hola.db`
+
+`hola.db(name).collection(name)` 使用 lambda 所属项目的凭证读写 [InceptionDB](/zh/docs/inceptiondb/)。`name` 是项目中数据库的名称（`hola.yaml` 的 `databases:`）或其 id。
+
+```javascript
+var customers = hola.db("main").collection("customers");
+
+customers.insert({ id: uuid(), name: "Ada", mrr: 120 });
+var best = customers.find({ filter: { mrr: { $gte: 100 } }, limit: 50 });
+json(200, { customers: best });
+```
+
+| 函数 | 返回 |
+|---|---|
+| `insert(doc)`、`insert([doc, ...])` | 保存的文档，或文档数组 |
+| `find(query)` | 文档数组，没有匹配时为 `[]`。`query` 是 [`:find`](/zh/docs/inceptiondb/v1/querying/) 的请求体：`filter`、`index`、`reverse`、`skip`、`limit`……**不指定时 `limit` 为 20**（`-1`：全部） |
+| `findOne(query)` | 第一个文档，或 `null` |
+| `patch({filter, patch, limit})` | 被修改的文档。**不指定 `limit` 时只修改 1 个**（`-1`：全部） |
+| `remove({filter, limit})` | 被删除的文档。**不指定 `limit` 时只删除 1 个**（`-1`：全部） |
+
+调用失败时会抛出带有 `code`（例如 `database_not_found` 或 `invalid_filter`）和 `status` 的错误。如果不捕获，客户端会收到 `500`，错误记录在项目日志中。超过 1 MiB 的响应会抛出 `response_too_big`：请使用更小的 `limit`。
 
 ## 配置和 secret：`hola.config` 与 `hola.secret`
 
@@ -163,5 +183,6 @@ if (token === undefined) {
 ## 限制和错误
 
 - 一次调用最多运行 **10 秒**，之后会被中断。客户端关闭连接时也会被中断。
-- 未捕获的异常或超时会结束脚本：已经写出的内容会被发送，空响应的状态为 `200`。请自行写出需要的错误响应（`writeStatus(500)`），并在项目日志中查看异常。
-- 无法编译的脚本在其路由上返回 `500`，响应体为空；编译错误会写入项目日志。`PATCH` 会拒绝无法编译的代码，`POST` 不检查。
+- 如果脚本在写出任何内容之前失败，客户端会收到 JSON 错误：未捕获的异常返回 `500` `lambda_error`，超时返回 `504` `lambda_timeout`。错误中不包含异常内容，只有 `request_id`：用 `hola logs --request-id <id>` 查看。如果已经写出了内容，客户端收到的就是那些内容。
+- 没有写出任何内容就结束的脚本返回空的 `200`。
+- 无法编译的脚本在其路由上返回 `500` `lambda_compile_error`；编译错误会写入项目日志。用无法编译的代码创建或修改 lambda 会被拒绝，返回 `400` `lambda_compile_error`；`hola validate` 会在部署前发现它。

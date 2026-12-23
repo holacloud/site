@@ -46,7 +46,7 @@ curl "https://instantlogs.hola.cloud/v1/project/logger" \
 Los errores de autenticación y de proyecto tienen la misma forma JSON en todos los servicios:
 
 ```json
-{"error": {"code": "project_required", "message": "...", "hint": "...", "docs_url": "..."}}
+{"error": {"code": "project_required", "message": "...", "hint": "...", "docs_url": "...", "request_id": "..."}}
 ```
 
 | Estado | Código | Significado |

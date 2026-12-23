@@ -1180,7 +1180,7 @@ public class Main {
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>{&#34;id&#34;:&#34;grace&#34;,&#34;name&#34;:&#34;Grace Hopper&#34;,&#34;email&#34;:&#34;grace@example.com&#34;,&#34;plan&#34;:&#34;team&#34;,&#34;country&#34;:&#34;US&#34;,&#34;mrr&#34;:480,&#34;tags&#34;:[&#34;vip&#34;],&#34;address&#34;:{&#34;city&#34;:&#34;New York&#34;,&#34;zip&#34;:&#34;10001&#34;}}
 </span></span></code></pre>
 <blockquote>
-<p><strong>Operator names:</strong> InceptionDB uses <code>$ge</code> (greater or equal) and <code>$le</code> (less or equal). <code>$gte</code> and <code>$lte</code> are not valid: a filter with them matches nothing and the answer is <code>204 No Content</code>, without an error.</p>
+<p><strong>Operator names:</strong> <code>$gte</code> (greater or equal) and <code>$lte</code> (less or equal) can also be written <code>$ge</code> and <code>$le</code>. An operator that does not exist answers <code>400</code> <code>invalid_filter</code>.</p>
 </blockquote>
 <p><a href="/docs/inceptiondb/v2/querying/">Querying</a> has every operator.</p>
 <h2 id="5.%20Read%20one%20document">5. Read one document</h2>

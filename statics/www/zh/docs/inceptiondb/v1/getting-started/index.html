@@ -1180,7 +1180,7 @@ public class Main {
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>{&#34;id&#34;:&#34;grace&#34;,&#34;name&#34;:&#34;Grace Hopper&#34;,&#34;email&#34;:&#34;grace@example.com&#34;,&#34;plan&#34;:&#34;team&#34;,&#34;country&#34;:&#34;US&#34;,&#34;mrr&#34;:480,&#34;tags&#34;:[&#34;vip&#34;],&#34;address&#34;:{&#34;city&#34;:&#34;New York&#34;,&#34;zip&#34;:&#34;10001&#34;}}
 </span></span></code></pre>
 <blockquote>
-<p><strong>运算符名称：</strong> InceptionDB 使用 <code>$ge</code>（大于或等于）和 <code>$le</code>（小于或等于）。<code>$gte</code> 和 <code>$lte</code> 无效：使用它们的过滤器不会匹配任何文档，响应为 <code>204 No Content</code>，不会报错。</p>
+<p><strong>运算符名称：</strong> <code>$gte</code>（大于或等于）和 <code>$lte</code>（小于或等于）也可以写作 <code>$ge</code> 和 <code>$le</code>。不存在的运算符返回 <code>400</code> <code>invalid_filter</code>。</p>
 </blockquote>
 <p><a href="/zh/docs/inceptiondb/v2/querying/">查询</a> 中列出了所有运算符。</p>
 <h2 id="5.%20%E8%AF%BB%E5%8F%96%E4%B8%80%E4%B8%AA%E6%96%87%E6%A1%A3">5. 读取一个文档</h2>

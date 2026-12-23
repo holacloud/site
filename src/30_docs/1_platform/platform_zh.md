@@ -46,7 +46,7 @@ curl "https://instantlogs.hola.cloud/v1/project/logger" \
 认证和项目相关的错误在所有服务中都使用相同的 JSON 结构：
 
 ```json
-{"error": {"code": "project_required", "message": "...", "hint": "...", "docs_url": "..."}}
+{"error": {"code": "project_required", "message": "...", "hint": "...", "docs_url": "...", "request_id": "..."}}
 ```
 
 | 状态 | 代码 | 含义 |

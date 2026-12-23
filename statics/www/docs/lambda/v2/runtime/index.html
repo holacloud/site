@@ -432,11 +432,8 @@
 </tbody>
 </table>
 <p>Without <code>Content-Type</code>, the type is guessed from the first bytes written (<code>text/plain; charset=utf-8</code> for plain text). Set it explicitly for JSON.</p>
-<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">function</span> reply(status, data) {
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>  setHeader(<span style="color:#2aa198">&#34;Content-Type&#34;</span>, <span style="color:#2aa198">&#34;application/json; charset=utf-8&#34;</span>);
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  writeStatus(status);
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>  write(JSON.stringify(data));
-</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>}
+<p><code>json(status, data)</code> writes a whole JSON response: the status, the <code>Content-Type</code> and the serialized data.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>json(<span style="color:#2aa198">200</span>, { message<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;Hello&#34;</span> });
 </span></span></code></pre>
 <h2 id="Calling%20HTTP%20services:%20">Calling HTTP services: <code>fetch</code></h2>
 <p><code>fetch(url, options)</code> makes an HTTP request and returns when the response arrives:</p>
@@ -483,6 +480,45 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>write(r.body);
 </span></span></code></pre>
 <p>The project is always the lambda&#39;s, never the caller&#39;s. <code>hola.token()</code> and <code>hola.fetch</code> throw a JavaScript error when there is no credential (for example, for a lambda created before projects). The details are in <a href="/docs/platform/workload-identity/">Workload identity</a>.</p>
+<h2 id="The%20database:%20">The database: <code>hola.db</code></h2>
+<p><code>hola.db(name).collection(name)</code> reads and writes <a href="/docs/inceptiondb/">InceptionDB</a> with the credential of the lambda&#39;s project. <code>name</code> is the name of a database of the project (<code>databases:</code> in <code>hola.yaml</code>) or its id.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> customers <span style="color:#719e07">=</span> hola.db(<span style="color:#2aa198">&#34;main&#34;</span>).collection(<span style="color:#2aa198">&#34;customers&#34;</span>);
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>customers.insert({ id<span style="color:#719e07">:</span> uuid(), name<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;Ada&#34;</span>, mrr<span style="color:#719e07">:</span> <span style="color:#2aa198">120</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span><span style="color:#268bd2">var</span> best <span style="color:#719e07">=</span> customers.find({ filter<span style="color:#719e07">:</span> { mrr<span style="color:#719e07">:</span> { $gte<span style="color:#719e07">:</span> <span style="color:#2aa198">100</span> } }, limit<span style="color:#719e07">:</span> <span style="color:#2aa198">50</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>json(<span style="color:#2aa198">200</span>, { customers<span style="color:#719e07">:</span> best });
+</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>insert(doc)</code>, <code>insert([doc, ...])</code></td>
+<td>The stored document, or an array of them</td>
+</tr>
+<tr>
+<td><code>find(query)</code></td>
+<td>An array of documents, <code>[]</code> when nothing matches. <code>query</code> is the body of <a href="/docs/inceptiondb/v1/querying/"><code>:find</code></a>: <code>filter</code>, <code>index</code>, <code>reverse</code>, <code>skip</code>, <code>limit</code>... <strong><code>limit</code> is 20 unless you give one</strong> (<code>-1</code>: all)</td>
+</tr>
+<tr>
+<td><code>findOne(query)</code></td>
+<td>The first document, or <code>null</code></td>
+</tr>
+<tr>
+<td><code>patch({filter, patch, limit})</code></td>
+<td>The documents changed. <strong>Only 1 unless you give a <code>limit</code></strong> (<code>-1</code>: all)</td>
+</tr>
+<tr>
+<td><code>remove({filter, limit})</code></td>
+<td>The documents deleted. <strong>Only 1 unless you give a <code>limit</code></strong> (<code>-1</code>: all)</td>
+</tr>
+</tbody>
+</table>
+<p>When the call fails they throw an error with <code>code</code> (such as <code>database_not_found</code> or <code>invalid_filter</code>) and <code>status</code>. If you do not catch it, the client gets a <code>500</code> and the error is in the project logs. A response over 1 MiB throws <code>response_too_big</code>: use a smaller <code>limit</code>.</p>
 <h2 id="Configuration%20and%20secrets:%20">Configuration and secrets: <code>hola.config</code> and <code>hola.secret</code></h2>
 <p>Every project has a configuration and secrets, stored by Glue. Lambdas read them at run time:</p>
 <table>
@@ -569,8 +605,9 @@
 <h2 id="Limits%20and%20errors">Limits and errors</h2>
 <ul>
 <li>An invocation can run for <strong>10 seconds</strong>; then it is interrupted. It is also interrupted when the client closes the connection.</li>
-<li>An uncaught exception or a timeout ends the script: what was already written is sent, and an empty response is a <code>200</code>. Write the error responses you need yourself (<code>writeStatus(500)</code>), and look at the project logs for the exception.</li>
-<li>A script that does not compile answers <code>500</code> with an empty body on its route; the compilation error goes to the project logs. <code>PATCH</code> rejects code that does not compile, <code>POST</code> does not check it.</li>
+<li>If the script fails before writing anything, the client gets a JSON error: <code>500</code> <code>lambda_error</code> for an uncaught exception, <code>504</code> <code>lambda_timeout</code> for a timeout. It never includes the exception, only a <code>request_id</code>: <code>hola logs --request-id &lt;id&gt;</code> shows it. If something was already written, that is what the client gets.</li>
+<li>A script that ends without writing anything answers an empty <code>200</code>.</li>
+<li>A script that does not compile answers <code>500</code> <code>lambda_compile_error</code> on its route; the compilation error goes to the project logs. Creating or changing a lambda with code that does not compile is refused with <code>400</code> <code>lambda_compile_error</code>, and <code>hola validate</code> finds it before deploying.</li>
 </ul>
 
 
@@ -608,6 +645,9 @@
 </div>
 <div class="index-h2">
 <a href="#Calling%20the%20platform:%20">Calling the platform: </a>
+</div>
+<div class="index-h2">
+<a href="#The%20database:%20">The database: </a>
 </div>
 <div class="index-h2">
 <a href="#Configuration%20and%20secrets:%20">Configuration and secrets: </a>

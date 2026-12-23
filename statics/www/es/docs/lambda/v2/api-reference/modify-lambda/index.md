@@ -40,7 +40,7 @@ curl -X PATCH "https://lambda.hola.cloud/api/v0/lambdas/6f1c2a8e-3b4d-4e5f-9a7b-
 
 | Estado | Cuerpo | Causa |
 |--------|--------|-------|
-| 400 | `{"error": "SyntaxError: (anonymous): Line 1:25 Unexpected token ;"}` | `code` no compila; no se cambia nada |
+| 400 | `{"error": {"code": "lambda_compile_error", "message": "the code does not compile: SyntaxError: ...", ...}}` | `code` no compila; no se cambia nada |
 | 401 | `{"error": {"code": "unauthenticated", ...}}` | Sin credenciales |
 | 403 | `{"error": {"code": "forbidden", ...}}` | La lambda pertenece a otro proyecto, o falta el rol owner |
 | 404 | `{"error": "Lambda '<id>' not found"}` | No hay ninguna lambda con ese id |

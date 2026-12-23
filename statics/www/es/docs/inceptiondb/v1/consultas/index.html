@@ -509,6 +509,9 @@ public class Main {
 </tr>
 </tbody>
 </table>
+<blockquote>
+<p><strong>Envía siempre un <code>limit</code>.</strong> Sin él, <code>:find</code> devuelve <strong>un</strong> documento y <code>:patch</code> y <code>:remove</code> cambian solo uno, aunque coincidan más.</p>
+</blockquote>
 <p>Cuando nada coincide, la respuesta es <code>204 No Content</code> con el cuerpo vacío.</p>
 <h2 id="Filtros">Filtros</h2>
 <p>Un filtro es un objeto JSON. Cada campo es una condición y deben cumplirse todas.</p>
@@ -677,7 +680,7 @@ public class Main {
 <td><code>{&#34;mrr&#34;: {&#34;$gt&#34;: 100}}</code></td>
 </tr>
 <tr>
-<td><code>$ge</code></td>
+<td><code>$gte</code>, <code>$ge</code></td>
 <td>es mayor o igual que</td>
 <td><code>{&#34;mrr&#34;: {&#34;$ge&#34;: 100}}</code></td>
 </tr>
@@ -687,7 +690,7 @@ public class Main {
 <td><code>{&#34;mrr&#34;: {&#34;$lt&#34;: 100}}</code></td>
 </tr>
 <tr>
-<td><code>$le</code></td>
+<td><code>$lte</code>, <code>$le</code></td>
 <td>es menor o igual que</td>
 <td><code>{&#34;mrr&#34;: {&#34;$le&#34;: 100}}</code></td>
 </tr>
@@ -709,7 +712,7 @@ public class Main {
 </tbody>
 </table>
 <blockquote>
-<p><strong>Copia los nombres de los operadores de esta tabla.</strong> <code>$gte</code> y <code>$lte</code>, habituales en otras bases de datos, no existen en InceptionDB: usa <code>$ge</code> y <code>$le</code>. Hoy un operador desconocido no se notifica como error: el filtro no coincide con nada y la respuesta es <code>204 No Content</code>. Así, <code>{&#34;mrr&#34;: {&#34;$gte&#34;: 100}}</code> no devuelve ningún cliente, mientras que <code>{&#34;mrr&#34;: {&#34;$ge&#34;: 100}}</code> devuelve a Ada y Grace.</p>
+<p><strong>Un operador que no existe es un error.</strong> La respuesta es <code>400</code> <code>invalid_filter</code> con la lista de operadores válidos, también en <code>:patch</code> y <code>:remove</code>. <code>$gte</code> y <code>$ge</code> son el mismo operador, igual que <code>$lte</code> y <code>$le</code>.</p>
 </blockquote>
 <p>Las fechas escritas como texto en formato ISO (<code>&#34;2026-10-28T09:30:00Z&#34;</code>) se comparan en orden cronológico: <code>{&#34;created_at&#34;: {&#34;$gt&#34;: &#34;2026-01-01&#34;}}</code>.</p>
 <h2 id="Combinar%20condiciones">Combinar condiciones</h2>
@@ -1284,7 +1287,6 @@ public class Main {
 <h2 id="Una%20consulta%20responde%20204%20cuando%20esperabas%20documentos">Una consulta responde 204 cuando esperabas documentos</h2>
 <p><code>204 No Content</code> significa que ningún documento coincide. Tiene el cuerpo vacío: comprueba el código de estado antes de decodificar nada. Las causas habituales:</p>
 <ul>
-<li><strong>Un nombre de operador que no existe</strong>, como <code>$gte</code> o <code>$lte</code> en lugar de <code>$ge</code> y <code>$le</code>.</li>
 <li><strong>Un nombre de campo escrito de otra forma.</strong> Los nombres distinguen mayúsculas y minúsculas: <code>Country</code> no es <code>country</code>.</li>
 <li><strong>Un valor de otro tipo.</strong> <code>{&#34;mrr&#34;: &#34;120&#34;}</code> busca el texto <code>&#34;120&#34;</code>, no el número <code>120</code>.</li>
 <li><strong>Un <code>skip</code> más allá de la última coincidencia</strong>, como la segunda página de una colección con menos documentos que una página.</li>

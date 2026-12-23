@@ -105,7 +105,7 @@ El `message` del error indica la causa. Estos son los que te puedes encontrar, c
 | 500 | ``collection `…` not found in database `…` `` | `:dropCollection` de una colección que no existe. | No hay nada que borrar. |
 | 500 | ``index '…' already exists`` | `:createIndex` con el nombre de un índice que existe. | Usa otro nombre, o borra antes el índice antiguo. |
 | 500 | ``error indexing existing data: …`` | Un índice `map` o `btree` sobre un campo que algunos documentos no tienen, o un índice único sobre valores que se repiten. | Añade `"sparse": true`, o corrige los documentos. |
-| 500 | ``index '…' not found, available indexes […]`` | `:find` con un `index` que no existe. | Usa uno de los índices que lista el mensaje. |
-| 204 | ninguno | Un filtro con un operador que no existe, como `$gte`. | Usa `$ge` y `$le`. Ver [Consultas](/es/docs/inceptiondb/v2/consultas/). |
+| 400 | `unknown_index` | `:find` con un `index` que no existe. | Usa uno de los índices que lista el mensaje. |
+| 400 | `invalid_filter` | Un filtro de `:find`, `:patch` o `:remove` con un operador que no existe, o con un valor de un tipo que su operador no admite. | Usa uno de los operadores del `hint`. Ver [Consultas](/es/docs/inceptiondb/v1/consultas/). |
 
 Las respuestas `500` de arriba son errores conocidos de la petición, no fallos del servicio. Cualquier otro `500` es un problema de nuestro lado.

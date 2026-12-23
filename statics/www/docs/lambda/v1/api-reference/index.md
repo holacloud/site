@@ -60,5 +60,6 @@ Authentication and permission errors have this body:
 | 403 | `project_required` | An API key or workload without project |
 | 403 | `forbidden` | The lambda belongs to another project, or the owner role is missing |
 | 404 | | `{"error": "Lambda '<id>' not found"}` |
-| 400 | | The code does not compile (`PATCH`, run endpoints): `{"error": "<message>"}` |
+| 400 | `lambda_compile_error` | The code does not compile (create and modify) |
+| 400 | | The code does not compile (run endpoints): `{"error": "<message>"}` |
 | 502 | | The lambda could not be read or saved: `{"error": "<message>"}` |

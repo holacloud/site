@@ -147,6 +147,8 @@ With the `containers` key present (even `[]`), the project's other Run services 
 
 `schedules: [{name, cron, call: lambda:<name> | http: <path>}]` is validated (5-field cron or `@daily`..., the lambda must exist) but **not deployed**: the platform has no recurring tasks yet (the [Scheduler](/docs/scheduler/) is a queue of delayed one-off tasks). The plan shows each schedule as `skip`, which does not count as a change.
 
+> **Schedules do not run.** `hola validate`, `hola plan` and `hola deploy` print a warning when `hola.yaml` has `schedules:`. Until the platform has a cron, call the lambda from an external one.
+
 ## Examples
 
 [hola-starter](https://github.com/holacloud/hola-starter) uses every section but `schedules`; [Deploy your first app](/docs/cli/starter/) walks through it.

@@ -472,7 +472,7 @@ public class Main {
     }
 }</code></pre></div></div>
 <h2 id="Response">Response</h2>
-<p>The lambda&#39;s own response. When no lambda matches, an empty <code>200</code>; when the project has no lambdas, <code>200</code> with the text <code>Owner id &#39;&lt;project_id&gt;&#39; does not exist</code>.</p>
+<p>The lambda&#39;s own response. When no lambda serves the path, <code>404</code> <code>lambda_not_found</code>; when it exists with other methods, <code>405</code> <code>method_not_allowed</code>. See <a href="/docs/lambda/v1/invoking-functions/">Invoking functions</a>.</p>
 <h2 id="Errors">Errors</h2>
 <table>
 <thead>
