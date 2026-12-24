@@ -12,7 +12,7 @@ Usa un proyecto por entorno: staging y producción son dos proyectos distintos, 
 
 Al eliminar un proyecto dejan de funcionar sus hosts y sus API keys, y sus contenedores se detienen. Sus datos se conservan **30 días**. Durante ese tiempo cualquier propietario puede restaurarlo en la consola, en **Proyectos**, bajo «Proyectos eliminados», y vuelve como estaba: datos, configuración, API keys, hosts y los contenedores que estaban en marcha.
 
-- Pasados los 30 días se borran todos sus datos **definitivamente**, y ya no se puede restaurar. Las copias de seguridad de la plataforma pueden conservarlos hasta que caducan.
+- Pasados los 30 días se borran todos sus datos **definitivamente**, y ya no se puede restaurar. Las copias de seguridad de la plataforma pueden conservarlos hasta que caducan, y en los ficheros internos de la plataforma pueden quedar restos, inaccesibles desde cualquier API, del código de tus lambdas, tu configuración, tus secretos (cifrados) y los nombres de tus archivos.
 - Mientras está eliminado no cuenta para el límite de proyectos de tu plan. Para restaurarlo necesitas tener sitio para uno más.
 - Otro proyecto puede usar sus dominios mientras tanto. En ese caso, se restaura sin esos dominios.
 - Lo que está solo en memoria no se conserva si el servicio se reinicia: los mensajes de Queues y las tareas de Scheduler.

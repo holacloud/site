@@ -343,7 +343,7 @@
 <h2 id="Eliminar%20y%20restaurar%20un%20proyecto">Eliminar y restaurar un proyecto</h2>
 <p>Al eliminar un proyecto dejan de funcionar sus hosts y sus API keys, y sus contenedores se detienen. Sus datos se conservan <strong>30 días</strong>. Durante ese tiempo cualquier propietario puede restaurarlo en la consola, en <strong>Proyectos</strong>, bajo «Proyectos eliminados», y vuelve como estaba: datos, configuración, API keys, hosts y los contenedores que estaban en marcha.</p>
 <ul>
-<li>Pasados los 30 días se borran todos sus datos <strong>definitivamente</strong>, y ya no se puede restaurar. Las copias de seguridad de la plataforma pueden conservarlos hasta que caducan.</li>
+<li>Pasados los 30 días se borran todos sus datos <strong>definitivamente</strong>, y ya no se puede restaurar. Las copias de seguridad de la plataforma pueden conservarlos hasta que caducan, y en los ficheros internos de la plataforma pueden quedar restos, inaccesibles desde cualquier API, del código de tus lambdas, tu configuración, tus secretos (cifrados) y los nombres de tus archivos.</li>
 <li>Mientras está eliminado no cuenta para el límite de proyectos de tu plan. Para restaurarlo necesitas tener sitio para uno más.</li>
 <li>Otro proyecto puede usar sus dominios mientras tanto. En ese caso, se restaura sin esos dominios.</li>
 <li>Lo que está solo en memoria no se conserva si el servicio se reinicia: los mensajes de Queues y las tareas de Scheduler.</li>

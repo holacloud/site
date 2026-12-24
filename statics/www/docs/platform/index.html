@@ -343,7 +343,7 @@
 <h2 id="Deleting%20and%20restoring%20a%20project">Deleting and restoring a project</h2>
 <p>When you delete a project, its hosts and API keys stop working and its containers are stopped. Its data is kept for <strong>30 days</strong>. During that time any owner can restore it in the console, in <strong>Proyectos</strong>, under &#34;Proyectos eliminados&#34;, and it comes back as it was: data, configuration, API keys, hosts and the containers that were running.</p>
 <ul>
-<li>After 30 days all its data is deleted <strong>for good</strong> and it can no longer be restored. The backups of the platform may keep it until they expire.</li>
+<li>After 30 days all its data is deleted <strong>for good</strong> and it can no longer be restored. The backups of the platform may keep it until they expire, and the platform&#39;s internal files may still hold traces, out of reach of any API, of your lambdas&#39; code, your configuration, your secrets (encrypted) and the names of your files.</li>
 <li>While deleted, it does not count towards the project limit of your plan. To restore it you need room for one more.</li>
 <li>Another project can use its domains meanwhile. If so, it is restored without them.</li>
 <li>What lives only in memory is not kept if the service restarts: Queues messages and Scheduler tasks.</li>
