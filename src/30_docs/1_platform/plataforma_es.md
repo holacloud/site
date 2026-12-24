@@ -8,6 +8,16 @@ Un **proyecto** es la unidad de propiedad. Cada recurso que creas (una base de d
 
 Usa un proyecto por entorno: staging y producción son dos proyectos distintos, cada uno con sus propias API keys.
 
+## Eliminar y restaurar un proyecto
+
+Al eliminar un proyecto dejan de funcionar sus hosts y sus API keys, y sus contenedores se detienen. Sus datos se conservan **30 días**. Durante ese tiempo cualquier propietario puede restaurarlo en la consola, en **Proyectos**, bajo «Proyectos eliminados», y vuelve como estaba: datos, configuración, API keys, hosts y los contenedores que estaban en marcha.
+
+- Pasados los 30 días se borran todos sus datos **definitivamente**, y ya no se puede restaurar. Las copias de seguridad de la plataforma pueden conservarlos hasta que caducan.
+- Mientras está eliminado no cuenta para el límite de proyectos de tu plan. Para restaurarlo necesitas tener sitio para uno más.
+- Otro proyecto puede usar sus dominios mientras tanto. En ese caso, se restaura sin esos dominios.
+- Lo que está solo en memoria no se conserva si el servicio se reinicia: los mensajes de Queues y las tareas de Scheduler.
+- Si lo eliminó la administración de la plataforma, solo ella puede restaurarlo.
+
 ## Un gateway, una credencial
 
 Todo el tráfico hacia la plataforma pasa por Glue: los hosts de los servicios (`<service>.hola.cloud`) y los hosts de tus proyectos. Glue autentica la petición una sola vez, resuelve su proyecto y la reenvía al servicio con una identidad firmada. Los servicios no tienen credenciales propias: la misma API key del proyecto funciona con todos ellos.

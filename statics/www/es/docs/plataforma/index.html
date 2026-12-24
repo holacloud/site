@@ -340,6 +340,15 @@
 <h2 id="Todo%20pertenece%20a%20un%20proyecto">Todo pertenece a un proyecto</h2>
 <p>Un <strong>proyecto</strong> es la unidad de propiedad. Cada recurso que creas (una base de datos, una lambda, un bucket, un logger, un servicio de contenedores...) pertenece al proyecto de la credencial que lo creó, y cada API key pertenece exactamente a un proyecto. Un proyecto tiene también sus propios logs y sus propios hosts.</p>
 <p>Usa un proyecto por entorno: staging y producción son dos proyectos distintos, cada uno con sus propias API keys.</p>
+<h2 id="Eliminar%20y%20restaurar%20un%20proyecto">Eliminar y restaurar un proyecto</h2>
+<p>Al eliminar un proyecto dejan de funcionar sus hosts y sus API keys, y sus contenedores se detienen. Sus datos se conservan <strong>30 días</strong>. Durante ese tiempo cualquier propietario puede restaurarlo en la consola, en <strong>Proyectos</strong>, bajo «Proyectos eliminados», y vuelve como estaba: datos, configuración, API keys, hosts y los contenedores que estaban en marcha.</p>
+<ul>
+<li>Pasados los 30 días se borran todos sus datos <strong>definitivamente</strong>, y ya no se puede restaurar. Las copias de seguridad de la plataforma pueden conservarlos hasta que caducan.</li>
+<li>Mientras está eliminado no cuenta para el límite de proyectos de tu plan. Para restaurarlo necesitas tener sitio para uno más.</li>
+<li>Otro proyecto puede usar sus dominios mientras tanto. En ese caso, se restaura sin esos dominios.</li>
+<li>Lo que está solo en memoria no se conserva si el servicio se reinicia: los mensajes de Queues y las tareas de Scheduler.</li>
+<li>Si lo eliminó la administración de la plataforma, solo ella puede restaurarlo.</li>
+</ul>
 <h2 id="Un%20gateway%2C%20una%20credencial">Un gateway, una credencial</h2>
 <p>Todo el tráfico hacia la plataforma pasa por Glue: los hosts de los servicios (<code>&lt;service&gt;.hola.cloud</code>) y los hosts de tus proyectos. Glue autentica la petición una sola vez, resuelve su proyecto y la reenvía al servicio con una identidad firmada. Los servicios no tienen credenciales propias: la misma API key del proyecto funciona con todos ellos.</p>
 <table>
@@ -598,6 +607,9 @@ public class Main {
 </div>
 <div class="index"><div class="index-h2">
 <a href="#Todo%20pertenece%20a%20un%20proyecto">Todo pertenece a un proyecto</a>
+</div>
+<div class="index-h2">
+<a href="#Eliminar%20y%20restaurar%20un%20proyecto">Eliminar y restaurar un proyecto</a>
 </div>
 <div class="index-h2">
 <a href="#Un%20gateway%2C%20una%20credencial">Un gateway, una credencial</a>
