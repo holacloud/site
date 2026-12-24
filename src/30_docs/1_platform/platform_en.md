@@ -8,6 +8,16 @@ A **project** is the unit of ownership. Every resource you create (a database, a
 
 Use one project per environment: staging and production are two separate projects, each with its own API keys.
 
+## Deleting and restoring a project
+
+When you delete a project, its hosts and API keys stop working and its containers are stopped. Its data is kept for **30 days**. During that time any owner can restore it in the console, in **Proyectos**, under "Proyectos eliminados", and it comes back as it was: data, configuration, API keys, hosts and the containers that were running.
+
+- After 30 days all its data is deleted **for good** and it can no longer be restored. The backups of the platform may keep it until they expire, and the platform's internal files may still hold traces, out of reach of any API, of your lambdas' code, your configuration, your secrets (encrypted) and the names of your files.
+- While deleted, it does not count towards the project limit of your plan. To restore it you need room for one more.
+- Another project can use its domains meanwhile. If so, it is restored without them.
+- What lives only in memory is not kept if the service restarts: Queues messages and Scheduler tasks.
+- If the platform administrators deleted it, only they can restore it.
+
 ## One gateway, one credential
 
 All the traffic to the platform passes through Glue: the service hosts (`<service>.hola.cloud`) and the hosts of your projects. Glue authenticates the request once, resolves its project and forwards it to the service with a signed identity. The services do not have credentials of their own: the same project API key works with all of them.
