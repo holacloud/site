@@ -22,6 +22,16 @@ A platform administrator reviews the card the first time. After that, your chang
 
 Images are encoded again when you upload them, so they keep no metadata, such as the place a photo was taken.
 
+## The order
+
+- **Trending**, the default: visitors of the last few days weigh more. Newly published projects get a small push.
+- **Most visited**: visitors of the last 30 days.
+- **Newest** and **A-Z**.
+
+What counts is the different visitors of each day who open a page of your project, whether or not they come from the portal. Robots, errors and calls to your API do not count. There are no cookies and no IP addresses are stored: they are mixed with a random key that is deleted when the day is over, and only feed a statistical counter, about 3% off. People who share a connection may count as one.
+
+The portal shows the order, never the numbers. Yours are in the **Portal** tab.
+
 ## When it stops being listed
 
 - When you turn it off. You can turn it on again without another review.
