@@ -350,7 +350,7 @@
 <li>El motor es <a href="https://github.com/dop251/goja">goja</a>, un motor ECMAScript 5.1 con buena parte de ES2015+ (<code>let</code>/<code>const</code>, funciones flecha, template literals, clases, <code>Map</code>/<code>Set</code>...). El script se ejecuta en <strong>modo estricto</strong>.</li>
 <li>No hay <code>import</code>, <code>export</code> ni <code>require</code>, ni paquetes npm, ni APIs de Node.js o del navegador: solo los objetos estándar (<code>JSON</code>, <code>Math</code>, <code>Date</code>, <code>RegExp</code>...) y las funciones de esta página.</li>
 <li>Cada petición recibe una VM nueva: las variables globales no se conservan entre peticiones. Guarda el estado en un servicio de la plataforma (por ejemplo InceptionDB con <code>hola.fetch</code>).</li>
-<li>Todo es síncrono: <code>fetch</code> y <code>hola.fetch</code> devuelven la respuesta directamente. No hay <code>setTimeout</code>, y ninguna función del runtime devuelve una <code>Promise</code>.</li>
+<li>Todo es síncrono: <code>fetch</code> y <code>hola.fetch</code> devuelven la respuesta directamente. No hay <code>setTimeout</code>, y ninguna función del runtime devuelve una <code>Promise</code>. Un error dentro de una función <code>async</code> que nadie captura termina la lambda como cualquier otro: <code>500 lambda_error</code>, y su traza en los logs.</li>
 </ul>
 <h2 id="Petici%C3%B3n">Petición</h2>
 <table>
@@ -454,6 +454,7 @@
 <li><code>bucket</code> es el nombre del bucket o su id (<code>&#34;${bucket.uploads}&#34;</code>).</li>
 <li>Se envían el tipo, el tamaño y el <code>ETag</code> del archivo, y funcionan <code>Range</code> e <code>If-None-Match</code>. Las cabeceras puestas antes con <code>setHeader</code> tienen prioridad.</li>
 <li>Si el archivo no existe responde <code>404</code> <code>file_not_found</code>. Para responder otra cosa: <code>hola.sendFile(bucket, path, { notFound: function () { json(404, { error: &#34;no photo&#34; }); } })</code>.</li>
+<li>Una transferencia dura como mucho 10 minutos, o 60 segundos sin avanzar, y un reinicio de la plataforma puede cortarla: el cliente recibe menos bytes que <code>Content-Length</code> y puede continuar con <code>Range</code>.</li>
 <li>Comprueba quién puede leer el archivo <strong>antes</strong> de la llamada: la lambda lee todos los buckets de su proyecto.</li>
 <li>Los archivos HTML, SVG y XML se envían con <code>Content-Security-Policy: sandbox</code>, para que una página subida no pueda actuar como tu app.</li>
 </ul>

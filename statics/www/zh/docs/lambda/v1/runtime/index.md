@@ -16,7 +16,7 @@ write(JSON.stringify({ message: greeting + ", " + name }));
 - 引擎是 [goja](https://github.com/dop251/goja)，一个 ECMAScript 5.1 引擎，并支持 ES2015+ 的大部分特性（`let`/`const`、箭头函数、模板字符串、类、`Map`/`Set`……）。脚本以**严格模式**运行。
 - 不支持 `import`、`export` 和 `require`，也不支持 npm 包、Node.js 或浏览器 API：只有标准内置对象（`JSON`、`Math`、`Date`、`RegExp`……）和下面列出的函数。
 - 每个请求都使用新的 VM：全局变量不会在请求之间保留。请把状态保存在平台服务中（例如通过 `hola.fetch` 使用 InceptionDB）。
-- 一切都是同步的：`fetch` 和 `hola.fetch` 直接返回响应。没有 `setTimeout`，runtime 的任何函数都不返回 `Promise`。
+- 一切都是同步的：`fetch` 和 `hola.fetch` 直接返回响应。没有 `setTimeout`，runtime 的任何函数都不返回 `Promise`。 `async` 函数中未被处理的错误与其他错误一样会终止 lambda：返回 `500 lambda_error`，其堆栈记录在日志中。
 
 ## 请求
 
@@ -72,6 +72,7 @@ hola.sendFile("uploads", decodeURIComponent(param("name")));
 - `bucket` 是 bucket 的名称或其 id（`"${bucket.uploads}"`）。
 - 会发送文件的类型、大小和 `ETag`，并支持 `Range` 和 `If-None-Match`。之前用 `setHeader` 设置的标头优先。
 - 文件不存在时返回 `404` `file_not_found`。要返回其他内容：`hola.sendFile(bucket, path, { notFound: function () { json(404, { error: "no photo" }); } })`。
+- 一次传输最长 10 分钟，或 60 秒没有进展；平台重启可能会中断它：客户端收到的字节少于 `Content-Length`，可用 `Range` 继续。
 - 请在调用**之前**检查谁可以读取该文件：lambda 可以读取其项目的所有 bucket。
 - HTML、SVG 和 XML 文件会带上 `Content-Security-Policy: sandbox`，使上传的页面无法冒充你的应用。
 

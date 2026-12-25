@@ -16,7 +16,7 @@ write(JSON.stringify({ message: greeting + ", " + name }));
 - El motor es [goja](https://github.com/dop251/goja), un motor ECMAScript 5.1 con buena parte de ES2015+ (`let`/`const`, funciones flecha, template literals, clases, `Map`/`Set`...). El script se ejecuta en **modo estricto**.
 - No hay `import`, `export` ni `require`, ni paquetes npm, ni APIs de Node.js o del navegador: solo los objetos estándar (`JSON`, `Math`, `Date`, `RegExp`...) y las funciones de esta página.
 - Cada petición recibe una VM nueva: las variables globales no se conservan entre peticiones. Guarda el estado en un servicio de la plataforma (por ejemplo InceptionDB con `hola.fetch`).
-- Todo es síncrono: `fetch` y `hola.fetch` devuelven la respuesta directamente. No hay `setTimeout`, y ninguna función del runtime devuelve una `Promise`.
+- Todo es síncrono: `fetch` y `hola.fetch` devuelven la respuesta directamente. No hay `setTimeout`, y ninguna función del runtime devuelve una `Promise`. Un error dentro de una función `async` que nadie captura termina la lambda como cualquier otro: `500 lambda_error`, y su traza en los logs.
 
 ## Petición
 
@@ -72,6 +72,7 @@ hola.sendFile("uploads", decodeURIComponent(param("name")));
 - `bucket` es el nombre del bucket o su id (`"${bucket.uploads}"`).
 - Se envían el tipo, el tamaño y el `ETag` del archivo, y funcionan `Range` e `If-None-Match`. Las cabeceras puestas antes con `setHeader` tienen prioridad.
 - Si el archivo no existe responde `404` `file_not_found`. Para responder otra cosa: `hola.sendFile(bucket, path, { notFound: function () { json(404, { error: "no photo" }); } })`.
+- Una transferencia dura como mucho 10 minutos, o 60 segundos sin avanzar, y un reinicio de la plataforma puede cortarla: el cliente recibe menos bytes que `Content-Length` y puede continuar con `Range`.
 - Comprueba quién puede leer el archivo **antes** de la llamada: la lambda lee todos los buckets de su proyecto.
 - Los archivos HTML, SVG y XML se envían con `Content-Security-Policy: sandbox`, para que una página subida no pueda actuar como tu app.
 

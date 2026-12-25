@@ -16,7 +16,7 @@ write(JSON.stringify({ message: greeting + ", " + name }));
 - The engine is [goja](https://github.com/dop251/goja), an ECMAScript 5.1 engine with most of ES2015+ (`let`/`const`, arrow functions, template literals, classes, `Map`/`Set`...). The script runs in **strict mode**.
 - `import`, `export` and `require` are not available, nor npm packages, nor Node.js or browser APIs: only the standard built-ins (`JSON`, `Math`, `Date`, `RegExp`...) and the functions below.
 - Every request gets a new VM: global variables do not survive between requests. Keep state in a platform service (for example InceptionDB with `hola.fetch`).
-- Everything is synchronous: `fetch` and `hola.fetch` return the response directly. There is no `setTimeout`, and no runtime function returns a `Promise`.
+- Everything is synchronous: `fetch` and `hola.fetch` return the response directly. There is no `setTimeout`, and no runtime function returns a `Promise`. An error inside an `async` function that nobody handles ends the lambda like any other: `500 lambda_error`, and its trace in the logs.
 
 ## Request
 
@@ -72,6 +72,7 @@ hola.sendFile("uploads", decodeURIComponent(param("name")));
 - `bucket` is the name of the bucket or its id (`"${bucket.uploads}"`).
 - The type, size and `ETag` of the file are sent, and `Range` and `If-None-Match` work. Headers set before with `setHeader` win.
 - A missing file answers `404` `file_not_found`. To answer something else: `hola.sendFile(bucket, path, { notFound: function () { json(404, { error: "no photo" }); } })`.
+- A transfer lasts at most 10 minutes, or 60 seconds without progress, and a restart of the platform can cut it: the client gets fewer bytes than `Content-Length` and can go on with `Range`.
 - Check who may read the file **before** the call: the lambda reads every bucket of its project.
 - HTML, SVG and XML files are sent with `Content-Security-Policy: sandbox`, so that an uploaded page cannot act as your app.
 

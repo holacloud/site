@@ -350,7 +350,7 @@
 <li>The engine is <a href="https://github.com/dop251/goja">goja</a>, an ECMAScript 5.1 engine with most of ES2015+ (<code>let</code>/<code>const</code>, arrow functions, template literals, classes, <code>Map</code>/<code>Set</code>...). The script runs in <strong>strict mode</strong>.</li>
 <li><code>import</code>, <code>export</code> and <code>require</code> are not available, nor npm packages, nor Node.js or browser APIs: only the standard built-ins (<code>JSON</code>, <code>Math</code>, <code>Date</code>, <code>RegExp</code>...) and the functions below.</li>
 <li>Every request gets a new VM: global variables do not survive between requests. Keep state in a platform service (for example InceptionDB with <code>hola.fetch</code>).</li>
-<li>Everything is synchronous: <code>fetch</code> and <code>hola.fetch</code> return the response directly. There is no <code>setTimeout</code>, and no runtime function returns a <code>Promise</code>.</li>
+<li>Everything is synchronous: <code>fetch</code> and <code>hola.fetch</code> return the response directly. There is no <code>setTimeout</code>, and no runtime function returns a <code>Promise</code>. An error inside an <code>async</code> function that nobody handles ends the lambda like any other: <code>500 lambda_error</code>, and its trace in the logs.</li>
 </ul>
 <h2 id="Request">Request</h2>
 <table>
@@ -454,6 +454,7 @@
 <li><code>bucket</code> is the name of the bucket or its id (<code>&#34;${bucket.uploads}&#34;</code>).</li>
 <li>The type, size and <code>ETag</code> of the file are sent, and <code>Range</code> and <code>If-None-Match</code> work. Headers set before with <code>setHeader</code> win.</li>
 <li>A missing file answers <code>404</code> <code>file_not_found</code>. To answer something else: <code>hola.sendFile(bucket, path, { notFound: function () { json(404, { error: &#34;no photo&#34; }); } })</code>.</li>
+<li>A transfer lasts at most 10 minutes, or 60 seconds without progress, and a restart of the platform can cut it: the client gets fewer bytes than <code>Content-Length</code> and can go on with <code>Range</code>.</li>
 <li>Check who may read the file <strong>before</strong> the call: the lambda reads every bucket of its project.</li>
 <li>HTML, SVG and XML files are sent with <code>Content-Security-Policy: sandbox</code>, so that an uploaded page cannot act as your app.</li>
 </ul>

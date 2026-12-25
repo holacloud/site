@@ -350,7 +350,7 @@
 <li>引擎是 <a href="https://github.com/dop251/goja">goja</a>，一个 ECMAScript 5.1 引擎，并支持 ES2015+ 的大部分特性（<code>let</code>/<code>const</code>、箭头函数、模板字符串、类、<code>Map</code>/<code>Set</code>……）。脚本以<strong>严格模式</strong>运行。</li>
 <li>不支持 <code>import</code>、<code>export</code> 和 <code>require</code>，也不支持 npm 包、Node.js 或浏览器 API：只有标准内置对象（<code>JSON</code>、<code>Math</code>、<code>Date</code>、<code>RegExp</code>……）和下面列出的函数。</li>
 <li>每个请求都使用新的 VM：全局变量不会在请求之间保留。请把状态保存在平台服务中（例如通过 <code>hola.fetch</code> 使用 InceptionDB）。</li>
-<li>一切都是同步的：<code>fetch</code> 和 <code>hola.fetch</code> 直接返回响应。没有 <code>setTimeout</code>，runtime 的任何函数都不返回 <code>Promise</code>。</li>
+<li>一切都是同步的：<code>fetch</code> 和 <code>hola.fetch</code> 直接返回响应。没有 <code>setTimeout</code>，runtime 的任何函数都不返回 <code>Promise</code>。 <code>async</code> 函数中未被处理的错误与其他错误一样会终止 lambda：返回 <code>500 lambda_error</code>，其堆栈记录在日志中。</li>
 </ul>
 <h2 id="%E8%AF%B7%E6%B1%82">请求</h2>
 <table>
@@ -454,6 +454,7 @@
 <li><code>bucket</code> 是 bucket 的名称或其 id（<code>&#34;${bucket.uploads}&#34;</code>）。</li>
 <li>会发送文件的类型、大小和 <code>ETag</code>，并支持 <code>Range</code> 和 <code>If-None-Match</code>。之前用 <code>setHeader</code> 设置的标头优先。</li>
 <li>文件不存在时返回 <code>404</code> <code>file_not_found</code>。要返回其他内容：<code>hola.sendFile(bucket, path, { notFound: function () { json(404, { error: &#34;no photo&#34; }); } })</code>。</li>
+<li>一次传输最长 10 分钟，或 60 秒没有进展；平台重启可能会中断它：客户端收到的字节少于 <code>Content-Length</code>，可用 <code>Range</code> 继续。</li>
 <li>请在调用<strong>之前</strong>检查谁可以读取该文件：lambda 可以读取其项目的所有 bucket。</li>
 <li>HTML、SVG 和 XML 文件会带上 <code>Content-Security-Policy: sandbox</code>，使上传的页面无法冒充你的应用。</li>
 </ul>
