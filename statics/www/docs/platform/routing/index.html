@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item active selected"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -416,10 +417,17 @@
 <li>The file is <code>root</code> + the request path; paths ending in <code>/</code> get the index. Paths with <code>.</code> or <code>..</code> segments are <code>404</code>.</li>
 <li>With <code>spa: true</code>, a path that is not found and whose last segment has no <code>.</code> serves the root index, so client-side routes work. Otherwise, <code>404</code>.</li>
 <li>Responses carry <code>Content-Type</code> (by file extension), <code>ETag</code> and <code>Last-Modified</code>, and answer <code>If-None-Match</code>/<code>If-Modified-Since</code> with <code>304</code> and <code>Range</code> requests with <code>206</code>. HTML files and the index get <code>Cache-Control: no-cache</code>; other files <code>public, max-age=60</code>.</li>
+<li>Text files from 1 KiB to 8 MiB (HTML, CSS, JavaScript, JSON, SVG, wasm...) are sent with gzip to the clients that accept it. <code>Cache-Control: no-transform</code> in the headers of the router turns it off. The answers of lambdas and containers are not compressed.</li>
 <li>Glue reads the bucket with a read-only identity of the project: the site can never modify files. A bucket of another project answers <code>404</code>.</li>
 </ul>
 <p>Uploading a file with the same name replaces it, so publishing a new version of the site is uploading its files again. The <a href="/docs/cli/">hola CLI</a> does this for you and only uploads the files that changed.</p>
 <p>Files served directly by the Files service (<code>files.hola.cloud</code>) are sandboxed (<code>Content-Security-Policy: sandbox</code>): an uploaded HTML page cannot run scripts there. Publish websites with a <code>static</code> router on your own host.</p>
+<h3 id="Response%20headers">Response headers</h3>
+<p><code>HeadersOut</code> adds headers to every answer of the router, errors included. In <code>hola.yaml</code> it is <a href="/docs/cli/manifest/"><code>static.headers</code></a>.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{<span style="color:#268bd2">&#34;type&#34;</span>: <span style="color:#2aa198">&#34;static&#34;</span>, <span style="color:#268bd2">&#34;hosts&#34;</span>: [{<span style="color:#268bd2">&#34;name&#34;</span>: <span style="color:#2aa198">&#34;app.example.com&#34;</span>}], <span style="color:#268bd2">&#34;paths&#34;</span>: [<span style="color:#2aa198">&#34;/&#34;</span>], <span style="color:#268bd2">&#34;config&#34;</span>: {<span style="color:#268bd2">&#34;bucket&#34;</span>: <span style="color:#2aa198">&#34;bucket-123&#34;</span>},
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span> <span style="color:#268bd2">&#34;HeadersOut&#34;</span>: {<span style="color:#268bd2">&#34;Content-Security-Policy&#34;</span>: <span style="color:#2aa198">&#34;default-src &#39;self&#39;; frame-ancestors &#39;none&#39;&#34;</span>, <span style="color:#268bd2">&#34;X-Frame-Options&#34;</span>: <span style="color:#2aa198">&#34;DENY&#34;</span>}}
+</span></span></code></pre>
+<p>Up to 32 headers and 8 KiB per router. The ones that belong to the transport, the cookies or the platform are refused with <code>400 ReservedHeader</code>: <code>Set-Cookie</code>, <code>Content-Length</code>, <code>Content-Encoding</code>, <code>ETag</code>, <code>Connection</code>, <code>X-Hola-*</code>...</p>
 <h2 id="Containers">Containers</h2>
 <p>A <code>container</code> router sends the requests to a Run service of the project. <code>config.service</code> is the service name, such as <code>api</code> for the repository <code>&lt;project-id&gt;/api</code>.</p>
 <p>Glue always tells Run which project the request is for (the router&#39;s project, never a value sent by the client), so a router can never reach another project&#39;s container. Glue also sets <code>X-Holacloud-Service: &lt;service&gt;</code>, replacing any value sent by the client.</p>
@@ -643,6 +651,9 @@ public class Main {
 </div>
 <div class="index-h2">
 <a href="#Static%20websites%20from%20a%20bucket">Static websites from a bucket</a>
+</div>
+<div class="index-h3">
+<a href="#Response%20headers">Response headers</a>
 </div>
 <div class="index-h2">
 <a href="#Containers">Containers</a>

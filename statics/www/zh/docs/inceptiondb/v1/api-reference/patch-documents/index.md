@@ -12,6 +12,8 @@
 | `patch` | | 要做的修改。 |
 | `limit` | `1` | 最多修改的文档数。`-1` 修改所有匹配的文档。 |
 
+**应用修改时会在锁定文档的情况下再次检查过滤器**。如果多个并发请求都会使文档不再符合各自的过滤器，只有一个请求会得到该文档；其他请求会继续处理下一个匹配的文档，或返回 `204`。
+
 ```bash
 curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:patch" \
   -H "Api-Key: $INCEPTIONDB_API_KEY" \

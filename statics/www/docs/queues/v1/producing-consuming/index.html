@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -581,7 +582,9 @@ public class Main {
 <ul>
 <li><code>Limit</code> (a header, not a query parameter) is the number of messages to read; the default is 1000.</li>
 <li>The read waits for new messages until it has <code>Limit</code> of them, and sends each one as soon as it is read. Use <code>-N</code> with curl to see them as they arrive.</li>
-<li>A waiting read keeps taking messages until it reaches <code>Limit</code>, even if the client has gone away: those messages are lost. Keep <code>Limit</code> to what you will process.</li>
+<li><code>Wait</code> (a header, like <code>20s</code> or <code>500ms</code>, up to 5 minutes) is the maximum time of the whole read. When it expires the answer is <code>200</code> with the messages read so far, maybe none. <code>Wait: 0s</code> reads only what is already in the queue. Without it the read waits for as long as it takes.</li>
+<li>When the client disconnects, the read stops taking messages. Even so, a message sent just before can be lost, and queues live in memory: keep the state of important work in a database too, and go over the pending work from time to time.</li>
+<li>From a lambda, use a <code>Wait</code> of 5 seconds or less and a <code>Limit</code>: <code>hola.fetch</code> stops after 10 seconds, and the messages already received are lost with it.</li>
 </ul>
 <h2 id="Who%20can%20write%20and%20read">Who can write and read</h2>
 <p>Writing and reading need the owner role of the project (today every member and every project API key). Queues of other projects answer <code>404</code>.</p>

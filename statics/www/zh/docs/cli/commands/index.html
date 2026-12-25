@@ -108,6 +108,7 @@
 <div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
 <div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
 <div class="item"><a href="/zh/docs/platform/portal/">项目门户</a></div>
+<div class="item"><a href="/zh/docs/platform/verify-identity/">验证谁在调用你的容器</a></div>
 </div>
 <div class="item active"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -450,6 +451,8 @@
 <li><strong>Lambda</strong>：按名称创建或更新，只修补发生变化的字段。</li>
 <li><strong>Router</strong>：<code>lambda</code> 和 <code>static</code> router 归 <code>hola</code> 管理，会被替换为：位于 <code>static.path</code> 的一个 <code>static</code> router，位于各 lambda 路径字面前缀的 <code>lambda</code> router（<code>/api/patterns/{id}</code> → <code>/api/patterns</code>；没有静态网站时，则是位于 <code>/</code> 的单个 <code>lambda</code> router），以及每个设置了 <code>path</code> 的容器对应的一个 <code>container</code> router。它们使用项目的<strong>所有已验证 host</strong>，除非某个不归 <code>hola</code> 管理的 router（例如 <code>proxy</code>）已经在服务同一路径。不归 <code>hola</code> 管理的 router 保持原样。自定义域名需在控制台中添加并验证。</li>
 <li><strong>孤立资源</strong>（<code>orphan</code>）：项目中不在清单里的资源（数据库，以及受管理数据库中的集合和索引、bucket 中的文件、lambda；当存在 <code>buckets</code>/<code>containers</code> 键时，还包括 bucket 和 Run 服务；容器 secret）。只有使用 <code>--prune</code> 时才会删除它们（绝不删除含有文件的 bucket；容器会被停止）。没有终端时，删除操作还需要 <code>--yes</code>。</li>
+<li><strong>孤立资源的路由</strong>：不使用 <code>--prune</code> 时，不在清单中的网站和 lambda 会继续提供服务；<code>plan</code> 会在 <code>routes kept</code> 中列出。即将停止服务的路由列在 <code>routes that STOP being served</code> 中（使用 <code>--json</code> 时为 <code>routes.kept</code> 和 <code>routes.removed</code>）。使用 <code>--prune</code> 时这些路由也会被移除，即使 bucket 因包含文件而保留。</li>
+<li><strong>套餐限制</strong>：<code>deploy</code> 在做任何更改之前会检查容器是否符合你的套餐，否则以 <code>plan_limit</code> 停止。<code>plan</code> 也会显示。</li>
 <li>在终端中且未指定 <code>--yes</code> 时，如果有变更，<code>deploy</code> 会请求确认。</li>
 </ul>
 <p>如果平台在 Projects API 中不接受 API 密钥，<code>plan</code> 和 <code>deploy</code> 会以 <code>routers_unavailable</code> 失败；<code>--skip-routers</code> 会部署其他所有内容而不触碰 router。</p>
@@ -539,7 +542,7 @@
 </tr>
 <tr>
 <td>2</td>
-<td>用法错误或清单无效（<code>usage</code>、<code>invalid_manifest</code>、<code>invalid_template</code>、<code>unknown_env</code>、<code>missing_secrets</code>、<code>unknown_secret</code>、<code>no_containers</code>）</td>
+<td>用法错误或清单无效（<code>usage</code>、<code>invalid_manifest</code>、<code>invalid_template</code>、<code>unknown_env</code>、<code>missing_secrets</code>、<code>plan_limit</code>、<code>unknown_secret</code>、<code>no_containers</code>）</td>
 </tr>
 <tr>
 <td>3</td>

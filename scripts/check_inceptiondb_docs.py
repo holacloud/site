@@ -278,8 +278,8 @@ class Runner:
             info = json.loads(body) if status == '200' else {}
             self.check(self.names() == ['customers'], 'only customers is left')
             self.check(info.get('total') == 2 and info.get('indexes') == 0, 'customers has Ada and Grace, without indexes')
-            status, _ = self.call('-X', 'POST', f'{self.collections}/customers:find', '-d', '{"filter":{"mrr":{"$gte":100}}}')
-            self.check(status == '204', 'an unknown operator matches nothing (204), as documented')
+            status, _ = self.call('-X', 'POST', f'{self.collections}/customers:find', '-d', '{"filter":{"mrr":{"$gteq":100}}}')
+            self.check(status == '400', 'an unknown operator is an error (400), as documented')
             for page, docs in REFERENCE:
                 self.seed(docs)
                 self.page(page)

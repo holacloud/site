@@ -64,6 +64,8 @@ Plan actions: `create`, `update`, `delete`, `noop`, `orphan`, `missing` (a secre
 - **Lambdas**: created or updated by name, patching only the fields that change.
 - **Routers**: the `lambda` and `static` routers belong to `hola` and are replaced with a `static` router at `static.path`, `lambda` routers at the literal prefixes of the lambda paths (`/api/patterns/{id}` → `/api/patterns`; without a static website, a single `lambda` router at `/`) and one `container` router per container with `path`. They use **all the verified hosts** of the project, except where a router that is not of `hola` (a `proxy`, for example) already serves the same path. Routers that are not of `hola` are kept as they are. Custom domains are added and verified in the console.
 - **Orphans** (`orphan`): resources of the project that are not in the manifest (databases, and the collections and indexes of the managed databases, files of the bucket, lambdas; with the `buckets`/`containers` keys, also buckets and Run services; container secrets). They are only deleted with `--prune` (never buckets with files; containers are stopped). Without a terminal, deleting also needs `--yes`.
+- **Routes of the orphans**: without `--prune`, the website and the lambdas that are not in the manifest keep being served; `plan` lists them in `routes kept`. The routes that will stop being served are in `routes that STOP being served` (`routes.kept` and `routes.removed` with `--json`). With `--prune` those routes go too, even if the bucket is kept because it has files.
+- **Limits of the plan**: before changing anything, `deploy` checks that the containers fit in your plan and otherwise stops with `plan_limit`. `plan` shows it too.
 - In a terminal and without `--yes`, `deploy` asks for confirmation when there are changes.
 
 If the platform does not accept API keys in the Projects API, `plan` and `deploy` fail with `routers_unavailable`; `--skip-routers` deploys everything else without touching the routers.
@@ -111,7 +113,7 @@ Errors are `{"code", "message", "hint"}`: on stdout with `--json`, on stderr oth
 |---|---|
 | 0 | OK |
 | 1 | Platform or unexpected error (`routers_unavailable`, `pull` conflicts...) |
-| 2 | Wrong usage or invalid manifest (`usage`, `invalid_manifest`, `invalid_template`, `unknown_env`, `missing_secrets`, `unknown_secret`, `no_containers`) |
+| 2 | Wrong usage or invalid manifest (`usage`, `invalid_manifest`, `invalid_template`, `unknown_env`, `missing_secrets`, `plan_limit`, `unknown_secret`, `no_containers`) |
 | 3 | Credentials (`missing_credentials`, `unauthenticated`, `forbidden`, `project_mismatch`, `access_denied`, `expired_token`, `device_login_unavailable`, `person_required`) |
 | 4 | Confirmation needed (`confirmation_required`: add `--yes`; `app_mismatch`: `--replace-app`) |
 | 5 | The platform does not answer (`network_error`, `dns_error`) |

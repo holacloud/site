@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -336,8 +337,8 @@
     <div class="breadcrumb"><a class="item" href="/docs/inceptiondb/v2/api-reference/">API reference</a><span class="arrow">→</span><a class="item selected" href="/docs/inceptiondb/v2/api-reference/create-database/">Create a database</a></div>
     <div class="document">
     <h1>Create a database</h1>
-<p><code>POST /v1/databases</code> · Console only</p>
-<p>Console only: this endpoint needs the session of a user signed in to the console. <code>Api-Key</code> and <code>Api-Secret</code> do not work on it, and there is no supported way to call it from your own code. It is documented to explain what the console does. The <a href="https://inceptiondb.hola.cloud/">console</a> does it for you in <strong>database selector → New database</strong>.</p>
+<p><code>POST /v1/databases</code> · project API key or console</p>
+<p>Send the <code>Api-Key</code> and <code>Api-Secret</code> of a <strong>project</strong> API key (<a href="https://console.hola.cloud/">console</a> → your project → API keys), or call it from a container with its <a href="/docs/platform/workload-identity/">own credential</a>. The API key of a single database does not work here.</p>
 <table>
 <thead>
 <tr>

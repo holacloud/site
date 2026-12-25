@@ -31,6 +31,8 @@ databases:
           - { name: by-date, type: btree, fields: [created_at], unique: false, sparse: false }
 
 buckets: [uploads]                    # 除 static 使用的 bucket 之外的其他 bucket
+queues: [jobs]                        # Queues 队列
+kv: [sessions]                        # KVNode 集合
 
 config:                               # 项目的非机密配置，在 git 中进行版本管理
   GREETING: hola
@@ -85,9 +87,32 @@ HOLA_PROJECT_ID=project-<1> hola deploy   # back to project 1, with its stored k
 
 `static` 将 `dir` 上传到项目的某个 bucket，并通过位于 `path` 的 `static` router 提供服务（参见[路由和静态网站](/zh/docs/platform/routing/)）。只会上传发生变化的文件（根据大小和 SHA-256）。内容类型由扩展名决定。名称以 `.` 开头的文件不会被发布，`.well-known` 除外。
 
+`headers` 添加响应标头，包括错误响应：
+
+```yaml
+static:
+  dir: public/
+  headers:
+    X-Frame-Options: DENY
+    Content-Security-Policy: "default-src 'self'; frame-ancestors 'none'"
+```
+
+存在 `headers` 时，网站只有这些标头（`{}` 会全部移除）；不存在时，保留已有的标头。最多 32 个标头、8 KiB。不接受 `Set-Cookie`、`Content-Length`、`ETag` 以及其他属于平台的标头。
+
 ## Lambda
 
 每个 lambda 都有 `name`、`method`、`path`、`file`，以及可选的 `language`。它们按名称创建或更新。`hola` 会将每个 lambda 路径的字面前缀路由到项目的 lambda（`/api/patterns/{id}` → `/api/patterns`）。
+
+### 共享代码
+
+`include` 按顺序将其他文件放在 lambda 代码之前：
+
+```yaml
+lambdas:
+  - { name: save, method: POST, path: /api/items, file: api/save.js, include: [lib/util.js] }
+```
+
+所有内容合成一个脚本：可直接使用 `lib/util.js` 中的函数，无需 `import`；用 `let` 或 `const` 声明的名称不能重复。npm 包请参见 [runtime](/zh/docs/lambda/v1/runtime/)。
 
 ### Lambda 代码中的占位符
 
@@ -115,6 +140,10 @@ hola.fetch("inceptiondb", "/v1/databases/" + DB + "/collections/patterns:insert"
 
 `buckets: [uploads, ...]` 会在 `static` 使用的 bucket 之外创建其他 Files bucket（在 lambda 代码中，`${bucket.uploads}` 给出其 id）。当存在 `buckets` 键时（即使是 `buckets: []`），项目中的其他 bucket 都视为孤立资源。`--prune` 只删除空的 bucket：含有文件的 bucket 仍保持孤立状态（计划中显示 `no_prune: true`），必须在控制台中清空。如果没有 `buckets` 键，则不会触碰 `static` 所用 bucket 以外的其他 bucket。
 
+## Queues 和 KVNode
+
+`queues: [jobs]` 创建 [Queues](/zh/docs/queues/) 队列，`kv: [sessions]` 创建 [KVNode](/zh/docs/kvnode/) 集合。存在该键时，不在其中的是孤立资源，`--prune` 只删除空的。队列存放在内存中：服务重启后，下一次 deploy 会重新创建它们。`hola dev` 不运行这些服务。
+
 ## 配置和 secret
 
 两者都是**按项目**的，由 Glue 保存：一个项目的值永远不会到达另一个项目，因此同一个 `hola.yaml` 部署到两个项目时可以有两个不同的 secret。
@@ -138,6 +167,8 @@ hola.fetch("inceptiondb", "/v1/databases/" + DB + "/collections/patterns:insert"
 - `tag: v3`：项目 registry 中已有的 tag（无需 Docker）。这正是 `hola pull` 写入的内容，也是回退到先前版本的方式。
 
 部署时，`hola` 会保存配置（`port`、`cpu`、`memory`、`env` = `config` + `env`；其他 Run 设置如 volume 会保留），并在 tag 变化时使用项目 API 密钥将镜像上传到 `run.hola.cloud`，无需 `docker push` 或 `docker login`。然后它会等待 deployment 进入运行状态，或以 `deploy_failed` 失败（`hola logs --source run` 会显示容器输出）。上传需要 Docker 25 或更高版本。
+
+`env` 的值支持与 lambda 相同的占位符（`${db.main}`、`${bucket.uploads}`、`${env}`、`${config.KEY}`），因此容器无需查找其资源：`env: { DB_ID: "${db.main}" }`。
 
 设置 `path` 时，容器通过 `container` router 在该路径上提供服务（参见[路由](/zh/docs/platform/routing/)）。没有 `path` 时它不会被路由，例如 worker。容器路径必须不同于静态路径和 lambda 前缀。
 

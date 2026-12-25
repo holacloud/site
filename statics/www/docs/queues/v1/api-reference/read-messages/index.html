@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -350,6 +351,10 @@
 <td><code>Limit</code></td>
 <td>Number of messages to read. Default <code>1000</code></td>
 </tr>
+<tr>
+<td><code>Wait</code></td>
+<td>Maximum time of the whole read, like <code>20s</code>. Maximum 5 minutes. By default, no limit</td>
+</tr>
 </tbody>
 </table>
 <div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -N &#34;https://queues.hola.cloud/v1/queues/jobs:read&#34; \
@@ -470,7 +475,7 @@ public class Main {
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{&#34;id&#34;:1,&#34;task&#34;:&#34;resize&#34;}
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>{&#34;id&#34;:2,&#34;task&#34;:&#34;email&#34;}
 </span></span></code></pre>
-<p>The request waits for new messages until it has read <code>Limit</code> of them. A waiting read keeps taking messages until then even if the client has disconnected, and those messages are lost: set <code>Limit</code> to what you will process.</p>
+<p>The request waits for new messages until it has read <code>Limit</code> of them, <code>Wait</code> expires (still <code>200</code>, maybe with no messages) or the client disconnects.</p>
 <h2 id="Errors">Errors</h2>
 <table>
 <thead>
@@ -480,6 +485,10 @@ public class Main {
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>400 <code>invalid_wait</code></td>
+<td><code>Wait</code> is not a duration such as <code>20s</code></td>
+</tr>
 <tr>
 <td>401</td>
 <td>No credentials</td>

@@ -51,7 +51,7 @@ curl "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collecti
 
 ## 账户操作：仅限控制台
 
-创建、重命名和删除数据库，以及管理 API key 和所有者，都在控制台中完成。[API 参考](/zh/docs/inceptiondb/v2/api-reference/) 列出了这些端点，用于说明控制台做了什么，但它们不用于自动化：
+[项目 API key](/zh/docs/platform/identity/) 也可以列出、创建和读取数据库。重命名和删除数据库，以及管理 API key 和所有者，都在控制台中完成。[API 参考](/zh/docs/inceptiondb/v2/api-reference/) 列出了这些端点，用于说明控制台做了什么，但它们不用于自动化：
 
 - `Api-Key` 和 `Api-Secret` 对它们无效。API key 只能用于其数据库中的集合。
 - 它们需要已登录控制台的用户会话，在控制台之外没有受支持的获取方式。

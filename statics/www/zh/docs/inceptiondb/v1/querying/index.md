@@ -126,6 +126,24 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 
 没有索引时，文档不按任何特定顺序返回。要得到有序结果，或让大集合上的查询更快，请使用 [索引](/zh/docs/inceptiondb/v2/indexes/)。
 
+## 计数
+
+`:count` 接受与 `:find` 相同的请求体，只返回匹配的文档数，除非你指定 `limit`，否则没有上限。使用 `group_by`（顶层字段名）时，还会统计该字段每个值的数量：
+
+```bash
+curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:count" \
+  -H "Api-Key: $INCEPTIONDB_API_KEY" \
+  -H "Api-Secret: $INCEPTIONDB_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"filter": {"tags": "vip"}, "group_by": "plan"}'
+```
+
+```json
+{"count":2,"groups":[{"value":"pro","count":1},{"value":"team","count":1}]}
+```
+
+分组按数量从多到少排列。没有该字段的文档计为 `null`。超过 10,000 个不同的值会返回错误（`400`）。没有匹配的文档时，返回 `200` 和 `{"count":0}`。
+
 ## 查询返回 204，但你预期有文档
 
 `204 No Content` 表示没有文档匹配。它的响应体为空：解码之前请先检查状态码。常见原因：

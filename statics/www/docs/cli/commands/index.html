@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item active"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -450,6 +451,8 @@
 <li><strong>Lambdas</strong>: created or updated by name, patching only the fields that change.</li>
 <li><strong>Routers</strong>: the <code>lambda</code> and <code>static</code> routers belong to <code>hola</code> and are replaced with a <code>static</code> router at <code>static.path</code>, <code>lambda</code> routers at the literal prefixes of the lambda paths (<code>/api/patterns/{id}</code> → <code>/api/patterns</code>; without a static website, a single <code>lambda</code> router at <code>/</code>) and one <code>container</code> router per container with <code>path</code>. They use <strong>all the verified hosts</strong> of the project, except where a router that is not of <code>hola</code> (a <code>proxy</code>, for example) already serves the same path. Routers that are not of <code>hola</code> are kept as they are. Custom domains are added and verified in the console.</li>
 <li><strong>Orphans</strong> (<code>orphan</code>): resources of the project that are not in the manifest (databases, and the collections and indexes of the managed databases, files of the bucket, lambdas; with the <code>buckets</code>/<code>containers</code> keys, also buckets and Run services; container secrets). They are only deleted with <code>--prune</code> (never buckets with files; containers are stopped). Without a terminal, deleting also needs <code>--yes</code>.</li>
+<li><strong>Routes of the orphans</strong>: without <code>--prune</code>, the website and the lambdas that are not in the manifest keep being served; <code>plan</code> lists them in <code>routes kept</code>. The routes that will stop being served are in <code>routes that STOP being served</code> (<code>routes.kept</code> and <code>routes.removed</code> with <code>--json</code>). With <code>--prune</code> those routes go too, even if the bucket is kept because it has files.</li>
+<li><strong>Limits of the plan</strong>: before changing anything, <code>deploy</code> checks that the containers fit in your plan and otherwise stops with <code>plan_limit</code>. <code>plan</code> shows it too.</li>
 <li>In a terminal and without <code>--yes</code>, <code>deploy</code> asks for confirmation when there are changes.</li>
 </ul>
 <p>If the platform does not accept API keys in the Projects API, <code>plan</code> and <code>deploy</code> fail with <code>routers_unavailable</code>; <code>--skip-routers</code> deploys everything else without touching the routers.</p>
@@ -539,7 +542,7 @@
 </tr>
 <tr>
 <td>2</td>
-<td>Wrong usage or invalid manifest (<code>usage</code>, <code>invalid_manifest</code>, <code>invalid_template</code>, <code>unknown_env</code>, <code>missing_secrets</code>, <code>unknown_secret</code>, <code>no_containers</code>)</td>
+<td>Wrong usage or invalid manifest (<code>usage</code>, <code>invalid_manifest</code>, <code>invalid_template</code>, <code>unknown_env</code>, <code>missing_secrets</code>, <code>plan_limit</code>, <code>unknown_secret</code>, <code>no_containers</code>)</td>
 </tr>
 <tr>
 <td>3</td>

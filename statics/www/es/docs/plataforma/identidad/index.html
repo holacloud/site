@@ -108,6 +108,7 @@
 <div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
 <div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
 <div class="item"><a href="/es/docs/plataforma/portal/">Portal de proyectos</a></div>
+<div class="item"><a href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
 </div>
 <div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
@@ -614,7 +615,7 @@ public class Main {
 <p>Tu propio código también recibe la identidad verificada:</p>
 <ul>
 <li>En una lambda, <code>auth()</code> devuelve el llamante (<code>user.{id,nick,email,picture}</code>, <code>kind</code>, <code>subject</code>, <code>project</code>, <code>route_project</code>, <code>roles</code>, <code>request_id</code>, <code>api_key</code>) o <code>null</code> en las peticiones anónimas. El token firmado en sí no es visible para la lambda.</li>
-<li>Un contenedor recibe la cabecera <code>X-Hola-Identity</code> tal como la envió Glue.</li>
+<li>Un contenedor recibe la cabecera <code>X-Hola-Identity</code> tal como la envió Glue. Consulta <a href="/es/docs/plataforma/verificar-identidad/">cómo verificarla</a>.</li>
 </ul>
 <h2 id="A%20qui%C3%A9n%20pertenece%20cada%20cosa">A quién pertenece cada cosa</h2>
 <table>

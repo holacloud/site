@@ -100,6 +100,24 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 
 Un patch también puede cambiar el `id` de un documento. Si la colección tiene un índice `map` sobre `id`, un patch a un id que ya existe no se aplica.
 
+## Tomar un documento una sola vez
+
+Para reservar una plaza, usar un cupón o tomar una tarea de una lista, pon en el filtro el **estado que esperas** y en el patch el nuevo. El filtro se vuelve a comprobar al aplicar el cambio, así que si llegan muchas peticiones a la vez solo una obtiene el documento:
+
+```bash
+curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:patch" \
+  -H "Api-Key: $INCEPTIONDB_API_KEY" \
+  -H "Api-Secret: $INCEPTIONDB_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"filter": {"id": "linus", "plan": "pro"}, "patch": {"plan": "team"}}'
+```
+
+```jsonl
+{"id":"linus","name":"Linus Torvalds","plan":"team","mrr":49,"trial":true,"priority":true}
+```
+
+Quien recibe el documento se lo queda. Los demás reciben `204 No Content`: alguien fue más rápido. Sirve también para un contador: lee el documento, aplica el patch con el valor leído en el filtro (`{"id": "x", "n": 5}` → `{"n": 6}`) y vuelve a leerlo si la respuesta es `204`.
+
 ## Borrar documentos
 
 ```bash
@@ -113,7 +131,7 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 La respuesta contiene los documentos borrados:
 
 ```jsonl
-{"id":"linus","name":"Linus Torvalds","plan":"pro","mrr":49,"trial":true,"priority":true}
+{"id":"linus","name":"Linus Torvalds","plan":"team","mrr":49,"trial":true,"priority":true}
 ```
 
 Borra un solo documento salvo que indiques `limit`. Borra todos los clientes de prueba, lo que además limpia esta guía:

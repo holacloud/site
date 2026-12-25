@@ -26,7 +26,9 @@ curl -N "https://queues.hola.cloud/v1/queues/jobs:read" \
 
 - `Limit` (una cabecera, no un parámetro de consulta) es el número de mensajes que se leen; por defecto, 1000.
 - La lectura espera mensajes nuevos hasta tener `Limit`, y envía cada uno en cuanto lo lee. Usa `-N` con curl para verlos a medida que llegan.
-- Una lectura en espera sigue tomando mensajes hasta llegar a `Limit` aunque el cliente se haya ido: esos mensajes se pierden. Ajusta `Limit` a lo que vayas a procesar.
+- `Wait` (una cabecera, como `20s` o `500ms`, hasta 5 minutos) es el tiempo máximo de toda la lectura. Al agotarse, la respuesta es `200` con los mensajes leídos hasta entonces, quizá ninguno. `Wait: 0s` lee solo lo que ya hay en la cola. Sin ella, la lectura espera lo que haga falta.
+- Cuando el cliente se desconecta, la lectura deja de tomar mensajes. Aun así, puede perderse un mensaje enviado justo antes, y las colas viven en memoria: guarda también en una base de datos el estado del trabajo importante y repasa los pendientes de vez en cuando.
+- Desde una lambda, usa un `Wait` de 5 segundos o menos y un `Limit`: `hola.fetch` se corta a los 10 segundos, y con él se pierden los mensajes ya recibidos.
 
 ## Quién puede escribir y leer
 

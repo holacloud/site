@@ -108,6 +108,7 @@
 <div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
 <div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
 <div class="item"><a href="/zh/docs/platform/portal/">项目门户</a></div>
+<div class="item"><a href="/zh/docs/platform/verify-identity/">验证谁在调用你的容器</a></div>
 </div>
 <div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -367,6 +368,18 @@
 <li><strong>镜像</strong>：无限期保留，需手动删除（正在被某个 deployment 使用的镜像无法删除）。</li>
 </ul>
 <p>每项设置都会将<strong>已应用</strong>的值（当前活动版本）与<strong>期望</strong>的值进行比较；<strong>Deploy changes</strong> 会应用这些变更，下一次 push 也会应用。</p>
+<h2 id="%E5%AE%B9%E5%99%A8%E5%A6%82%E4%BD%95%E5%81%9C%E6%AD%A2">容器如何停止</h2>
+<p>部署新版本时，新版本接收流量，旧版本最多有 <code>drain_seconds</code>（默认 30）秒来完成未结束的请求，然后收到 <code>SIGTERM</code>。在 <code>SIGKILL</code> 之前，它有 <strong>10 秒</strong>来关闭连接并保存内存中的数据。停止应用或删除其项目会立即发送 <code>SIGTERM</code>；紧急暂停则会直接终止，不等待。</p>
+<ul>
+<li>请处理 <code>SIGTERM</code>，并在 Dockerfile 中使用 <code>exec</code> 形式（<code>CMD [&#34;./app&#34;]</code>）：使用 <code>CMD ./app</code> 时，信号由 shell 接收，而不是你的应用。</li>
+<li>应用在关闭期间写出的内容可在 <code>hola logs</code> 中看到。</li>
+<li>在此期间，两个版本可能同时使用同一个 volume。</li>
+<li>如果关闭时需要 <code>HOLA_TOKEN_URL</code> 的凭证，请提前获取：正在停止的容器无法获得新凭证。</li>
+</ul>
+<h2 id="WebSocket">WebSocket</h2>
+<p>无需配置即可使用。平台不会关闭空闲连接，但考虑到中间网络，请大约每 30 秒发送一次 ping。部署时，已打开的连接会持续到排空结束且应用停止：收到 <code>SIGTERM</code> 时请发送关闭帧。客户端必须始终能够重连，并逐渐延长等待时间。<code>X-Hola-Identity</code> 只在连接时检查：退出登录不会关闭 WebSocket。</p>
+<h2 id="%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%9C%B0%E5%9D%80">客户端地址</h2>
+<p>请从 Glue 设置的 <code>X-Real-Ip</code> 读取。<code>X-Forwarded-For</code> 的第一个值由客户端决定。</p>
 <h2 id="%E6%93%8D%E4%BD%9C">操作</h2>
 <ul>
 <li><strong>历史记录</strong>：每个 deployment 都会保存其 digest 和一份配置副本，因此<strong>回滚</strong>会同时恢复两者（但绝不恢复 volume 中的数据）。</li>
@@ -404,6 +417,15 @@
 </div>
 <div class="index-h2">
 <a href="#%E9%85%8D%E7%BD%AE">配置</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%AE%B9%E5%99%A8%E5%A6%82%E4%BD%95%E5%81%9C%E6%AD%A2">容器如何停止</a>
+</div>
+<div class="index-h2">
+<a href="#WebSocket">WebSocket</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%AE%A2%E6%88%B7%E7%AB%AF%E5%9C%B0%E5%9D%80">客户端地址</a>
 </div>
 <div class="index-h2">
 <a href="#%E6%93%8D%E4%BD%9C">操作</a>

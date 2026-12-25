@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -472,7 +473,7 @@ public class Main {
 <h2 id="Owners">Owners</h2>
 <p>Owners are the hola.cloud users who manage a database from the console: its collections, API keys and other owners. Add or remove them in <strong>API keys &amp; settings</strong>. A database always keeps at least one owner, and you cannot remove yourself.</p>
 <h2 id="Account%20operations:%20console%20only">Account operations: console only</h2>
-<p>Creating, renaming and deleting databases, and managing API keys and owners, are done in the console. The <a href="/docs/inceptiondb/v2/api-reference/">API reference</a> lists their endpoints to explain what the console does, but they are not meant for automation:</p>
+<p>A <a href="/docs/platform/identity/">project API key</a> can also list, create and read databases. Renaming and deleting databases, and managing API keys and owners, are done in the console. The <a href="/docs/inceptiondb/v2/api-reference/">API reference</a> lists their endpoints to explain what the console does, but they are not meant for automation:</p>
 <ul>
 <li><code>Api-Key</code> and <code>Api-Secret</code> do not work on them. An API key works only with the collections of its database.</li>
 <li>They need the session of a user signed in to the console, and there is no supported way to get one outside the console.</li>

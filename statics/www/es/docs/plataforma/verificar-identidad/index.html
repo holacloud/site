@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <title>Verificar quién llama a tu contenedor</title>
+    <meta name="description" content="inceptiondb">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="canonical" href="https://hola.cloud/es/docs/plataforma/verificar-identidad/">
+    <link rel="alternate" hreflang="en" href="https://hola.cloud/docs/platform/verify-identity/">
+    <link rel="alternate" hreflang="es" href="https://hola.cloud/es/docs/plataforma/verificar-identidad/">
+    <link rel="alternate" hreflang="zh" href="https://hola.cloud/zh/docs/platform/verify-identity/">
+    <link rel="alternate" hreflang="x-default" href="https://hola.cloud/docs/platform/verify-identity/">
+    <link rel="alternate" type="text/markdown" href="/es/docs/plataforma/verificar-identidad/index.md">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/blue.css" rel="stylesheet">
+    <script src="/js/marked.min.js"></script>
+    <script>
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+            document.documentElement.classList.toggle('dark', e.matches);
+        });
+    </script>
+    <script defer src="https://umami.hola.cloud/script.js" data-website-id="cbcb870c-e9a8-460a-8b38-ab2fa77a4cc2"></script>
+</head>
+<body url="verificar-identidad">
+
+<div class="top-frame">
+    <div class="top">
+        <a href="/" class="logo"></a>
+        <div class="main-menu">
+            <div class="dropdown">
+                <button class="link dropdown-toggle" type="button">
+                    Products
+                    <span class="dropdown-icon" aria-hidden="true">▾</span>
+                </button>
+                <div class="dropdown-menu" role="menu">
+                    <a class="dropdown-item" href="/inceptiondb/">
+                        <span class="item-title">InceptionDB</span>
+                        <span class="item-description">Managed NoSQL document database.</span>
+                    </a>
+                    <a class="dropdown-item" href="/lambda/">
+                        <span class="item-title">Lambda</span>
+                        <span class="item-description">Serverless function execution platform.</span>
+                    </a>
+                    <a class="dropdown-item" href="/files/">
+                        <span class="item-title">Files</span>
+                        <span class="item-description">Secure object storage service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/config/">
+                        <span class="item-title">Config</span>
+                        <span class="item-description">Centralized configuration management.</span>
+                    </a>
+                    <a class="dropdown-item" href="/logs/">
+                        <span class="item-title">InstantLogs</span>
+                        <span class="item-description">Real-time log ingestion and streaming.</span>
+                    </a>
+                    <a class="dropdown-item" href="/queues/">
+                        <span class="item-title">Tailon</span>
+                        <span class="item-description">Message queue and async workload system.</span>
+                    </a>
+                    <a class="dropdown-item" href="/scheduler/">
+                        <span class="item-title">Scheduler</span>
+                        <span class="item-description">Distributed task scheduling service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/kvnode/">
+                        <span class="item-title">KVNode</span>
+                        <span class="item-description">Replicated key-value store.</span>
+                    </a>
+                    <a class="dropdown-item" href="/console/">
+                        <span class="item-title">Console</span>
+                        <span class="item-description">Web-based management console.</span>
+                    </a>
+                    <a class="dropdown-item" href="/glue2/">
+                        <span class="item-title">Glue2</span>
+                        <span class="item-description">API Gateway and authentication layer.</span>
+                    </a>
+                    <a class="dropdown-item" href="/holamail/">
+                        <span class="item-title">Holamail</span>
+                        <span class="item-description">SMTP transactional email service.</span>
+                    </a>
+                    <a class="dropdown-item" href="/run/">
+                        <span class="item-title">Run</span>
+                        <span class="item-description">Container execution with built-in Docker registry.</span>
+                    </a>
+                </div>
+            </div>
+            
+            <a class="link" href="/es/docs/">Documentación</a>
+            
+            <a class="link button-console" href="https://console.hola.cloud/">Console</a>
+        </div>
+        <div class="right">
+            <div class="languages"><a class="" href="/docs/platform/verify-identity/">en</a><a class="selected" href="/es/docs/plataforma/verificar-identidad/">es</a><a class="" href="/zh/docs/platform/verify-identity/">zh</a></div>
+            <a id="login-button" class="button button-noborder" href="https://console.hola.cloud/">Log In</a>
+            <a class="button button-action" href="https://console.hola.cloud/">Start now</a>
+        </div>
+    </div>
+</div>
+<div class="docs-layout">
+<div class="tree">
+
+
+    <div class="item active"><a href="/es/docs/plataforma/">Visión general de la plataforma</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/plataforma/identidad/">Proyectos, API keys e identidad</a></div>
+<div class="item"><a href="/es/docs/plataforma/logs-del-proyecto/">Logs del proyecto</a></div>
+<div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
+<div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
+<div class="item"><a href="/es/docs/plataforma/portal/">Portal de proyectos</a></div>
+<div class="item active selected"><a href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
+</div>
+<div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/cli/primera-app/">Despliega tu primera app (starter)</a></div>
+<div class="item"><a href="/es/docs/cli/manifiesto/">El manifiesto hola.yaml</a></div>
+<div class="item"><a href="/es/docs/cli/comandos/">Comandos</a></div>
+<div class="item"><a href="/es/docs/cli/nube-local/">Nube local: hola dev</a></div>
+<div class="item"><a href="/es/docs/cli/agentes-ia/">Agentes de IA y MCP</a></div>
+</div>
+<div class="item"><a href="/es/docs/inceptiondb/">InceptionDB</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/inceptiondb/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/manejando-colecciones/">Colecciones</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/trabajando-con-datos/">Trabajando con datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/consultas/">Consultas</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/indices/">Índices</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/claves-api/">API keys</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/">Referencia del API</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/create-collection/">Crear una colección</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/create-database/">Crear una base de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/drop-database/">Borrar una base de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/get-database/">Obtener una base de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/list-collections/">Listar colecciones</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/list-databases/">Listar bases de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/update-database/">Renombrar una base de datos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/access-management/">API keys y owners</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/collection-management/">Gestión de colecciones</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/index-management/">Gestión de índices</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/insert-documents/">Insertar documentos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/find-documents/">Buscar documentos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/patch-documents/">Actualizar documentos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/remove-documents/">Borrar documentos</a></div>
+<div class="item"><a href="/es/docs/inceptiondb/v2/api-reference/get-document/">Obtener un documento por id</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/lambda/">Lambda</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/lambda/v2/primeros-pasos/">Primeros Pasos con Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/manejando-funciones/">Manejando Funciones Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/invocando-funciones/">Invocando Funciones Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/">Referencia de la API de Lambda</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/create-lambda/">Crear Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/delete-lambda/">Borrar Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/get-lambda/">Obtener Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/list-lambdas/">Listar Lambdas</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/modify-lambda/">Modificar Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/mux-router/">Vista Previa Mux</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/run-lambda-admin/">Ejecutar Lambda con Logs</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/run-lambda/">Ejecutar Lambda</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/ongoing/">Listar Invocaciones en Curso</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/me/">Obtener la Identidad Actual</a></div>
+<div class="item"><a href="/es/docs/lambda/v2/api-reference/openapi/">Especificación OpenAPI</a></div>
+</div>
+<div class="item"><a href="/es/docs/lambda/v2/runtime/">Runtime JavaScript</a></div>
+</div>
+<div class="item"><a href="/es/docs/files/">Files</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/files/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/files/v2/administrando-buckets/">Administrando buckets</a></div>
+<div class="item"><a href="/es/docs/files/v2/trabajando-con-archivos/">Trabajando con archivos</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/">Referencia de la API de Files</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/files/v2/api-reference/create-bucket/">Crear bucket</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/delete-bucket/">Borrar bucket</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/delete-file/">Borrar archivo</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/download-file/">Descargar archivo</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/file-metadata/">Cabeceras de un archivo</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/get-bucket/">Obtener bucket</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/list-buckets/">Listar buckets</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/list-files/">Listar archivos</a></div>
+<div class="item"><a href="/es/docs/files/v2/api-reference/upload-file/">Subir archivo</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/config/">Config</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/config/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/config/v2/administrando-configs/">Administrando configs</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/">Referencia de la API de Config</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/config/v2/api-reference/create-config/">Crear config</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/delete-config/">Borrar config</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/get-config/">Obtener config</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/get-user-config/">Obtener preferencias de usuario</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/list-configs/">Listar configs</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/patch-config/">Parchear config</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/update-user-config/">Actualizar preferencias de usuario</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/openapi/">Especificación OpenAPI</a></div>
+<div class="item"><a href="/es/docs/config/v2/api-reference/version/">Versión</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/logs/">InstantLogs</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/logs/v2/primeros-pasos/">Primeros Pasos</a></div>
+<div class="item"><a href="/es/docs/logs/v2/enviando-logs/">Enviando Logs</a></div>
+<div class="item"><a href="/es/docs/logs/v2/streaming-y-filtrado/">Streaming y Filtrado</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/">Referencia de la API de InstantLogs</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/logs/v2/api-reference/create-logger/">Crear Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/create-logger-apikey/">Crear API Key del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/delete-logger/">Borrar Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/delete-logger-apikey/">Borrar API Key del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/filter-logs/">Filtrar Logs</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/get-logger/">Obtener Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/ingest-logs/">Ingerir Logs</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/list-loggers/">Listar Loggers</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/logger-stats/">Estadísticas del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/stream-events/">Transmitir Eventos</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/add-owner/">Añadir Owner del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/delete-owner/">Quitar Owner del Logger</a></div>
+<div class="item"><a href="/es/docs/logs/v2/api-reference/archive/">Archivo</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/queues/">Colas</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/queues/v2/primeros-pasos/">Primeros Pasos</a></div>
+<div class="item"><a href="/es/docs/queues/v2/administrando-colas/">Administrando Colas</a></div>
+<div class="item"><a href="/es/docs/queues/v2/produciendo-consumiendo/">Produciendo y Consumiendo</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/">Referencia de la API de Colas</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/queues/v2/api-reference/create-queue/">Crear Cola</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/delete-queue/">Borrar Cola</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/get-queue/">Obtener Cola</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/list-clients/">Listar Clientes</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/list-queues/">Listar Colas</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/read-messages/">Leer Mensajes</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/write-messages/">Escribir Mensajes</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/release/">Release</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/me/">Me</a></div>
+<div class="item"><a href="/es/docs/queues/v2/api-reference/openapi/">OpenAPI</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/scheduler/">Scheduler</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/scheduler/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/administrando-schedulers/">Administrando schedulers</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/ciclo-de-vida-tareas/">Ciclo de vida de las tareas</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/">Referencia de la API de Scheduler</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/acknowledge-task/">Confirmar tarea</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/create-scheduler/">Crear scheduler</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/delete-scheduler/">Borrar scheduler</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/enqueue-task/">Encolar tarea</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/extend-lease/">Extender lease</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/get-scheduler/">Obtener scheduler</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/list-schedulers/">Listar schedulers</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/list-tasks/">Listar tareas</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/patch-scheduler/">Actualizar scheduler (PATCH)</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/reschedule-task/">Reprogramar tarea</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/reserve-task/">Reservar tarea</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/scheduler-health/">Salud del scheduler</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/task-stream/">Stream de tareas</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/update-scheduler/">Actualizar scheduler (PUT)</a></div>
+<div class="item"><a href="/es/docs/scheduler/v2/api-reference/openapi/">Documento OpenAPI</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/kvnode/">KVNode</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/kvnode/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/colecciones-y-claves/">Colecciones y claves</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/">Referencia de la API de KVNode</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/create-collection/">Crear colección</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/delete-collection/">Borrar colección</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/delete-key/">Borrar clave</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/get-key/">Leer clave</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/health-check/">Comprobaciones de salud</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/list-collections/">Listar colecciones</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/list-keys/">Listar claves</a></div>
+<div class="item"><a href="/es/docs/kvnode/v2/api-reference/set-key/">Escribir clave</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/console/">Consola</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/console/v2/primeros-pasos/">Primeros pasos con la Consola</a></div>
+<div class="item"><a href="/es/docs/console/v2/administrando-proyectos/">Administrando proyectos y servicios</a></div>
+<div class="item"><a href="/es/docs/console/v2/api-reference/">Referencia de API de la Consola</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/console/v2/api-reference/fake-api/">Fake API</a></div>
+<div class="item"><a href="/es/docs/console/v2/api-reference/get-version/">Obtener la versión</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/glue2/">Glue2</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/glue2/v2/arquitectura-y-enrutamiento/">Arquitectura y Enrutamiento</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/autenticacion/">Autenticación</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/gestionando-claves-api/">Gestión de claves API</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/">Referencia de API de Glue2</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/backend-status/">Estado del backend</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/get-version/">Obtener la versión</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/list-virtualhosts/">Listar hosts virtuales</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/openapi-spec/">Especificación OpenAPI</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/traffic-stats/">Estadísticas de tráfico</a></div>
+<div class="item"><a href="/es/docs/glue2/v2/api-reference/identity-keys/">Claves de identidad</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/holamail/">Holamail</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/holamail/v2/enviando-correos/">Enviando correos</a></div>
+<div class="item"><a href="/es/docs/holamail/v2/api-reference/">Referencia de API de Holamail</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/holamail/v2/api-reference/smtp-reference/">Referencia SMTP</a></div>
+</div>
+</div>
+<div class="item"><a href="/es/docs/run/">Run</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/run/v2/primeros-pasos/">Primeros pasos</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/">Referencia de API de Run</a></div>
+<div class="children">
+<div class="item"><a href="/es/docs/run/v2/api-reference/services/">Servicios</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/service-config/">Configuración del servicio</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/deploy/">Desplegar</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/rollback-image/">Rollback</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/stop-container/">Detener y reactivar</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/docker-registry/">Registry Docker</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/get-version/">Obtener la versión</a></div>
+<div class="item"><a href="/es/docs/run/v2/api-reference/openapi/">Especificación OpenAPI</a></div>
+</div>
+</div>
+
+
+</div>
+<div class="content">
+    <div class="breadcrumb"><a class="item" href="/es/docs/">Documentación</a><span class="arrow">→</span><a class="item" href="/es/docs/plataforma/">Visión general de la plataforma</a><span class="arrow">→</span><a class="item selected" href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
+    <div class="document">
+    <h1>Verificar quién llama a tu contenedor</h1>
+<p>En una lambda, <code>auth()</code> da el llamante ya verificado. Un contenedor recibe la cabecera <code>X-Hola-Identity</code> y tiene que comprobarla. Sin la cabecera, la petición es anónima. Los clientes no pueden enviarla: Glue la quita de todas las peticiones y escribe la suya.</p>
+<h2 id="En%20Go">En Go</h2>
+<p>Este archivo solo necesita la biblioteca estándar:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">  1</a></span><span><span style="color:#719e07">package</span> main
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">  2</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">  3</a></span><span><span style="color:#719e07">import</span> (
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">  4</a></span><span>	<span style="color:#2aa198">&#34;crypto/ed25519&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">  5</a></span><span>	<span style="color:#2aa198">&#34;encoding/base64&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">  6</a></span><span>	<span style="color:#2aa198">&#34;encoding/json&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">  7</a></span><span>	<span style="color:#2aa198">&#34;errors&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">  8</a></span><span>	<span style="color:#2aa198">&#34;net/http&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L9"><a style="outline: none; text-decoration:none; color:inherit" href="#L9">  9</a></span><span>	<span style="color:#2aa198">&#34;os&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L10"><a style="outline: none; text-decoration:none; color:inherit" href="#L10"> 10</a></span><span>	<span style="color:#2aa198">&#34;strings&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L11"><a style="outline: none; text-decoration:none; color:inherit" href="#L11"> 11</a></span><span>	<span style="color:#2aa198">&#34;sync&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L12"><a style="outline: none; text-decoration:none; color:inherit" href="#L12"> 12</a></span><span>	<span style="color:#2aa198">&#34;time&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L13"><a style="outline: none; text-decoration:none; color:inherit" href="#L13"> 13</a></span><span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L14"><a style="outline: none; text-decoration:none; color:inherit" href="#L14"> 14</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L15"><a style="outline: none; text-decoration:none; color:inherit" href="#L15"> 15</a></span><span><span style="color:#586e75">// Identity is the caller, as Glue signed it.
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L16"><a style="outline: none; text-decoration:none; color:inherit" href="#L16"> 16</a></span><span><span style="color:#586e75"></span><span style="color:#268bd2">type</span> Identity <span style="color:#268bd2">struct</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L17"><a style="outline: none; text-decoration:none; color:inherit" href="#L17"> 17</a></span><span>	KeyID        <span style="color:#dc322f">string</span>   <span style="color:#2aa198">`json:&#34;kid&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L18"><a style="outline: none; text-decoration:none; color:inherit" href="#L18"> 18</a></span><span>	Kind         <span style="color:#dc322f">string</span>   <span style="color:#2aa198">`json:&#34;kind&#34;`</span> <span style="color:#586e75">// user, apikey, workload or service
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L19"><a style="outline: none; text-decoration:none; color:inherit" href="#L19"> 19</a></span><span><span style="color:#586e75"></span>	Subject      <span style="color:#dc322f">string</span>   <span style="color:#2aa198">`json:&#34;sub&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L20"><a style="outline: none; text-decoration:none; color:inherit" href="#L20"> 20</a></span><span>	Project      <span style="color:#dc322f">string</span>   <span style="color:#2aa198">`json:&#34;project&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L21"><a style="outline: none; text-decoration:none; color:inherit" href="#L21"> 21</a></span><span>	RouteProject <span style="color:#dc322f">string</span>   <span style="color:#2aa198">`json:&#34;route_project&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L22"><a style="outline: none; text-decoration:none; color:inherit" href="#L22"> 22</a></span><span>	Roles        []<span style="color:#dc322f">string</span> <span style="color:#2aa198">`json:&#34;roles&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L23"><a style="outline: none; text-decoration:none; color:inherit" href="#L23"> 23</a></span><span>	IssuedAt     <span style="color:#dc322f">int64</span>    <span style="color:#2aa198">`json:&#34;iat&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L24"><a style="outline: none; text-decoration:none; color:inherit" href="#L24"> 24</a></span><span>	ExpiresAt    <span style="color:#dc322f">int64</span>    <span style="color:#2aa198">`json:&#34;exp&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L25"><a style="outline: none; text-decoration:none; color:inherit" href="#L25"> 25</a></span><span>	User         <span style="color:#719e07">*</span><span style="color:#268bd2">struct</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L26"><a style="outline: none; text-decoration:none; color:inherit" href="#L26"> 26</a></span><span>		ID    <span style="color:#dc322f">string</span> <span style="color:#2aa198">`json:&#34;id&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L27"><a style="outline: none; text-decoration:none; color:inherit" href="#L27"> 27</a></span><span>		Nick  <span style="color:#dc322f">string</span> <span style="color:#2aa198">`json:&#34;nick&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L28"><a style="outline: none; text-decoration:none; color:inherit" href="#L28"> 28</a></span><span>		Email <span style="color:#dc322f">string</span> <span style="color:#2aa198">`json:&#34;email&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L29"><a style="outline: none; text-decoration:none; color:inherit" href="#L29"> 29</a></span><span>	} <span style="color:#2aa198">`json:&#34;user&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L30"><a style="outline: none; text-decoration:none; color:inherit" href="#L30"> 30</a></span><span>}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L31"><a style="outline: none; text-decoration:none; color:inherit" href="#L31"> 31</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L32"><a style="outline: none; text-decoration:none; color:inherit" href="#L32"> 32</a></span><span><span style="color:#268bd2">var</span> (
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L33"><a style="outline: none; text-decoration:none; color:inherit" href="#L33"> 33</a></span><span>	keysURL    = <span style="color:#2aa198">&#34;https://glue2.&#34;</span> <span style="color:#719e07">+</span> os.<span style="color:#268bd2">Getenv</span>(<span style="color:#2aa198">&#34;HOLA_DOMAIN&#34;</span>) <span style="color:#719e07">+</span> <span style="color:#2aa198">&#34;/.well-known/hola-identity-keys&#34;</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L34"><a style="outline: none; text-decoration:none; color:inherit" href="#L34"> 34</a></span><span>	keysClient = <span style="color:#719e07">&amp;</span>http.Client{Timeout: <span style="color:#2aa198">5</span> <span style="color:#719e07">*</span> time.Second}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L35"><a style="outline: none; text-decoration:none; color:inherit" href="#L35"> 35</a></span><span>	keysMu     sync.Mutex
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L36"><a style="outline: none; text-decoration:none; color:inherit" href="#L36"> 36</a></span><span>	keys       <span style="color:#268bd2">map</span>[<span style="color:#dc322f">string</span>]ed25519.PublicKey
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L37"><a style="outline: none; text-decoration:none; color:inherit" href="#L37"> 37</a></span><span>	keysAt     time.Time
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L38"><a style="outline: none; text-decoration:none; color:inherit" href="#L38"> 38</a></span><span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L39"><a style="outline: none; text-decoration:none; color:inherit" href="#L39"> 39</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L40"><a style="outline: none; text-decoration:none; color:inherit" href="#L40"> 40</a></span><span><span style="color:#586e75">// publicKey reads Glue&#39;s keys again every 5 minutes, or for an unknown kid.
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L41"><a style="outline: none; text-decoration:none; color:inherit" href="#L41"> 41</a></span><span><span style="color:#586e75"></span><span style="color:#268bd2">func</span> <span style="color:#268bd2">publicKey</span>(kid <span style="color:#dc322f">string</span>) ed25519.PublicKey {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L42"><a style="outline: none; text-decoration:none; color:inherit" href="#L42"> 42</a></span><span>	keysMu.<span style="color:#268bd2">Lock</span>()
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L43"><a style="outline: none; text-decoration:none; color:inherit" href="#L43"> 43</a></span><span>	<span style="color:#719e07">defer</span> keysMu.<span style="color:#268bd2">Unlock</span>()
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L44"><a style="outline: none; text-decoration:none; color:inherit" href="#L44"> 44</a></span><span>	age <span style="color:#719e07">:=</span> time.<span style="color:#268bd2">Since</span>(keysAt)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L45"><a style="outline: none; text-decoration:none; color:inherit" href="#L45"> 45</a></span><span>	<span style="color:#719e07">if</span> keys[kid] <span style="color:#719e07">!=</span> <span style="color:#cb4b16">nil</span> <span style="color:#719e07">&amp;&amp;</span> age &lt; <span style="color:#2aa198">5</span><span style="color:#719e07">*</span>time.Minute <span style="color:#719e07">||</span> keys[kid] <span style="color:#719e07">==</span> <span style="color:#cb4b16">nil</span> <span style="color:#719e07">&amp;&amp;</span> age &lt; <span style="color:#2aa198">5</span><span style="color:#719e07">*</span>time.Second {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L46"><a style="outline: none; text-decoration:none; color:inherit" href="#L46"> 46</a></span><span>		<span style="color:#719e07">return</span> keys[kid]
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L47"><a style="outline: none; text-decoration:none; color:inherit" href="#L47"> 47</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L48"><a style="outline: none; text-decoration:none; color:inherit" href="#L48"> 48</a></span><span>	keysAt = time.<span style="color:#268bd2">Now</span>() <span style="color:#586e75">// also when it fails: do not make every request wait
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L49"><a style="outline: none; text-decoration:none; color:inherit" href="#L49"> 49</a></span><span><span style="color:#586e75"></span>	resp, err <span style="color:#719e07">:=</span> keysClient.<span style="color:#268bd2">Get</span>(keysURL)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L50"><a style="outline: none; text-decoration:none; color:inherit" href="#L50"> 50</a></span><span>	<span style="color:#719e07">if</span> err <span style="color:#719e07">!=</span> <span style="color:#cb4b16">nil</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L51"><a style="outline: none; text-decoration:none; color:inherit" href="#L51"> 51</a></span><span>		<span style="color:#719e07">return</span> keys[kid]
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L52"><a style="outline: none; text-decoration:none; color:inherit" href="#L52"> 52</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L53"><a style="outline: none; text-decoration:none; color:inherit" href="#L53"> 53</a></span><span>	<span style="color:#719e07">defer</span> resp.Body.<span style="color:#268bd2">Close</span>()
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L54"><a style="outline: none; text-decoration:none; color:inherit" href="#L54"> 54</a></span><span>	<span style="color:#268bd2">var</span> doc <span style="color:#268bd2">struct</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L55"><a style="outline: none; text-decoration:none; color:inherit" href="#L55"> 55</a></span><span>		Keys []<span style="color:#268bd2">struct</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L56"><a style="outline: none; text-decoration:none; color:inherit" href="#L56"> 56</a></span><span>			ID  <span style="color:#dc322f">string</span> <span style="color:#2aa198">`json:&#34;kid&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L57"><a style="outline: none; text-decoration:none; color:inherit" href="#L57"> 57</a></span><span>			Key <span style="color:#dc322f">string</span> <span style="color:#2aa198">`json:&#34;public_key&#34;`</span> <span style="color:#586e75">// &#34;&lt;kid&gt;:&lt;base64&gt;&#34;
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L58"><a style="outline: none; text-decoration:none; color:inherit" href="#L58"> 58</a></span><span><span style="color:#586e75"></span>		} <span style="color:#2aa198">`json:&#34;keys&#34;`</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L59"><a style="outline: none; text-decoration:none; color:inherit" href="#L59"> 59</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L60"><a style="outline: none; text-decoration:none; color:inherit" href="#L60"> 60</a></span><span>	<span style="color:#719e07">if</span> resp.StatusCode <span style="color:#719e07">!=</span> http.StatusOK <span style="color:#719e07">||</span> json.<span style="color:#268bd2">NewDecoder</span>(resp.Body).<span style="color:#268bd2">Decode</span>(<span style="color:#719e07">&amp;</span>doc) <span style="color:#719e07">!=</span> <span style="color:#cb4b16">nil</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L61"><a style="outline: none; text-decoration:none; color:inherit" href="#L61"> 61</a></span><span>		<span style="color:#719e07">return</span> keys[kid]
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L62"><a style="outline: none; text-decoration:none; color:inherit" href="#L62"> 62</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L63"><a style="outline: none; text-decoration:none; color:inherit" href="#L63"> 63</a></span><span>	fresh <span style="color:#719e07">:=</span> <span style="color:#268bd2">map</span>[<span style="color:#dc322f">string</span>]ed25519.PublicKey{}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L64"><a style="outline: none; text-decoration:none; color:inherit" href="#L64"> 64</a></span><span>	<span style="color:#719e07">for</span> _, k <span style="color:#719e07">:=</span> <span style="color:#719e07">range</span> doc.Keys {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L65"><a style="outline: none; text-decoration:none; color:inherit" href="#L65"> 65</a></span><span>		_, encoded, _ <span style="color:#719e07">:=</span> strings.<span style="color:#268bd2">Cut</span>(k.Key, <span style="color:#2aa198">&#34;:&#34;</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L66"><a style="outline: none; text-decoration:none; color:inherit" href="#L66"> 66</a></span><span>		<span style="color:#719e07">if</span> raw, err <span style="color:#719e07">:=</span> base64.StdEncoding.<span style="color:#268bd2">DecodeString</span>(encoded); err <span style="color:#719e07">==</span> <span style="color:#cb4b16">nil</span> <span style="color:#719e07">&amp;&amp;</span> <span style="color:#b58900">len</span>(raw) <span style="color:#719e07">==</span> ed25519.PublicKeySize {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L67"><a style="outline: none; text-decoration:none; color:inherit" href="#L67"> 67</a></span><span>			fresh[k.ID] = raw
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L68"><a style="outline: none; text-decoration:none; color:inherit" href="#L68"> 68</a></span><span>		}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L69"><a style="outline: none; text-decoration:none; color:inherit" href="#L69"> 69</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L70"><a style="outline: none; text-decoration:none; color:inherit" href="#L70"> 70</a></span><span>	keys = fresh
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L71"><a style="outline: none; text-decoration:none; color:inherit" href="#L71"> 71</a></span><span>	<span style="color:#719e07">return</span> keys[kid]
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L72"><a style="outline: none; text-decoration:none; color:inherit" href="#L72"> 72</a></span><span>}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L73"><a style="outline: none; text-decoration:none; color:inherit" href="#L73"> 73</a></span><span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L74"><a style="outline: none; text-decoration:none; color:inherit" href="#L74"> 74</a></span><span><span style="color:#586e75">// Caller returns who makes the request, or nil if it is anonymous.
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L75"><a style="outline: none; text-decoration:none; color:inherit" href="#L75"> 75</a></span><span><span style="color:#586e75"></span><span style="color:#268bd2">func</span> <span style="color:#268bd2">Caller</span>(r <span style="color:#719e07">*</span>http.Request) (<span style="color:#719e07">*</span>Identity, <span style="color:#dc322f">error</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L76"><a style="outline: none; text-decoration:none; color:inherit" href="#L76"> 76</a></span><span>	token <span style="color:#719e07">:=</span> r.Header.<span style="color:#268bd2">Get</span>(<span style="color:#2aa198">&#34;X-Hola-Identity&#34;</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L77"><a style="outline: none; text-decoration:none; color:inherit" href="#L77"> 77</a></span><span>	<span style="color:#719e07">if</span> token <span style="color:#719e07">==</span> <span style="color:#2aa198">&#34;&#34;</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L78"><a style="outline: none; text-decoration:none; color:inherit" href="#L78"> 78</a></span><span>		<span style="color:#719e07">return</span> <span style="color:#cb4b16">nil</span>, <span style="color:#cb4b16">nil</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L79"><a style="outline: none; text-decoration:none; color:inherit" href="#L79"> 79</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L80"><a style="outline: none; text-decoration:none; color:inherit" href="#L80"> 80</a></span><span>	invalid <span style="color:#719e07">:=</span> errors.<span style="color:#268bd2">New</span>(<span style="color:#2aa198">&#34;invalid identity&#34;</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L81"><a style="outline: none; text-decoration:none; color:inherit" href="#L81"> 81</a></span><span>	dot <span style="color:#719e07">:=</span> strings.<span style="color:#268bd2">LastIndexByte</span>(token, <span style="color:#2aa198">&#39;.&#39;</span>)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L82"><a style="outline: none; text-decoration:none; color:inherit" href="#L82"> 82</a></span><span>	<span style="color:#719e07">if</span> !strings.<span style="color:#268bd2">HasPrefix</span>(token, <span style="color:#2aa198">&#34;hola1.&#34;</span>) <span style="color:#719e07">||</span> dot &lt; <span style="color:#b58900">len</span>(<span style="color:#2aa198">&#34;hola1.&#34;</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L83"><a style="outline: none; text-decoration:none; color:inherit" href="#L83"> 83</a></span><span>		<span style="color:#719e07">return</span> <span style="color:#cb4b16">nil</span>, invalid
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L84"><a style="outline: none; text-decoration:none; color:inherit" href="#L84"> 84</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L85"><a style="outline: none; text-decoration:none; color:inherit" href="#L85"> 85</a></span><span>	payload, err <span style="color:#719e07">:=</span> base64.RawURLEncoding.<span style="color:#268bd2">DecodeString</span>(token[<span style="color:#b58900">len</span>(<span style="color:#2aa198">&#34;hola1.&#34;</span>):dot])
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L86"><a style="outline: none; text-decoration:none; color:inherit" href="#L86"> 86</a></span><span>	<span style="color:#719e07">if</span> err <span style="color:#719e07">!=</span> <span style="color:#cb4b16">nil</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L87"><a style="outline: none; text-decoration:none; color:inherit" href="#L87"> 87</a></span><span>		<span style="color:#719e07">return</span> <span style="color:#cb4b16">nil</span>, invalid
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L88"><a style="outline: none; text-decoration:none; color:inherit" href="#L88"> 88</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L89"><a style="outline: none; text-decoration:none; color:inherit" href="#L89"> 89</a></span><span>	signature, err <span style="color:#719e07">:=</span> base64.RawURLEncoding.<span style="color:#268bd2">DecodeString</span>(token[dot<span style="color:#719e07">+</span><span style="color:#2aa198">1</span>:])
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L90"><a style="outline: none; text-decoration:none; color:inherit" href="#L90"> 90</a></span><span>	<span style="color:#719e07">if</span> err <span style="color:#719e07">!=</span> <span style="color:#cb4b16">nil</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L91"><a style="outline: none; text-decoration:none; color:inherit" href="#L91"> 91</a></span><span>		<span style="color:#719e07">return</span> <span style="color:#cb4b16">nil</span>, invalid
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L92"><a style="outline: none; text-decoration:none; color:inherit" href="#L92"> 92</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L93"><a style="outline: none; text-decoration:none; color:inherit" href="#L93"> 93</a></span><span>	id <span style="color:#719e07">:=</span> <span style="color:#719e07">&amp;</span>Identity{}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L94"><a style="outline: none; text-decoration:none; color:inherit" href="#L94"> 94</a></span><span>	<span style="color:#719e07">if</span> json.<span style="color:#268bd2">Unmarshal</span>(payload, id) <span style="color:#719e07">!=</span> <span style="color:#cb4b16">nil</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L95"><a style="outline: none; text-decoration:none; color:inherit" href="#L95"> 95</a></span><span>		<span style="color:#719e07">return</span> <span style="color:#cb4b16">nil</span>, invalid
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L96"><a style="outline: none; text-decoration:none; color:inherit" href="#L96"> 96</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L97"><a style="outline: none; text-decoration:none; color:inherit" href="#L97"> 97</a></span><span>	key <span style="color:#719e07">:=</span> <span style="color:#268bd2">publicKey</span>(id.KeyID)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L98"><a style="outline: none; text-decoration:none; color:inherit" href="#L98"> 98</a></span><span>	now <span style="color:#719e07">:=</span> time.<span style="color:#268bd2">Now</span>().<span style="color:#268bd2">Unix</span>()
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L99"><a style="outline: none; text-decoration:none; color:inherit" href="#L99"> 99</a></span><span>	<span style="color:#719e07">if</span> key <span style="color:#719e07">==</span> <span style="color:#cb4b16">nil</span> <span style="color:#719e07">||</span> !ed25519.<span style="color:#268bd2">Verify</span>(key, []<span style="color:#b58900">byte</span>(token[:dot]), signature) <span style="color:#719e07">||</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L100"><a style="outline: none; text-decoration:none; color:inherit" href="#L100">100</a></span><span>		now &gt; id.ExpiresAt<span style="color:#719e07">+</span><span style="color:#2aa198">30</span> <span style="color:#719e07">||</span> now &lt; id.IssuedAt<span style="color:#719e07">-</span><span style="color:#2aa198">30</span> <span style="color:#719e07">||</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L101"><a style="outline: none; text-decoration:none; color:inherit" href="#L101">101</a></span><span>		id.RouteProject <span style="color:#719e07">!=</span> os.<span style="color:#268bd2">Getenv</span>(<span style="color:#2aa198">&#34;HOLA_PROJECT_ID&#34;</span>) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L102"><a style="outline: none; text-decoration:none; color:inherit" href="#L102">102</a></span><span>		<span style="color:#719e07">return</span> <span style="color:#cb4b16">nil</span>, invalid
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L103"><a style="outline: none; text-decoration:none; color:inherit" href="#L103">103</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L104"><a style="outline: none; text-decoration:none; color:inherit" href="#L104">104</a></span><span>	<span style="color:#719e07">return</span> id, <span style="color:#cb4b16">nil</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L105"><a style="outline: none; text-decoration:none; color:inherit" href="#L105">105</a></span><span>}
+</span></span></code></pre>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>http.<span style="color:#268bd2">HandleFunc</span>(<span style="color:#2aa198">&#34;/me&#34;</span>, <span style="color:#268bd2">func</span>(w http.ResponseWriter, r <span style="color:#719e07">*</span>http.Request) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>	caller, err <span style="color:#719e07">:=</span> <span style="color:#268bd2">Caller</span>(r)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>	<span style="color:#719e07">if</span> err <span style="color:#719e07">!=</span> <span style="color:#cb4b16">nil</span> <span style="color:#719e07">||</span> caller <span style="color:#719e07">==</span> <span style="color:#cb4b16">nil</span> <span style="color:#719e07">||</span> caller.Kind <span style="color:#719e07">!=</span> <span style="color:#2aa198">&#34;user&#34;</span> {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>		http.<span style="color:#268bd2">Error</span>(w, <span style="color:#2aa198">&#34;sign in&#34;</span>, http.StatusUnauthorized)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L5"><a style="outline: none; text-decoration:none; color:inherit" href="#L5">5</a></span><span>		<span style="color:#719e07">return</span>
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L6"><a style="outline: none; text-decoration:none; color:inherit" href="#L6">6</a></span><span>	}
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L7"><a style="outline: none; text-decoration:none; color:inherit" href="#L7">7</a></span><span>	fmt.<span style="color:#268bd2">Fprintln</span>(w, <span style="color:#2aa198">&#34;hello&#34;</span>, caller.User.Nick)
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>})
+</span></span></code></pre>
+<p>Las claves se guardan en caché, así que no cuesta una petición de red por llamada.</p>
+<h2 id="En%20otros%20lenguajes">En otros lenguajes</h2>
+<p>El token es <code>hola1.&lt;payload&gt;.&lt;signature&gt;</code>. Las dos partes son base64url <strong>sin relleno</strong>, y el payload es JSON.</p>
+<ol>
+<li>Divide por el <strong>último</strong> punto. La firma es Ed25519 sobre los bytes del texto <code>hola1.&lt;payload&gt;</code>, con el prefijo y sin decodificar.</li>
+<li>Obtén la clave pública de <code>kid</code> en <code>https://glue2.hola.cloud/.well-known/hola-identity-keys</code>. En <code>public_key</code>, la clave es el base64 estándar que hay detrás de <code>:</code>. Guarda la respuesta 5 minutos y vuelve a leerla si el <code>kid</code> es desconocido: las claves cambian.</li>
+<li>Comprueba el tiempo: <code>exp</code> no ha pasado e <code>iat</code> no está en el futuro, con 30 segundos de tolerancia.</li>
+<li>Comprueba que <code>route_project</code> es <code>HOLA_PROJECT_ID</code>. Sin esto, otra app podría reutilizar con la tuya el token de un visitante.</li>
+</ol>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{<span style="color:#268bd2">&#34;keys&#34;</span>: [{<span style="color:#268bd2">&#34;kid&#34;</span>: <span style="color:#2aa198">&#34;k20261225-ac7ef6e1435f&#34;</span>, <span style="color:#268bd2">&#34;alg&#34;</span>: <span style="color:#2aa198">&#34;Ed25519&#34;</span>, <span style="color:#268bd2">&#34;public_key&#34;</span>: <span style="color:#2aa198">&#34;k20261225-ac7ef6e1435f:&lt;base64&gt;&#34;</span>}]}
+</span></span></code></pre>
+<h2 id="El%20payload">El payload</h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kid</code></td>
+<td>Id de la clave que firma</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>user</code>, <code>apikey</code>, <code>workload</code> o <code>service</code></td>
+</tr>
+<tr>
+<td><code>sub</code></td>
+<td>Id estable del llamante: el id del usuario, <code>apikey:&lt;id&gt;</code>, <code>workload:&lt;tipo&gt;:&lt;id&gt;</code></td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td><code>id</code>, <code>nick</code>, <code>email</code>, <code>picture</code>. Solo con <code>kind: user</code></td>
+</tr>
+<tr>
+<td><code>api_key</code></td>
+<td><code>id</code>, <code>name</code>, <code>owner_id</code>. Solo con <code>kind: apikey</code></td>
+</tr>
+<tr>
+<td><code>workload</code></td>
+<td><code>type</code>, <code>resource_id</code>. Solo con <code>kind: workload</code></td>
+</tr>
+<tr>
+<td><code>route_project</code></td>
+<td>El proyecto del host llamado: el tuyo</td>
+</tr>
+<tr>
+<td><code>project</code></td>
+<td>El proyecto sobre el que actúa el llamante, si lo hay</td>
+</tr>
+<tr>
+<td><code>roles</code></td>
+<td>Los roles del llamante <strong>en <code>project</code></strong>, como <code>owner</code></td>
+</tr>
+<tr>
+<td><code>aud</code></td>
+<td>El host llamado</td>
+</tr>
+<tr>
+<td><code>req</code></td>
+<td>El id de la petición, como <code>X-Request-Id</code></td>
+</tr>
+<tr>
+<td><code>iat</code>, <code>exp</code></td>
+<td>Emisión y caducidad, en segundos Unix, con 60 segundos entre ellas</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>roles: [&#34;owner&#34;]</code> no es «owner de esta app».</strong> Se refiere a <code>project</code>, que puede ser otro proyecto del visitante. El owner de tu app tiene el rol y además <code>project</code> igual a <code>route_project</code>.</li>
+<li>Decide qué <code>kind</code> aceptas: una API key u otro workload no es una persona.</li>
+<li>Si varias apps comparten el proyecto, comprueba también <code>aud</code>.</li>
+<li>Usa el id (<code>user.id</code>) para guardar datos: el nick y el email pueden cambiar.</li>
+</ul>
+
+
+    <div id="comments-section">
+    <h2>Comentarios</h2>
+    <div id="comments-list"></div>
+    <form id="comment-form" class="comment-form">
+        <div id="reply-info" class="reply-info" style="display:none">
+            <span id="reply-label">Respondiendo a</span>
+            <span id="reply-author" class="reply-author"></span>
+            <button type="button" id="cancel-reply" class="cancel-reply">Cancelar</button>
+        </div>
+        <h3 id="form-title">Deja un comentario</h3>
+        <div class="comment-form-row">
+            <input type="text" name="author" id="comment-author" placeholder="Tu nombre" required>
+            <input type="email" name="email" id="comment-email" placeholder="Tu email (opcional)">
+        </div>
+        <textarea name="content" id="comment-content" placeholder="Escribe un comentario (soporta Markdown)..." required></textarea>
+        <button type="submit" id="comment-submit">Enviar</button>
+        <p id="comment-status" class="comment-status"></p>
+    </form>
+</div>
+</div>
+<div class="index"><div class="index-h2">
+<a href="#En%20Go">En Go</a>
+</div>
+<div class="index-h2">
+<a href="#En%20otros%20lenguajes">En otros lenguajes</a>
+</div>
+<div class="index-h2">
+<a href="#El%20payload">El payload</a>
+</div>
+</div>
+</div>
+</div>
+<style>
+#comments-section {
+    margin: 3rem 0 0;
+}
+#comments-section h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+.comment {
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-header {
+    margin-bottom: 0.25rem;
+}
+.comment-author {
+    font-weight: 600;
+    color: var(--text);
+}
+.comment-date {
+    font-size: 0.85em;
+    color: var(--text-muted);
+    margin-left: 0.5rem;
+}
+.comment-content {
+    margin-top: 0.5rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+.comment-content p {
+    margin: 0 0 0.5rem;
+}
+.comment-content p:last-child {
+    margin-bottom: 0;
+}
+.comment-content pre {
+    background: var(--bg-code);
+    color: #e2e8f0;
+    padding: 0.75rem;
+    border-radius: 4px;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    margin: 0.5rem 0;
+}
+.comment-content code {
+    background: var(--code-inline-bg);
+    padding: 0.15rem 0.35rem;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+.comment-content pre code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+.comment-reply {
+    margin-top: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.comment-reply:hover {
+    background: var(--accent);
+    color: #fff;
+}
+.comment-form {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--bg-alt);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+.comment-form h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+.comment-form-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+}
+.comment-form-row input {
+    flex: 1;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-content {
+    width: 100%;
+    min-height: 100px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    resize: vertical;
+    margin-bottom: 0.75rem;
+    background: var(--bg);
+    color: var(--text);
+}
+#comment-submit {
+    padding: 0.5rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+#comment-submit:hover {
+    filter: brightness(0.85);
+}
+#comment-submit:disabled {
+    background: var(--text-muted);
+    cursor: not-allowed;
+}
+.comment-status {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+.comment-status.error {
+    color: #dc2626;
+}
+.reply-info {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+.reply-author {
+    font-weight: 600;
+    color: var(--accent);
+}
+.cancel-reply {
+    margin-left: auto;
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+}
+.cancel-reply:hover {
+    background: var(--border);
+}
+</style>
+<script>
+(function() {
+    function getPageID() {
+        var el = document.querySelector('[data-page-id]');
+        if (el) return el.getAttribute('data-page-id');
+        var url = window.location.pathname || '/';
+        var lang = document.documentElement.lang || 'en';
+        return url.replace(/\/$/, '') + '|' + lang;
+    }
+    var pageID = getPageID();
+    var list = document.getElementById('comments-list');
+    var form = document.getElementById('comment-form');
+    var authorInput = document.getElementById('comment-author');
+    var emailInput = document.getElementById('comment-email');
+    var contentInput = document.getElementById('comment-content');
+    var submitBtn = document.getElementById('comment-submit');
+    var statusEl = document.getElementById('comment-status');
+    var cancelReplyBtn = document.getElementById('cancel-reply');
+    var replyInfo = document.getElementById('reply-info');
+    var replyAuthor = document.getElementById('reply-author');
+    var formTitle = document.getElementById('form-title');
+    var currentParentID = '';
+
+    marked.setOptions({
+        gfm: true,
+        breaks: true,
+        pedantic: false
+    });
+    var renderer = new marked.Renderer();
+    renderer.link = function(t) {
+        var href = t.href;
+        if (href && href.toLowerCase().startsWith('javascript:')) href = '#';
+        return '<a href="' + href + '" rel="nofollow">' + t.text + '</a>';
+    };
+    marked.setOptions({ renderer: renderer });
+
+    function renderMarkdown(text) {
+        return marked.parse(text);
+    }
+
+    function buildTree(comments) {
+        var map = {};
+        var roots = [];
+        comments.forEach(function(c) { map[c.id] = c; c.children = []; });
+        comments.forEach(function(c) {
+            if (c.parent_id && map[c.parent_id]) {
+                map[c.parent_id].children.push(c);
+            } else {
+                roots.push(c);
+            }
+        });
+        return roots;
+    }
+
+    function renderComment(c, depth) {
+        var margin = Math.min(depth * 24, 96);
+        var date = new Date(c.created_at).toLocaleDateString();
+        var content = renderMarkdown(c.content);
+        var html = '<div class="comment" style="margin-left:' + margin + 'px">';
+        html += '<div class="comment-header">';
+        html += '<span class="comment-author">' + escapeHTML(c.author) + '</span>';
+        html += '<span class="comment-date">' + date + '</span>';
+        html += '</div>';
+        html += '<div class="comment-content">' + content + '</div>';
+        html += '<button class="comment-reply" data-id="' + escapeHTML(c.id) + '" data-author="' + escapeHTML(c.author) + '">' + getText('reply') + '</button>';
+        html += '</div>';
+        if (c.children) {
+            c.children.forEach(function(child) { html += renderComment(child, depth + 1); });
+        }
+        return html;
+    }
+
+    function loadComments() {
+        fetch('/api/comments?page_id=' + encodeURIComponent(pageID))
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (!data.comments || data.comments.length === 0) {
+                    list.innerHTML = '<p class="comments-empty">' + getText('noComments') + '</p>';
+                    return;
+                }
+                var roots = buildTree(data.comments);
+                var html = '';
+                roots.forEach(function(c) { html += renderComment(c, 0); });
+                list.innerHTML = html;
+                attachReplyHandlers();
+            })
+            .catch(function() {
+                list.innerHTML = '<p class="comment-status error">' + getText('loadError') + '</p>';
+            });
+    }
+
+    function attachReplyHandlers() {
+        document.querySelectorAll('.comment-reply').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                currentParentID = btn.getAttribute('data-id');
+                var author = btn.getAttribute('data-author');
+                replyAuthor.textContent = author;
+                replyInfo.style.display = 'flex';
+                formTitle.textContent = getText('replyTitle');
+                contentInput.focus();
+                contentInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    }
+
+    function getText(key) {
+        var lang = document.documentElement.lang;
+        var texts = {
+            es: { noComments: 'No hay comentarios aún. Sé el primero en comentar.', loadError: 'Error al cargar comentarios.', sending: 'Enviando...', success: 'Comentario enviado con éxito.', error: 'Error al enviar el comentario.', submit: 'Enviar', reply: 'Responder', replyTitle: 'Responder', cancel: 'Cancelar' },
+            zh: { noComments: '还没有评论。成为第一个评论者。', loadError: '加载评论时出错。', sending: '发送中...', success: '评论发送成功。', error: '发送评论时出错。', submit: '提交', reply: '回复', replyTitle: '回复', cancel: '取消' },
+            en: { noComments: 'No comments yet. Be the first to comment.', loadError: 'Error loading comments.', sending: 'Sending...', success: 'Comment submitted successfully.', error: 'Error submitting comment.', submit: 'Submit', reply: 'Reply', replyTitle: 'Reply', cancel: 'Cancel' }
+        };
+        return (texts[lang] || texts['en'])[key];
+    }
+
+    function escapeHTML(str) {
+        var d = document.createElement('div');
+        d.textContent = str;
+        return d.innerHTML;
+    }
+
+    cancelReplyBtn.addEventListener('click', function() {
+        currentParentID = '';
+        replyInfo.style.display = 'none';
+        formTitle.textContent = getText('submit');
+    });
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = getText('sending');
+        statusEl.textContent = '';
+        statusEl.className = 'comment-status';
+        var body = {
+            page_id: pageID,
+            author: authorInput.value.trim(),
+            email: emailInput.value.trim(),
+            content: contentInput.value.trim()
+        };
+        if (currentParentID) {
+            body.parent_id = currentParentID;
+        }
+        fetch('/api/comments', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        })
+        .then(function(r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
+        .then(function() {
+            statusEl.textContent = getText('success');
+            statusEl.className = 'comment-status success';
+            authorInput.value = '';
+            emailInput.value = '';
+            contentInput.value = '';
+            currentParentID = '';
+            replyInfo.style.display = 'none';
+            formTitle.textContent = getText('submit');
+            loadComments();
+        })
+        .catch(function() {
+            statusEl.textContent = getText('error');
+            statusEl.className = 'comment-status error';
+        })
+        .finally(function() {
+            submitBtn.disabled = false;
+            submitBtn.textContent = getText('submit');
+        });
+    });
+    loadComments();
+})();
+</script>
+<div class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <div class="footer-logo">hola.cloud</div>
+            
+            <p>Software cloud empresarial para equipos regulados y de alto crecimiento.</p>
+            
+        </div>
+        <div class="footer-columns">
+            <div class="footer-column">
+                
+                <h4>Soluciones</h4>
+                <ul>
+                    <li><a href="#start-now">Visión de la plataforma</a></li>
+                    <li><a href="#solutions">Soluciones por industria</a></li>
+                    <li><a href="#partnership">Modelo de acompañamiento</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>Recursos</h4>
+                <ul>
+                    <li><a href="/docs/">Documentación</a></li>
+                    <li><a href="https://console.hola.cloud/">Consola de clientes</a></li>
+                    <li><a href="mailto:contact@hola.cloud">Centro de soporte</a></li>
+                </ul>
+                
+            </div>
+            <div class="footer-column">
+                
+                <h4>Contacto</h4>
+                <ul>
+                    <li><a href="mailto:contact@hola.cloud">contact@hola.cloud</a></li>
+                    <li><a href="tel:+34910000000">+34 910 000 000</a></li>
+                    <li><a href="https://www.linkedin.com/company/hola-cloud" target="_blank" rel="noopener">LinkedIn</a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </div>
+    <div class="footer-meta">
+        <span>© 2025 hola.cloud</span>
+        <span class="footer-meta-divider" aria-hidden="true">•</span>
+        
+        <span>Todos los derechos reservados.</span>
+        
+    </div>
+</div>
+<script>
+
+    
+    function isElementInViewport (el) {
+
+        
+        
+        
+        
+
+        var rect     = el.getBoundingClientRect(),
+            vWidth   = window.innerWidth || doc.documentElement.clientWidth,
+            vHeight  = window.innerHeight || doc.documentElement.clientHeight,
+            efp      = function (x, y) { return document.elementFromPoint(x, y) };
+
+        
+        if (rect.right < 0 || rect.bottom < 0
+            || rect.left > vWidth || rect.top > vHeight)
+            return false;
+
+        
+        return (
+            el.contains(efp(rect.left,  rect.top))
+            ||  el.contains(efp(rect.right, rect.top))
+            ||  el.contains(efp(rect.right, rect.bottom))
+            ||  el.contains(efp(rect.left,  rect.bottom))
+        );
+    }
+
+    function highlightIndex() {
+        let v = false;
+        document.querySelectorAll('.index a').forEach(a => {
+            const el = document.getElementById(a.getAttribute('href').slice(1));
+
+            if (!v && isElementInViewport(el)) {
+                a.classList.add('active');
+                v = true;
+            } else {
+                a.classList.remove('active');
+            }
+        });
+    }
+
+    document.addEventListener('scroll', highlightIndex, true);
+    document.addEventListener('load', highlightIndex, true);
+
+    (function () {
+        const storageKey = 'hola-docs-http-language';
+        const fallback = 'curl';
+
+        function setHttpLanguage(lang) {
+            document.querySelectorAll('[data-http-request]').forEach(request => {
+                request.querySelectorAll('[data-http-lang]').forEach(tab => {
+                    const active = tab.dataset.httpLang === lang;
+                    tab.classList.toggle('active', active);
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                request.querySelectorAll('[data-http-panel]').forEach(panel => {
+                    panel.classList.toggle('active', panel.dataset.httpPanel === lang);
+                });
+            });
+        }
+
+        let selected = localStorage.getItem(storageKey) || fallback;
+        setHttpLanguage(selected);
+
+        document.addEventListener('click', event => {
+            const tab = event.target.closest('[data-http-lang]');
+            if (!tab) return;
+
+            selected = tab.dataset.httpLang;
+            localStorage.setItem(storageKey, selected);
+            setHttpLanguage(selected);
+        });
+
+        document.addEventListener('click', event => {
+            const button = event.target.closest('[data-http-copy]');
+            if (!button) return;
+
+            const request = button.closest('[data-http-request]');
+            const code = request && request.querySelector('.http-request-panel.active code');
+            if (!code) return;
+
+            navigator.clipboard.writeText(code.textContent).then(() => {
+                button.classList.add('copied');
+                const label = button.querySelector('span');
+                if (label) label.textContent = 'Copied';
+                setTimeout(() => {
+                    button.classList.remove('copied');
+                    if (label) label.textContent = 'Copy';
+                }, 1200);
+            });
+        });
+    })();
+</script>
+</body>
+</html>

@@ -108,6 +108,7 @@
 <div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
 <div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
 <div class="item"><a href="/es/docs/plataforma/portal/">Portal de proyectos</a></div>
+<div class="item"><a href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
 </div>
 <div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
@@ -367,6 +368,18 @@
 <li><strong>Imágenes</strong>: se conservan indefinidamente y se borran a mano (las imágenes que usa un despliegue no se pueden borrar).</li>
 </ul>
 <p>Cada ajuste compara el valor <strong>aplicado</strong> (versión activa) con el <strong>deseado</strong>; <strong>Deploy changes</strong> los aplica, y también el siguiente push.</p>
+<h2 id="C%C3%B3mo%20se%20detiene%20un%20contenedor">Cómo se detiene un contenedor</h2>
+<p>En un despliegue, la versión nueva recibe el tráfico, la anterior tiene hasta <code>drain_seconds</code> (30 por defecto) para terminar sus peticiones abiertas y después recibe <code>SIGTERM</code>. Dispone de <strong>10 segundos</strong> para cerrar conexiones y guardar lo que tenga en memoria antes de <code>SIGKILL</code>. Al detener la app o eliminar su proyecto, <code>SIGTERM</code> llega de inmediato; una suspensión de emergencia la mata sin esperar.</p>
+<ul>
+<li>Atiende <code>SIGTERM</code> y usa la forma <code>exec</code> en el Dockerfile (<code>CMD [&#34;./app&#34;]</code>): con <code>CMD ./app</code> la señal la recibe un shell y no tu app.</li>
+<li>Lo que la app escriba mientras se cierra está en <code>hola logs</code>.</li>
+<li>Durante ese tiempo las dos versiones pueden usar el mismo volumen.</li>
+<li>Pide la credencial de <code>HOLA_TOKEN_URL</code> antes de necesitarla para cerrar: un contenedor que se está deteniendo no puede obtener una nueva.</li>
+</ul>
+<h2 id="WebSockets">WebSockets</h2>
+<p>Funcionan sin configurar nada. La plataforma no cierra una conexión inactiva, pero envía un ping cada 30 segundos más o menos por las redes intermedias. En un despliegue, las conexiones abiertas duran hasta que acaba el drenaje y se detiene la app: al recibir <code>SIGTERM</code>, envía la trama de cierre. El cliente debe reconectar siempre, con una espera creciente. <code>X-Hola-Identity</code> solo se comprueba al conectar: cerrar la sesión no cierra el WebSocket.</p>
+<h2 id="La%20direcci%C3%B3n%20del%20cliente">La dirección del cliente</h2>
+<p>Léela de <code>X-Real-Ip</code>, que la pone Glue. El primer valor de <code>X-Forwarded-For</code> lo elige el cliente.</p>
 <h2 id="Operaciones">Operaciones</h2>
 <ul>
 <li><strong>Historial</strong>: cada despliegue guarda su digest y una copia de su configuración, así que un <strong>rollback</strong> restaura ambos (nunca los datos de los volúmenes).</li>
@@ -404,6 +417,15 @@
 </div>
 <div class="index-h2">
 <a href="#Configuraci%C3%B3n">Configuración</a>
+</div>
+<div class="index-h2">
+<a href="#C%C3%B3mo%20se%20detiene%20un%20contenedor">Cómo se detiene un contenedor</a>
+</div>
+<div class="index-h2">
+<a href="#WebSockets">WebSockets</a>
+</div>
+<div class="index-h2">
+<a href="#La%20direcci%C3%B3n%20del%20cliente">La dirección del cliente</a>
 </div>
 <div class="index-h2">
 <a href="#Operaciones">Operaciones</a>

@@ -72,6 +72,7 @@ Los errores de autenticación y de proyecto tienen la misma forma JSON en todos 
 - [Proyectos, API keys e identidad](/es/docs/plataforma/identidad/): las API keys del proyecto, las sesiones, la identidad que firma Glue y a quién pertenece cada cosa.
 - [Logs del proyecto](/es/docs/plataforma/logs-del-proyecto/): el logger de cada proyecto, con los logs de las lambdas, los contenedores y Glue.
 - [Identidad de workloads](/es/docs/plataforma/identidad-de-workloads/): cómo llaman las lambdas y los contenedores a la plataforma sin API keys.
+- [Verificar quién llama a tu contenedor](/es/docs/plataforma/verificar-identidad/): la identidad firmada, con código para Go.
 - [Enrutado y webs estáticas](/es/docs/plataforma/enrutado/): routers, prefijos de ruta, webs estáticas desde un bucket y contenedores.
 
 Para describir un proyecto entero como código y desplegarlo con un solo comando, consulta la [CLI hola](/es/docs/cli/).

@@ -108,6 +108,7 @@
 <div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
 <div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
 <div class="item"><a href="/zh/docs/platform/portal/">项目门户</a></div>
+<div class="item"><a href="/zh/docs/platform/verify-identity/">验证谁在调用你的容器</a></div>
 </div>
 <div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -349,7 +350,7 @@
 <li>引擎是 <a href="https://github.com/dop251/goja">goja</a>，一个 ECMAScript 5.1 引擎，并支持 ES2015+ 的大部分特性（<code>let</code>/<code>const</code>、箭头函数、模板字符串、类、<code>Map</code>/<code>Set</code>……）。脚本以<strong>严格模式</strong>运行。</li>
 <li>不支持 <code>import</code>、<code>export</code> 和 <code>require</code>，也不支持 npm 包、Node.js 或浏览器 API：只有标准内置对象（<code>JSON</code>、<code>Math</code>、<code>Date</code>、<code>RegExp</code>……）和下面列出的函数。</li>
 <li>每个请求都使用新的 VM：全局变量不会在请求之间保留。请把状态保存在平台服务中（例如通过 <code>hola.fetch</code> 使用 InceptionDB）。</li>
-<li>一切都是同步的：<code>fetch</code> 和 <code>hola.fetch</code> 直接返回响应。没有 <code>setTimeout</code>，runtime 的任何函数都不返回 <code>Promise</code>。</li>
+<li>一切都是同步的：<code>fetch</code> 和 <code>hola.fetch</code> 直接返回响应。没有 <code>setTimeout</code>，runtime 的任何函数都不返回 <code>Promise</code>。 <code>async</code> 函数中未被处理的错误与其他错误一样会终止 lambda：返回 <code>500 lambda_error</code>，其堆栈记录在日志中。</li>
 </ul>
 <h2 id="%E8%AF%B7%E6%B1%82">请求</h2>
 <table>
@@ -389,6 +390,14 @@
 <td>字符串形式的请求体。只能读取<strong>一次</strong>：第二次调用返回 <code>&#34;&#34;</code>，所以请把它保存在变量中</td>
 </tr>
 <tr>
+<td><code>bodyBytes()</code></td>
+<td>以 <code>Uint8Array</code> 形式返回请求体，用于图片等二进制数据。可以在 <code>body()</code> 之前或之后多次调用</td>
+</tr>
+<tr>
+<td><code>clientIp()</code></td>
+<td>客户端的 IP 地址，由 Glue 设置：客户端无法伪造。不要使用 <code>X-Forwarded-For</code> 的第一个值，它由客户端决定</td>
+</tr>
+<tr>
 <td><code>auth()</code></td>
 <td>由 Glue 验证的调用方，或 <code>null</code>（见下文）</td>
 </tr>
@@ -416,7 +425,7 @@
 <tbody>
 <tr>
 <td><code>write(...values)</code></td>
-<td>将这些值以文本形式追加到响应体。对象请用 <code>JSON.stringify</code> 序列化</td>
+<td>将这些值以文本形式追加到响应体。对象请用 <code>JSON.stringify</code> 序列化。<code>Uint8Array</code> 或 <code>ArrayBuffer</code> 会按原始字节写出</td>
 </tr>
 <tr>
 <td><code>writeStatus(code)</code></td>
@@ -436,6 +445,19 @@
 <p><code>json(status, data)</code> 写出完整的 JSON 响应：状态码、<code>Content-Type</code> 和序列化后的数据。</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>json(<span style="color:#2aa198">200</span>, { message<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;你好&#34;</span> });
 </span></span></code></pre>
+<h3 id="%E5%8F%91%E9%80%81%E6%96%87%E4%BB%B6%EF%BC%9A">发送文件：<code>hola.sendFile</code></h3>
+<p><code>hola.sendFile(bucket, path)</code> 用项目 bucket 中的文件作为响应，大小不限：它不经过 lambda 的内存，也不计入 1 MiB 和 10 秒的限制。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75">// GET /files/{name}
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#586e75"></span>hola.sendFile(<span style="color:#2aa198">&#34;uploads&#34;</span>, <span style="color:#b58900">decodeURIComponent</span>(param(<span style="color:#2aa198">&#34;name&#34;</span>)));
+</span></span></code></pre>
+<ul>
+<li><code>bucket</code> 是 bucket 的名称或其 id（<code>&#34;${bucket.uploads}&#34;</code>）。</li>
+<li>会发送文件的类型、大小和 <code>ETag</code>，并支持 <code>Range</code> 和 <code>If-None-Match</code>。之前用 <code>setHeader</code> 设置的标头优先。</li>
+<li>文件不存在时返回 <code>404</code> <code>file_not_found</code>。要返回其他内容：<code>hola.sendFile(bucket, path, { notFound: function () { json(404, { error: &#34;no photo&#34; }); } })</code>。</li>
+<li>一次传输最长 10 分钟，或 60 秒没有进展；平台重启可能会中断它：客户端收到的字节少于 <code>Content-Length</code>，可用 <code>Range</code> 继续。</li>
+<li>请在调用<strong>之前</strong>检查谁可以读取该文件：lambda 可以读取其项目的所有 bucket。</li>
+<li>HTML、SVG 和 XML 文件会带上 <code>Content-Security-Policy: sandbox</code>，使上传的页面无法冒充你的应用。</li>
+</ul>
 <h2 id="%E8%B0%83%E7%94%A8%20HTTP%20%E6%9C%8D%E5%8A%A1%EF%BC%9A">调用 HTTP 服务：<code>fetch</code></h2>
 <p><code>fetch(url, options)</code> 发出一个 HTTP 请求，并在响应到达时返回：</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> r <span style="color:#719e07">=</span> fetch(<span style="color:#2aa198">&#34;https://api.example.com/items&#34;</span>, {
@@ -448,9 +470,9 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>}
 </span></span></code></pre>
 <ul>
-<li><code>options</code> 是可选的：<code>method</code>（默认 <code>&#34;GET&#34;</code>）、<code>headers</code>（字符串组成的对象）和 <code>body</code>（字符串）。</li>
+<li><code>options</code> 是可选的：<code>method</code>（默认 <code>&#34;GET&#34;</code>）、<code>headers</code>（字符串组成的对象）、<code>body</code>（字符串、<code>Uint8Array</code> 或 <code>ArrayBuffer</code>），以及 <code>responseType: &#34;bytes&#34;</code>，用于以 <code>Uint8Array</code> 形式接收 <code>body</code>。</li>
 <li>它返回 <code>{status, statusCode, body}</code>，例如 <code>{&#34;status&#34;: &#34;200 OK&#34;, &#34;statusCode&#34;: 200, &#34;body&#34;: &#34;...&#34;}</code>，其中 body 为字符串；无法发出请求时返回 <code>{error}</code>。它从不抛出异常：请检查 <code>error</code>。</li>
-<li>限制：每个请求 10 秒；响应头最多 4 KiB；响应体最多读取约 1 MiB（超出时 <code>error</code> 为 <code>&#34;response payload too big&#34;</code>，且响应体被截断）。</li>
+<li>限制：每个请求 10 秒；响应头最多 4 KiB；响应体最多 1 MiB。超出时结果只有 <code>{error: &#34;response payload too big&#34;, upstreamStatusCode: 200}</code>：没有 <code>statusCode</code> 和 <code>body</code>。要传送大文件，请使用 <code>hola.sendFile</code>。</li>
 <li>私有、回环和组播 IP 地址会被拒绝。</li>
 <li>每个请求都带有 <code>X-Hola-Recursion</code>，其值加一。以 3 或更大的值被调用的 lambda 不能再 <code>fetch</code>（<code>error: &#34;recursion limit reached&#34;</code>），因此相互调用的 lambda 不会无限循环。</li>
 </ul>
@@ -603,6 +625,51 @@
 </tr>
 </tbody>
 </table>
+<h2 id="%E5%93%88%E5%B8%8C%E5%92%8C%E7%AD%BE%E5%90%8D">哈希和签名</h2>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hola.sha256(data, encoding)</code></td>
+<td>SHA-256</td>
+</tr>
+<tr>
+<td><code>hola.hmacSha256(key, data, encoding)</code></td>
+<td>HMAC-SHA256，用于签名或校验 webhook。密钥为空或缺失时抛出错误</td>
+</tr>
+<tr>
+<td><code>hola.timingSafeEqual(a, b)</code></td>
+<td>比较两个机密值，不会通过耗时泄露差异所在。两个空字符串视为相等</td>
+</tr>
+<tr>
+<td><code>hola.randomBytes(n, encoding)</code></td>
+<td>安全的随机字节，用于令牌：除非指定编码，否则返回 <code>Uint8Array</code>。<code>Math.random()</code> 不适用于此</td>
+</tr>
+</tbody>
+</table>
+<p>它们接受文本（按 UTF-8）或字节。<code>encoding</code> 为 <code>&#34;hex&#34;</code>（哈希的默认值）、<code>&#34;base64&#34;</code>、<code>&#34;base64url&#34;</code> 或 <code>&#34;bytes&#34;</code>。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> expected <span style="color:#719e07">=</span> hola.hmacSha256(hola.secret(<span style="color:#2aa198">&#34;WEBHOOK_SECRET&#34;</span>), bodyBytes());
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#719e07">if</span> (<span style="color:#719e07">!</span>hola.timingSafeEqual(expected, header(<span style="color:#2aa198">&#34;X-Signature&#34;</span>))) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  json(<span style="color:#2aa198">401</span>, { error<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;bad signature&#34;</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>}
+</span></span></code></pre>
+<h2 id="%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%95%B0%E6%8D%AE">二进制数据</h2>
+<p><code>body()</code> 和 <code>fetch</code> 的字符串只有在不被处理时才保留所有字节：读取时，非 UTF-8 字节显示为 <code>U+FFFD</code>，<code>length</code> 也不是实际大小。二进制数据请使用 <code>bodyBytes()</code> 和 <code>responseType: &#34;bytes&#34;</code>。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> image <span style="color:#719e07">=</span> bodyBytes();
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola.fetch(<span style="color:#2aa198">&#34;files&#34;</span>, <span style="color:#2aa198">&#34;/v1/buckets/${bucket.uploads}/files/photo.jpg&#34;</span>, { method<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;PUT&#34;</span>, body<span style="color:#719e07">:</span> image });
+</span></span></code></pre>
+<h2 id="npm%20%E5%8C%85">npm 包</h2>
+<p>用 <a href="https://esbuild.github.io/">esbuild</a> 把 lambda 及其依赖打包成一个文件，并在 <code>hola.yaml</code> 中使用该文件：</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>npx esbuild src/render.js --bundle --format<span style="color:#719e07">=</span>iife --target<span style="color:#719e07">=</span>es2015 --minify --outfile<span style="color:#719e07">=</span>api/render.js
+</span></span></code></pre>
+<p>在 <code>src/render.js</code> 中编写 lambda 代码及其 <code>import</code> 行：本页的全局函数照常可用。请使用 <code>es2015</code>：更新的 target 会放过 runtime 不支持的语法。需要 Node.js、DOM、<code>setTimeout</code>、<code>URL</code>、<code>TextEncoder</code>、<code>Intl</code> 或 <code>BigInt</code> 的包无法使用，正则表达式中的 <code>\p{L}</code> 和命名分组也不可用。</p>
+<h2 id="%E7%BC%93%E6%85%A2%E7%9A%84%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F">缓慢的正则表达式</h2>
+<p>在包含非 ASCII 字符的长文本上循环调用 <code>exec</code>、<code>test</code> 或 <code>matchAll</code>，耗时随长度的平方增长：160 KB 需 0.6 秒，320 KB 需 2.5 秒。<code>text.match(/.../g)</code>、<code>text.replace(/.../g, fn)</code> 和 <code>split</code> 只需几毫秒即可完成同样的工作。</p>
 <h2 id="%E9%99%90%E5%88%B6%E5%92%8C%E9%94%99%E8%AF%AF">限制和错误</h2>
 <ul>
 <li>一次调用最多运行 <strong>10 秒</strong>，之后会被中断。客户端关闭连接时也会被中断。</li>
@@ -641,6 +708,9 @@
 <div class="index-h2">
 <a href="#%E5%93%8D%E5%BA%94">响应</a>
 </div>
+<div class="index-h3">
+<a href="#%E5%8F%91%E9%80%81%E6%96%87%E4%BB%B6%EF%BC%9A">发送文件：</a>
+</div>
 <div class="index-h2">
 <a href="#%E8%B0%83%E7%94%A8%20HTTP%20%E6%9C%8D%E5%8A%A1%EF%BC%9A">调用 HTTP 服务：</a>
 </div>
@@ -661,6 +731,18 @@
 </div>
 <div class="index-h2">
 <a href="#%E5%85%B6%E4%BB%96%E5%87%BD%E6%95%B0">其他函数</a>
+</div>
+<div class="index-h2">
+<a href="#%E5%93%88%E5%B8%8C%E5%92%8C%E7%AD%BE%E5%90%8D">哈希和签名</a>
+</div>
+<div class="index-h2">
+<a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%95%B0%E6%8D%AE">二进制数据</a>
+</div>
+<div class="index-h2">
+<a href="#npm%20%E5%8C%85">npm 包</a>
+</div>
+<div class="index-h2">
+<a href="#%E7%BC%93%E6%85%A2%E7%9A%84%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F">缓慢的正则表达式</a>
 </div>
 <div class="index-h2">
 <a href="#%E9%99%90%E5%88%B6%E5%92%8C%E9%94%99%E8%AF%AF">限制和错误</a>

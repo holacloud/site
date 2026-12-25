@@ -108,6 +108,7 @@
 <div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
 <div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
 <div class="item"><a href="/zh/docs/platform/portal/">项目门户</a></div>
+<div class="item"><a href="/zh/docs/platform/verify-identity/">验证谁在调用你的容器</a></div>
 </div>
 <div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -581,7 +582,9 @@ public class Main {
 <ul>
 <li><code>Limit</code>（是标头，不是查询参数）是要读取的消息数；默认为 1000。</li>
 <li>读取会等待新消息，直到获得 <code>Limit</code> 条，并在读到每条消息后立即发送。在 curl 中使用 <code>-N</code> 可以在消息到达时立即看到。</li>
-<li>正在等待的读取会一直取走消息直到达到 <code>Limit</code>，即使客户端已经离开：这些消息会丢失。请将 <code>Limit</code> 设为你实际要处理的数量。</li>
+<li><code>Wait</code>（标头，例如 <code>20s</code> 或 <code>500ms</code>，最长 5 分钟）是整个读取的最长时间。到期后返回 <code>200</code> 以及到那时为止读取的消息，可能一条也没有。<code>Wait: 0s</code> 只读取队列中已有的消息。不设置时，读取会一直等待。</li>
+<li>客户端断开连接后，读取会停止取走消息。即便如此，断开前刚发送的消息仍可能丢失，而且队列存放在内存中：重要工作的状态也请保存在数据库中，并定期检查未完成的工作。</li>
+<li>在 lambda 中，请使用不超过 5 秒的 <code>Wait</code> 并设置 <code>Limit</code>：<code>hola.fetch</code> 在 10 秒后中断，已收到的消息也会随之丢失。</li>
 </ul>
 <h2 id="%E8%B0%81%E5%8F%AF%E4%BB%A5%E5%86%99%E5%85%A5%E5%92%8C%E8%AF%BB%E5%8F%96">谁可以写入和读取</h2>
 <p>写入和读取需要项目的 owner 角色（目前每个成员和每个项目 API 密钥都是 owner）。其他项目的队列返回 <code>404</code>。</p>

@@ -12,6 +12,8 @@ Applies a JSON merge patch to the matching documents: fields in `patch` are adde
 | `patch` | | The changes. |
 | `limit` | `1` | Maximum number of documents to change. `-1` changes all that match. |
 
+**The filter is checked again when the change is applied**, with the document locked. Of several simultaneous requests that take a document out of their own filter, only one receives it; the others go on to the next match, or answer `204`.
+
 ```bash
 curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:patch" \
   -H "Api-Key: $INCEPTIONDB_API_KEY" \

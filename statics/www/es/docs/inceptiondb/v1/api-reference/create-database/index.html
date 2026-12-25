@@ -108,6 +108,7 @@
 <div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
 <div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
 <div class="item"><a href="/es/docs/plataforma/portal/">Portal de proyectos</a></div>
+<div class="item"><a href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
 </div>
 <div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
@@ -336,8 +337,8 @@
     <div class="breadcrumb"><a class="item" href="/es/docs/inceptiondb/v1/api-reference/">Referencia del API</a><span class="arrow">→</span><a class="item selected" href="/es/docs/inceptiondb/v1/api-reference/create-database/">Crear una base de datos</a></div>
     <div class="document">
     <h1>Crear una base de datos</h1>
-<p><code>POST /v1/databases</code> · Solo consola</p>
-<p>Solo consola: este endpoint necesita la sesión de un usuario identificado en la consola. <code>Api-Key</code> y <code>Api-Secret</code> no funcionan con él, y no hay una forma admitida de llamarlo desde tu código. Se documenta para explicar lo que hace la consola. La <a href="https://inceptiondb.hola.cloud/">consola</a> lo hace por ti en <strong>selector de base de datos → New database</strong>.</p>
+<p><code>POST /v1/databases</code> · API key del proyecto o consola</p>
+<p>Envía el <code>Api-Key</code> y el <code>Api-Secret</code> de una API key de <strong>proyecto</strong> (<a href="https://console.hola.cloud/">consola</a> → tu proyecto → API keys), o llámalo desde un contenedor con su <a href="/es/docs/plataforma/identidad-de-workloads/">propia credencial</a>. La API key de una sola base de datos no funciona aquí.</p>
 <table>
 <thead>
 <tr>

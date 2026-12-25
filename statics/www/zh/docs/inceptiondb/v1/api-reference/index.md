@@ -7,7 +7,8 @@
 | 端点 | 凭据 |
 |---|---|
 | 数据：`/v1/databases/{databaseId}/collections` 下的所有端点 | 该数据库某个 [API key](/zh/docs/inceptiondb/v2/api-keys/) 的 `Api-Key` 和 `Api-Secret` 请求头。 |
-| 账户：数据库、API key 和所有者 | **仅限控制台。** 已登录 [控制台](https://inceptiondb.hola.cloud/) 的用户会话。`Api-Key` 和 `Api-Secret` 对它们无效。 |
+| 数据库：列出、创建和获取 | [项目 API key](/zh/docs/platform/identity/) 的 `Api-Key` 和 `Api-Secret`，或控制台。 |
+| 账户：重命名或删除数据库、API key 和所有者 | **仅限控制台。** 已登录 [控制台](https://inceptiondb.hola.cloud/) 的用户会话。`Api-Key` 和 `Api-Secret` 对它们无效。 |
 
 示例从环境变量读取凭据：
 
@@ -43,6 +44,7 @@ export INCEPTIONDB_API_SECRET="your-api-secret"
 | POST | `…/collections/{collection}:dropCollection` | [删除集合](/zh/docs/inceptiondb/v2/api-reference/collection-management/) |
 | POST | `…/collections/{collection}:insert` | [插入文档](/zh/docs/inceptiondb/v2/api-reference/insert-documents/) |
 | POST | `…/collections/{collection}:find` | [查找文档](/zh/docs/inceptiondb/v2/api-reference/find-documents/) |
+| POST | `…/collections/{collection}:count` | [统计文档数](/zh/docs/inceptiondb/v2/querying/) |
 | GET | `…/collections/{collection}/documents/{id}` | [按 id 获取文档](/zh/docs/inceptiondb/v2/api-reference/get-document/) |
 | POST | `…/collections/{collection}:patch` | [更新文档](/zh/docs/inceptiondb/v2/api-reference/patch-documents/) |
 | POST | `…/collections/{collection}:remove` | [删除文档](/zh/docs/inceptiondb/v2/api-reference/remove-documents/) |
@@ -53,9 +55,9 @@ export INCEPTIONDB_API_SECRET="your-api-secret"
 
 `…` 表示 `/v1/databases/{databaseId}`。
 
-### 账户（仅限控制台）
+### 账户
 
-这些端点需要已登录控制台的用户会话。列出它们是为了说明控制台做了什么，而不是用于自动化：API key 无法调用它们。见 [API key](/zh/docs/inceptiondb/v2/api-keys/)。
+列出、创建和获取数据库也可以使用[项目 API key](/zh/docs/platform/identity/)。其他端点需要已登录控制台的用户会话。列出它们是为了说明控制台做了什么，而不是用于自动化：API key 无法调用它们。见 [API key](/zh/docs/inceptiondb/v2/api-keys/)。
 
 | 方法 | 路径 | 作用 |
 |---|---|---|

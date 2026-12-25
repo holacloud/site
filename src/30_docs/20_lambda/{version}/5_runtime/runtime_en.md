@@ -16,7 +16,7 @@ write(JSON.stringify({ message: greeting + ", " + name }));
 - The engine is [goja](https://github.com/dop251/goja), an ECMAScript 5.1 engine with most of ES2015+ (`let`/`const`, arrow functions, template literals, classes, `Map`/`Set`...). The script runs in **strict mode**.
 - `import`, `export` and `require` are not available, nor npm packages, nor Node.js or browser APIs: only the standard built-ins (`JSON`, `Math`, `Date`, `RegExp`...) and the functions below.
 - Every request gets a new VM: global variables do not survive between requests. Keep state in a platform service (for example InceptionDB with `hola.fetch`).
-- Everything is synchronous: `fetch` and `hola.fetch` return the response directly. There is no `setTimeout`, and no runtime function returns a `Promise`.
+- Everything is synchronous: `fetch` and `hola.fetch` return the response directly. There is no `setTimeout`, and no runtime function returns a `Promise`. An error inside an `async` function that nobody handles ends the lambda like any other: `500 lambda_error`, and its trace in the logs.
 
 ## Request
 
@@ -29,6 +29,8 @@ write(JSON.stringify({ message: greeting + ", " + name }));
 | `header(name)` | The first value of a request header (case-insensitive), or `""` |
 | `headers()` | All the request headers, an object of arrays: `{"Content-Type": ["application/json"], ...}` |
 | `body()` | The request body as a string. It can only be read **once**: a second call returns `""`, so keep it in a variable |
+| `bodyBytes()` | The request body as a `Uint8Array`, for images and other binary data. It can be called several times, before or after `body()` |
+| `clientIp()` | The IP address of the client, set by Glue: a client cannot forge it. Do not use the first value of `X-Forwarded-For`, which the client chooses |
 | `auth()` | The caller verified by Glue, or `null` (see below) |
 | `requestId()` | The request id of the invocation, the same as `header("X-Request-Id")` and the one in its logs |
 
@@ -45,7 +47,7 @@ try {
 
 | Function | Effect |
 |---|---|
-| `write(...values)` | Appends the values to the response body as text. Serialize objects with `JSON.stringify` |
+| `write(...values)` | Appends the values to the response body as text. Serialize objects with `JSON.stringify`. A `Uint8Array` or an `ArrayBuffer` is written as raw bytes |
 | `writeStatus(code)` | Sets the status code. Call it before the first `write`; by default it is `200` |
 | `setHeader(name, value)` | Sets a response header, replacing previous values. Call it before the first `write` |
 | `addHeader(name, value)` | Adds a value to a response header, such as a second `Set-Cookie` |
@@ -57,6 +59,22 @@ Without `Content-Type`, the type is guessed from the first bytes written (`text/
 ```javascript
 json(200, { message: "Hello" });
 ```
+
+### Send a file: `hola.sendFile`
+
+`hola.sendFile(bucket, path)` answers with a file of a bucket of the project, of any size: it does not go through the memory of the lambda, nor counts for the 1 MiB and 10 second limits.
+
+```javascript
+// GET /files/{name}
+hola.sendFile("uploads", decodeURIComponent(param("name")));
+```
+
+- `bucket` is the name of the bucket or its id (`"${bucket.uploads}"`).
+- The type, size and `ETag` of the file are sent, and `Range` and `If-None-Match` work. Headers set before with `setHeader` win.
+- A missing file answers `404` `file_not_found`. To answer something else: `hola.sendFile(bucket, path, { notFound: function () { json(404, { error: "no photo" }); } })`.
+- A transfer lasts at most 10 minutes, or 60 seconds without progress, and a restart of the platform can cut it: the client gets fewer bytes than `Content-Length` and can go on with `Range`.
+- Check who may read the file **before** the call: the lambda reads every bucket of its project.
+- HTML, SVG and XML files are sent with `Content-Security-Policy: sandbox`, so that an uploaded page cannot act as your app.
 
 ## Calling HTTP services: `fetch`
 
@@ -73,9 +91,9 @@ if (r.error || r.statusCode >= 300) {
 }
 ```
 
-- `options` is optional: `method` (`"GET"` by default), `headers` (an object of strings) and `body` (a string).
+- `options` is optional: `method` (`"GET"` by default), `headers` (an object of strings), `body` (a string, `Uint8Array` or `ArrayBuffer`) and `responseType: "bytes"` to get `body` as a `Uint8Array`.
 - It returns `{status, statusCode, body}`, such as `{"status": "200 OK", "statusCode": 200, "body": "..."}`, with the body as a string; or `{error}` when the request could not be made. It never throws: check `error`.
-- Limits: 10 seconds per request; response headers up to 4 KiB; the body is read up to about 1 MiB (beyond that, `error` is `"response payload too big"` and the body is truncated).
+- Limits: 10 seconds per request; response headers up to 4 KiB; a body up to 1 MiB. Over that, the result is only `{error: "response payload too big", upstreamStatusCode: 200}`: no `statusCode` and no `body`. To pass on a large file use `hola.sendFile`.
 - Private, loopback and multicast IP addresses are refused.
 - Every request carries `X-Hola-Recursion`, increased by one. A lambda invoked with a value of 3 or more cannot `fetch` (`error: "recursion limit reached"`), so lambdas calling each other cannot loop forever.
 
@@ -179,6 +197,47 @@ The signed identity token is never visible to the lambda.
 | `uuid()` | A random UUID (version 4), such as `"0b6f7c1e-..."` |
 | `btoa(text)` / `atob(base64)` | Standard Base64 encoding and decoding (`atob` returns `""` for invalid input) |
 | `sleep(duration)` | Waits, with a Go duration such as `"200ms"` or `"1s"`. At most 1 second per call |
+
+## Hashes and signatures
+
+| Function | |
+|---|---|
+| `hola.sha256(data, encoding)` | SHA-256 |
+| `hola.hmacSha256(key, data, encoding)` | HMAC-SHA256, to sign or to check webhooks. An empty or missing key throws an error |
+| `hola.timingSafeEqual(a, b)` | Compares two secrets without revealing by the time it takes where they differ. Two empty strings are equal |
+| `hola.randomBytes(n, encoding)` | Secure random bytes, for tokens: a `Uint8Array` unless you give an encoding. `Math.random()` is not valid for that |
+
+They take text (as UTF-8) or bytes. `encoding` is `"hex"` (default of the hashes), `"base64"`, `"base64url"` or `"bytes"`.
+
+```javascript
+var expected = hola.hmacSha256(hola.secret("WEBHOOK_SECRET"), bodyBytes());
+if (!hola.timingSafeEqual(expected, header("X-Signature"))) {
+  json(401, { error: "bad signature" });
+}
+```
+
+## Binary data
+
+The strings of `body()` and `fetch` keep every byte only while you do not touch them: when read, bytes that are not UTF-8 look like `U+FFFD` and `length` is not the size. Use `bodyBytes()` and `responseType: "bytes"` for binary data.
+
+```javascript
+var image = bodyBytes();
+hola.fetch("files", "/v1/buckets/${bucket.uploads}/files/photo.jpg", { method: "PUT", body: image });
+```
+
+## npm packages
+
+Bundle the lambda and its packages in one file, with [esbuild](https://esbuild.github.io/), and use that file in `hola.yaml`:
+
+```bash
+npx esbuild src/render.js --bundle --format=iife --target=es2015 --minify --outfile=api/render.js
+```
+
+Write the code of the lambda in `src/render.js` with its `import` lines: the globals of this page are available as usual. Use `es2015`: newer targets let through syntax that the runtime does not have. Packages that need Node.js, the DOM, `setTimeout`, `URL`, `TextEncoder`, `Intl` or `BigInt` do not work, and in regular expressions `\p{L}` and named groups do not either.
+
+## Slow regular expressions
+
+A loop of `exec`, `test` or `matchAll` over a long text with non-ASCII characters takes a time that grows with the square of its length: 0.6 s for 160 KB, 2.5 s for 320 KB. `text.match(/.../g)`, `text.replace(/.../g, fn)` and `split` do the same in milliseconds.
 
 ## Limits and errors
 

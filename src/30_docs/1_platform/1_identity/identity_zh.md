@@ -63,7 +63,7 @@ Glue 转发每个已认证的请求时都会附带 `X-Hola-Identity` 标头：�
 你自己的代码同样会收到已验证的身份：
 
 - 在 lambda 中，`auth()` 返回调用方（`user.{id,nick,email,picture}`、`kind`、`subject`、`project`、`route_project`、`roles`、`request_id`、`api_key`），匿名请求则返回 `null`。签名令牌本身对 lambda 不可见。
-- 容器会收到 Glue 发送的原样 `X-Hola-Identity` 标头。
+- 容器会收到 Glue 发送的原样 `X-Hola-Identity` 标头。参见[如何验证](/zh/docs/platform/verify-identity/)。
 
 ## 资源归属
 

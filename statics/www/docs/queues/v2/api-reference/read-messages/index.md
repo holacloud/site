@@ -7,6 +7,7 @@
 | Header | Description |
 |--------|-------------|
 | `Limit` | Number of messages to read. Default `1000` |
+| `Wait` | Maximum time of the whole read, like `20s`. Maximum 5 minutes. By default, no limit |
 
 ```bash
 curl -N "https://queues.hola.cloud/v1/queues/jobs:read" \
@@ -24,12 +25,13 @@ curl -N "https://queues.hola.cloud/v1/queues/jobs:read" \
 {"id":2,"task":"email"}
 ```
 
-The request waits for new messages until it has read `Limit` of them. A waiting read keeps taking messages until then even if the client has disconnected, and those messages are lost: set `Limit` to what you will process.
+The request waits for new messages until it has read `Limit` of them, `Wait` expires (still `200`, maybe with no messages) or the client disconnects.
 
 ## Errors
 
 | Status | When |
 |--------|------|
+| 400 `invalid_wait` | `Wait` is not a duration such as `20s` |
 | 401 | No credentials |
 | 403 | No project, or the caller is not an owner |
 | 404 | The project has no queue with that name |

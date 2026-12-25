@@ -50,11 +50,23 @@ A `static` router publishes the files of a bucket as a website.
 - The file is `root` + the request path; paths ending in `/` get the index. Paths with `.` or `..` segments are `404`.
 - With `spa: true`, a path that is not found and whose last segment has no `.` serves the root index, so client-side routes work. Otherwise, `404`.
 - Responses carry `Content-Type` (by file extension), `ETag` and `Last-Modified`, and answer `If-None-Match`/`If-Modified-Since` with `304` and `Range` requests with `206`. HTML files and the index get `Cache-Control: no-cache`; other files `public, max-age=60`.
+- Text files from 1 KiB to 8 MiB (HTML, CSS, JavaScript, JSON, SVG, wasm...) are sent with gzip to the clients that accept it. `Cache-Control: no-transform` in the headers of the router turns it off. The answers of lambdas and containers are not compressed.
 - Glue reads the bucket with a read-only identity of the project: the site can never modify files. A bucket of another project answers `404`.
 
 Uploading a file with the same name replaces it, so publishing a new version of the site is uploading its files again. The [hola CLI](/docs/cli/) does this for you and only uploads the files that changed.
 
 Files served directly by the Files service (`files.hola.cloud`) are sandboxed (`Content-Security-Policy: sandbox`): an uploaded HTML page cannot run scripts there. Publish websites with a `static` router on your own host.
+
+### Response headers
+
+`HeadersOut` adds headers to every answer of the router, errors included. In `hola.yaml` it is [`static.headers`](/docs/cli/manifest/).
+
+```json
+{"type": "static", "hosts": [{"name": "app.example.com"}], "paths": ["/"], "config": {"bucket": "bucket-123"},
+ "HeadersOut": {"Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'", "X-Frame-Options": "DENY"}}
+```
+
+Up to 32 headers and 8 KiB per router. The ones that belong to the transport, the cookies or the platform are refused with `400 ReservedHeader`: `Set-Cookie`, `Content-Length`, `Content-Encoding`, `ETag`, `Connection`, `X-Hola-*`...
 
 ## Containers
 

@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -351,7 +352,11 @@
 <td><code>Api-Key</code> and <code>Api-Secret</code> headers of an <a href="/docs/inceptiondb/v2/api-keys/">API key</a> of that database.</td>
 </tr>
 <tr>
-<td>Account: databases, API keys and owners</td>
+<td>Databases: list, create and get</td>
+<td><code>Api-Key</code> and <code>Api-Secret</code> of a <a href="/docs/platform/identity/">project API key</a>, or the console.</td>
+</tr>
+<tr>
+<td>Account: rename or delete databases, API keys and owners</td>
 <td><strong>Console only.</strong> The session of a user signed in to the <a href="https://inceptiondb.hola.cloud/">console</a>. <code>Api-Key</code> and <code>Api-Secret</code> do not work on them.</td>
 </tr>
 </tbody>
@@ -445,6 +450,11 @@
 <td><a href="/docs/inceptiondb/v2/api-reference/find-documents/">Find documents</a></td>
 </tr>
 <tr>
+<td>POST</td>
+<td><code>…/collections/{collection}:count</code></td>
+<td><a href="/docs/inceptiondb/v2/querying/">Count documents</a></td>
+</tr>
+<tr>
 <td>GET</td>
 <td><code>…/collections/{collection}/documents/{id}</code></td>
 <td><a href="/docs/inceptiondb/v2/api-reference/get-document/">Get a document by id</a></td>
@@ -482,8 +492,8 @@
 </tbody>
 </table>
 <p><code>…</code> stands for <code>/v1/databases/{databaseId}</code>.</p>
-<h3 id="Account%20%28console%20only%29">Account (console only)</h3>
-<p>These endpoints need the session of a user signed in to the console. They are listed to explain what the console does, not for automation: an API key cannot call them. See <a href="/docs/inceptiondb/v2/api-keys/">API keys</a>.</p>
+<h3 id="Account">Account</h3>
+<p>Listing, creating and getting databases also work with a <a href="/docs/platform/identity/">project API key</a>. The other endpoints need the session of a user signed in to the console. They are listed to explain what the console does, not for automation: an API key cannot call them. See <a href="/docs/inceptiondb/v2/api-keys/">API keys</a>.</p>
 <table>
 <thead>
 <tr>
@@ -734,7 +744,7 @@
 <a href="#Data">Data</a>
 </div>
 <div class="index-h3">
-<a href="#Account%20%28console%20only%29">Account (console only)</a>
+<a href="#Account">Account</a>
 </div>
 <div class="index-h2">
 <a href="#Status%20codes">Status codes</a>

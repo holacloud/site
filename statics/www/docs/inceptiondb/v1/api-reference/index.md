@@ -7,7 +7,8 @@ Base URL: `https://inceptiondb.hola.cloud`
 | Endpoints | Credentials |
 |---|---|
 | Data: everything under `/v1/databases/{databaseId}/collections` | `Api-Key` and `Api-Secret` headers of an [API key](/docs/inceptiondb/v2/api-keys/) of that database. |
-| Account: databases, API keys and owners | **Console only.** The session of a user signed in to the [console](https://inceptiondb.hola.cloud/). `Api-Key` and `Api-Secret` do not work on them. |
+| Databases: list, create and get | `Api-Key` and `Api-Secret` of a [project API key](/docs/platform/identity/), or the console. |
+| Account: rename or delete databases, API keys and owners | **Console only.** The session of a user signed in to the [console](https://inceptiondb.hola.cloud/). `Api-Key` and `Api-Secret` do not work on them. |
 
 The examples read the credentials from environment variables:
 
@@ -43,6 +44,7 @@ export INCEPTIONDB_API_SECRET="your-api-secret"
 | POST | `…/collections/{collection}:dropCollection` | [Delete a collection](/docs/inceptiondb/v2/api-reference/collection-management/) |
 | POST | `…/collections/{collection}:insert` | [Insert documents](/docs/inceptiondb/v2/api-reference/insert-documents/) |
 | POST | `…/collections/{collection}:find` | [Find documents](/docs/inceptiondb/v2/api-reference/find-documents/) |
+| POST | `…/collections/{collection}:count` | [Count documents](/docs/inceptiondb/v2/querying/) |
 | GET | `…/collections/{collection}/documents/{id}` | [Get a document by id](/docs/inceptiondb/v2/api-reference/get-document/) |
 | POST | `…/collections/{collection}:patch` | [Update documents](/docs/inceptiondb/v2/api-reference/patch-documents/) |
 | POST | `…/collections/{collection}:remove` | [Delete documents](/docs/inceptiondb/v2/api-reference/remove-documents/) |
@@ -53,9 +55,9 @@ export INCEPTIONDB_API_SECRET="your-api-secret"
 
 `…` stands for `/v1/databases/{databaseId}`.
 
-### Account (console only)
+### Account
 
-These endpoints need the session of a user signed in to the console. They are listed to explain what the console does, not for automation: an API key cannot call them. See [API keys](/docs/inceptiondb/v2/api-keys/).
+Listing, creating and getting databases also work with a [project API key](/docs/platform/identity/). The other endpoints need the session of a user signed in to the console. They are listed to explain what the console does, not for automation: an API key cannot call them. See [API keys](/docs/inceptiondb/v2/api-keys/).
 
 | Method | Path | Does |
 |---|---|---|

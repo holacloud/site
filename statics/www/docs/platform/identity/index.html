@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -614,7 +615,7 @@ public class Main {
 <p>Your own code receives the verified identity too:</p>
 <ul>
 <li>In a lambda, <code>auth()</code> returns the caller (<code>user.{id,nick,email,picture}</code>, <code>kind</code>, <code>subject</code>, <code>project</code>, <code>route_project</code>, <code>roles</code>, <code>request_id</code>, <code>api_key</code>) or <code>null</code> for anonymous requests. The signed token itself is not visible to the lambda.</li>
-<li>A container receives the <code>X-Hola-Identity</code> header as Glue sent it.</li>
+<li>A container receives the <code>X-Hola-Identity</code> header as Glue sent it. See <a href="/docs/platform/verify-identity/">how to verify it</a>.</li>
 </ul>
 <h2 id="Who%20owns%20what">Who owns what</h2>
 <table>

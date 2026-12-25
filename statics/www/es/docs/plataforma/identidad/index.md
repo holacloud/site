@@ -63,7 +63,7 @@ Los servicios solo confían en esta cabecera. Las cabeceras de identidad que env
 Tu propio código también recibe la identidad verificada:
 
 - En una lambda, `auth()` devuelve el llamante (`user.{id,nick,email,picture}`, `kind`, `subject`, `project`, `route_project`, `roles`, `request_id`, `api_key`) o `null` en las peticiones anónimas. El token firmado en sí no es visible para la lambda.
-- Un contenedor recibe la cabecera `X-Hola-Identity` tal como la envió Glue.
+- Un contenedor recibe la cabecera `X-Hola-Identity` tal como la envió Glue. Consulta [cómo verificarla](/es/docs/plataforma/verificar-identidad/).
 
 ## A quién pertenece cada cosa
 
