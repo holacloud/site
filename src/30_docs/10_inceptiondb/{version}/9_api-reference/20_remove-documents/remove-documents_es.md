@@ -9,6 +9,8 @@ Petición: JSON, `Content-Type: application/json` · Respuesta: JSONL, o `204 No
 | `filter` | `{}` | Qué documentos; misma sintaxis que `:find`. |
 | `limit` | `1` | Número máximo de documentos a borrar. `-1` borra todos los que coinciden. |
 
+De varias peticiones simultáneas que borran el mismo documento, solo una lo recibe.
+
 ```bash
 curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:remove" \
   -H "Api-Key: $INCEPTIONDB_API_KEY" \

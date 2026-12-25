@@ -351,7 +351,11 @@
 <td>该数据库某个 <a href="/zh/docs/inceptiondb/v2/api-keys/">API key</a> 的 <code>Api-Key</code> 和 <code>Api-Secret</code> 请求头。</td>
 </tr>
 <tr>
-<td>账户：数据库、API key 和所有者</td>
+<td>数据库：列出、创建和获取</td>
+<td><a href="/zh/docs/platform/identity/">项目 API key</a> 的 <code>Api-Key</code> 和 <code>Api-Secret</code>，或控制台。</td>
+</tr>
+<tr>
+<td>账户：重命名或删除数据库、API key 和所有者</td>
 <td><strong>仅限控制台。</strong> 已登录 <a href="https://inceptiondb.hola.cloud/">控制台</a> 的用户会话。<code>Api-Key</code> 和 <code>Api-Secret</code> 对它们无效。</td>
 </tr>
 </tbody>
@@ -445,6 +449,11 @@
 <td><a href="/zh/docs/inceptiondb/v2/api-reference/find-documents/">查找文档</a></td>
 </tr>
 <tr>
+<td>POST</td>
+<td><code>…/collections/{collection}:count</code></td>
+<td><a href="/zh/docs/inceptiondb/v2/querying/">统计文档数</a></td>
+</tr>
+<tr>
 <td>GET</td>
 <td><code>…/collections/{collection}/documents/{id}</code></td>
 <td><a href="/zh/docs/inceptiondb/v2/api-reference/get-document/">按 id 获取文档</a></td>
@@ -482,8 +491,8 @@
 </tbody>
 </table>
 <p><code>…</code> 表示 <code>/v1/databases/{databaseId}</code>。</p>
-<h3 id="%E8%B4%A6%E6%88%B7%EF%BC%88%E4%BB%85%E9%99%90%E6%8E%A7%E5%88%B6%E5%8F%B0%EF%BC%89">账户（仅限控制台）</h3>
-<p>这些端点需要已登录控制台的用户会话。列出它们是为了说明控制台做了什么，而不是用于自动化：API key 无法调用它们。见 <a href="/zh/docs/inceptiondb/v2/api-keys/">API key</a>。</p>
+<h3 id="%E8%B4%A6%E6%88%B7">账户</h3>
+<p>列出、创建和获取数据库也可以使用<a href="/zh/docs/platform/identity/">项目 API key</a>。其他端点需要已登录控制台的用户会话。列出它们是为了说明控制台做了什么，而不是用于自动化：API key 无法调用它们。见 <a href="/zh/docs/inceptiondb/v2/api-keys/">API key</a>。</p>
 <table>
 <thead>
 <tr>
@@ -734,7 +743,7 @@
 <a href="#%E6%95%B0%E6%8D%AE">数据</a>
 </div>
 <div class="index-h3">
-<a href="#%E8%B4%A6%E6%88%B7%EF%BC%88%E4%BB%85%E9%99%90%E6%8E%A7%E5%88%B6%E5%8F%B0%EF%BC%89">账户（仅限控制台）</a>
+<a href="#%E8%B4%A6%E6%88%B7">账户</a>
 </div>
 <div class="index-h2">
 <a href="#%E7%8A%B6%E6%80%81%E7%A0%81">状态码</a>

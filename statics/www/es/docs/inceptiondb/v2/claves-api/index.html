@@ -472,7 +472,7 @@ public class Main {
 <h2 id="Owners">Owners</h2>
 <p>Los owners son los usuarios de hola.cloud que gestionan una base de datos desde la consola: sus colecciones, API keys y otros owners. Se añaden y se quitan en <strong>API keys &amp; settings</strong>. Una base de datos siempre conserva al menos un owner, y no puedes quitarte a ti mismo.</p>
 <h2 id="Operaciones%20de%20cuenta:%20solo%20en%20la%20consola">Operaciones de cuenta: solo en la consola</h2>
-<p>Crear, renombrar y borrar bases de datos, y gestionar API keys y owners, se hace en la consola. La <a href="/es/docs/inceptiondb/v2/api-reference/">referencia del API</a> lista sus endpoints para explicar lo que hace la consola, pero no están pensados para automatizar:</p>
+<p>Una <a href="/es/docs/plataforma/identidad/">API key de proyecto</a> también puede listar, crear y leer bases de datos. Renombrar y borrar bases de datos, y gestionar API keys y owners, se hace en la consola. La <a href="/es/docs/inceptiondb/v2/api-reference/">referencia del API</a> lista sus endpoints para explicar lo que hace la consola, pero no están pensados para automatizar:</p>
 <ul>
 <li><code>Api-Key</code> y <code>Api-Secret</code> no funcionan con ellos. Una API key solo sirve para las colecciones de su base de datos.</li>
 <li>Necesitan la sesión de un usuario identificado en la consola, y no hay una forma admitida de obtenerla fuera de la consola.</li>

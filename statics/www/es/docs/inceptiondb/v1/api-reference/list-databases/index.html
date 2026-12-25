@@ -336,9 +336,9 @@
     <div class="breadcrumb"><a class="item" href="/es/docs/inceptiondb/v1/api-reference/">Referencia del API</a><span class="arrow">→</span><a class="item selected" href="/es/docs/inceptiondb/v1/api-reference/list-databases/">Listar bases de datos</a></div>
     <div class="document">
     <h1>Listar bases de datos</h1>
-<p><code>GET /v1/databases</code> · Solo consola</p>
-<p>Solo consola: este endpoint necesita la sesión de un usuario identificado en la consola. <code>Api-Key</code> y <code>Api-Secret</code> no funcionan con él, y no hay una forma admitida de llamarlo desde tu código. Se documenta para explicar lo que hace la consola. La <a href="https://inceptiondb.hola.cloud/">consola</a> lo hace por ti en el selector de base de datos.</p>
-<p>Devuelve las bases de datos de las que eres owner.</p>
+<p><code>GET /v1/databases</code> · API key del proyecto o consola</p>
+<p>Envía el <code>Api-Key</code> y el <code>Api-Secret</code> de una API key de <strong>proyecto</strong> (<a href="https://console.hola.cloud/">consola</a> → tu proyecto → API keys), o llámalo desde un contenedor con su <a href="/es/docs/plataforma/identidad-de-workloads/">propia credencial</a>. La API key de una sola base de datos no funciona aquí.</p>
+<p>Devuelve las bases de datos del proyecto.</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>[{<span style="color:#268bd2">&#34;id&#34;</span>:<span style="color:#2aa198">&#34;df355e63-4eb4-45cd-bcef-790755609208&#34;</span>,<span style="color:#268bd2">&#34;name&#34;</span>:<span style="color:#2aa198">&#34;my-app&#34;</span>,<span style="color:#268bd2">&#34;owners_length&#34;</span>:<span style="color:#2aa198">1</span>}]
 </span></span></code></pre>
 

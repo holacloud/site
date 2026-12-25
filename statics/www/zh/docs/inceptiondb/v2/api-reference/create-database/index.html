@@ -336,8 +336,8 @@
     <div class="breadcrumb"><a class="item" href="/zh/docs/inceptiondb/v2/api-reference/">API 参考</a><span class="arrow">→</span><a class="item selected" href="/zh/docs/inceptiondb/v2/api-reference/create-database/">创建数据库</a></div>
     <div class="document">
     <h1>创建数据库</h1>
-<p><code>POST /v1/databases</code> · 仅限控制台</p>
-<p>仅限控制台：此端点需要已登录控制台的用户会话。<code>Api-Key</code> 和 <code>Api-Secret</code> 对它无效，也没有受支持的方式从你自己的代码调用它。这里记录它是为了说明控制台做了什么。<a href="https://inceptiondb.hola.cloud/">控制台</a>会替你完成，位置：<strong>数据库选择器 → New database</strong>。</p>
+<p><code>POST /v1/databases</code> · 项目 API key 或控制台</p>
+<p>请发送<strong>项目</strong> API key 的 <code>Api-Key</code> 和 <code>Api-Secret</code>（<a href="https://console.hola.cloud/">控制台</a> → 你的项目 → API keys），或在容器中使用其<a href="/zh/docs/platform/workload-identity/">自身凭证</a>调用。单个数据库的 API key 在这里无效。</p>
 <table>
 <thead>
 <tr>

@@ -1,10 +1,10 @@
 # Listar bases de datos
 
-`GET /v1/databases` · Solo consola
+`GET /v1/databases` · API key del proyecto o consola
 
-Solo consola: este endpoint necesita la sesión de un usuario identificado en la consola. `Api-Key` y `Api-Secret` no funcionan con él, y no hay una forma admitida de llamarlo desde tu código. Se documenta para explicar lo que hace la consola. La [consola](https://inceptiondb.hola.cloud/) lo hace por ti en el selector de base de datos.
+Envía el `Api-Key` y el `Api-Secret` de una API key de **proyecto** ([consola](https://console.hola.cloud/) → tu proyecto → API keys), o llámalo desde un contenedor con su [propia credencial](/es/docs/plataforma/identidad-de-workloads/). La API key de una sola base de datos no funciona aquí.
 
-Devuelve las bases de datos de las que eres owner.
+Devuelve las bases de datos del proyecto.
 
 ```json
 [{"id":"df355e63-4eb4-45cd-bcef-790755609208","name":"my-app","owners_length":1}]

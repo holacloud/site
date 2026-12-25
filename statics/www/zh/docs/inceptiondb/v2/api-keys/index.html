@@ -472,7 +472,7 @@ public class Main {
 <h2 id="%E6%89%80%E6%9C%89%E8%80%85">所有者</h2>
 <p>所有者是通过控制台管理数据库的 hola.cloud 用户：管理其集合、API key 和其他所有者。在 <strong>API keys &amp; settings</strong> 中添加或移除。数据库始终至少保留一个所有者，且你不能移除自己。</p>
 <h2 id="%E8%B4%A6%E6%88%B7%E6%93%8D%E4%BD%9C%EF%BC%9A%E4%BB%85%E9%99%90%E6%8E%A7%E5%88%B6%E5%8F%B0">账户操作：仅限控制台</h2>
-<p>创建、重命名和删除数据库，以及管理 API key 和所有者，都在控制台中完成。<a href="/zh/docs/inceptiondb/v2/api-reference/">API 参考</a> 列出了这些端点，用于说明控制台做了什么，但它们不用于自动化：</p>
+<p><a href="/zh/docs/platform/identity/">项目 API key</a> 也可以列出、创建和读取数据库。重命名和删除数据库，以及管理 API key 和所有者，都在控制台中完成。<a href="/zh/docs/inceptiondb/v2/api-reference/">API 参考</a> 列出了这些端点，用于说明控制台做了什么，但它们不用于自动化：</p>
 <ul>
 <li><code>Api-Key</code> 和 <code>Api-Secret</code> 对它们无效。API key 只能用于其数据库中的集合。</li>
 <li>它们需要已登录控制台的用户会话，在控制台之外没有受支持的获取方式。</li>

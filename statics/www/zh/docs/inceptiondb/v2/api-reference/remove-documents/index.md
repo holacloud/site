@@ -9,6 +9,8 @@
 | `filter` | `{}` | 选择哪些文档；语法与 `:find` 相同。 |
 | `limit` | `1` | 最多删除的文档数。`-1` 删除所有匹配的文档。 |
 
+多个并发请求删除同一文档时，只有一个请求会得到它。
+
 ```bash
 curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:remove" \
   -H "Api-Key: $INCEPTIONDB_API_KEY" \

@@ -100,6 +100,24 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 
 patch 也可以修改文档的 `id`。如果集合在 `id` 上有 `map` 索引，改成已存在的 id 的 patch 不会被应用。
 
+## 只取用一次文档
+
+要预订座位、使用优惠券或从列表中领取任务，请在过滤器中写上**你期望的状态**，在 patch 中写上新状态。应用修改时会再次检查过滤器，因此即使同时到达许多请求，也只有一个能得到该文档：
+
+```bash
+curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:patch" \
+  -H "Api-Key: $INCEPTIONDB_API_KEY" \
+  -H "Api-Secret: $INCEPTIONDB_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"filter": {"id": "linus", "plan": "pro"}, "patch": {"plan": "team"}}'
+```
+
+```jsonl
+{"id":"linus","name":"Linus Torvalds","plan":"team","mrr":49,"trial":true,"priority":true}
+```
+
+收到文档的请求即拥有它。其他请求会得到 `204 No Content`：别人更快。计数器也可以这样做：读取文档，把读到的值放进过滤器再执行 patch（`{"id": "x", "n": 5}` → `{"n": 6}`），如果返回 `204` 就重新读取。
+
 ## 删除文档
 
 ```bash
@@ -113,7 +131,7 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 响应返回被删除的文档：
 
 ```jsonl
-{"id":"linus","name":"Linus Torvalds","plan":"pro","mrr":49,"trial":true,"priority":true}
+{"id":"linus","name":"Linus Torvalds","plan":"team","mrr":49,"trial":true,"priority":true}
 ```
 
 默认只删除一个文档，除非设置 `limit`。删除所有试用客户，这同时也清理了本指南创建的数据：

@@ -1,8 +1,8 @@
 # 创建数据库
 
-`POST /v1/databases` · 仅限控制台
+`POST /v1/databases` · 项目 API key 或控制台
 
-仅限控制台：此端点需要已登录控制台的用户会话。`Api-Key` 和 `Api-Secret` 对它无效，也没有受支持的方式从你自己的代码调用它。这里记录它是为了说明控制台做了什么。[控制台](https://inceptiondb.hola.cloud/)会替你完成，位置：**数据库选择器 → New database**。
+请发送**项目** API key 的 `Api-Key` 和 `Api-Secret`（[控制台](https://console.hola.cloud/) → 你的项目 → API keys），或在容器中使用其[自身凭证](/zh/docs/platform/workload-identity/)调用。单个数据库的 API key 在这里无效。
 
 | 请求体字段 | 类型 | 含义 |
 |---|---|---|

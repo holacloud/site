@@ -1,8 +1,8 @@
 # Crear una base de datos
 
-`POST /v1/databases` · Solo consola
+`POST /v1/databases` · API key del proyecto o consola
 
-Solo consola: este endpoint necesita la sesión de un usuario identificado en la consola. `Api-Key` y `Api-Secret` no funcionan con él, y no hay una forma admitida de llamarlo desde tu código. Se documenta para explicar lo que hace la consola. La [consola](https://inceptiondb.hola.cloud/) lo hace por ti en **selector de base de datos → New database**.
+Envía el `Api-Key` y el `Api-Secret` de una API key de **proyecto** ([consola](https://console.hola.cloud/) → tu proyecto → API keys), o llámalo desde un contenedor con su [propia credencial](/es/docs/plataforma/identidad-de-workloads/). La API key de una sola base de datos no funciona aquí.
 
 | Campo del cuerpo | Tipo | Significado |
 |---|---|---|

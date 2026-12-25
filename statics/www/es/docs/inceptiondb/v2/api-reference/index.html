@@ -351,7 +351,11 @@
 <td>Cabeceras <code>Api-Key</code> y <code>Api-Secret</code> de una <a href="/es/docs/inceptiondb/v2/claves-api/">API key</a> de esa base de datos.</td>
 </tr>
 <tr>
-<td>Cuenta: bases de datos, API keys y owners</td>
+<td>Bases de datos: listar, crear y obtener</td>
+<td><code>Api-Key</code> y <code>Api-Secret</code> de una <a href="/es/docs/plataforma/identidad/">API key de proyecto</a>, o la consola.</td>
+</tr>
+<tr>
+<td>Cuenta: renombrar o borrar bases de datos, API keys y owners</td>
 <td><strong>Solo consola.</strong> La sesión de un usuario identificado en la <a href="https://inceptiondb.hola.cloud/">consola</a>. <code>Api-Key</code> y <code>Api-Secret</code> no funcionan con ellos.</td>
 </tr>
 </tbody>
@@ -445,6 +449,11 @@
 <td><a href="/es/docs/inceptiondb/v2/api-reference/find-documents/">Buscar documentos</a></td>
 </tr>
 <tr>
+<td>POST</td>
+<td><code>…/collections/{collection}:count</code></td>
+<td><a href="/es/docs/inceptiondb/v2/consultas/">Contar documentos</a></td>
+</tr>
+<tr>
 <td>GET</td>
 <td><code>…/collections/{collection}/documents/{id}</code></td>
 <td><a href="/es/docs/inceptiondb/v2/api-reference/get-document/">Obtener un documento por id</a></td>
@@ -482,8 +491,8 @@
 </tbody>
 </table>
 <p><code>…</code> equivale a <code>/v1/databases/{databaseId}</code>.</p>
-<h3 id="Cuenta%20%28solo%20consola%29">Cuenta (solo consola)</h3>
-<p>Estos endpoints necesitan la sesión de un usuario identificado en la consola. Se listan para explicar lo que hace la consola, no para automatizar: una API key no puede llamarlos. Ver <a href="/es/docs/inceptiondb/v2/claves-api/">API keys</a>.</p>
+<h3 id="Cuenta">Cuenta</h3>
+<p>Listar, crear y obtener bases de datos funciona también con una <a href="/es/docs/plataforma/identidad/">API key de proyecto</a>. Los demás endpoints necesitan la sesión de un usuario identificado en la consola. Se listan para explicar lo que hace la consola, no para automatizar: una API key no puede llamarlos. Ver <a href="/es/docs/inceptiondb/v2/claves-api/">API keys</a>.</p>
 <table>
 <thead>
 <tr>
@@ -734,7 +743,7 @@
 <a href="#Datos">Datos</a>
 </div>
 <div class="index-h3">
-<a href="#Cuenta%20%28solo%20consola%29">Cuenta (solo consola)</a>
+<a href="#Cuenta">Cuenta</a>
 </div>
 <div class="index-h2">
 <a href="#C%C3%B3digos%20de%20estado">Códigos de estado</a>

@@ -126,6 +126,24 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 
 Without an index, documents come in no particular order. To get them sorted, or to make queries on large collections fast, use an [index](/docs/inceptiondb/v2/indexes/).
 
+## Count
+
+`:count` takes the same body as `:find` and answers only how many documents match, without a limit unless you set one. With `group_by`, the name of a top level field, it also counts each of its values:
+
+```bash
+curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:count" \
+  -H "Api-Key: $INCEPTIONDB_API_KEY" \
+  -H "Api-Secret: $INCEPTIONDB_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"filter": {"tags": "vip"}, "group_by": "plan"}'
+```
+
+```json
+{"count":2,"groups":[{"value":"pro","count":1},{"value":"team","count":1}]}
+```
+
+Groups come with the most frequent first. Documents without the field count as `null`. More than 10,000 different values is an error (`400`). When nothing matches, the answer is `200` with `{"count":0}`.
+
 ## A query answers 204 when you expected documents
 
 `204 No Content` means that no document matched. It has an empty body: check the status code before decoding anything. The usual causes:

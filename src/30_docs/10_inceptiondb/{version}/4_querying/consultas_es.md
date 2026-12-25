@@ -126,6 +126,24 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 
 Sin índice, los documentos no llegan en ningún orden concreto. Para recibirlos ordenados, o para que las consultas sobre colecciones grandes sean rápidas, usa un [índice](/es/docs/inceptiondb/v2/indices/).
 
+## Contar
+
+`:count` recibe el mismo cuerpo que `:find` y responde solo cuántos documentos coinciden, sin límite salvo que lo indiques. Con `group_by`, el nombre de un campo de primer nivel, cuenta también cada uno de sus valores:
+
+```bash
+curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:count" \
+  -H "Api-Key: $INCEPTIONDB_API_KEY" \
+  -H "Api-Secret: $INCEPTIONDB_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"filter": {"tags": "vip"}, "group_by": "plan"}'
+```
+
+```json
+{"count":2,"groups":[{"value":"pro","count":1},{"value":"team","count":1}]}
+```
+
+Los grupos vienen del más frecuente al menos. Los documentos sin el campo cuentan como `null`. Más de 10.000 valores distintos es un error (`400`). Si nada coincide, la respuesta es `200` con `{"count":0}`.
+
 ## Una consulta responde 204 cuando esperabas documentos
 
 `204 No Content` significa que ningún documento coincide. Tiene el cuerpo vacío: comprueba el código de estado antes de decodificar nada. Las causas habituales:

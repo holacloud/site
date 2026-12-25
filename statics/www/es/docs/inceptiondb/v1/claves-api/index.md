@@ -51,7 +51,7 @@ Los owners son los usuarios de hola.cloud que gestionan una base de datos desde 
 
 ## Operaciones de cuenta: solo en la consola
 
-Crear, renombrar y borrar bases de datos, y gestionar API keys y owners, se hace en la consola. La [referencia del API](/es/docs/inceptiondb/v2/api-reference/) lista sus endpoints para explicar lo que hace la consola, pero no están pensados para automatizar:
+Una [API key de proyecto](/es/docs/plataforma/identidad/) también puede listar, crear y leer bases de datos. Renombrar y borrar bases de datos, y gestionar API keys y owners, se hace en la consola. La [referencia del API](/es/docs/inceptiondb/v2/api-reference/) lista sus endpoints para explicar lo que hace la consola, pero no están pensados para automatizar:
 
 - `Api-Key` y `Api-Secret` no funcionan con ellos. Una API key solo sirve para las colecciones de su base de datos.
 - Necesitan la sesión de un usuario identificado en la consola, y no hay una forma admitida de obtenerla fuera de la consola.

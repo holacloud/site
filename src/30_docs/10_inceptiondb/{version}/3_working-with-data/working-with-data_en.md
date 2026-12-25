@@ -100,6 +100,24 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 
 A patch can also change the `id` of a document. If the collection has a `map` index on `id`, a patch to an id that already exists is not applied.
 
+## Take a document only once
+
+To book a seat, use a coupon or take a job from a list, put the **state you expect** in the filter and the new one in the patch. The filter is checked again when the change is applied, so if many requests arrive at the same time only one gets the document:
+
+```bash
+curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:patch" \
+  -H "Api-Key: $INCEPTIONDB_API_KEY" \
+  -H "Api-Secret: $INCEPTIONDB_API_SECRET" \
+  -H "Content-Type: application/json" \
+  -d '{"filter": {"id": "linus", "plan": "pro"}, "patch": {"plan": "team"}}'
+```
+
+```jsonl
+{"id":"linus","name":"Linus Torvalds","plan":"team","mrr":49,"trial":true,"priority":true}
+```
+
+Whoever receives the document has it. The others get `204 No Content`: someone was faster. The same works for a counter: read the document, patch it with the value you read in the filter (`{"id": "x", "n": 5}` → `{"n": 6}`), and read it again if the answer is `204`.
+
 ## Delete documents
 
 ```bash
@@ -113,7 +131,7 @@ curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/
 The response has the deleted documents:
 
 ```jsonl
-{"id":"linus","name":"Linus Torvalds","plan":"pro","mrr":49,"trial":true,"priority":true}
+{"id":"linus","name":"Linus Torvalds","plan":"team","mrr":49,"trial":true,"priority":true}
 ```
 
 It deletes one document unless you set `limit`. Delete every trial customer, which also cleans up this guide:

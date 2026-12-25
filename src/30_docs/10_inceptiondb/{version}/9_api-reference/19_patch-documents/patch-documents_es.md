@@ -12,6 +12,8 @@ Aplica un JSON merge patch a los documentos que coinciden: los campos de `patch`
 | `patch` | | Los cambios. |
 | `limit` | `1` | Número máximo de documentos a cambiar. `-1` cambia todos los que coinciden. |
 
+**El filtro se vuelve a comprobar al aplicar el cambio**, con el documento bloqueado. De varias peticiones simultáneas que sacan un documento de su propio filtro, solo una lo recibe; las demás pasan al siguiente que coincida o responden `204`.
+
 ```bash
 curl -X POST "https://inceptiondb.hola.cloud/v1/databases/$INCEPTIONDB_DATABASE/collections/customers:patch" \
   -H "Api-Key: $INCEPTIONDB_API_KEY" \

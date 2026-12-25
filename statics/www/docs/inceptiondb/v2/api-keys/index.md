@@ -51,7 +51,7 @@ Owners are the hola.cloud users who manage a database from the console: its coll
 
 ## Account operations: console only
 
-Creating, renaming and deleting databases, and managing API keys and owners, are done in the console. The [API reference](/docs/inceptiondb/v2/api-reference/) lists their endpoints to explain what the console does, but they are not meant for automation:
+A [project API key](/docs/platform/identity/) can also list, create and read databases. Renaming and deleting databases, and managing API keys and owners, are done in the console. The [API reference](/docs/inceptiondb/v2/api-reference/) lists their endpoints to explain what the console does, but they are not meant for automation:
 
 - `Api-Key` and `Api-Secret` do not work on them. An API key works only with the collections of its database.
 - They need the session of a user signed in to the console, and there is no supported way to get one outside the console.
