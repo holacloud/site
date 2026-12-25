@@ -31,6 +31,8 @@ databases:
           - { name: by-date, type: btree, fields: [created_at], unique: false, sparse: false }
 
 buckets: [uploads]                    # buckets besides the one of static
+queues: [jobs]                        # Queues queues
+kv: [sessions]                        # KVNode collections
 
 config:                               # NON secret project configuration, versioned in git
   GREETING: hola
@@ -85,9 +87,32 @@ HOLA_PROJECT_ID=project-<1> hola deploy   # back to project 1, with its stored k
 
 `static` uploads `dir` to a bucket of the project and serves it with a `static` router at `path` (see [Routing and static sites](/docs/platform/routing/)). Only the files that changed are uploaded (size and SHA-256). The content type comes from the extension. Files whose name starts with `.` are not published, except `.well-known`.
 
+`headers` adds response headers, errors included:
+
+```yaml
+static:
+  dir: public/
+  headers:
+    X-Frame-Options: DENY
+    Content-Security-Policy: "default-src 'self'; frame-ancestors 'none'"
+```
+
+When `headers` is present, the site has exactly those (`{}` removes them all); without it, the ones it already had are kept. Up to 32 headers and 8 KiB. `Set-Cookie`, `Content-Length`, `ETag` and others that belong to the platform are not accepted.
+
 ## Lambdas
 
 Each lambda has a `name`, a `method`, a `path`, a `file` and optionally a `language`. They are created or updated by name. `hola` routes the literal prefix of each lambda path to the project's lambdas (`/api/patterns/{id}` → `/api/patterns`).
+
+### Shared code
+
+`include` puts other files before the code of the lambda, in order:
+
+```yaml
+lambdas:
+  - { name: save, method: POST, path: /api/items, file: api/save.js, include: [lib/util.js] }
+```
+
+Everything becomes a single script: the functions of `lib/util.js` are used directly, without `import`, and a name declared with `let` or `const` cannot be repeated. For npm packages see [the runtime](/docs/lambda/v1/runtime/).
 
 ### Placeholders in lambda code
 
@@ -115,6 +140,10 @@ Databases, collections and indexes are created when missing. An index whose defi
 
 `buckets: [uploads, ...]` creates Files buckets besides the one of `static` (`${bucket.uploads}` gives its id in lambda code). With the `buckets` key present (even `buckets: []`), the project's other buckets are orphans. `--prune` only deletes the empty ones: a bucket with files stays an orphan (`no_prune: true` in the plan) and has to be emptied in the console. Without the `buckets` key, buckets other than the one of `static` are not touched.
 
+## Queues and KVNode
+
+`queues: [jobs]` creates [Queues](/docs/queues/) queues and `kv: [sessions]` [KVNode](/docs/kvnode/) collections. With the key present, the ones that are not in it are orphans, and `--prune` only deletes the empty ones. Queues live in memory: after a restart of the service, the next deploy creates them again. `hola dev` does not run these services.
+
 ## Configuration and secrets
 
 Both are **per project** and stored by Glue: one project's values never reach another project, so the same `hola.yaml` deployed to two projects can have two different secrets.
@@ -138,6 +167,8 @@ Each container is a Run service, the repository `<project-id>/<name>` of its reg
 - `tag: v3`: a tag already in the project registry (no Docker needed). It is what `hola pull` writes, and it is how you go back to a previous version.
 
 On deploy, `hola` stores the configuration (`port`, `cpu`, `memory`, `env` = `config` + `env`; other Run settings such as volumes are kept) and, when the tag changes, uploads the image to `run.hola.cloud` with the project API key, without `docker push` or `docker login`. Then it waits until the deployment is running, or fails with `deploy_failed` (`hola logs --source run` shows the container output). Uploading needs Docker 25 or later.
+
+The values of `env` accept the placeholders of the lambdas (`${db.main}`, `${bucket.uploads}`, `${env}`, `${config.KEY}`), so a container does not have to look for its resources: `env: { DB_ID: "${db.main}" }`.
 
 With `path`, the container is served at that path with a `container` router (see [Routing](/docs/platform/routing/)). Without `path` it is not routed, for example a worker. Container paths must differ from the static path and from the lambda prefixes.
 

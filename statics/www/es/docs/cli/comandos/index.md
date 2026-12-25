@@ -64,6 +64,8 @@ Acciones del plan: `create`, `update`, `delete`, `noop`, `orphan`, `missing` (un
 - **Lambdas**: se crean o se actualizan por nombre, modificando solo los campos que cambian.
 - **Routers**: los routers `lambda` y `static` son de `hola` y se sustituyen por un router `static` en `static.path`, routers `lambda` en los prefijos literales de las rutas de las lambdas (`/api/patterns/{id}` → `/api/patterns`; sin web estática, un único router `lambda` en `/`) y un router `container` por cada contenedor con `path`. Usan **todos los hosts verificados** del proyecto, salvo donde un router que no es de `hola` (un `proxy`, por ejemplo) ya sirve la misma ruta. Los routers que no son de `hola` se conservan tal cual. Los dominios propios se añaden y se verifican en la consola.
 - **Huérfanos** (`orphan`): recursos del proyecto que no están en el manifiesto (bases de datos, y las colecciones e índices de las bases de datos gestionadas, ficheros del bucket, lambdas; con las claves `buckets`/`containers`, también buckets y servicios de Run; secretos de los contenedores). Solo se borran con `--prune` (los buckets con ficheros nunca; los contenedores se detienen). Sin terminal, borrar exige además `--yes`.
+- **Rutas de los huérfanos**: sin `--prune`, la web y las lambdas que no están en el manifiesto se siguen sirviendo; `plan` las muestra en `routes kept`. Las rutas que dejarán de servirse están en `routes that STOP being served` (`routes.kept` y `routes.removed` con `--json`). Con `--prune` esas rutas también se quitan, aunque el bucket se conserve por tener archivos.
+- **Límites del plan**: antes de cambiar nada, `deploy` comprueba que los contenedores caben en tu plan y, si no, se detiene con `plan_limit`. `plan` también lo muestra.
 - En un terminal y sin `--yes`, `deploy` pide confirmación si hay cambios.
 
 Si la plataforma no acepta API keys en la API de proyectos, `plan` y `deploy` fallan con `routers_unavailable`; `--skip-routers` despliega todo lo demás sin tocar los routers.
@@ -111,7 +113,7 @@ Los errores son `{"code", "message", "hint"}`: en stdout con `--json`, si no en 
 |---|---|
 | 0 | Bien |
 | 1 | Error de la plataforma o inesperado (`routers_unavailable`, conflictos de `pull`...) |
-| 2 | Uso incorrecto o manifiesto no válido (`usage`, `invalid_manifest`, `invalid_template`, `unknown_env`, `missing_secrets`, `unknown_secret`, `no_containers`) |
+| 2 | Uso incorrecto o manifiesto no válido (`usage`, `invalid_manifest`, `invalid_template`, `unknown_env`, `missing_secrets`, `plan_limit`, `unknown_secret`, `no_containers`) |
 | 3 | Credenciales (`missing_credentials`, `unauthenticated`, `forbidden`, `project_mismatch`, `access_denied`, `expired_token`, `device_login_unavailable`, `person_required`) |
 | 4 | Hace falta confirmación (`confirmation_required`: añade `--yes`; `app_mismatch`: `--replace-app`) |
 | 5 | La plataforma no responde (`network_error`, `dns_error`) |

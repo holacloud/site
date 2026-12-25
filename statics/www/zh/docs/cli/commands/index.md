@@ -64,6 +64,8 @@ It must show this code:
 - **Lambda**：按名称创建或更新，只修补发生变化的字段。
 - **Router**：`lambda` 和 `static` router 归 `hola` 管理，会被替换为：位于 `static.path` 的一个 `static` router，位于各 lambda 路径字面前缀的 `lambda` router（`/api/patterns/{id}` → `/api/patterns`；没有静态网站时，则是位于 `/` 的单个 `lambda` router），以及每个设置了 `path` 的容器对应的一个 `container` router。它们使用项目的**所有已验证 host**，除非某个不归 `hola` 管理的 router（例如 `proxy`）已经在服务同一路径。不归 `hola` 管理的 router 保持原样。自定义域名需在控制台中添加并验证。
 - **孤立资源**（`orphan`）：项目中不在清单里的资源（数据库，以及受管理数据库中的集合和索引、bucket 中的文件、lambda；当存在 `buckets`/`containers` 键时，还包括 bucket 和 Run 服务；容器 secret）。只有使用 `--prune` 时才会删除它们（绝不删除含有文件的 bucket；容器会被停止）。没有终端时，删除操作还需要 `--yes`。
+- **孤立资源的路由**：不使用 `--prune` 时，不在清单中的网站和 lambda 会继续提供服务；`plan` 会在 `routes kept` 中列出。即将停止服务的路由列在 `routes that STOP being served` 中（使用 `--json` 时为 `routes.kept` 和 `routes.removed`）。使用 `--prune` 时这些路由也会被移除，即使 bucket 因包含文件而保留。
+- **套餐限制**：`deploy` 在做任何更改之前会检查容器是否符合你的套餐，否则以 `plan_limit` 停止。`plan` 也会显示。
 - 在终端中且未指定 `--yes` 时，如果有变更，`deploy` 会请求确认。
 
 如果平台在 Projects API 中不接受 API 密钥，`plan` 和 `deploy` 会以 `routers_unavailable` 失败；`--skip-routers` 会部署其他所有内容而不触碰 router。
@@ -111,7 +113,7 @@ CLI 通过 Glue 以 `<service>.<domain>`（`projects`、`lambda`、`inceptiondb`
 |---|---|
 | 0 | 成功 |
 | 1 | 平台错误或意外错误（`routers_unavailable`、`pull` 冲突……） |
-| 2 | 用法错误或清单无效（`usage`、`invalid_manifest`、`invalid_template`、`unknown_env`、`missing_secrets`、`unknown_secret`、`no_containers`） |
+| 2 | 用法错误或清单无效（`usage`、`invalid_manifest`、`invalid_template`、`unknown_env`、`missing_secrets`、`plan_limit`、`unknown_secret`、`no_containers`） |
 | 3 | 凭证问题（`missing_credentials`、`unauthenticated`、`forbidden`、`project_mismatch`, `access_denied`, `expired_token`, `device_login_unavailable`, `person_required`） |
 | 4 | 需要确认（`confirmation_required`：添加 `--yes`；`app_mismatch`：`--replace-app`） |
 | 5 | 平台无响应（`network_error`、`dns_error`） |

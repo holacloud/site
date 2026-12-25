@@ -31,6 +31,8 @@ databases:
           - { name: by-date, type: btree, fields: [created_at], unique: false, sparse: false }
 
 buckets: [uploads]                    # buckets además del de static
+queues: [jobs]                        # colas de Queues
+kv: [sessions]                        # colecciones de KVNode
 
 config:                               # configuración NO secreta del proyecto, versionada en git
   GREETING: hola
@@ -85,9 +87,32 @@ HOLA_PROJECT_ID=project-<1> hola deploy   # back to project 1, with its stored k
 
 `static` sube `dir` a un bucket del proyecto y lo sirve con un router `static` en `path` (consulta [Enrutado y webs estáticas](/es/docs/plataforma/enrutado/)). Solo se suben los ficheros que han cambiado (tamaño y SHA-256). El tipo de contenido sale de la extensión. Los ficheros cuyo nombre empieza por `.` no se publican, salvo `.well-known`.
 
+`headers` añade cabeceras de respuesta, también a los errores:
+
+```yaml
+static:
+  dir: public/
+  headers:
+    X-Frame-Options: DENY
+    Content-Security-Policy: "default-src 'self'; frame-ancestors 'none'"
+```
+
+Si `headers` está presente, la web tiene exactamente esas (`{}` las quita todas); si no, conserva las que tuviera. Hasta 32 cabeceras y 8 KiB. No se aceptan `Set-Cookie`, `Content-Length`, `ETag` ni otras que son de la plataforma.
+
 ## Lambdas
 
 Cada lambda tiene un `name`, un `method`, un `path`, un `file` y, opcionalmente, un `language`. Se crean o se actualizan por nombre. `hola` enruta el prefijo literal de la ruta de cada lambda hacia las lambdas del proyecto (`/api/patterns/{id}` → `/api/patterns`).
+
+### Código compartido
+
+`include` pone otros archivos antes del código de la lambda, en orden:
+
+```yaml
+lambdas:
+  - { name: save, method: POST, path: /api/items, file: api/save.js, include: [lib/util.js] }
+```
+
+Todo forma un solo script: las funciones de `lib/util.js` se usan directamente, sin `import`, y un nombre declarado con `let` o `const` no se puede repetir. Para paquetes npm, consulta [el runtime](/es/docs/lambda/v1/runtime/).
 
 ### Marcadores en el código de las lambdas
 
@@ -115,6 +140,10 @@ Las bases de datos, las colecciones y los índices se crean si faltan. Un índic
 
 `buckets: [uploads, ...]` crea buckets de Files además del de `static` (`${bucket.uploads}` da su id en el código de las lambdas). Con la clave `buckets` presente (aunque sea `buckets: []`), los demás buckets del proyecto son huérfanos. `--prune` solo borra los vacíos: un bucket con ficheros sigue como huérfano (`no_prune: true` en el plan) y hay que vaciarlo en la consola. Sin la clave `buckets`, los buckets que no son el de `static` no se tocan.
 
+## Queues y KVNode
+
+`queues: [jobs]` crea colas de [Queues](/es/docs/queues/) y `kv: [sessions]` colecciones de [KVNode](/es/docs/kvnode/). Con la clave presente, las que no estén en ella son huérfanas, y `--prune` solo borra las vacías. Las colas viven en memoria: tras un reinicio del servicio, el siguiente deploy las vuelve a crear. `hola dev` no ejecuta estos servicios.
+
 ## Configuración y secretos
 
 Las dos cosas son **por proyecto** y las guarda Glue: los valores de un proyecto nunca llegan a otro, así que el mismo `hola.yaml` desplegado en dos proyectos puede tener dos secretos distintos.
@@ -138,6 +167,8 @@ Cada contenedor es un servicio de Run, el repositorio `<project-id>/<name>` de s
 - `tag: v3`: un tag ya subido al registry del proyecto (no hace falta Docker). Es lo que escribe `hola pull`, y es la forma de volver a una versión anterior.
 
 Al desplegar, `hola` guarda la configuración (`port`, `cpu`, `memory`, `env` = `config` + `env`; los demás ajustes de Run, como los volúmenes, se conservan) y, cuando el tag cambia, sube la imagen a `run.hola.cloud` con la API key del proyecto, sin `docker push` ni `docker login`. Después espera a que el despliegue esté en marcha, o falla con `deploy_failed` (`hola logs --source run` muestra la salida del contenedor). La subida necesita Docker 25 o posterior.
+
+Los valores de `env` admiten los marcadores de las lambdas (`${db.main}`, `${bucket.uploads}`, `${env}`, `${config.KEY}`), así que un contenedor no tiene que buscar sus recursos: `env: { DB_ID: "${db.main}" }`.
 
 Con `path`, el contenedor se sirve en esa ruta con un router `container` (consulta [Enrutado](/es/docs/plataforma/enrutado/)). Sin `path` no se enruta, por ejemplo un *worker*. Las rutas de los contenedores deben ser distintas de la ruta de la web estática y de los prefijos de las lambdas.
 
