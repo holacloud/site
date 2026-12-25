@@ -11,10 +11,12 @@
 | `source` | 内容 | 元数据 |
 |---|---|---|
 | `lambda` | 每次调用中的 `console.log/info/warn/error/debug`、未捕获的异常（附带其 JavaScript 堆栈）、超时和编译错误 | `resource_id`（lambda id）、`request_id`、`level`（`debug`、`info`、`warn`、`error`）、`type`（`console`、`exception`、`limit`） |
-| `run` | 每个容器的 stdout 和 stderr | `resource_id`（deployment id）、`service`、`container`、`stream`、`level`（stdout 为 `info`，stderr 为 `error`）、`type: container` |
+| `run` | 每个容器的 stdout 和 stderr | `resource_id`（deployment id）、`service`、`container`、`stream`、`level`（stdout 为 `info`，stderr 为 `error`，或该行自带的级别，见下文）、`type: container` |
 | `glue` | 每个发往项目 host 的请求，以及项目使用其凭证对平台服务发起的每次调用，各记录一行访问日志，例如 `GET app.example.com /api 200 512B 3ms` | `host`、`method`、`path`、`status`、`bytes`、`duration_ms`、`remote`、`user_agent`、`request_id`、`route_project`（拥有该 host 的项目）、`level`（5xx 为 `error`，4xx 为 `warn`）、`type: access` |
 
 Glue 访问日志中的 `request_id` 与处理该请求的 lambda 日志中的相同。在 lambda 中，`requestId()`（或 `header("X-Request-Id")`）会返回它。
+
+如果容器输出的一行是带有文本字段 `level`（`debug`、`info`、`warn`、`error`……）的 JSON 对象，则使用该级别。在 Go 中，`log` 写入 stderr，所有内容都会显示为 `error`；请使用 `slog.New(slog.NewJSONHandler(os.Stderr, nil))`。
 
 限制：
 

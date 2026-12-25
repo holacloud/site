@@ -108,6 +108,7 @@
 <div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
 <div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
 <div class="item"><a href="/es/docs/plataforma/portal/">Portal de proyectos</a></div>
+<div class="item"><a href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
 </div>
 <div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
@@ -389,6 +390,14 @@
 <td>El cuerpo de la petición como string. Solo se puede leer <strong>una vez</strong>: una segunda llamada devuelve <code>&#34;&#34;</code>, así que guárdalo en una variable</td>
 </tr>
 <tr>
+<td><code>bodyBytes()</code></td>
+<td>El cuerpo de la petición como <code>Uint8Array</code>, para imágenes y otros datos binarios. Se puede llamar varias veces, antes o después de <code>body()</code></td>
+</tr>
+<tr>
+<td><code>clientIp()</code></td>
+<td>La dirección IP del cliente, puesta por Glue: el cliente no puede falsificarla. No uses el primer valor de <code>X-Forwarded-For</code>, que lo elige el cliente</td>
+</tr>
+<tr>
 <td><code>auth()</code></td>
 <td>El llamante verificado por Glue, o <code>null</code> (ver más abajo)</td>
 </tr>
@@ -416,7 +425,7 @@
 <tbody>
 <tr>
 <td><code>write(...values)</code></td>
-<td>Añade los valores al cuerpo de la respuesta como texto. Serializa los objetos con <code>JSON.stringify</code></td>
+<td>Añade los valores al cuerpo de la respuesta como texto. Serializa los objetos con <code>JSON.stringify</code>. Un <code>Uint8Array</code> o un <code>ArrayBuffer</code> se escribe como bytes</td>
 </tr>
 <tr>
 <td><code>writeStatus(code)</code></td>
@@ -436,6 +445,18 @@
 <p><code>json(status, data)</code> escribe una respuesta JSON completa: el estado, el <code>Content-Type</code> y los datos serializados.</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>json(<span style="color:#2aa198">200</span>, { message<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;Hola&#34;</span> });
 </span></span></code></pre>
+<h3 id="Enviar%20un%20archivo:%20">Enviar un archivo: <code>hola.sendFile</code></h3>
+<p><code>hola.sendFile(bucket, path)</code> responde con un archivo de un bucket del proyecto, de cualquier tamaño: no pasa por la memoria de la lambda ni cuenta para los límites de 1 MiB y 10 segundos.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75">// GET /files/{name}
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#586e75"></span>hola.sendFile(<span style="color:#2aa198">&#34;uploads&#34;</span>, <span style="color:#b58900">decodeURIComponent</span>(param(<span style="color:#2aa198">&#34;name&#34;</span>)));
+</span></span></code></pre>
+<ul>
+<li><code>bucket</code> es el nombre del bucket o su id (<code>&#34;${bucket.uploads}&#34;</code>).</li>
+<li>Se envían el tipo, el tamaño y el <code>ETag</code> del archivo, y funcionan <code>Range</code> e <code>If-None-Match</code>. Las cabeceras puestas antes con <code>setHeader</code> tienen prioridad.</li>
+<li>Si el archivo no existe responde <code>404</code> <code>file_not_found</code>. Para responder otra cosa: <code>hola.sendFile(bucket, path, { notFound: function () { json(404, { error: &#34;no photo&#34; }); } })</code>.</li>
+<li>Comprueba quién puede leer el archivo <strong>antes</strong> de la llamada: la lambda lee todos los buckets de su proyecto.</li>
+<li>Los archivos HTML, SVG y XML se envían con <code>Content-Security-Policy: sandbox</code>, para que una página subida no pueda actuar como tu app.</li>
+</ul>
 <h2 id="Llamar%20a%20servicios%20HTTP:%20">Llamar a servicios HTTP: <code>fetch</code></h2>
 <p><code>fetch(url, options)</code> hace una petición HTTP y vuelve cuando llega la respuesta:</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> r <span style="color:#719e07">=</span> fetch(<span style="color:#2aa198">&#34;https://api.example.com/items&#34;</span>, {
@@ -448,9 +469,9 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>}
 </span></span></code></pre>
 <ul>
-<li><code>options</code> es opcional: <code>method</code> (<code>&#34;GET&#34;</code> por defecto), <code>headers</code> (un objeto de strings) y <code>body</code> (un string).</li>
+<li><code>options</code> es opcional: <code>method</code> (<code>&#34;GET&#34;</code> por defecto), <code>headers</code> (un objeto de strings), <code>body</code> (un string, <code>Uint8Array</code> o <code>ArrayBuffer</code>) y <code>responseType: &#34;bytes&#34;</code> para recibir <code>body</code> como <code>Uint8Array</code>.</li>
 <li>Devuelve <code>{status, statusCode, body}</code>, como <code>{&#34;status&#34;: &#34;200 OK&#34;, &#34;statusCode&#34;: 200, &#34;body&#34;: &#34;...&#34;}</code>, con el cuerpo como string; o <code>{error}</code> cuando la petición no se pudo hacer. Nunca lanza excepciones: comprueba <code>error</code>.</li>
-<li>Límites: 10 segundos por petición; cabeceras de respuesta de hasta 4 KiB; el cuerpo se lee hasta aproximadamente 1 MiB (por encima, <code>error</code> es <code>&#34;response payload too big&#34;</code> y el cuerpo se trunca).</li>
+<li>Límites: 10 segundos por petición; cabeceras de respuesta de hasta 4 KiB; un cuerpo de hasta 1 MiB. Por encima, el resultado es solo <code>{error: &#34;response payload too big&#34;, upstreamStatusCode: 200}</code>: sin <code>statusCode</code> ni <code>body</code>. Para entregar un archivo grande usa <code>hola.sendFile</code>.</li>
 <li>Se rechazan las direcciones IP privadas, de loopback y multicast.</li>
 <li>Cada petición lleva <code>X-Hola-Recursion</code>, incrementada en uno. Una lambda invocada con un valor de 3 o más no puede usar <code>fetch</code> (<code>error: &#34;recursion limit reached&#34;</code>), así que las lambdas que se llaman entre sí no pueden entrar en un bucle infinito.</li>
 </ul>
@@ -603,6 +624,51 @@
 </tr>
 </tbody>
 </table>
+<h2 id="Hashes%20y%20firmas">Hashes y firmas</h2>
+<table>
+<thead>
+<tr>
+<th>Función</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hola.sha256(data, encoding)</code></td>
+<td>SHA-256</td>
+</tr>
+<tr>
+<td><code>hola.hmacSha256(key, data, encoding)</code></td>
+<td>HMAC-SHA256, para firmar o comprobar webhooks. Una clave vacía o ausente lanza un error</td>
+</tr>
+<tr>
+<td><code>hola.timingSafeEqual(a, b)</code></td>
+<td>Compara dos secretos sin revelar, por el tiempo que tarda, en qué difieren. Dos strings vacíos son iguales</td>
+</tr>
+<tr>
+<td><code>hola.randomBytes(n, encoding)</code></td>
+<td>Bytes aleatorios seguros, para tokens: un <code>Uint8Array</code> salvo que indiques una codificación. <code>Math.random()</code> no sirve para eso</td>
+</tr>
+</tbody>
+</table>
+<p>Reciben texto (como UTF-8) o bytes. <code>encoding</code> es <code>&#34;hex&#34;</code> (por defecto en los hashes), <code>&#34;base64&#34;</code>, <code>&#34;base64url&#34;</code> o <code>&#34;bytes&#34;</code>.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> expected <span style="color:#719e07">=</span> hola.hmacSha256(hola.secret(<span style="color:#2aa198">&#34;WEBHOOK_SECRET&#34;</span>), bodyBytes());
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#719e07">if</span> (<span style="color:#719e07">!</span>hola.timingSafeEqual(expected, header(<span style="color:#2aa198">&#34;X-Signature&#34;</span>))) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  json(<span style="color:#2aa198">401</span>, { error<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;bad signature&#34;</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>}
+</span></span></code></pre>
+<h2 id="Datos%20binarios">Datos binarios</h2>
+<p>Los strings de <code>body()</code> y <code>fetch</code> conservan todos los bytes solo mientras no los toques: al leerlos, los bytes que no son UTF-8 aparecen como <code>U+FFFD</code> y <code>length</code> no es el tamaño. Usa <code>bodyBytes()</code> y <code>responseType: &#34;bytes&#34;</code> para datos binarios.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> image <span style="color:#719e07">=</span> bodyBytes();
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola.fetch(<span style="color:#2aa198">&#34;files&#34;</span>, <span style="color:#2aa198">&#34;/v1/buckets/${bucket.uploads}/files/photo.jpg&#34;</span>, { method<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;PUT&#34;</span>, body<span style="color:#719e07">:</span> image });
+</span></span></code></pre>
+<h2 id="Paquetes%20npm">Paquetes npm</h2>
+<p>Empaqueta la lambda y sus paquetes en un solo archivo, con <a href="https://esbuild.github.io/">esbuild</a>, y usa ese archivo en <code>hola.yaml</code>:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>npx esbuild src/render.js --bundle --format<span style="color:#719e07">=</span>iife --target<span style="color:#719e07">=</span>es2015 --minify --outfile<span style="color:#719e07">=</span>api/render.js
+</span></span></code></pre>
+<p>Escribe el código de la lambda en <code>src/render.js</code> con sus líneas <code>import</code>: las funciones globales de esta página están disponibles como siempre. Usa <code>es2015</code>: los targets más nuevos dejan pasar sintaxis que el runtime no tiene. No funcionan los paquetes que necesitan Node.js, el DOM, <code>setTimeout</code>, <code>URL</code>, <code>TextEncoder</code>, <code>Intl</code> o <code>BigInt</code>, ni <code>\p{L}</code> y los grupos con nombre en expresiones regulares.</p>
+<h2 id="Expresiones%20regulares%20lentas">Expresiones regulares lentas</h2>
+<p>Un bucle de <code>exec</code>, <code>test</code> o <code>matchAll</code> sobre un texto largo con caracteres no ASCII tarda un tiempo que crece con el cuadrado de su longitud: 0,6 s para 160 KB, 2,5 s para 320 KB. <code>text.match(/.../g)</code>, <code>text.replace(/.../g, fn)</code> y <code>split</code> hacen lo mismo en milisegundos.</p>
 <h2 id="L%C3%ADmites%20y%20errores">Límites y errores</h2>
 <ul>
 <li>Una invocación puede durar <strong>10 segundos</strong>; después se interrumpe. También se interrumpe cuando el cliente cierra la conexión.</li>
@@ -641,6 +707,9 @@
 <div class="index-h2">
 <a href="#Respuesta">Respuesta</a>
 </div>
+<div class="index-h3">
+<a href="#Enviar%20un%20archivo:%20">Enviar un archivo: </a>
+</div>
 <div class="index-h2">
 <a href="#Llamar%20a%20servicios%20HTTP:%20">Llamar a servicios HTTP: </a>
 </div>
@@ -661,6 +730,18 @@
 </div>
 <div class="index-h2">
 <a href="#Otras%20funciones">Otras funciones</a>
+</div>
+<div class="index-h2">
+<a href="#Hashes%20y%20firmas">Hashes y firmas</a>
+</div>
+<div class="index-h2">
+<a href="#Datos%20binarios">Datos binarios</a>
+</div>
+<div class="index-h2">
+<a href="#Paquetes%20npm">Paquetes npm</a>
+</div>
+<div class="index-h2">
+<a href="#Expresiones%20regulares%20lentas">Expresiones regulares lentas</a>
 </div>
 <div class="index-h2">
 <a href="#L%C3%ADmites%20y%20errores">Límites y errores</a>

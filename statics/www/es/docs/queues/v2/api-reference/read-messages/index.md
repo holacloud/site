@@ -7,6 +7,7 @@
 | Cabecera | Descripción |
 |----------|-------------|
 | `Limit` | Número de mensajes que se leen. Por defecto `1000` |
+| `Wait` | Tiempo máximo de toda la lectura, como `20s`. Máximo 5 minutos. Por defecto, sin límite |
 
 ```bash
 curl -N "https://queues.hola.cloud/v1/queues/jobs:read" \
@@ -24,12 +25,13 @@ curl -N "https://queues.hola.cloud/v1/queues/jobs:read" \
 {"id":2,"task":"email"}
 ```
 
-La petición espera mensajes nuevos hasta haber leído `Limit`. Una lectura en espera sigue tomando mensajes hasta entonces aunque el cliente se haya desconectado, y esos mensajes se pierden: ajusta `Limit` a lo que vayas a procesar.
+La petición espera mensajes nuevos hasta haber leído `Limit`, hasta que se agota `Wait` (también `200`, quizá sin mensajes) o hasta que el cliente se desconecta.
 
 ## Errores
 
 | Estado | Cuándo |
 |--------|--------|
+| 400 `invalid_wait` | `Wait` no es una duración como `20s` |
 | 401 | Sin credenciales |
 | 403 | Sin proyecto, o el llamante no es owner |
 | 404 | El proyecto no tiene ninguna cola con ese nombre |

@@ -108,6 +108,7 @@
 <div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
 <div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
 <div class="item"><a href="/es/docs/plataforma/portal/">Portal de proyectos</a></div>
+<div class="item"><a href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
 </div>
 <div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
@@ -357,7 +358,7 @@
 <tr>
 <td><code>run</code></td>
 <td>El stdout y el stderr de cada contenedor</td>
-<td><code>resource_id</code> (el id del despliegue), <code>service</code>, <code>container</code>, <code>stream</code>, <code>level</code> (<code>info</code> para stdout, <code>error</code> para stderr), <code>type: container</code></td>
+<td><code>resource_id</code> (el id del despliegue), <code>service</code>, <code>container</code>, <code>stream</code>, <code>level</code> (<code>info</code> para stdout, <code>error</code> para stderr, o el de la línea, ver más abajo), <code>type: container</code></td>
 </tr>
 <tr>
 <td><code>glue</code></td>
@@ -367,6 +368,7 @@
 </tbody>
 </table>
 <p>El <code>request_id</code> es el mismo en el log de acceso de Glue y en los logs de la lambda que sirvió la petición. En una lambda, <code>requestId()</code> (o <code>header(&#34;X-Request-Id&#34;)</code>) lo devuelve.</p>
+<p>Una línea de un contenedor que sea un objeto JSON con un texto <code>level</code> (<code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>...) toma ese nivel. En Go, <code>log</code> escribe en stderr y todo parece un <code>error</code>; usa <code>slog.New(slog.NewJSONHandler(os.Stderr, nil))</code>.</p>
 <p>Límites:</p>
 <ul>
 <li>Lambdas: los mensajes de más de 16 KiB se recortan, y una invocación registra como mucho 200 líneas de consola (una última línea dice cuántas se descartaron).</li>

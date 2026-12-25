@@ -108,6 +108,7 @@
 <div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
 <div class="item active selected"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
 <div class="item"><a href="/es/docs/plataforma/portal/">Portal de proyectos</a></div>
+<div class="item"><a href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
 </div>
 <div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
@@ -416,10 +417,17 @@
 <li>El fichero es <code>root</code> + la ruta de la petición; las rutas que terminan en <code>/</code> reciben el índice. Las rutas con segmentos <code>.</code> o <code>..</code> son <code>404</code>.</li>
 <li>Con <code>spa: true</code>, una ruta que no se encuentra y cuyo último segmento no tiene <code>.</code> sirve el índice de la raíz, así que las rutas del lado del cliente funcionan. Si no, <code>404</code>.</li>
 <li>Las respuestas llevan <code>Content-Type</code> (según la extensión del fichero), <code>ETag</code> y <code>Last-Modified</code>, y responden a <code>If-None-Match</code>/<code>If-Modified-Since</code> con <code>304</code> y a las peticiones <code>Range</code> con <code>206</code>. Los ficheros HTML y el índice llevan <code>Cache-Control: no-cache</code>; los demás ficheros, <code>public, max-age=60</code>.</li>
+<li>Los ficheros de texto de 1 KiB a 8 MiB (HTML, CSS, JavaScript, JSON, SVG, wasm...) se envían con gzip a los clientes que lo aceptan. <code>Cache-Control: no-transform</code> en las cabeceras del router lo desactiva. Las respuestas de lambdas y contenedores no se comprimen.</li>
 <li>Glue lee el bucket con una identidad de solo lectura del proyecto: la web nunca puede modificar ficheros. Un bucket de otro proyecto responde <code>404</code>.</li>
 </ul>
 <p>Subir un fichero con el mismo nombre lo sustituye, así que publicar una nueva versión de la web es volver a subir sus ficheros. La <a href="/es/docs/cli/">CLI hola</a> lo hace por ti y solo sube los ficheros que han cambiado.</p>
 <p>Los ficheros servidos directamente por el servicio Files (<code>files.hola.cloud</code>) están aislados (<code>Content-Security-Policy: sandbox</code>): una página HTML subida no puede ejecutar scripts ahí. Publica las webs con un router <code>static</code> en tu propio host.</p>
+<h3 id="Cabeceras%20de%20respuesta">Cabeceras de respuesta</h3>
+<p><code>HeadersOut</code> añade cabeceras a todas las respuestas del router, también a los errores. En <code>hola.yaml</code> es <a href="/es/docs/cli/manifiesto/"><code>static.headers</code></a>.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{<span style="color:#268bd2">&#34;type&#34;</span>: <span style="color:#2aa198">&#34;static&#34;</span>, <span style="color:#268bd2">&#34;hosts&#34;</span>: [{<span style="color:#268bd2">&#34;name&#34;</span>: <span style="color:#2aa198">&#34;app.example.com&#34;</span>}], <span style="color:#268bd2">&#34;paths&#34;</span>: [<span style="color:#2aa198">&#34;/&#34;</span>], <span style="color:#268bd2">&#34;config&#34;</span>: {<span style="color:#268bd2">&#34;bucket&#34;</span>: <span style="color:#2aa198">&#34;bucket-123&#34;</span>},
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span> <span style="color:#268bd2">&#34;HeadersOut&#34;</span>: {<span style="color:#268bd2">&#34;Content-Security-Policy&#34;</span>: <span style="color:#2aa198">&#34;default-src &#39;self&#39;; frame-ancestors &#39;none&#39;&#34;</span>, <span style="color:#268bd2">&#34;X-Frame-Options&#34;</span>: <span style="color:#2aa198">&#34;DENY&#34;</span>}}
+</span></span></code></pre>
+<p>Hasta 32 cabeceras y 8 KiB por router. Las del transporte, las cookies o la plataforma se rechazan con <code>400 ReservedHeader</code>: <code>Set-Cookie</code>, <code>Content-Length</code>, <code>Content-Encoding</code>, <code>ETag</code>, <code>Connection</code>, <code>X-Hola-*</code>...</p>
 <h2 id="Contenedores">Contenedores</h2>
 <p>Un router <code>container</code> envía las peticiones a un servicio de Run del proyecto. <code>config.service</code> es el nombre del servicio, como <code>api</code> para el repositorio <code>&lt;project-id&gt;/api</code>.</p>
 <p>Glue siempre le dice a Run para qué proyecto es la petición (el proyecto del router, nunca un valor enviado por el cliente), así que un router nunca puede llegar al contenedor de otro proyecto. Glue también pone <code>X-Holacloud-Service: &lt;service&gt;</code>, sustituyendo cualquier valor enviado por el cliente.</p>
@@ -643,6 +651,9 @@ public class Main {
 </div>
 <div class="index-h2">
 <a href="#Webs%20est%C3%A1ticas%20desde%20un%20bucket">Webs estáticas desde un bucket</a>
+</div>
+<div class="index-h3">
+<a href="#Cabeceras%20de%20respuesta">Cabeceras de respuesta</a>
 </div>
 <div class="index-h2">
 <a href="#Contenedores">Contenedores</a>

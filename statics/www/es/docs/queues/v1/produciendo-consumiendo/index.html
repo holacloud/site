@@ -108,6 +108,7 @@
 <div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
 <div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
 <div class="item"><a href="/es/docs/plataforma/portal/">Portal de proyectos</a></div>
+<div class="item"><a href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
 </div>
 <div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
@@ -581,7 +582,9 @@ public class Main {
 <ul>
 <li><code>Limit</code> (una cabecera, no un parámetro de consulta) es el número de mensajes que se leen; por defecto, 1000.</li>
 <li>La lectura espera mensajes nuevos hasta tener <code>Limit</code>, y envía cada uno en cuanto lo lee. Usa <code>-N</code> con curl para verlos a medida que llegan.</li>
-<li>Una lectura en espera sigue tomando mensajes hasta llegar a <code>Limit</code> aunque el cliente se haya ido: esos mensajes se pierden. Ajusta <code>Limit</code> a lo que vayas a procesar.</li>
+<li><code>Wait</code> (una cabecera, como <code>20s</code> o <code>500ms</code>, hasta 5 minutos) es el tiempo máximo de toda la lectura. Al agotarse, la respuesta es <code>200</code> con los mensajes leídos hasta entonces, quizá ninguno. <code>Wait: 0s</code> lee solo lo que ya hay en la cola. Sin ella, la lectura espera lo que haga falta.</li>
+<li>Cuando el cliente se desconecta, la lectura deja de tomar mensajes. Aun así, puede perderse un mensaje enviado justo antes, y las colas viven en memoria: guarda también en una base de datos el estado del trabajo importante y repasa los pendientes de vez en cuando.</li>
+<li>Desde una lambda, usa un <code>Wait</code> de 5 segundos o menos y un <code>Limit</code>: <code>hola.fetch</code> se corta a los 10 segundos, y con él se pierden los mensajes ya recibidos.</li>
 </ul>
 <h2 id="Qui%C3%A9n%20puede%20escribir%20y%20leer">Quién puede escribir y leer</h2>
 <p>Escribir y leer requiere el rol owner del proyecto (hoy todos los miembros y todas las API keys del proyecto). Las colas de otros proyectos responden <code>404</code>.</p>

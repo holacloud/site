@@ -108,6 +108,7 @@
 <div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
 <div class="item active selected"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
 <div class="item"><a href="/zh/docs/platform/portal/">项目门户</a></div>
+<div class="item"><a href="/zh/docs/platform/verify-identity/">验证谁在调用你的容器</a></div>
 </div>
 <div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -416,10 +417,17 @@
 <li>文件为 <code>root</code> + 请求路径；以 <code>/</code> 结尾的路径返回索引文档。包含 <code>.</code> 或 <code>..</code> 路径段的路径返回 <code>404</code>。</li>
 <li>设置 <code>spa: true</code> 时，未找到且最后一个路径段不含 <code>.</code> 的路径会返回根索引文档，从而使客户端路由正常工作。否则返回 <code>404</code>。</li>
 <li>响应带有 <code>Content-Type</code>（按文件扩展名）、<code>ETag</code> 和 <code>Last-Modified</code>，对 <code>If-None-Match</code>/<code>If-Modified-Since</code> 返回 <code>304</code>，对 <code>Range</code> 请求返回 <code>206</code>。HTML 文件和索引文档带有 <code>Cache-Control: no-cache</code>；其他文件为 <code>public, max-age=60</code>。</li>
+<li>1 KiB 到 8 MiB 的文本文件（HTML、CSS、JavaScript、JSON、SVG、wasm……）会以 gzip 发送给支持的客户端。在 router 的标头中设置 <code>Cache-Control: no-transform</code> 可将其关闭。lambda 和容器的响应不会被压缩。</li>
 <li>Glue 使用项目的只读身份读取 bucket：网站永远无法修改文件。其他项目的 bucket 返回 <code>404</code>。</li>
 </ul>
 <p>上传同名文件会替换原文件，因此发布网站的新版本就是重新上传其文件。<a href="/zh/docs/cli/">hola CLI</a> 会替你完成这项工作，并且只上传发生变化的文件。</p>
 <p>由 Files 服务（<code>files.hola.cloud</code>）直接提供的文件处于沙箱中（<code>Content-Security-Policy: sandbox</code>）：上传的 HTML 页面无法在那里运行脚本。请在你自己的 host 上使用 <code>static</code> router 发布网站。</p>
+<h3 id="%E5%93%8D%E5%BA%94%E6%A0%87%E5%A4%B4">响应标头</h3>
+<p><code>HeadersOut</code> 会为 router 的所有响应（包括错误）添加标头。在 <code>hola.yaml</code> 中对应 <a href="/zh/docs/cli/manifest/"><code>static.headers</code></a>。</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{<span style="color:#268bd2">&#34;type&#34;</span>: <span style="color:#2aa198">&#34;static&#34;</span>, <span style="color:#268bd2">&#34;hosts&#34;</span>: [{<span style="color:#268bd2">&#34;name&#34;</span>: <span style="color:#2aa198">&#34;app.example.com&#34;</span>}], <span style="color:#268bd2">&#34;paths&#34;</span>: [<span style="color:#2aa198">&#34;/&#34;</span>], <span style="color:#268bd2">&#34;config&#34;</span>: {<span style="color:#268bd2">&#34;bucket&#34;</span>: <span style="color:#2aa198">&#34;bucket-123&#34;</span>},
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span> <span style="color:#268bd2">&#34;HeadersOut&#34;</span>: {<span style="color:#268bd2">&#34;Content-Security-Policy&#34;</span>: <span style="color:#2aa198">&#34;default-src &#39;self&#39;; frame-ancestors &#39;none&#39;&#34;</span>, <span style="color:#268bd2">&#34;X-Frame-Options&#34;</span>: <span style="color:#2aa198">&#34;DENY&#34;</span>}}
+</span></span></code></pre>
+<p>每个 router 最多 32 个标头、8 KiB。属于传输层、cookie 或平台的标头会被拒绝，返回 <code>400 ReservedHeader</code>：<code>Set-Cookie</code>、<code>Content-Length</code>、<code>Content-Encoding</code>、<code>ETag</code>、<code>Connection</code>、<code>X-Hola-*</code>……</p>
 <h2 id="%E5%AE%B9%E5%99%A8">容器</h2>
 <p><code>container</code> router 将请求发送到项目的某个 Run 服务。<code>config.service</code> 是服务名称，例如 repository <code>&lt;project-id&gt;/api</code> 对应 <code>api</code>。</p>
 <p>Glue 始终会告诉 Run 该请求属于哪个项目（router 所属的项目，绝不会是客户端发送的值），因此 router 永远无法访问其他项目的容器。Glue 还会设置 <code>X-Holacloud-Service: &lt;service&gt;</code>，替换客户端发送的任何值。</p>
@@ -643,6 +651,9 @@ public class Main {
 </div>
 <div class="index-h2">
 <a href="#%E6%9D%A5%E8%87%AA%20bucket%20%E7%9A%84%E9%9D%99%E6%80%81%E7%BD%91%E7%AB%99">来自 bucket 的静态网站</a>
+</div>
+<div class="index-h3">
+<a href="#%E5%93%8D%E5%BA%94%E6%A0%87%E5%A4%B4">响应标头</a>
 </div>
 <div class="index-h2">
 <a href="#%E5%AE%B9%E5%99%A8">容器</a>

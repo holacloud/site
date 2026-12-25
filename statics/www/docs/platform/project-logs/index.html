@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -357,7 +358,7 @@
 <tr>
 <td><code>run</code></td>
 <td>The stdout and stderr of every container</td>
-<td><code>resource_id</code> (the deployment id), <code>service</code>, <code>container</code>, <code>stream</code>, <code>level</code> (<code>info</code> for stdout, <code>error</code> for stderr), <code>type: container</code></td>
+<td><code>resource_id</code> (the deployment id), <code>service</code>, <code>container</code>, <code>stream</code>, <code>level</code> (<code>info</code> for stdout, <code>error</code> for stderr, or the one of the line, see below), <code>type: container</code></td>
 </tr>
 <tr>
 <td><code>glue</code></td>
@@ -367,6 +368,7 @@
 </tbody>
 </table>
 <p>The <code>request_id</code> is the same in Glue&#39;s access log and in the logs of the lambda that served the request. In a lambda, <code>requestId()</code> (or <code>header(&#34;X-Request-Id&#34;)</code>) returns it.</p>
+<p>A container line that is a JSON object with a <code>level</code> text (<code>debug</code>, <code>info</code>, <code>warn</code>, <code>error</code>...) gets that level. In Go, <code>log</code> writes to stderr and everything looks like an <code>error</code>; use <code>slog.New(slog.NewJSONHandler(os.Stderr, nil))</code>.</p>
 <p>Limits:</p>
 <ul>
 <li>Lambdas: messages longer than 16 KiB are truncated, and an invocation logs at most 200 console lines (a final line says how many were dropped).</li>

@@ -72,6 +72,7 @@ curl "https://instantlogs.hola.cloud/v1/project/logger" \
 - [项目、API 密钥和身份](/zh/docs/platform/identity/)：项目 API 密钥、会话、Glue 签名的身份以及资源归属。
 - [项目日志](/zh/docs/platform/project-logs/)：每个项目的 logger，包含 lambda、容器和 Glue 的日志。
 - [Workload 身份](/zh/docs/platform/workload-identity/)：lambda 和容器如何在不使用 API 密钥的情况下调用平台。
+- [验证谁在调用你的容器](/zh/docs/platform/verify-identity/)：签名身份，附 Go 代码。
 - [路由和静态网站](/zh/docs/platform/routing/)：router、路径前缀、来自 bucket 的静态网站以及容器。
 
 若要以代码形式描述整个项目并用一条命令部署，请参阅 [hola CLI](/zh/docs/cli/)。

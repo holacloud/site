@@ -29,6 +29,8 @@ write(JSON.stringify({ message: greeting + ", " + name }));
 | `header(name)` | 请求头的第一个值（不区分大小写），或 `""` |
 | `headers()` | 所有请求头，值为数组的对象：`{"Content-Type": ["application/json"], ...}` |
 | `body()` | 字符串形式的请求体。只能读取**一次**：第二次调用返回 `""`，所以请把它保存在变量中 |
+| `bodyBytes()` | 以 `Uint8Array` 形式返回请求体，用于图片等二进制数据。可以在 `body()` 之前或之后多次调用 |
+| `clientIp()` | 客户端的 IP 地址，由 Glue 设置：客户端无法伪造。不要使用 `X-Forwarded-For` 的第一个值，它由客户端决定 |
 | `auth()` | 由 Glue 验证的调用方，或 `null`（见下文） |
 | `requestId()` | 本次调用的请求 id，与 `header("X-Request-Id")` 以及其日志中的值相同 |
 
@@ -45,7 +47,7 @@ try {
 
 | 函数 | 作用 |
 |---|---|
-| `write(...values)` | 将这些值以文本形式追加到响应体。对象请用 `JSON.stringify` 序列化 |
+| `write(...values)` | 将这些值以文本形式追加到响应体。对象请用 `JSON.stringify` 序列化。`Uint8Array` 或 `ArrayBuffer` 会按原始字节写出 |
 | `writeStatus(code)` | 设置状态码。请在第一次 `write` 之前调用；默认是 `200` |
 | `setHeader(name, value)` | 设置响应头，替换之前的值。请在第一次 `write` 之前调用 |
 | `addHeader(name, value)` | 为响应头添加一个值，例如第二个 `Set-Cookie` |
@@ -57,6 +59,21 @@ try {
 ```javascript
 json(200, { message: "你好" });
 ```
+
+### 发送文件：`hola.sendFile`
+
+`hola.sendFile(bucket, path)` 用项目 bucket 中的文件作为响应，大小不限：它不经过 lambda 的内存，也不计入 1 MiB 和 10 秒的限制。
+
+```javascript
+// GET /files/{name}
+hola.sendFile("uploads", decodeURIComponent(param("name")));
+```
+
+- `bucket` 是 bucket 的名称或其 id（`"${bucket.uploads}"`）。
+- 会发送文件的类型、大小和 `ETag`，并支持 `Range` 和 `If-None-Match`。之前用 `setHeader` 设置的标头优先。
+- 文件不存在时返回 `404` `file_not_found`。要返回其他内容：`hola.sendFile(bucket, path, { notFound: function () { json(404, { error: "no photo" }); } })`。
+- 请在调用**之前**检查谁可以读取该文件：lambda 可以读取其项目的所有 bucket。
+- HTML、SVG 和 XML 文件会带上 `Content-Security-Policy: sandbox`，使上传的页面无法冒充你的应用。
 
 ## 调用 HTTP 服务：`fetch`
 
@@ -73,9 +90,9 @@ if (r.error || r.statusCode >= 300) {
 }
 ```
 
-- `options` 是可选的：`method`（默认 `"GET"`）、`headers`（字符串组成的对象）和 `body`（字符串）。
+- `options` 是可选的：`method`（默认 `"GET"`）、`headers`（字符串组成的对象）、`body`（字符串、`Uint8Array` 或 `ArrayBuffer`），以及 `responseType: "bytes"`，用于以 `Uint8Array` 形式接收 `body`。
 - 它返回 `{status, statusCode, body}`，例如 `{"status": "200 OK", "statusCode": 200, "body": "..."}`，其中 body 为字符串；无法发出请求时返回 `{error}`。它从不抛出异常：请检查 `error`。
-- 限制：每个请求 10 秒；响应头最多 4 KiB；响应体最多读取约 1 MiB（超出时 `error` 为 `"response payload too big"`，且响应体被截断）。
+- 限制：每个请求 10 秒；响应头最多 4 KiB；响应体最多 1 MiB。超出时结果只有 `{error: "response payload too big", upstreamStatusCode: 200}`：没有 `statusCode` 和 `body`。要传送大文件，请使用 `hola.sendFile`。
 - 私有、回环和组播 IP 地址会被拒绝。
 - 每个请求都带有 `X-Hola-Recursion`，其值加一。以 3 或更大的值被调用的 lambda 不能再 `fetch`（`error: "recursion limit reached"`），因此相互调用的 lambda 不会无限循环。
 
@@ -179,6 +196,47 @@ if (token === undefined) {
 | `uuid()` | 随机 UUID（版本 4），例如 `"0b6f7c1e-..."` |
 | `btoa(text)` / `atob(base64)` | 标准 Base64 编码和解码（输入无效时 `atob` 返回 `""`） |
 | `sleep(duration)` | 等待一段时间，使用 Go duration 格式，例如 `"200ms"` 或 `"1s"`。每次调用最多 1 秒 |
+
+## 哈希和签名
+
+| 函数 | |
+|---|---|
+| `hola.sha256(data, encoding)` | SHA-256 |
+| `hola.hmacSha256(key, data, encoding)` | HMAC-SHA256，用于签名或校验 webhook。密钥为空或缺失时抛出错误 |
+| `hola.timingSafeEqual(a, b)` | 比较两个机密值，不会通过耗时泄露差异所在。两个空字符串视为相等 |
+| `hola.randomBytes(n, encoding)` | 安全的随机字节，用于令牌：除非指定编码，否则返回 `Uint8Array`。`Math.random()` 不适用于此 |
+
+它们接受文本（按 UTF-8）或字节。`encoding` 为 `"hex"`（哈希的默认值）、`"base64"`、`"base64url"` 或 `"bytes"`。
+
+```javascript
+var expected = hola.hmacSha256(hola.secret("WEBHOOK_SECRET"), bodyBytes());
+if (!hola.timingSafeEqual(expected, header("X-Signature"))) {
+  json(401, { error: "bad signature" });
+}
+```
+
+## 二进制数据
+
+`body()` 和 `fetch` 的字符串只有在不被处理时才保留所有字节：读取时，非 UTF-8 字节显示为 `U+FFFD`，`length` 也不是实际大小。二进制数据请使用 `bodyBytes()` 和 `responseType: "bytes"`。
+
+```javascript
+var image = bodyBytes();
+hola.fetch("files", "/v1/buckets/${bucket.uploads}/files/photo.jpg", { method: "PUT", body: image });
+```
+
+## npm 包
+
+用 [esbuild](https://esbuild.github.io/) 把 lambda 及其依赖打包成一个文件，并在 `hola.yaml` 中使用该文件：
+
+```bash
+npx esbuild src/render.js --bundle --format=iife --target=es2015 --minify --outfile=api/render.js
+```
+
+在 `src/render.js` 中编写 lambda 代码及其 `import` 行：本页的全局函数照常可用。请使用 `es2015`：更新的 target 会放过 runtime 不支持的语法。需要 Node.js、DOM、`setTimeout`、`URL`、`TextEncoder`、`Intl` 或 `BigInt` 的包无法使用，正则表达式中的 `\p{L}` 和命名分组也不可用。
+
+## 缓慢的正则表达式
+
+在包含非 ASCII 字符的长文本上循环调用 `exec`、`test` 或 `matchAll`，耗时随长度的平方增长：160 KB 需 0.6 秒，320 KB 需 2.5 秒。`text.match(/.../g)`、`text.replace(/.../g, fn)` 和 `split` 只需几毫秒即可完成同样的工作。
 
 ## 限制和错误
 

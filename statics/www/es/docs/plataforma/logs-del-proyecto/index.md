@@ -11,10 +11,12 @@ Cada evento tiene un mensaje y metadatos. Todos tienen `project_id`, `source`, `
 | `source` | Qué | Metadatos |
 |---|---|---|
 | `lambda` | `console.log/info/warn/error/debug`, excepciones no capturadas (con su pila de JavaScript), timeouts y errores de compilación de cada invocación | `resource_id` (el id de la lambda), `request_id`, `level` (`debug`, `info`, `warn`, `error`), `type` (`console`, `exception`, `limit`) |
-| `run` | El stdout y el stderr de cada contenedor | `resource_id` (el id del despliegue), `service`, `container`, `stream`, `level` (`info` para stdout, `error` para stderr), `type: container` |
+| `run` | El stdout y el stderr de cada contenedor | `resource_id` (el id del despliegue), `service`, `container`, `stream`, `level` (`info` para stdout, `error` para stderr, o el de la línea, ver más abajo), `type: container` |
 | `glue` | Una línea de log de acceso por cada petición a los hosts del proyecto, y por cada llamada que el proyecto hace a los servicios de la plataforma con sus credenciales, como `GET app.example.com /api 200 512B 3ms` | `host`, `method`, `path`, `status`, `bytes`, `duration_ms`, `remote`, `user_agent`, `request_id`, `route_project` (el proyecto al que pertenece el host), `level` (`error` para 5xx, `warn` para 4xx), `type: access` |
 
 El `request_id` es el mismo en el log de acceso de Glue y en los logs de la lambda que sirvió la petición. En una lambda, `requestId()` (o `header("X-Request-Id")`) lo devuelve.
+
+Una línea de un contenedor que sea un objeto JSON con un texto `level` (`debug`, `info`, `warn`, `error`...) toma ese nivel. En Go, `log` escribe en stderr y todo parece un `error`; usa `slog.New(slog.NewJSONHandler(os.Stderr, nil))`.
 
 Límites:
 

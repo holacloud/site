@@ -72,6 +72,7 @@ Authentication and project errors have the same JSON shape in every service:
 - [Projects, API keys and identity](/docs/platform/identity/): project API keys, sessions, the identity that Glue signs and who owns what.
 - [Project logs](/docs/platform/project-logs/): the logger of every project, with the logs of lambdas, containers and Glue.
 - [Workload identity](/docs/platform/workload-identity/): how lambdas and containers call the platform without API keys.
+- [Verify who calls your container](/docs/platform/verify-identity/): the signed identity, with code for Go.
 - [Routing and static sites](/docs/platform/routing/): routers, path prefixes, static websites from a bucket and containers.
 
 To describe a whole project as code and deploy it with one command, see the [hola CLI](/docs/cli/).

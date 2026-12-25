@@ -63,7 +63,7 @@ Services trust only this header. Identity headers sent by clients, such as `X-Gl
 Your own code receives the verified identity too:
 
 - In a lambda, `auth()` returns the caller (`user.{id,nick,email,picture}`, `kind`, `subject`, `project`, `route_project`, `roles`, `request_id`, `api_key`) or `null` for anonymous requests. The signed token itself is not visible to the lambda.
-- A container receives the `X-Hola-Identity` header as Glue sent it.
+- A container receives the `X-Hola-Identity` header as Glue sent it. See [how to verify it](/docs/platform/verify-identity/).
 
 ## Who owns what
 

@@ -50,11 +50,23 @@ Router 包含 `type`、它所服务的 `hosts`、可选的 `paths` 以及 `confi
 - 文件为 `root` + 请求路径；以 `/` 结尾的路径返回索引文档。包含 `.` 或 `..` 路径段的路径返回 `404`。
 - 设置 `spa: true` 时，未找到且最后一个路径段不含 `.` 的路径会返回根索引文档，从而使客户端路由正常工作。否则返回 `404`。
 - 响应带有 `Content-Type`（按文件扩展名）、`ETag` 和 `Last-Modified`，对 `If-None-Match`/`If-Modified-Since` 返回 `304`，对 `Range` 请求返回 `206`。HTML 文件和索引文档带有 `Cache-Control: no-cache`；其他文件为 `public, max-age=60`。
+- 1 KiB 到 8 MiB 的文本文件（HTML、CSS、JavaScript、JSON、SVG、wasm……）会以 gzip 发送给支持的客户端。在 router 的标头中设置 `Cache-Control: no-transform` 可将其关闭。lambda 和容器的响应不会被压缩。
 - Glue 使用项目的只读身份读取 bucket：网站永远无法修改文件。其他项目的 bucket 返回 `404`。
 
 上传同名文件会替换原文件，因此发布网站的新版本就是重新上传其文件。[hola CLI](/zh/docs/cli/) 会替你完成这项工作，并且只上传发生变化的文件。
 
 由 Files 服务（`files.hola.cloud`）直接提供的文件处于沙箱中（`Content-Security-Policy: sandbox`）：上传的 HTML 页面无法在那里运行脚本。请在你自己的 host 上使用 `static` router 发布网站。
+
+### 响应标头
+
+`HeadersOut` 会为 router 的所有响应（包括错误）添加标头。在 `hola.yaml` 中对应 [`static.headers`](/zh/docs/cli/manifest/)。
+
+```json
+{"type": "static", "hosts": [{"name": "app.example.com"}], "paths": ["/"], "config": {"bucket": "bucket-123"},
+ "HeadersOut": {"Content-Security-Policy": "default-src 'self'; frame-ancestors 'none'", "X-Frame-Options": "DENY"}}
+```
+
+每个 router 最多 32 个标头、8 KiB。属于传输层、cookie 或平台的标头会被拒绝，返回 `400 ReservedHeader`：`Set-Cookie`、`Content-Length`、`Content-Encoding`、`ETag`、`Connection`、`X-Hola-*`……
 
 ## 容器
 

@@ -108,6 +108,7 @@
 <div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
 <div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
 <div class="item"><a href="/zh/docs/platform/portal/">项目门户</a></div>
+<div class="item"><a href="/zh/docs/platform/verify-identity/">验证谁在调用你的容器</a></div>
 </div>
 <div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -614,7 +615,7 @@ public class Main {
 <p>你自己的代码同样会收到已验证的身份：</p>
 <ul>
 <li>在 lambda 中，<code>auth()</code> 返回调用方（<code>user.{id,nick,email,picture}</code>、<code>kind</code>、<code>subject</code>、<code>project</code>、<code>route_project</code>、<code>roles</code>、<code>request_id</code>、<code>api_key</code>），匿名请求则返回 <code>null</code>。签名令牌本身对 lambda 不可见。</li>
-<li>容器会收到 Glue 发送的原样 <code>X-Hola-Identity</code> 标头。</li>
+<li>容器会收到 Glue 发送的原样 <code>X-Hola-Identity</code> 标头。参见<a href="/zh/docs/platform/verify-identity/">如何验证</a>。</li>
 </ul>
 <h2 id="%E8%B5%84%E6%BA%90%E5%BD%92%E5%B1%9E">资源归属</h2>
 <table>

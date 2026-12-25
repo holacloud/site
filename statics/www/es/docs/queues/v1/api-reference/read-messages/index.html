@@ -108,6 +108,7 @@
 <div class="item"><a href="/es/docs/plataforma/identidad-de-workloads/">Identidad de workloads</a></div>
 <div class="item"><a href="/es/docs/plataforma/enrutado/">Enrutado y webs estáticas</a></div>
 <div class="item"><a href="/es/docs/plataforma/portal/">Portal de proyectos</a></div>
+<div class="item"><a href="/es/docs/plataforma/verificar-identidad/">Verificar quién llama a tu contenedor</a></div>
 </div>
 <div class="item"><a href="/es/docs/cli/">CLI hola</a></div>
 <div class="children">
@@ -350,6 +351,10 @@
 <td><code>Limit</code></td>
 <td>Número de mensajes que se leen. Por defecto <code>1000</code></td>
 </tr>
+<tr>
+<td><code>Wait</code></td>
+<td>Tiempo máximo de toda la lectura, como <code>20s</code>. Máximo 5 minutos. Por defecto, sin límite</td>
+</tr>
 </tbody>
 </table>
 <div class="http-request" data-http-request=""><div class="http-request-header"><div class="http-request-tabs" role="tablist" aria-label="HTTP request examples"><button type="button" class="http-request-tab active" data-http-lang="curl" role="tab" aria-selected="true">curl</button><button type="button" class="http-request-tab" data-http-lang="http" role="tab" aria-selected="false">HTTP</button><button type="button" class="http-request-tab" data-http-lang="go" role="tab" aria-selected="false">Go</button><button type="button" class="http-request-tab" data-http-lang="php" role="tab" aria-selected="false">PHP</button><button type="button" class="http-request-tab" data-http-lang="python" role="tab" aria-selected="false">Python</button><button type="button" class="http-request-tab" data-http-lang="nodejs" role="tab" aria-selected="false">Node.js</button><button type="button" class="http-request-tab" data-http-lang="java" role="tab" aria-selected="false">Java</button></div><button type="button" class="http-request-copy" data-http-copy="" title="Copy request" aria-label="Copy request"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2V7Zm2 0v11h8V7h-8ZM4 3a2 2 0 0 1 2-2h9v2H6v11H4V3Z" fill="currentColor"></path></svg><span>Copy</span></button></div><div class="http-request-panel active" data-http-panel="curl" role="tabpanel"><pre><code>curl -N &#34;https://queues.hola.cloud/v1/queues/jobs:read&#34; \
@@ -470,7 +475,7 @@ public class Main {
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>{&#34;id&#34;:1,&#34;task&#34;:&#34;resize&#34;}
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>{&#34;id&#34;:2,&#34;task&#34;:&#34;email&#34;}
 </span></span></code></pre>
-<p>La petición espera mensajes nuevos hasta haber leído <code>Limit</code>. Una lectura en espera sigue tomando mensajes hasta entonces aunque el cliente se haya desconectado, y esos mensajes se pierden: ajusta <code>Limit</code> a lo que vayas a procesar.</p>
+<p>La petición espera mensajes nuevos hasta haber leído <code>Limit</code>, hasta que se agota <code>Wait</code> (también <code>200</code>, quizá sin mensajes) o hasta que el cliente se desconecta.</p>
 <h2 id="Errores">Errores</h2>
 <table>
 <thead>
@@ -480,6 +485,10 @@ public class Main {
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>400 <code>invalid_wait</code></td>
+<td><code>Wait</code> no es una duración como <code>20s</code></td>
+</tr>
 <tr>
 <td>401</td>
 <td>Sin credenciales</td>

@@ -108,6 +108,7 @@
 <div class="item"><a href="/zh/docs/platform/workload-identity/">Workload 身份</a></div>
 <div class="item"><a href="/zh/docs/platform/routing/">路由和静态网站</a></div>
 <div class="item"><a href="/zh/docs/platform/portal/">项目门户</a></div>
+<div class="item"><a href="/zh/docs/platform/verify-identity/">验证谁在调用你的容器</a></div>
 </div>
 <div class="item"><a href="/zh/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -357,7 +358,7 @@
 <tr>
 <td><code>run</code></td>
 <td>每个容器的 stdout 和 stderr</td>
-<td><code>resource_id</code>（deployment id）、<code>service</code>、<code>container</code>、<code>stream</code>、<code>level</code>（stdout 为 <code>info</code>，stderr 为 <code>error</code>）、<code>type: container</code></td>
+<td><code>resource_id</code>（deployment id）、<code>service</code>、<code>container</code>、<code>stream</code>、<code>level</code>（stdout 为 <code>info</code>，stderr 为 <code>error</code>，或该行自带的级别，见下文）、<code>type: container</code></td>
 </tr>
 <tr>
 <td><code>glue</code></td>
@@ -367,6 +368,7 @@
 </tbody>
 </table>
 <p>Glue 访问日志中的 <code>request_id</code> 与处理该请求的 lambda 日志中的相同。在 lambda 中，<code>requestId()</code>（或 <code>header(&#34;X-Request-Id&#34;)</code>）会返回它。</p>
+<p>如果容器输出的一行是带有文本字段 <code>level</code>（<code>debug</code>、<code>info</code>、<code>warn</code>、<code>error</code>……）的 JSON 对象，则使用该级别。在 Go 中，<code>log</code> 写入 stderr，所有内容都会显示为 <code>error</code>；请使用 <code>slog.New(slog.NewJSONHandler(os.Stderr, nil))</code>。</p>
 <p>限制：</p>
 <ul>
 <li>Lambda：超过 16 KiB 的消息会被截断，每次调用最多记录 200 行 console 输出（最后一行会说明丢弃了多少行）。</li>

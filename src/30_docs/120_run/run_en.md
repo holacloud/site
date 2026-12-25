@@ -39,6 +39,23 @@ In the console, each service has:
 
 Each setting compares the **applied** value (active version) with the **desired** one; **Deploy changes** applies them, and so does the next push.
 
+## How a container stops
+
+On a new deployment the new version receives the traffic, the old one gets up to `drain_seconds` (30 by default) to finish its open requests, and then `SIGTERM`. It has **10 seconds** to close connections and save what it holds in memory before `SIGKILL`. Stopping the app or deleting its project sends `SIGTERM` at once; an emergency suspension kills it without waiting.
+
+- Handle `SIGTERM`, and use the `exec` form in the Dockerfile (`CMD ["./app"]`): with `CMD ./app` a shell receives the signal and your app does not.
+- What the app writes while it closes is in `hola logs`.
+- During that time both versions may use the same volume.
+- Ask for the credential of `HOLA_TOKEN_URL` before you need it to close: a stopping container cannot get a new one.
+
+## WebSockets
+
+They work without configuration. The platform does not close an idle connection, but send a ping every 30 seconds or so for the networks in between. On a new deployment, open connections last until the drain ends and the app stops: on `SIGTERM`, send the close frame. The client must always reconnect, with a growing wait. `X-Hola-Identity` is only checked when connecting: closing the session does not close the WebSocket.
+
+## The address of the client
+
+Read it from `X-Real-Ip`, which Glue sets. The first value of `X-Forwarded-For` is chosen by the client.
+
 ## Operations
 
 - **History**: each deployment keeps its digest and a copy of its configuration, so a **rollback** restores both (never the data of the volumes).

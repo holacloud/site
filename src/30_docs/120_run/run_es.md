@@ -39,6 +39,23 @@ En la consola, cada servicio tiene:
 
 Cada ajuste compara el valor **aplicado** (versión activa) con el **deseado**; **Deploy changes** los aplica, y también el siguiente push.
 
+## Cómo se detiene un contenedor
+
+En un despliegue, la versión nueva recibe el tráfico, la anterior tiene hasta `drain_seconds` (30 por defecto) para terminar sus peticiones abiertas y después recibe `SIGTERM`. Dispone de **10 segundos** para cerrar conexiones y guardar lo que tenga en memoria antes de `SIGKILL`. Al detener la app o eliminar su proyecto, `SIGTERM` llega de inmediato; una suspensión de emergencia la mata sin esperar.
+
+- Atiende `SIGTERM` y usa la forma `exec` en el Dockerfile (`CMD ["./app"]`): con `CMD ./app` la señal la recibe un shell y no tu app.
+- Lo que la app escriba mientras se cierra está en `hola logs`.
+- Durante ese tiempo las dos versiones pueden usar el mismo volumen.
+- Pide la credencial de `HOLA_TOKEN_URL` antes de necesitarla para cerrar: un contenedor que se está deteniendo no puede obtener una nueva.
+
+## WebSockets
+
+Funcionan sin configurar nada. La plataforma no cierra una conexión inactiva, pero envía un ping cada 30 segundos más o menos por las redes intermedias. En un despliegue, las conexiones abiertas duran hasta que acaba el drenaje y se detiene la app: al recibir `SIGTERM`, envía la trama de cierre. El cliente debe reconectar siempre, con una espera creciente. `X-Hola-Identity` solo se comprueba al conectar: cerrar la sesión no cierra el WebSocket.
+
+## La dirección del cliente
+
+Léela de `X-Real-Ip`, que la pone Glue. El primer valor de `X-Forwarded-For` lo elige el cliente.
+
 ## Operaciones
 
 - **Historial**: cada despliegue guarda su digest y una copia de su configuración, así que un **rollback** restaura ambos (nunca los datos de los volúmenes).

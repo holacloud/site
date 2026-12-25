@@ -11,10 +11,12 @@ Each event has a message and metadata. All of them have `project_id`, `source`, 
 | `source` | What | Metadata |
 |---|---|---|
 | `lambda` | `console.log/info/warn/error/debug`, uncaught exceptions (with their JavaScript stack), timeouts and compilation errors of every invocation | `resource_id` (the lambda id), `request_id`, `level` (`debug`, `info`, `warn`, `error`), `type` (`console`, `exception`, `limit`) |
-| `run` | The stdout and stderr of every container | `resource_id` (the deployment id), `service`, `container`, `stream`, `level` (`info` for stdout, `error` for stderr), `type: container` |
+| `run` | The stdout and stderr of every container | `resource_id` (the deployment id), `service`, `container`, `stream`, `level` (`info` for stdout, `error` for stderr, or the one of the line, see below), `type: container` |
 | `glue` | One access log line per request to the project's hosts, and per call the project makes to the platform services with its credentials, such as `GET app.example.com /api 200 512B 3ms` | `host`, `method`, `path`, `status`, `bytes`, `duration_ms`, `remote`, `user_agent`, `request_id`, `route_project` (the project that owns the host), `level` (`error` for 5xx, `warn` for 4xx), `type: access` |
 
 The `request_id` is the same in Glue's access log and in the logs of the lambda that served the request. In a lambda, `requestId()` (or `header("X-Request-Id")`) returns it.
+
+A container line that is a JSON object with a `level` text (`debug`, `info`, `warn`, `error`...) gets that level. In Go, `log` writes to stderr and everything looks like an `error`; use `slog.New(slog.NewJSONHandler(os.Stderr, nil))`.
 
 Limits:
 

@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -367,6 +368,18 @@
 <li><strong>Images</strong>: kept indefinitely, deleted manually (images in use by a deployment cannot be deleted).</li>
 </ul>
 <p>Each setting compares the <strong>applied</strong> value (active version) with the <strong>desired</strong> one; <strong>Deploy changes</strong> applies them, and so does the next push.</p>
+<h2 id="How%20a%20container%20stops">How a container stops</h2>
+<p>On a new deployment the new version receives the traffic, the old one gets up to <code>drain_seconds</code> (30 by default) to finish its open requests, and then <code>SIGTERM</code>. It has <strong>10 seconds</strong> to close connections and save what it holds in memory before <code>SIGKILL</code>. Stopping the app or deleting its project sends <code>SIGTERM</code> at once; an emergency suspension kills it without waiting.</p>
+<ul>
+<li>Handle <code>SIGTERM</code>, and use the <code>exec</code> form in the Dockerfile (<code>CMD [&#34;./app&#34;]</code>): with <code>CMD ./app</code> a shell receives the signal and your app does not.</li>
+<li>What the app writes while it closes is in <code>hola logs</code>.</li>
+<li>During that time both versions may use the same volume.</li>
+<li>Ask for the credential of <code>HOLA_TOKEN_URL</code> before you need it to close: a stopping container cannot get a new one.</li>
+</ul>
+<h2 id="WebSockets">WebSockets</h2>
+<p>They work without configuration. The platform does not close an idle connection, but send a ping every 30 seconds or so for the networks in between. On a new deployment, open connections last until the drain ends and the app stops: on <code>SIGTERM</code>, send the close frame. The client must always reconnect, with a growing wait. <code>X-Hola-Identity</code> is only checked when connecting: closing the session does not close the WebSocket.</p>
+<h2 id="The%20address%20of%20the%20client">The address of the client</h2>
+<p>Read it from <code>X-Real-Ip</code>, which Glue sets. The first value of <code>X-Forwarded-For</code> is chosen by the client.</p>
 <h2 id="Operations">Operations</h2>
 <ul>
 <li><strong>History</strong>: each deployment keeps its digest and a copy of its configuration, so a <strong>rollback</strong> restores both (never the data of the volumes).</li>
@@ -404,6 +417,15 @@
 </div>
 <div class="index-h2">
 <a href="#Configuration">Configuration</a>
+</div>
+<div class="index-h2">
+<a href="#How%20a%20container%20stops">How a container stops</a>
+</div>
+<div class="index-h2">
+<a href="#WebSockets">WebSockets</a>
+</div>
+<div class="index-h2">
+<a href="#The%20address%20of%20the%20client">The address of the client</a>
 </div>
 <div class="index-h2">
 <a href="#Operations">Operations</a>

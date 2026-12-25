@@ -29,6 +29,8 @@ write(JSON.stringify({ message: greeting + ", " + name }));
 | `header(name)` | El primer valor de una cabecera de la petición (sin distinguir mayúsculas), o `""` |
 | `headers()` | Todas las cabeceras de la petición, un objeto de arrays: `{"Content-Type": ["application/json"], ...}` |
 | `body()` | El cuerpo de la petición como string. Solo se puede leer **una vez**: una segunda llamada devuelve `""`, así que guárdalo en una variable |
+| `bodyBytes()` | El cuerpo de la petición como `Uint8Array`, para imágenes y otros datos binarios. Se puede llamar varias veces, antes o después de `body()` |
+| `clientIp()` | La dirección IP del cliente, puesta por Glue: el cliente no puede falsificarla. No uses el primer valor de `X-Forwarded-For`, que lo elige el cliente |
 | `auth()` | El llamante verificado por Glue, o `null` (ver más abajo) |
 | `requestId()` | El request id de la invocación, el mismo que `header("X-Request-Id")` y el de sus logs |
 
@@ -45,7 +47,7 @@ try {
 
 | Función | Efecto |
 |---|---|
-| `write(...values)` | Añade los valores al cuerpo de la respuesta como texto. Serializa los objetos con `JSON.stringify` |
+| `write(...values)` | Añade los valores al cuerpo de la respuesta como texto. Serializa los objetos con `JSON.stringify`. Un `Uint8Array` o un `ArrayBuffer` se escribe como bytes |
 | `writeStatus(code)` | Fija el código de estado. Llámala antes del primer `write`; por defecto es `200` |
 | `setHeader(name, value)` | Fija una cabecera de la respuesta, sustituyendo los valores anteriores. Llámala antes del primer `write` |
 | `addHeader(name, value)` | Añade un valor a una cabecera de la respuesta, como un segundo `Set-Cookie` |
@@ -57,6 +59,21 @@ Sin `Content-Type`, el tipo se deduce de los primeros bytes escritos (`text/plai
 ```javascript
 json(200, { message: "Hola" });
 ```
+
+### Enviar un archivo: `hola.sendFile`
+
+`hola.sendFile(bucket, path)` responde con un archivo de un bucket del proyecto, de cualquier tamaño: no pasa por la memoria de la lambda ni cuenta para los límites de 1 MiB y 10 segundos.
+
+```javascript
+// GET /files/{name}
+hola.sendFile("uploads", decodeURIComponent(param("name")));
+```
+
+- `bucket` es el nombre del bucket o su id (`"${bucket.uploads}"`).
+- Se envían el tipo, el tamaño y el `ETag` del archivo, y funcionan `Range` e `If-None-Match`. Las cabeceras puestas antes con `setHeader` tienen prioridad.
+- Si el archivo no existe responde `404` `file_not_found`. Para responder otra cosa: `hola.sendFile(bucket, path, { notFound: function () { json(404, { error: "no photo" }); } })`.
+- Comprueba quién puede leer el archivo **antes** de la llamada: la lambda lee todos los buckets de su proyecto.
+- Los archivos HTML, SVG y XML se envían con `Content-Security-Policy: sandbox`, para que una página subida no pueda actuar como tu app.
 
 ## Llamar a servicios HTTP: `fetch`
 
@@ -73,9 +90,9 @@ if (r.error || r.statusCode >= 300) {
 }
 ```
 
-- `options` es opcional: `method` (`"GET"` por defecto), `headers` (un objeto de strings) y `body` (un string).
+- `options` es opcional: `method` (`"GET"` por defecto), `headers` (un objeto de strings), `body` (un string, `Uint8Array` o `ArrayBuffer`) y `responseType: "bytes"` para recibir `body` como `Uint8Array`.
 - Devuelve `{status, statusCode, body}`, como `{"status": "200 OK", "statusCode": 200, "body": "..."}`, con el cuerpo como string; o `{error}` cuando la petición no se pudo hacer. Nunca lanza excepciones: comprueba `error`.
-- Límites: 10 segundos por petición; cabeceras de respuesta de hasta 4 KiB; el cuerpo se lee hasta aproximadamente 1 MiB (por encima, `error` es `"response payload too big"` y el cuerpo se trunca).
+- Límites: 10 segundos por petición; cabeceras de respuesta de hasta 4 KiB; un cuerpo de hasta 1 MiB. Por encima, el resultado es solo `{error: "response payload too big", upstreamStatusCode: 200}`: sin `statusCode` ni `body`. Para entregar un archivo grande usa `hola.sendFile`.
 - Se rechazan las direcciones IP privadas, de loopback y multicast.
 - Cada petición lleva `X-Hola-Recursion`, incrementada en uno. Una lambda invocada con un valor de 3 o más no puede usar `fetch` (`error: "recursion limit reached"`), así que las lambdas que se llaman entre sí no pueden entrar en un bucle infinito.
 
@@ -179,6 +196,47 @@ El token de identidad firmado nunca es visible para la lambda.
 | `uuid()` | Un UUID aleatorio (versión 4), como `"0b6f7c1e-..."` |
 | `btoa(text)` / `atob(base64)` | Codificación y decodificación Base64 estándar (`atob` devuelve `""` si la entrada no es válida) |
 | `sleep(duration)` | Espera, con una duración de Go como `"200ms"` o `"1s"`. Como máximo 1 segundo por llamada |
+
+## Hashes y firmas
+
+| Función | |
+|---|---|
+| `hola.sha256(data, encoding)` | SHA-256 |
+| `hola.hmacSha256(key, data, encoding)` | HMAC-SHA256, para firmar o comprobar webhooks. Una clave vacía o ausente lanza un error |
+| `hola.timingSafeEqual(a, b)` | Compara dos secretos sin revelar, por el tiempo que tarda, en qué difieren. Dos strings vacíos son iguales |
+| `hola.randomBytes(n, encoding)` | Bytes aleatorios seguros, para tokens: un `Uint8Array` salvo que indiques una codificación. `Math.random()` no sirve para eso |
+
+Reciben texto (como UTF-8) o bytes. `encoding` es `"hex"` (por defecto en los hashes), `"base64"`, `"base64url"` o `"bytes"`.
+
+```javascript
+var expected = hola.hmacSha256(hola.secret("WEBHOOK_SECRET"), bodyBytes());
+if (!hola.timingSafeEqual(expected, header("X-Signature"))) {
+  json(401, { error: "bad signature" });
+}
+```
+
+## Datos binarios
+
+Los strings de `body()` y `fetch` conservan todos los bytes solo mientras no los toques: al leerlos, los bytes que no son UTF-8 aparecen como `U+FFFD` y `length` no es el tamaño. Usa `bodyBytes()` y `responseType: "bytes"` para datos binarios.
+
+```javascript
+var image = bodyBytes();
+hola.fetch("files", "/v1/buckets/${bucket.uploads}/files/photo.jpg", { method: "PUT", body: image });
+```
+
+## Paquetes npm
+
+Empaqueta la lambda y sus paquetes en un solo archivo, con [esbuild](https://esbuild.github.io/), y usa ese archivo en `hola.yaml`:
+
+```bash
+npx esbuild src/render.js --bundle --format=iife --target=es2015 --minify --outfile=api/render.js
+```
+
+Escribe el código de la lambda en `src/render.js` con sus líneas `import`: las funciones globales de esta página están disponibles como siempre. Usa `es2015`: los targets más nuevos dejan pasar sintaxis que el runtime no tiene. No funcionan los paquetes que necesitan Node.js, el DOM, `setTimeout`, `URL`, `TextEncoder`, `Intl` o `BigInt`, ni `\p{L}` y los grupos con nombre en expresiones regulares.
+
+## Expresiones regulares lentas
+
+Un bucle de `exec`, `test` o `matchAll` sobre un texto largo con caracteres no ASCII tarda un tiempo que crece con el cuadrado de su longitud: 0,6 s para 160 KB, 2,5 s para 320 KB. `text.match(/.../g)`, `text.replace(/.../g, fn)` y `split` hacen lo mismo en milisegundos.
 
 ## Límites y errores
 

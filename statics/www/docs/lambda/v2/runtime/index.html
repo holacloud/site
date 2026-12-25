@@ -108,6 +108,7 @@
 <div class="item"><a href="/docs/platform/workload-identity/">Workload identity</a></div>
 <div class="item"><a href="/docs/platform/routing/">Routing and static sites</a></div>
 <div class="item"><a href="/docs/platform/portal/">Project portal</a></div>
+<div class="item"><a href="/docs/platform/verify-identity/">Verify who calls your container</a></div>
 </div>
 <div class="item"><a href="/docs/cli/">hola CLI</a></div>
 <div class="children">
@@ -389,6 +390,14 @@
 <td>The request body as a string. It can only be read <strong>once</strong>: a second call returns <code>&#34;&#34;</code>, so keep it in a variable</td>
 </tr>
 <tr>
+<td><code>bodyBytes()</code></td>
+<td>The request body as a <code>Uint8Array</code>, for images and other binary data. It can be called several times, before or after <code>body()</code></td>
+</tr>
+<tr>
+<td><code>clientIp()</code></td>
+<td>The IP address of the client, set by Glue: a client cannot forge it. Do not use the first value of <code>X-Forwarded-For</code>, which the client chooses</td>
+</tr>
+<tr>
 <td><code>auth()</code></td>
 <td>The caller verified by Glue, or <code>null</code> (see below)</td>
 </tr>
@@ -416,7 +425,7 @@
 <tbody>
 <tr>
 <td><code>write(...values)</code></td>
-<td>Appends the values to the response body as text. Serialize objects with <code>JSON.stringify</code></td>
+<td>Appends the values to the response body as text. Serialize objects with <code>JSON.stringify</code>. A <code>Uint8Array</code> or an <code>ArrayBuffer</code> is written as raw bytes</td>
 </tr>
 <tr>
 <td><code>writeStatus(code)</code></td>
@@ -436,6 +445,18 @@
 <p><code>json(status, data)</code> writes a whole JSON response: the status, the <code>Content-Type</code> and the serialized data.</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>json(<span style="color:#2aa198">200</span>, { message<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;Hello&#34;</span> });
 </span></span></code></pre>
+<h3 id="Send%20a%20file:%20">Send a file: <code>hola.sendFile</code></h3>
+<p><code>hola.sendFile(bucket, path)</code> answers with a file of a bucket of the project, of any size: it does not go through the memory of the lambda, nor counts for the 1 MiB and 10 second limits.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#586e75">// GET /files/{name}
+</span></span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#586e75"></span>hola.sendFile(<span style="color:#2aa198">&#34;uploads&#34;</span>, <span style="color:#b58900">decodeURIComponent</span>(param(<span style="color:#2aa198">&#34;name&#34;</span>)));
+</span></span></code></pre>
+<ul>
+<li><code>bucket</code> is the name of the bucket or its id (<code>&#34;${bucket.uploads}&#34;</code>).</li>
+<li>The type, size and <code>ETag</code> of the file are sent, and <code>Range</code> and <code>If-None-Match</code> work. Headers set before with <code>setHeader</code> win.</li>
+<li>A missing file answers <code>404</code> <code>file_not_found</code>. To answer something else: <code>hola.sendFile(bucket, path, { notFound: function () { json(404, { error: &#34;no photo&#34; }); } })</code>.</li>
+<li>Check who may read the file <strong>before</strong> the call: the lambda reads every bucket of its project.</li>
+<li>HTML, SVG and XML files are sent with <code>Content-Security-Policy: sandbox</code>, so that an uploaded page cannot act as your app.</li>
+</ul>
 <h2 id="Calling%20HTTP%20services:%20">Calling HTTP services: <code>fetch</code></h2>
 <p><code>fetch(url, options)</code> makes an HTTP request and returns when the response arrives:</p>
 <pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> r <span style="color:#719e07">=</span> fetch(<span style="color:#2aa198">&#34;https://api.example.com/items&#34;</span>, {
@@ -448,9 +469,9 @@
 </span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L8"><a style="outline: none; text-decoration:none; color:inherit" href="#L8">8</a></span><span>}
 </span></span></code></pre>
 <ul>
-<li><code>options</code> is optional: <code>method</code> (<code>&#34;GET&#34;</code> by default), <code>headers</code> (an object of strings) and <code>body</code> (a string).</li>
+<li><code>options</code> is optional: <code>method</code> (<code>&#34;GET&#34;</code> by default), <code>headers</code> (an object of strings), <code>body</code> (a string, <code>Uint8Array</code> or <code>ArrayBuffer</code>) and <code>responseType: &#34;bytes&#34;</code> to get <code>body</code> as a <code>Uint8Array</code>.</li>
 <li>It returns <code>{status, statusCode, body}</code>, such as <code>{&#34;status&#34;: &#34;200 OK&#34;, &#34;statusCode&#34;: 200, &#34;body&#34;: &#34;...&#34;}</code>, with the body as a string; or <code>{error}</code> when the request could not be made. It never throws: check <code>error</code>.</li>
-<li>Limits: 10 seconds per request; response headers up to 4 KiB; the body is read up to about 1 MiB (beyond that, <code>error</code> is <code>&#34;response payload too big&#34;</code> and the body is truncated).</li>
+<li>Limits: 10 seconds per request; response headers up to 4 KiB; a body up to 1 MiB. Over that, the result is only <code>{error: &#34;response payload too big&#34;, upstreamStatusCode: 200}</code>: no <code>statusCode</code> and no <code>body</code>. To pass on a large file use <code>hola.sendFile</code>.</li>
 <li>Private, loopback and multicast IP addresses are refused.</li>
 <li>Every request carries <code>X-Hola-Recursion</code>, increased by one. A lambda invoked with a value of 3 or more cannot <code>fetch</code> (<code>error: &#34;recursion limit reached&#34;</code>), so lambdas calling each other cannot loop forever.</li>
 </ul>
@@ -603,6 +624,51 @@
 </tr>
 </tbody>
 </table>
+<h2 id="Hashes%20and%20signatures">Hashes and signatures</h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>hola.sha256(data, encoding)</code></td>
+<td>SHA-256</td>
+</tr>
+<tr>
+<td><code>hola.hmacSha256(key, data, encoding)</code></td>
+<td>HMAC-SHA256, to sign or to check webhooks. An empty or missing key throws an error</td>
+</tr>
+<tr>
+<td><code>hola.timingSafeEqual(a, b)</code></td>
+<td>Compares two secrets without revealing by the time it takes where they differ. Two empty strings are equal</td>
+</tr>
+<tr>
+<td><code>hola.randomBytes(n, encoding)</code></td>
+<td>Secure random bytes, for tokens: a <code>Uint8Array</code> unless you give an encoding. <code>Math.random()</code> is not valid for that</td>
+</tr>
+</tbody>
+</table>
+<p>They take text (as UTF-8) or bytes. <code>encoding</code> is <code>&#34;hex&#34;</code> (default of the hashes), <code>&#34;base64&#34;</code>, <code>&#34;base64url&#34;</code> or <code>&#34;bytes&#34;</code>.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> expected <span style="color:#719e07">=</span> hola.hmacSha256(hola.secret(<span style="color:#2aa198">&#34;WEBHOOK_SECRET&#34;</span>), bodyBytes());
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span><span style="color:#719e07">if</span> (<span style="color:#719e07">!</span>hola.timingSafeEqual(expected, header(<span style="color:#2aa198">&#34;X-Signature&#34;</span>))) {
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L3"><a style="outline: none; text-decoration:none; color:inherit" href="#L3">3</a></span><span>  json(<span style="color:#2aa198">401</span>, { error<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;bad signature&#34;</span> });
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L4"><a style="outline: none; text-decoration:none; color:inherit" href="#L4">4</a></span><span>}
+</span></span></code></pre>
+<h2 id="Binary%20data">Binary data</h2>
+<p>The strings of <code>body()</code> and <code>fetch</code> keep every byte only while you do not touch them: when read, bytes that are not UTF-8 look like <code>U+FFFD</code> and <code>length</code> is not the size. Use <code>bodyBytes()</code> and <code>responseType: &#34;bytes&#34;</code> for binary data.</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span><span style="color:#268bd2">var</span> image <span style="color:#719e07">=</span> bodyBytes();
+</span></span><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L2"><a style="outline: none; text-decoration:none; color:inherit" href="#L2">2</a></span><span>hola.fetch(<span style="color:#2aa198">&#34;files&#34;</span>, <span style="color:#2aa198">&#34;/v1/buckets/${bucket.uploads}/files/photo.jpg&#34;</span>, { method<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;PUT&#34;</span>, body<span style="color:#719e07">:</span> image });
+</span></span></code></pre>
+<h2 id="npm%20packages">npm packages</h2>
+<p>Bundle the lambda and its packages in one file, with <a href="https://esbuild.github.io/">esbuild</a>, and use that file in <code>hola.yaml</code>:</p>
+<pre tabindex="0" style="color:#93a1a1;background-color:#002b36;"><code><span style="display:flex;"><span style="white-space:pre;user-select:none;margin-right:0.4em;padding:0 0.4em 0 0.4em;color:#495050" id="L1"><a style="outline: none; text-decoration:none; color:inherit" href="#L1">1</a></span><span>npx esbuild src/render.js --bundle --format<span style="color:#719e07">=</span>iife --target<span style="color:#719e07">=</span>es2015 --minify --outfile<span style="color:#719e07">=</span>api/render.js
+</span></span></code></pre>
+<p>Write the code of the lambda in <code>src/render.js</code> with its <code>import</code> lines: the globals of this page are available as usual. Use <code>es2015</code>: newer targets let through syntax that the runtime does not have. Packages that need Node.js, the DOM, <code>setTimeout</code>, <code>URL</code>, <code>TextEncoder</code>, <code>Intl</code> or <code>BigInt</code> do not work, and in regular expressions <code>\p{L}</code> and named groups do not either.</p>
+<h2 id="Slow%20regular%20expressions">Slow regular expressions</h2>
+<p>A loop of <code>exec</code>, <code>test</code> or <code>matchAll</code> over a long text with non-ASCII characters takes a time that grows with the square of its length: 0.6 s for 160 KB, 2.5 s for 320 KB. <code>text.match(/.../g)</code>, <code>text.replace(/.../g, fn)</code> and <code>split</code> do the same in milliseconds.</p>
 <h2 id="Limits%20and%20errors">Limits and errors</h2>
 <ul>
 <li>An invocation can run for <strong>10 seconds</strong>; then it is interrupted. It is also interrupted when the client closes the connection.</li>
@@ -641,6 +707,9 @@
 <div class="index-h2">
 <a href="#Response">Response</a>
 </div>
+<div class="index-h3">
+<a href="#Send%20a%20file:%20">Send a file: </a>
+</div>
 <div class="index-h2">
 <a href="#Calling%20HTTP%20services:%20">Calling HTTP services: </a>
 </div>
@@ -661,6 +730,18 @@
 </div>
 <div class="index-h2">
 <a href="#Other%20functions">Other functions</a>
+</div>
+<div class="index-h2">
+<a href="#Hashes%20and%20signatures">Hashes and signatures</a>
+</div>
+<div class="index-h2">
+<a href="#Binary%20data">Binary data</a>
+</div>
+<div class="index-h2">
+<a href="#npm%20packages">npm packages</a>
+</div>
+<div class="index-h2">
+<a href="#Slow%20regular%20expressions">Slow regular expressions</a>
 </div>
 <div class="index-h2">
 <a href="#Limits%20and%20errors">Limits and errors</a>
